@@ -162,3 +162,134 @@ body::before { background-position: 8% 14%, 95% 40%, 20% 84%; }
 /* About page without a photo: credentials sit neatly beside the text */
 .about-media { align-content: center; }
 @media (min-width: 768px) { .about-grid { align-items: center; } .about-media .creds { max-width: 460px; } }
+
+/* Shorter computer windows: keep the photo and the main button on the first screen */
+@media (min-width: 768px) and (max-height: 760px) {
+  .home { padding-top: 16px; }
+  .home-photo { width: 250px; }
+  .home-text .eyebrow { margin-bottom: 6px; }
+  .home h1 { font-size: 34px; }
+  .home h1 span { margin-top: 2px; }
+  .home-lead { margin-top: 10px; font-size: 16px; line-height: 1.6; }
+  .home-actions { margin-top: 16px; }
+  .home-actions .btn { padding-block: 12px; font-size: 16px; }
+  .home .trust { margin-top: 12px; }
+}
+
+/* =========================================================
+   Tidy layout: one content width, matching spacing, even grids
+   ========================================================= */
+:root { --container: 1024px; --gap: 20px; }
+
+/* Short pages sit in the middle, so there is no empty band above the footer */
+main { display: flex; flex-direction: column; justify-content: center; }
+main > * { width: 100%; }
+body::before, body::after { opacity: .2; }
+
+/* ---------- Same spacing on every page ---------- */
+.page-head { padding-top: 36px; padding-bottom: 0; }
+.about, .free-call, .pricing, .testimonials, .podcast, .contact-page, .students-login { padding: 28px 0 0; }
+.why, .specializations, .custom-app { padding: 48px 0 0; }
+.cta-band { padding: 32px 0 0; }
+main > section:last-child { padding-bottom: 48px; }
+.section-head { margin-bottom: 24px; }
+.section-title, .why .section-title, .specializations .section-title, .custom-app .big-title { font-size: 32px; }
+.cta-box { max-width: none; margin: 0; }
+
+/* ---------- Home ---------- */
+.home { padding-bottom: 40px; }
+.home-cards { margin-top: 32px; gap: var(--gap); }
+.home-cards .card { display: flex; flex-direction: column; }
+.home-cards span { margin-top: auto; padding-top: 12px; }
+
+/* ---------- About ---------- */
+.about-grid { display: flex; flex-direction: column; align-items: stretch; gap: var(--gap); }
+.about-text { display: grid; gap: var(--gap); }
+.about .badges { justify-content: center; margin: 0; }
+.about .about-text p { margin: 0; font-size: 17px; }
+.about .quote { margin: 0; text-align: center; background: rgba(255, 255, 255, .08); border-color: rgba(224, 185, 106, .5); }
+.about-media { display: block; }
+.about-media .creds { max-width: none; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
+.why-grid { gap: var(--gap); }
+
+/* ---------- Lessons ---------- */
+.free-call-card { grid-template-columns: 1fr; max-width: none; gap: 28px; padding: 36px 32px; }
+.free-call-text { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.free-call h2 { margin-top: 14px; font-size: 34px; }
+.free-call .lead { max-width: 640px; margin-top: 12px; }
+.free-call-promise { border: 0; padding: 0; }
+.free-call .btn-whatsapp { margin-top: 20px; }
+.free-call-topics-title { text-align: center; }
+.free-call-topics ul { gap: 14px; }
+.specializations .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: none; margin-top: 24px; }
+.specializations .chip { display: grid; place-items: center; padding: 12px 10px; text-align: center; }
+
+/* ---------- Pricing ---------- */
+.plan-group { margin-bottom: var(--gap); }
+.group-side .choose { margin-top: auto; }
+.plans { gap: 28px var(--gap); }
+.plan .rule { margin-top: auto; }
+.plan .desc { margin-bottom: 20px; }
+.plan .lessons + .rule, .plan .coupon + .rule { margin-top: auto; }
+.plan .coupon { margin-bottom: 20px; }
+.included { margin-top: var(--gap); }
+.refund { margin-top: var(--gap); }
+
+/* ---------- Reviews: an unfinished last row is centred ---------- */
+.testimonials .reviews { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.reviews .review { width: 100%; }
+.reviews-more { margin-top: 24px; }
+
+/* ---------- Podcast: one centred column ---------- */
+.podcast-grid { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
+.podcast-text { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.podcast .tag { margin-bottom: 14px; }
+.podcast-text .lead { max-width: 700px; margin-top: 0; }
+.podcast .checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; margin-top: 20px; }
+.podcast .btn-spotify { margin-top: 22px; }
+
+/* ---------- Contact ---------- */
+.contact-grid { max-width: var(--container); gap: var(--gap); }
+.contact-card { align-items: center; text-align: center; }
+.contact-more { margin-top: var(--gap); }
+.contact-more.container { width: calc(100% - 48px); max-width: 976px; padding-block: 18px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 20px; }
+
+/* ---------- Students ---------- */
+.students-login { display: block; padding-inline: 0; }
+.students-login .students-card { max-width: none; padding: 28px 24px; }
+.students-login .login-btn { margin-top: 20px; }
+.app-grid { gap: 40px; }
+.dash-main, .dash-row .dash-mini:first-child { transform: none !important; }
+
+@media (min-width: 640px) {
+  .testimonials .reviews .review { width: calc((100% - var(--gap)) / 2); }
+}
+@media (min-width: 768px) {
+  .about-media .creds { grid-template-columns: repeat(3, 1fr); }
+  .free-call-topics ul { grid-template-columns: 1fr 1fr; }
+  .specializations .chips { grid-template-columns: repeat(5, 1fr); }
+  .plans { grid-template-columns: 1fr 1fr; }
+  .app-grid { grid-template-columns: 1fr 380px; }
+  .students-login .students-card { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 32px; text-align: start; padding: 28px 36px; }
+  .students-login .students-card h2 { grid-column: 1; }
+  .students-login .students-card .lead { grid-column: 1; margin: 8px 0 0; max-width: none; }
+  .students-login .login-btn { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .students-login .login-note { grid-column: 2; grid-row: 3; text-align: center; margin-top: 12px; }
+}
+@media (min-width: 1000px) {
+  .testimonials .reviews .review { width: calc((100% - var(--gap) * 2) / 3); }
+}
+@media (min-width: 1100px) {
+  .site-header { padding-inline: max(24px, calc((100% - 976px) / 2)); }
+  .tabs a { padding-inline: 11px; }
+}
+@media (max-width: 767px) {
+  .site-footer { padding-bottom: 80px; }
+  .free-call-card { padding: 28px 18px; }
+  .section-title, .why .section-title, .specializations .section-title, .custom-app .big-title { font-size: 27px; }
+}
+
+.free-call h2 .accent { white-space: nowrap; }
+@media (max-width: 767px) {
+  .podcast .checks { flex-direction: column; align-self: center; align-items: flex-start; text-align: start; }
+}
