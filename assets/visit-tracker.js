@@ -33,8 +33,11 @@
           : /Mobi|iPhone|Android/i.test(ua) ? 'Phone' : 'Computer';
 
   var path = location.pathname;
-  var page = /\/students(\/|$)/.test(path) ? 'Students area'
-           : (/\/$|index\.html$/.test(path) ? 'Home page' : path.split('/').filter(Boolean).pop());
+  var names = { students: 'Students area', about: 'About page', lessons: 'Lessons page', pricing: 'Pricing page',
+                reviews: 'Reviews page', podcast: 'Podcast page', contact: 'Contact page' };
+  var parts = path.split('/').filter(function (p) { return p && p !== 'index.html'; });
+  var last = parts.pop();
+  var page = last ? (names[last] || last) : 'Home page';
 
   function source() {
     try { var saved = sessionStorage.getItem('dg_src'); if (saved) return saved; } catch (e) {}

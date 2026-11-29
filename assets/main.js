@@ -27,7 +27,19 @@
 // line at a time at reading pace, and the next review only comes once the last
 // line has had time to be read.
 (function () {
-  var cards = document.querySelectorAll('#reviews .review');
+  // The reviews live on the reviews page; other pages load them from there.
+  var script = document.querySelector('script[data-root]');
+  var root = script ? script.getAttribute('data-root') : '';
+  if (document.getElementById('reviews') || !window.fetch) return;
+  fetch(root + 'reviews/index.html')
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      start(doc.querySelectorAll('#reviews .review'), root);
+    })
+    .catch(function () {});
+
+function start(cards, root) {
   if (!cards.length) return;
 
   var CHARS_PER_SEC = 15;   // comfortable reading pace
@@ -67,7 +79,7 @@
   function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
 
   var bar = el('a', 'review-ticker');
-  bar.href = '#testimonials';
+  bar.href = root + 'reviews/';
   bar.setAttribute('aria-label', 'ביקורות תלמידים – לכל הביקורות');
 
   var inner = el('div', 'container rt-inner');
@@ -195,4 +207,5 @@
   fill(0);
   syncHeight();
   schedule();
+}
 })();
