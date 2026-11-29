@@ -293,3 +293,22 @@ main > section:last-child { padding-bottom: 48px; }
 @media (max-width: 767px) {
   .podcast .checks { flex-direction: column; align-self: center; align-items: flex-start; text-align: start; }
 }
+
+/* ---------- "What you get" on the lessons page ---------- */
+.what-you-get { padding-top: 48px; }
+.what-head { text-align: center; }
+.what-you-get .custom-app { padding-top: 24px; }
+.what-you-get h3.big-title { font-size: 26px; }
+.cta-box h3 { font-size: 22px; font-weight: 800; }
+.what-you-get .cta-box > div { flex: 1 1 420px; }
+.what-you-get .btn-spotify { margin: 0; }
+
+/* ---------- Student page: just the login ---------- */
+.login-only .students-login .students-card { display: block; max-width: 560px; margin-inline: auto; padding: 36px 28px; text-align: center; }
+.login-only .students-login .students-card .lead { margin: 12px auto 0; max-width: 420px; }
+.login-only .students-login .login-btn { display: inline-flex; margin-top: 28px; }
+@media (max-width: 767px) {
+  .what-you-get h3.big-title { font-size: 23px; }
+  .what-you-get .cta-box > div { flex-basis: 100%; }
+  .login-only .students-login .login-btn { display: flex; }
+}

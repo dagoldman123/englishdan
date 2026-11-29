@@ -30,6 +30,7 @@
   // The reviews live on the reviews page; other pages load them from there.
   var script = document.querySelector('script[data-root]');
   var root = script ? script.getAttribute('data-root') : '';
+  if (document.body.classList.contains('login-only')) return;
   if (document.getElementById('reviews') || !window.fetch) return;
   fetch(root + 'reviews/index.html')
     .then(function (r) { return r.ok ? r.text() : ''; })
