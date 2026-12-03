@@ -313,3 +313,8 @@ main > section:last-child { padding-bottom: 48px; }
   .what-you-get .cta-box > div { flex-basis: 100%; }
   .login-only .students-login .login-btn { display: flex; }
 }
+
+/* Tiny button under the Facebook logo (home page) */
+.fb-col { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.tiny-link { width: 8px; height: 8px; margin-inline-start: 25px; border-radius: 50%; background: rgba(255, 255, 255, .35); position: relative; }
+.tiny-link::after { content: ""; position: absolute; inset: -6px; }
