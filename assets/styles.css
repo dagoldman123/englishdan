@@ -905,6 +905,14 @@ html.has-ticker .wa-float { bottom: calc(var(--ticker-h, 84px) + 16px); }
   background: var(--student); color: #fff; border-radius: 99px; padding: 5px 11px;
 }
 .dash-caption { text-align: center; font-size: 12px; opacity: .75; margin: 0; }
+.dash-shot { padding: 0; overflow: hidden; background: #0b1220; position: relative; }
+.dash-shot img { display: block; width: 100%; height: auto; }
+.dash-shot.dash-feature { margin-top: 4px; }
+.dash-badge-new {
+  position: absolute; top: 10px; inset-inline-start: 10px; z-index: 1;
+  background: var(--student, #2563eb); color: #fff; font-size: 11px; font-weight: 800;
+  letter-spacing: .5px; border-radius: 99px; padding: 4px 11px; box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
 @media (min-width: 960px) {
   .dash-main { transform: rotate(-1.5deg); }
   .dash-row .dash-mini:first-child { transform: rotate(1deg); }
