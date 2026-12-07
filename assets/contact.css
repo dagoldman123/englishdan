@@ -1,0 +1,18 @@
+.contact-narrow { max-width: 720px; }
+.contact-form { display: flex; flex-direction: column; padding: 32px; }
+.contact-form label { font-size: 19px; font-weight: 700; margin: 18px 0 6px; color: #1c2430; }
+.contact-form label:first-child { margin-top: 0; }
+.contact-form input, .contact-form textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 19px; padding: 14px 16px; border: 2px solid #9aa4b2; border-radius: 12px; background: #fff; color: #1c2430; }
+.contact-form input[type=email], .contact-form input[type=tel] { text-align: right; }
+.contact-form input:focus, .contact-form textarea:focus { outline: 3px solid #1f6dd8; border-color: #1f6dd8; }
+.contact-form textarea { resize: vertical; }
+.contact-form .cf-trap { position: absolute; left: -9999px; width: 1px; }
+.contact-form .btn { margin-top: 24px; background: #1f6dd8; color: #fff; font-size: 21px; padding: 16px; justify-content: center; border: 0; cursor: pointer; }
+.contact-form .btn:disabled { opacity: .6; cursor: wait; }
+.cf-status { margin-top: 14px; font-size: 18px; font-weight: 700; text-align: center; }
+.faq { margin-top: 48px; }
+.faq h2 { color: #fff; font-size: 30px; margin-bottom: 16px; text-align: center; }
+.faq details { background: #fff; color: #1c2430; border-radius: 14px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; padding: 18px 20px; font-size: 19px; font-weight: 700; }
+.faq details > div { padding: 0 20px 18px; font-size: 17px; line-height: 1.6; }
+.faq details a { display: inline-block; margin-top: 8px; color: #1f6dd8; font-weight: 700; }

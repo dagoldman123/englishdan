@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="../assets/theme-navy.css?v=2026112904">
   <link rel="stylesheet" href="../assets/tabs.css?v=2026113002">
   <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../assets/contact.css?v=1">
 </head>
 <body>
 
@@ -29,21 +30,35 @@
 </header>
 
 <main>
-<div class="page-head container"><span class="eyebrow">צור קשר</span><h1>נדבר?</h1><p>הדרך המהירה ביותר להגיע אליי היא וואטסאפ.</p></div><section class="contact-page"><div class="container contact-grid">
-  <article class="card contact-card">
-    <h2>שיחת ייעוץ חינם</h2>
-    <p>לתיאום שיחת ייעוץ או שיעור, שלחו לי הודעה בוואטסאפ ונמצא את המסגרת המתאימה לכם.</p>
-    <a class="btn btn-whatsapp" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A9%D7%99%D7%97%D7%AA%20%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%97%D7%99%D7%A0%D7%9D." target="_blank" rel="noopener"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg> לתיאום שיחת ייעוץ חינם</a>
-  </article>
-  <article class="card contact-card">
-    <h2><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 19v3"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><rect height="13" rx="3" width="6" x="9" y="2"></rect></svg> משוב חינם על הדיבור</h2>
-    <p>שלחו לי בוואטסאפ הודעה קולית באנגלית, ותקבלו ממני משוב אישי על הדקדוק, על מבנה המשפטים ועל המבטא.</p>
-    <a class="btn btn-whatsapp" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%9E%D7%A9%D7%95%D7%91%20%D7%A2%D7%9C%20%D7%94%D7%93%D7%99%D7%91%D7%95%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%90%D7%A0%D7%92%D7%9C%D7%99%D7%AA." target="_blank" rel="noopener"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg> לשליחת הודעה קולית</a>
-  </article>
+<div class="page-head container"><span class="eyebrow">צור קשר</span><h1>יש לכם שאלה? כתבו לי</h1><p>אין שאלה קטנה מדי. על רמה, מחירים, זמנים או כל דבר אחר: השאירו הודעה ואחזור אליכם.</p></div>
+<section class="contact-page"><div class="container contact-narrow">
+<form class="card contact-form" id="contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbxWi3YfcKcRgWLqh-GUmQah9V8ARH3xCozfigsCtElLWVz5n3S8uPa3BS0bWguRcxGAjA/exec">
+  <label for="cf-name">שם מלא</label>
+  <input id="cf-name" name="name" autocomplete="name" maxlength="100" required>
+  <label for="cf-phone">מספר טלפון</label>
+  <input id="cf-phone" name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="40" required>
+  <label for="cf-email">כתובת מייל</label>
+  <input id="cf-email" name="email" type="email" dir="ltr" autocomplete="email" maxlength="120" required>
+  <label for="cf-message">ההודעה שלכם</label>
+  <textarea id="cf-message" name="message" rows="6" maxlength="5000" required></textarea>
+  <label for="cf-file">צירוף קובץ (לא חובה, עד 5MB)</label>
+  <input id="cf-file" name="file" type="file">
+  <input class="cf-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" type="submit">שליחת ההודעה</button>
+  <p class="cf-status" role="status" aria-live="polite"></p>
+</form>
+<div class="faq">
+  <h2>שאלות נפוצות</h2>
+    <details><summary>איך מתחילים?</summary><div><p>בשיחת ייעוץ ללא עלות. נכיר, נבדוק את הרמה, נגדיר מטרות ונמצא ימים ושעות שמתאימים לכם.</p><a href="../lessons/#free-call">על שיחת הייעוץ ←</a></div></details>
+    <details><summary>כמה עולים השיעורים?</summary><div><p>החבילה הרגילה היא 10 שיעורים פרטיים ב-1200 ₪. יש גם הנחות ושיעורים קבוצתיים.</p><a href="../pricing/">לכל החבילות והמחירים ←</a></div></details>
+    <details><summary>כמה זמן נמשך שיעור?</summary><div><p>כל שיעור נמשך 60 דקות.</p><a href="../pricing/">לחבילות ←</a></div></details>
+    <details><summary>יש שיעורים קבוצתיים?</summary><div><p>כן. קבוצות של 3 עד 5 משתתפים, פרונטלית בלבד, בהרצליה. 900 ₪ למשתתף ל-10 שיעורים.</p><a href="../pricing/">לפרטים על הקבוצות ←</a></div></details>
+    <details><summary>על מה אפשר לעבוד בשיעורים?</summary><div><p>אנגלית עסקית, ראיונות עבודה, מצגות, פגישות, כתיבה מקצועית, מבטא, ביטחון בדיבור, נסיעות ורילוקיישן.</p><a href="../lessons/#specializations">לתחומי הלימוד ←</a></div></details>
+    <details><summary>אפשר ללמוד לבד, בלי שיעורים פרטיים?</summary><div><p>כן. יש גישה לתוכנת האנגלית שלי ב-6 ₪ ליום, בחיוב חודשי (180 ₪ ל-30 יום).</p><a href="../pricing/#self-study">לגישה העצמית ←</a></div></details>
+    <details><summary>מה מקבלים בין השיעורים?</summary><div><p>אזור אישי עם יתרת השיעורים, מועד השיעור הבא, סיכום השיעור הקודם ותרגול מהבית.</p><a href="../lessons/#what-you-get">מה מקבלים ←</a></div></details>
+    <details><summary>אפשר לקבל החזר כספי?</summary><div><p>רכישת חבילה היא סופית ואין החזרים כספיים. במקרים מיוחדים נשמח לעזור במציאת מועד חלופי.</p><a href="../pricing/">לעמוד החבילות ←</a></div></details>
+    <details><summary>מי המורה?</summary><div><p>נולדתי וגדלתי באנגליה, יש לי תואר בהוראת אנגלית וניסיון של למעלה מ-13 שנים.</p><a href="../about/">קצת עליי ←</a></div></details>
 </div>
-<div class="container contact-more">
-  <p>שיעורים קבוצתיים מתקיימים בהרצליה.</p>
-  <p><a href="https://share.google/jUZF9fL6qBYOSvm8b" target="_blank" rel="noopener">הביקורות בגוגל</a><a href="https://www.facebook.com/profile.php?id=100095093593953" target="_blank" rel="noopener">פייסבוק</a><a href="https://open.spotify.com/show/1cFCqstXnm8ApRVSgDdVUg" target="_blank" rel="noopener">Spotify</a></p>
 </div></section>
 </main>
 
@@ -62,5 +77,6 @@
 
 <script src="../assets/main.js?v=2026112904" data-root="../" defer></script>
 <script src="../assets/visit-tracker.js?v=2026112904" defer></script>
+<script src="../assets/contact.js?v=1" defer></script>
 </body>
 </html>
