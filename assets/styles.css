@@ -927,3 +927,12 @@ html.has-ticker .wa-float { bottom: calc(var(--ticker-h, 84px) + 16px); }
 .gift-side .price { margin: 0; }
 .plan-gift .choose { background: var(--accent); color: #fff; border-color: var(--accent); margin: 0; }
 @media (min-width: 760px) { .plan-gift { grid-template-columns: 1fr 240px; gap: 32px; padding: 30px 32px 24px; } }
+
+/* self-study access, wide card under the gift */
+.plan-self { margin: 0 0 48px; display: grid; align-content: start; gap: 24px; }
+.self-main, .self-side { display: flex; flex-direction: column; }
+.self-side .choose { margin-top: auto; }
+@media (min-width: 820px) {
+  .plan.plan-self { grid-template-columns: 1fr 1.15fr; gap: 40px; padding: 36px 32px 28px; }
+  .self-side { border-inline-start: 1px solid var(--border); padding-inline-start: 40px; }
+}
