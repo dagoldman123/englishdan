@@ -917,3 +917,13 @@ html.has-ticker .wa-float { bottom: calc(var(--ticker-h, 84px) + 16px); }
   .dash-main { transform: rotate(-1.5deg); }
   .dash-row .dash-mini:first-child { transform: rotate(1deg); }
 }
+
+/* free gift card */
+.plan-gift { margin: 0 0 40px; padding: 30px 24px 24px; border: 2px solid #d9a93f; display: grid; gap: 18px; }
+.plan-gift .ribbon { background: #d9a93f; color: #192029; }
+.plan-gift p { margin-top: 6px; }
+.plan-gift .gift-small { font-size: 13px; color: var(--muted-foreground); }
+.gift-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.gift-side .price { margin: 0; }
+.plan-gift .choose { background: var(--accent); color: #fff; border-color: var(--accent); margin: 0; }
+@media (min-width: 760px) { .plan-gift { grid-template-columns: 1fr 240px; gap: 32px; padding: 30px 32px 24px; } }
