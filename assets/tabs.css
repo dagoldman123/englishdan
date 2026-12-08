@@ -318,3 +318,10 @@ main > section:last-child { padding-bottom: 48px; }
 .fb-col { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .tiny-link { width: 8px; height: 8px; margin-inline-start: 25px; border-radius: 50%; background: rgba(255, 255, 255, .35); position: relative; }
 .tiny-link::after { content: ""; position: absolute; inset: -6px; }
+
+/* Let's Learn free preview strip on the home page */
+.home-preview { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: var(--gap, 20px); padding: 20px 24px; box-shadow: var(--shadow-soft); border-inline-start: 5px solid #F5C451; }
+.home-preview h2 { font-size: 19px; font-weight: 800; }
+.home-preview p { margin-top: 6px; font-size: 15px; max-width: 560px; }
+.home-preview .btn { white-space: nowrap; padding: 13px 24px; font-size: 16px; }
+@media (max-width: 640px) { .home-preview { flex-direction: column; align-items: stretch; text-align: center; } .home-preview .btn { white-space: normal; } }
