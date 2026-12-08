@@ -325,3 +325,5 @@ main > section:last-child { padding-bottom: 48px; }
 .home-preview p { margin-top: 6px; font-size: 15px; max-width: 560px; }
 .home-preview .btn { white-space: nowrap; padding: 13px 24px; font-size: 16px; }
 @media (max-width: 640px) { .home-preview { flex-direction: column; align-items: stretch; text-align: center; } .home-preview .btn { white-space: normal; } }
+.home-lead-2 { margin-top: 12px; }
+.home h1 span { color: #ff8c42; font-size: 1.08em; }
