@@ -17,6 +17,28 @@
   <link rel="stylesheet" href="../assets/theme-navy.css?v=2026112904">
   <link rel="stylesheet" href="../assets/tabs.css?v=2026113002">
   <script>document.documentElement.classList.add('js');</script>
+  <style>
+    .plan-secret { margin: 40px 0 0; padding: 30px 24px 24px; border: 2px dashed #d9a93f; display: grid; gap: 18px; }
+    .plan-secret .ribbon { background: #192029; color: #d9a93f; border: 1px solid #d9a93f; }
+    .plan-secret .secret-small { font-size: 13px; color: var(--muted-foreground); margin-top: 8px; }
+    .riddle { margin-top: 14px; padding: 14px; border-radius: 12px; background: rgba(212,175,55,.12); border: 1px solid rgba(212,175,55,.45); }
+    .riddle .q { direction: ltr; text-align: left; font-weight: 700; margin: 0 0 10px; }
+    .riddle-options { display: flex; flex-wrap: wrap; gap: 8px; direction: ltr; }
+    .riddle-options button { flex: 1 1 110px; padding: 10px 12px; border-radius: 10px; border: 1px solid #d9a93f; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+    .riddle-options button.wrong { opacity: .45; text-decoration: line-through; }
+    .riddle-msg { min-height: 1.4em; margin: 8px 0 0; font-size: 14px; }
+    .secret-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+    .secret-side .price { margin: 0; transition: filter .4s; }
+    .plan-secret.locked .secret-side .price { display: none; }
+    .plan-secret .lock-note { font-size: 40px; line-height: 1; }
+    .plan-secret .lock-note small { display: block; font-size: 15px; margin-top: 10px; color: var(--muted-foreground); }
+    .plan-secret.locked .secret-unlocked { display: none; }
+    .plan-secret .lock-note { font-size: 14px; color: var(--muted-foreground); }
+    .plan-secret:not(.locked) .lock-note { display: none; }
+    .plan-secret .code-dark { display: inline-block; letter-spacing: 2px; }
+    .plan-secret .choose { background: var(--accent); color: #fff; border-color: var(--accent); margin: 0; width: 100%; }
+    @media (min-width: 760px) { .plan-secret { grid-template-columns: 1fr 260px; gap: 32px; padding: 30px 32px 24px; } }
+  </style>
 </head>
 <body>
 
@@ -159,6 +181,50 @@
 <a class="btn choose" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A8%D7%9B%D7%95%D7%A9%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%90%D7%A0%D7%A9%D7%99%20%D7%97%D7%99%D7%A0%D7%95%D7%9A%20%2810%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%2C%201100%20%E2%82%AA%29." target="_blank" rel="noopener">לבחירת החבילה</a>
 </article>
 </div>
+<article class="card plan plan-secret locked" id="herzliya">
+<span class="ribbon">🤫 סוד מקומי</span>
+<div class="secret-text">
+<h3>חבילת תושבי הרצליה</h3>
+<p>גרים בהרצליה? יש לי סוד קטן רק בשבילכם. ענו נכון על שאלה אחת באנגלית, ותגלו מה מחכה לכם.</p>
+<div class="riddle">
+<p class="q" lang="en">What is the name of the old castle on Herzliya's beach?</p>
+<div class="riddle-options" lang="en">
+<button type="button" data-ok="0">Caesarea</button>
+<button type="button" data-ok="1">Apollonia</button>
+<button type="button" data-ok="0">Masada</button>
+</div>
+<p class="riddle-msg" aria-live="polite"></p>
+</div>
+<p class="secret-small"><b>לתושבי הרצליה בלבד</b> · לחבילה הראשונה בלבד · פעם אחת לכל אדם</p>
+</div>
+<div class="secret-side">
+<div class="price"><span class="old">1200 ₪</span><span class="amount">1050</span><span class="cur">₪</span></div>
+<p class="lock-note">🎁<small>הפרס נחשף רק אחרי תשובה נכונה</small></p>
+<div class="secret-unlocked">
+<p style="margin:0 0 8px">🎉 גיליתם! <b>150 ₪ הנחה</b> על החבילה הראשונה (10 שיעורים)</p>
+<p style="margin:0 0 12px">מילת הקוד שלכם: <span class="code-dark">APOLLONIA</span></p>
+<a class="btn choose" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A0%D7%99%20%D7%92%D7%A8%2F%D7%94%20%D7%91%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94%20%D7%95%D7%A4%D7%AA%D7%A8%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%97%D7%99%D7%93%D7%94!%20%D7%9E%D7%99%D7%9C%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%3A%20APOLLONIA.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A8%D7%9B%D7%95%D7%A9%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%AA%D7%95%D7%A9%D7%91%D7%99%20%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94%20(10%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%2C%201050%20%E2%82%AA)." target="_blank" rel="noopener">לבחירת החבילה</a>
+</div>
+</div>
+</article>
+<script>
+(function(){
+  var card = document.getElementById('herzliya'); if(!card) return;
+  var msg = card.querySelector('.riddle-msg');
+  card.querySelectorAll('.riddle-options button').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (b.dataset.ok === '1') {
+        card.classList.remove('locked');
+        msg.textContent = 'Correct! ✔ תשובה נכונה';
+        card.querySelectorAll('.riddle-options button').forEach(function(x){ x.disabled = true; });
+      } else {
+        b.classList.add('wrong'); b.disabled = true;
+        msg.textContent = 'לא בדיוק 😉 נסו שוב';
+      }
+    });
+  });
+})();
+</script>
 <div class="card included">
 <h3>כלול בכל חבילה</h3>
 <div class="included-grid">
