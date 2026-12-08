@@ -10933,5 +10933,80 @@ window.NEWS_LOAD=function(){return Promise.resolve(SAMPLE);};
 var nb=document.getElementById("navN");if(nb)nb.style.display="";
 })();
 </script>
+<script id="pv-lead">/* ===== Preview: "Enjoying it?" pop-up after the first exercise feedback ===== */
+(function(){
+var URL_="https://script.google.com/macros/s/AKfycbxWi3YfcKcRgWLqh-GUmQah9V8ARH3xCozfigsCtElLWVz5n3S8uPa3BS0bWguRcxGAjA/exec";
+var KEY="pvLeadShown",done=false,lastAct=0;
+try{if(localStorage.getItem(KEY))done=true;}catch(e){}
+var css=document.createElement("style");
+css.textContent=".pvq .pvx{position:absolute;top:10px;left:12px;width:34px!important;height:34px;margin:0!important;padding:0!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#fff!important;font:400 26px/34px Arial!important;opacity:.75}.pvq>div{position:relative}"+
+".pvq label{display:block;text-align:right;margin:12px 0 4px;font-weight:600;font-size:15px}.pvq input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1.5px solid #2F6FE0;background:#0B1220;color:#fff;font:400 17px Heebo,Arial,sans-serif}"+
+".pvq .pvs{display:block;width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;background:#F5C451!important;color:#1a1300!important;font:700 17px Heebo,Arial,sans-serif;cursor:pointer}.pvq .pvs:disabled{opacity:.6}.pvq .pvst{min-height:1.4em;margin:10px 0 0;font-size:15px}.pvq .pvh{margin:4px 0 0;font-size:14px;opacity:.8;text-align:right}";
+document.head.appendChild(css);
+function show(){
+  if(document.querySelector(".pvm")){setTimeout(show,2000);return;}
+  try{localStorage.setItem(KEY,"1");}catch(e){}
+  var m=document.createElement("div");m.className="pvm pvq";m.dir="rtl";
+  m.innerHTML='<div role="dialog" aria-modal="true"><button type="button" class="pvx" aria-label="סגירה">×</button><h2>נהנים? 😊</h2><p>רוצים שדן יחזור אליכם לתיאום שיחת ייעוץ חינם? השאירו שם, ומייל או טלפון.</p>'+
+   '<form novalidate><label for="pvq-n">שם</label><input id="pvq-n" autocomplete="name" maxlength="100">'+
+   '<label for="pvq-e">מייל</label><input id="pvq-e" type="email" dir="ltr" autocomplete="email" maxlength="120">'+
+   '<label for="pvq-p">טלפון</label><input id="pvq-p" type="tel" dir="ltr" autocomplete="tel" maxlength="40">'+
+   '<p class="pvh">מספיק מייל או טלפון, לא צריך את שניהם.</p>'+
+   '<button type="submit" class="pvs">שליחה</button><p class="pvst" role="status" aria-live="polite"></p></form>'+
+   '<button type="button" class="pvc">לא עכשיו, להמשיך לנסות</button></div>';
+  function close(){m.remove();}
+  m.querySelector(".pvx").onclick=close;m.querySelector(".pvc").onclick=close;
+  m.onclick=function(e){if(e.target===m)close();};
+  var f=m.querySelector("form"),st=m.querySelector(".pvst"),b=m.querySelector(".pvs");
+  function say(t,c){st.textContent=t;st.style.color=c;}
+  f.onsubmit=function(e){
+    e.preventDefault();
+    var n=f.querySelector("#pvq-n").value.trim(),em=f.querySelector("#pvq-e").value.trim(),ph=f.querySelector("#pvq-p").value.trim();
+    if(!n)return say("נא לכתוב שם.","#FF6B61");
+    if(!em&&!ph)return say("נא להשאיר מייל או טלפון.","#FF6B61");
+    if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return say("כתובת המייל לא נראית תקינה.","#FF6B61");
+    if(ph&&ph.replace(/\D/g,"").length<9)return say("מספר הטלפון לא נראה תקין.","#FF6B61");
+    b.disabled=true;say("שולח...","#fff");
+    var msg="השאיר/ה פרטים בחלון \"נהנים?\" בגרסת הטעימה של Let's Learn (englishdan.com/preview) ורוצה שתחזור אליו/ה לתיאום שיחת ייעוץ.\n\n"+
+      "מייל: "+(em||"לא נמסר")+"\nטלפון: "+(ph||"לא נמסר");
+    fetch(URL_,{method:"POST",body:JSON.stringify({name:n+" (גרסת טעימה)",phone:ph||"-",email:em||"no-email@englishdan.com",message:msg,website:"",file:null})})
+    .then(function(r){return r.json();}).then(function(r){
+      if(!r.ok)throw 0;
+      m.firstChild.innerHTML='<button type="button" class="pvx" aria-label="סגירה">×</button><h2>תודה! 🙏</h2><p>דן יחזור אליכם בקרוב. בינתיים אפשר להמשיך לנסות.</p><button type="button" class="pvc">להמשיך</button>';
+      m.querySelector(".pvx").onclick=close;m.querySelector(".pvc").onclick=close;
+    }).catch(function(){b.disabled=false;say("השליחה לא הצליחה. נסו שוב, או כתבו לדן בוואטסאפ.","#FF6B61");});
+  };
+  document.body.appendChild(m);
+  setTimeout(function(){var i=m.querySelector("#pvq-n");if(i&&matchMedia("(pointer:fine)").matches)i.focus();},50);
+}
+function fire(){if(done)return;done=true;ob.disconnect();setTimeout(show,2500);}
+/* remember the student's own clicks/typing inside the lessons */
+function act(e){
+  if(!e.isTrusted)return;var t=e.target;
+  if(!t.closest||!t.closest("#app")||t.closest(".pvm,.pv-lock,header,nav"))return;
+  lastAct=Date.now();
+}
+document.addEventListener("pointerdown",act,true);document.addEventListener("keydown",act,true);
+/* feedback = a right/wrong mark, a feedback box or a score appearing just after their action */
+var FBC=/(^|-)(ok\d?|no|bad|good|miss|hit|fix|found|done|shake|flip|rev|wrong|right|correct|incorrect)$/;
+var FBS=".gffbk,.plfb,.mfb,.fbx,.wh-fb,.plscore,.qscore,.gfscore,.score,.feedback,.wa-b,.wa-big";
+function fbEl(n){return n.nodeType===1&&(n.textContent||"").length<400&&((n.matches&&n.matches(FBS))||(n.querySelector&&n.querySelector(FBS)));}
+var ob=new MutationObserver(function(list){
+  if(done||Date.now()-lastAct>3000)return;
+  for(var i=0;i<list.length;i++){
+    var r=list[i],t=r.target;
+    if(t.closest&&t.closest(".pvm"))continue;
+    if(r.type==="attributes"){
+      var old=(r.oldValue||"").split(/\s+/),now=(t.getAttribute("class")||"").split(/\s+/);
+      for(var j=0;j<now.length;j++)if(FBC.test(now[j])&&old.indexOf(now[j])<0){fire();return;}
+    }else{
+      if(t.nodeType===1&&t.matches&&t.matches(FBS)&&t.textContent.trim()){fire();return;}
+      for(var k=0;k<r.addedNodes.length;k++)if(fbEl(r.addedNodes[k])){fire();return;}
+    }
+  }
+});
+if(!done)ob.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["class"],attributeOldValue:true});
+})();
+</script>
 </body>
 </html>
