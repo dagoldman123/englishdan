@@ -327,3 +327,12 @@ main > section:last-child { padding-bottom: 48px; }
 @media (max-width: 640px) { .home-preview { flex-direction: column; align-items: stretch; text-align: center; } .home-preview .btn { white-space: normal; } }
 .home-lead-2 { margin-top: 12px; }
 .home h1 span { color: #ff8c42; font-size: 1.08em; }
+
+/* Packages section on the lessons page – clearly separated */
+.pricing-divider { background: var(--accent); color: #fff; padding: 56px 0 48px; text-align: center; border-top: 6px solid #F5C451; scroll-margin-top: 120px; margin-top: 56px; }
+.pricing-divider-tag { display: inline-block; background: #F5C451; color: #1b2a4a; font-weight: 800; font-size: 15px; padding: 6px 18px; border-radius: 999px; }
+.pricing-divider h2 { color: #fff; font-size: 34px; font-weight: 800; margin-top: 14px; }
+.pricing-divider p { color: rgba(255,255,255,.88); font-size: 17px; margin: 10px auto 0; max-width: 620px; }
+.pricing-divider + .pricing { padding-top: 56px; }
+#self-study, #gift { scroll-margin-top: 120px; }
+@media (max-width: 767px) { .pricing-divider { padding: 40px 0 34px; } .pricing-divider h2 { font-size: 26px; } }
