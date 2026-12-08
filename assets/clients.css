@@ -1,0 +1,17 @@
+/* "ארגונים שעבדתי איתם" – subtle grey logo strip on the About page */
+.clients { padding: 36px 0 48px; }
+.clients-title { text-align: center; font-size: 13px; letter-spacing: .5px; color: rgba(214,220,232,.6); margin-bottom: 18px; }
+.clients-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 22px 44px; }
+.clients-row li { display: flex; align-items: center; opacity: .5; transition: opacity .2s; }
+.clients-row li:hover { opacity: .8; }
+.clients-row img { height: 22px; width: auto; display: block; }
+.clients-row img.c-kpmg { height: 26px; }
+.clients-row img.c-tall { height: 38px; }
+.client-word { color: #d6dce8; font-weight: 700; font-size: 15px; line-height: 1.1; text-align: center; display: flex; flex-direction: column; }
+.client-word small { font-weight: 400; font-size: 11px; }
+@media (max-width: 640px) {
+  .clients-row { gap: 18px 30px; }
+  .clients-row img { height: 18px; }
+  .clients-row img.c-kpmg { height: 22px; }
+  .clients-row img.c-tall { height: 32px; }
+}
