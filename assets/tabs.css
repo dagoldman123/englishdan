@@ -327,3 +327,9 @@ main > section:last-child { padding-bottom: 48px; }
 @media (max-width: 640px) { .home-preview { flex-direction: column; align-items: stretch; text-align: center; } .home-preview .btn { white-space: normal; } }
 .home-lead-2 { margin-top: 12px; }
 .home h1 span { color: #ff8c42; font-size: 1.08em; }
+
+/* Evening lessons note on the home page */
+.home-hours { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 14px; border: 1px solid rgba(224,185,106,.45); border-radius: 999px; background: rgba(224,185,106,.08); font-size: 16px; line-height: 1.5; max-width: max-content; }
+.home-hours .icon { width: 18px; height: 18px; flex: none; color: #e0b96a; }
+.home-hours b { color: #e0b96a; }
+@media (max-width: 767px) { .home-hours { align-self: center; font-size: 15px; border-radius: 14px; text-align: start; } }
