@@ -110,9 +110,9 @@ main { flex: 1; }
 @media (min-width: 768px) {
   .home h1 { font-size: 46px; }
   .home-grid { grid-template-columns: 1.2fr .8fr; gap: 56px; }
-  /* Photo sits at the top, level with the heading, and stays beside the text while scrolling */
+  /* Photo sits at the top, level with the heading, and scrolls with the page */
   .home-grid { align-items: start; }
-  .home-photo { align-self: start; margin-top: 4px; position: sticky; top: 110px; }
+  .home-photo { align-self: start; margin-top: 4px; }
   .home-cards { grid-template-columns: repeat(3, 1fr); }
   .contact-grid { grid-template-columns: 1fr 1fr; }
 }
