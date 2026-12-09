@@ -16,6 +16,19 @@
   <link rel="stylesheet" href="assets/styles.css?v=2026112904">
   <link rel="stylesheet" href="assets/theme-navy.css?v=2026112904">
   <link rel="stylesheet" href="assets/tabs.css?v=2026120803">
+  <style>
+    .home-for { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 560px; }
+    .home-for li { padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(214,222,239,.35); color: #d6deef; font-size: 14.5px; font-weight: 600; }
+    .home-tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; max-width: 560px; }
+    .home-tracks > div { padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.06); }
+    .home-tracks b { color: #f59a3c; font-size: 16.5px; }
+    .home-tracks .home-for { margin-top: 8px; }
+    .home-why { margin-top: 18px; max-width: 560px; padding: 14px 18px; border-radius: 14px; background: rgba(255,255,255,.06); border-inline-start: 3px solid #d4a94a; color: #d6deef; }
+    .home-why b { color: #fff; font-size: 16.5px; }
+    .home-why ul { margin: 8px 0 0; padding-inline-start: 18px; font-size: 15.5px; line-height: 1.6; }
+    .home-why li + li { margin-top: 4px; }
+    @media (max-width: 860px) { .home-tracks { order: 2; grid-template-columns: 1fr; } .home-for { justify-content: center; } .home-why { order: 2; text-align: right; } }
+  </style>
   <script>document.documentElement.classList.add('js');</script>
   <script>
     // Old one-page links (such as /#pricing) now open the matching page.
@@ -42,10 +55,21 @@
 <section class="home">
   <div class="container home-grid">
     <div class="home-text">
-      <span class="eyebrow">דן גולדמן · הוראת אנגלית למבוגרים ולאנשי מקצוע</span>
-      <h1>לדבר אנגלית בביטחון, בדיוק ובשטף <span>בסביבה העסקית וביומיום</span></h1>
-      <p class="home-lead">שיעורים פרטיים וקבוצתיים המותאמים אישית לרמה, למטרות ולקצב שלכם – מבניית יסודות חזקים ועד אנגלית עסקית מתקדמת, הכנה לראיונות, מצגות וניהול שיח שוטף מול לקוחות וקולגות בחו״ל.</p>
-      <p class="home-lead home-lead-2">בהנחיית <b>דן גולדמן</b>, מורה מוסמך דובר אנגלית שפת אם (בריטית), בעל ניסיון של למעלה מ־13 שנה בהוראת אנגלית וליווי מנהלים, צוותים ואנשי מקצוע בישראל.</p>
+      <span class="eyebrow">דן גולדמן · אנגלית עסקית ואנגלית ליומיום – למבוגרים</span>
+      <h1>מבינים אנגלית, אבל נתקעים כשצריך לדבר? <span>בישיבה, בראיון עבודה או בטיול בחו״ל</span></h1>
+      <p class="home-lead">אני עוזר למבוגרים בישראל להפסיק לתרגם בראש ולהתחיל לדבר – ברור, רגוע ובטוח. מלמד גם אנגלית עסקית וגם אנגלית ליומיום, בשיעורים פרטיים ובקבוצות קטנות שבנויים סביב הרמה והמטרות שלכם.</p>
+      <div class="home-tracks">
+        <div><b>לעבודה</b><ul class="home-for"><li>ראיונות עבודה</li><li>ישיבות וזום</li><li>מצגות</li><li>מיילים ולקוחות</li></ul></div>
+        <div><b>ליומיום</b><ul class="home-for"><li>שיחה חופשית</li><li>טיולים בחו״ל</li><li>ביטחון בדיבור</li><li>הבנת סדרות וסרטים</li></ul></div>
+      </div>
+      <div class="home-why">
+        <b>למה דווקא אצלי?</b>
+        <ul>
+          <li>נולדתי וגדלתי באנגליה, ואני חי בישראל מ־2009 – אני מכיר מבפנים בדיוק איפה דוברי עברית נתקעים.</li>
+          <li>שנים לימדתי אנגלית עסקית בחברת ייעוץ בינלאומית גדולה – מעובדים צעירים ועד שותפים בכירים.</li>
+          <li>13+ שנות הוראת מבוגרים, באנגלית עסקית ובאנגלית ליומיום, תואר B.Ed בהוראת אנגלית, ותוכנת תרגול משלי לבין השיעורים.</li>
+        </ul>
+      </div>
       <p class="home-lead home-hours"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg> <span>השיעורים מתקיימים <b>בשעות הערב</b>, בשעה שמתאימה ללו״ז העמוס שלכם.</span></p>
       <div class="home-actions">
         <a class="btn btn-whatsapp" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A9%D7%99%D7%97%D7%AA%20%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%97%D7%99%D7%A0%D7%9D." target="_blank" rel="noopener"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg> לתיאום שיחת ייעוץ חינם</a>
