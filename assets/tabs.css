@@ -333,3 +333,8 @@ main > section:last-child { padding-bottom: 48px; }
 .home-hours .icon { width: 18px; height: 18px; flex: none; color: #e0b96a; }
 .home-hours b { color: #e0b96a; }
 @media (max-width: 767px) { .home-hours { align-self: center; font-size: 15px; border-radius: 14px; text-align: start; } }
+
+/* strap line */
+.home-tagline { margin: 6px 0 0; text-align: right; font-size: 19px; font-weight: 700; color: #f59a3c; letter-spacing: .2px; }
+.brand { white-space: normal; } .brand-name { font-size: 16px; line-height: 1.2; max-width: 180px; }
+@media (max-width: 600px) { .brand { white-space: normal; } .brand-name { font-size: 15px; line-height: 1.25; max-width: 170px; } .home-tagline { text-align: center; font-size: 17px; } }
