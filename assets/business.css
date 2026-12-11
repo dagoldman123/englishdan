@@ -1,0 +1,100 @@
+/* ===== "לעסקים" page: loads after styles.css, theme-navy.css and tabs.css ===== */
+
+/* Buttons under the page heading */
+.biz-head-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+.btn-ghost-light {
+  padding: 15px 24px; font-size: 16px; color: #fff;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(224, 185, 106, .6);
+}
+.btn-ghost-light:hover { background: rgba(255, 255, 255, .14); }
+
+/* ---------- The cost comparison ---------- */
+.biz-compare { padding-top: 40px; }
+.biz-compare-card { grid-template-columns: 1fr; }
+.biz-compare-card > * { position: relative; }
+.biz-compare-text { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.biz-compare-text h2 { margin-top: 14px; font-size: 34px; line-height: 1.2; font-weight: 800; letter-spacing: -1px; }
+.biz-compare-text h2 .accent { color: var(--accent); }
+.biz-compare-text .lead { max-width: 720px; margin-top: 12px; font-size: 17px; line-height: 1.7; }
+
+.biz-vs { display: grid; gap: 16px; }
+.biz-col { border-radius: 18px; padding: 22px 22px 20px; border: 1px solid var(--border); background: #fff; }
+.biz-col h3 { font-size: 18px; font-weight: 800; margin-bottom: 14px; }
+.biz-col ul { display: grid; gap: 12px; }
+.biz-col li { display: flex; align-items: flex-start; gap: 10px; font-size: 15.5px; line-height: 1.5; color: #3d4654; }
+.biz-dot { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+.biz-dot .icon { width: 13px; height: 13px; stroke-width: 3; }
+.biz-col-out { background: #f6f7f9; }
+.biz-col-out h3 { color: #666c75; }
+.biz-col-out .biz-dot { background: #fde6e1; color: #c8452b; }
+.biz-col-in { border: 2px solid var(--accent); box-shadow: 0 14px 30px -18px rgba(31, 109, 216, .55); }
+.biz-col-in h3 { color: var(--accent); }
+.biz-col-in .biz-dot { background: #dcf3e6; color: var(--whatsapp); }
+.biz-promise {
+  text-align: center; font-weight: 700; color: #192029 !important;
+  background: #fff6ec; border: 1px dashed rgba(232, 127, 37, .6); border-radius: 14px; padding: 14px 18px;
+}
+
+/* ---------- What the company gets ---------- */
+.biz-page .why { padding-top: 56px; }
+.biz-page .section-head p { color: #d6deef; }
+.biz-grid .why-card { display: flex; flex-direction: column; }
+.biz-grid .why-card .icon-box { background: #e3ecfa; color: var(--accent); }
+
+/* ---------- In-house or freelance ---------- */
+.biz-formats { padding-top: 56px; }
+.biz-format-grid { display: grid; gap: var(--gap, 20px); }
+.biz-format { padding: 26px 24px; box-shadow: var(--shadow-soft); }
+.biz-format .icon-box { background: #fdf0da; color: #b7822b; }
+.biz-format h3 { margin-top: 14px; font-size: 20px; font-weight: 800; }
+.biz-format p { margin-top: 8px; font-size: 15.5px; line-height: 1.7; }
+
+/* ---------- Experience ---------- */
+.biz-proof { padding-top: 56px; }
+.biz-proof-card { display: grid; gap: 28px; padding: 32px 28px; box-shadow: var(--shadow-lift); }
+.biz-proof-text h2 { margin-top: 6px; font-size: 28px; font-weight: 800; line-height: 1.25; }
+.biz-proof-text p { margin-top: 12px; font-size: 16px; line-height: 1.75; }
+.biz-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: center; }
+.biz-stats li {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 16px 10px; border-radius: 16px; background: #f4f8ff; border: 1px solid #dbe6f7;
+}
+.biz-stats b { font-size: 34px; font-weight: 800; line-height: 1; color: var(--accent); }
+.biz-stats span { margin-top: 8px; font-size: 14px; line-height: 1.35; color: #3d4654; }
+.biz-clients { margin-top: 26px; }
+
+/* ---------- Steps ---------- */
+.biz-steps-wrap { padding-top: 56px; }
+.biz-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap, 20px); }
+.biz-step { padding: 22px 20px; box-shadow: var(--shadow-soft); }
+.biz-num {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--highlight); color: #fff; font-weight: 800; font-size: 17px;
+}
+.biz-step h3 { margin-top: 12px; font-size: 18px; font-weight: 800; }
+.biz-step p { margin-top: 6px; font-size: 15px; line-height: 1.65; }
+
+.biz-page .cta-band { padding-top: 48px; }
+.biz-page .cta-box a:not(.btn) { color: #e0b96a; font-weight: 700; text-decoration: underline; }
+
+@media (min-width: 768px) {
+  .biz-vs { grid-template-columns: 1fr 1fr; }
+  .biz-format-grid { grid-template-columns: 1fr 1fr; }
+  .biz-proof-card { grid-template-columns: 1.35fr 1fr; padding: 40px 38px; gap: 40px; }
+  .biz-steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1000px) {
+  .biz-grid { grid-template-columns: repeat(2, 1fr); }
+  .biz-steps { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 767px) {
+  .biz-compare { padding-top: 28px; }
+  .biz-compare-text h2 { font-size: 27px; }
+  .biz-compare-text .lead { font-size: 16px; }
+  .biz-head-actions .btn { width: 100%; }
+  .biz-col { padding: 18px 16px; }
+  .biz-page .why, .biz-formats, .biz-proof, .biz-steps-wrap { padding-top: 40px; }
+  .biz-proof-card { padding: 26px 18px; }
+  .biz-proof-text h2 { font-size: 24px; }
+  .biz-stats b { font-size: 28px; }
+}
