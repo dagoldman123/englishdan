@@ -22,8 +22,17 @@
     .plans-main { margin-bottom: 40px; }
     @media (min-width: 760px) { .plans-main { grid-template-columns: 1fr 1fr; } }
     .deals { padding: 28px 24px 24px; box-shadow: var(--shadow-soft); }
-    .deals > h2 { font-size: 24px; font-weight: 800; }
-    .deals > p { margin-top: 6px; font-size: 15px; color: var(--muted-foreground); }
+    .deals summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+    .deals summary::-webkit-details-marker { display: none; }
+    .deals-title { display: grid; gap: 4px; }
+    .deals-h { font-size: 24px; font-weight: 800; line-height: 1.3; }
+    .deals-sub { font-size: 14.5px; color: var(--muted-foreground); }
+    .deals-toggle { padding: 10px 20px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; white-space: nowrap; }
+    .deals-toggle .hide, .deals[open] .deals-toggle .show { display: none; }
+    .deals[open] .deals-toggle .hide { display: inline; }
+    .deals[open] .deals-toggle { background: var(--muted); color: var(--foreground); border: 1px solid var(--border); }
+    .deals-intro { margin-top: 16px; font-size: 15px; color: var(--muted-foreground); }
+    @media (max-width: 759px) { .deals-toggle { width: 100%; text-align: center; } }
     .deal-grid { margin-top: 20px; display: grid; gap: 14px; }
     .deal { display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--background); }
     .deal h3 { font-size: 17px; font-weight: 800; line-height: 1.35; }
@@ -139,9 +148,9 @@
 <a class="btn choose" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%98%D7%A8%D7%A3%20%D7%9C%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%20%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%AA%D7%99%D7%99%D7%9D%20%2810%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%2C%20900%20%E2%82%AA%20%D7%9C%D7%9E%D7%A9%D7%AA%D7%AA%D7%A3%29." target="_blank" rel="noopener">להצטרפות לקבוצה</a>
 </article>
 </div>
-<section class="card deals" id="discounts" aria-labelledby="discounts-title">
-<h2 id="discounts-title">הנחות</h2>
-<p>כל ההנחות הן על חבילה של 10 שיעורים פרטיים (במקום 1200 ₪), ואפשר לממש הנחה אחת לחבילה.</p>
+<details class="card deals" id="discounts">
+<summary><span class="deals-title"><span class="deals-h">הנחות</span><span class="deals-sub">לומדים עם חבר · חיילים ומילואימניקים · אנשי חינוך · תושבי הרצליה</span></span><span class="deals-toggle" aria-hidden="true"><span class="show">לכל ההנחות</span><span class="hide">סגירה</span> ▾</span></summary>
+<p class="deals-intro">כל ההנחות הן על חבילה של 10 שיעורים פרטיים (במקום 1200 ₪), ואפשר לממש הנחה אחת לחבילה.</p>
 <div class="deal-grid">
 <div class="deal">
 <h3><span lang="en">Bring A Buddy</span> – לומדים עם חבר</h3>
@@ -188,8 +197,13 @@
 </div>
 </div>
 </div>
-</section>
+</details>
 <script>
+(function(){
+  var box = document.getElementById('discounts');
+  function openFor(){ if (box && /^#(discounts|herzliya)$/.test(location.hash)) { box.open = true; var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); } }
+  openFor(); window.addEventListener('hashchange', openFor);
+})();
 (function(){
   var card = document.getElementById('herzliya'); if(!card) return;
   var msg = card.querySelector('.riddle-msg');
