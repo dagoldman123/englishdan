@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>חבילות ומחירים | דן גולדמן, מורה לאנגלית</title>
-  <meta name="description" content="חבילות של 10 שיעורי אנגלית: שיעורים פרטיים, קבוצות קטנות בהרצליה והנחות למשרתים ולאנשי חינוך.">
+  <title>מחירי שיעורי אנגלית פרטיים בהרצליה | חבילות ומחירים | דן גולדמן</title>
+  <meta name="description" content="כמה עולים שיעורי אנגלית פרטיים? חבילה של 10 שיעורים פרטיים, קבוצות קטנות בהרצליה, גישה עצמית לתוכנת תרגול והנחות לחיילים, לאנשי חינוך ולתושבי הרצליה.">
+  <link rel="canonical" href="https://englishdan.com/pricing/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="he_IL">
-  <meta property="og:title" content="חבילות ומחירים | דן גולדמן, מורה לאנגלית">
-  <meta property="og:description" content="חבילות של 10 שיעורי אנגלית: שיעורים פרטיים, קבוצות קטנות בהרצליה והנחות למשרתים ולאנשי חינוך.">
+  <meta property="og:title" content="מחירי שיעורי אנגלית פרטיים בהרצליה | חבילות ומחירים | דן גולדמן">
+  <meta property="og:description" content="כמה עולים שיעורי אנגלית פרטיים? חבילה של 10 שיעורים פרטיים, קבוצות קטנות בהרצליה, גישה עצמית לתוכנת תרגול והנחות לחיילים, לאנשי חינוך ולתושבי הרצליה.">
   <meta property="og:image" content="https://englishdan.com/images/dan-portrait.jpg">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/heebo-hebrew-800-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,28 +19,43 @@
   <link rel="stylesheet" href="../assets/tabs.css?v=2026120903">
   <script>document.documentElement.classList.add('js');</script>
   <style>
-    .plan-secret { margin: 40px 0 0; padding: 30px 24px 24px; border: 2px dashed #d9a93f; display: grid; gap: 18px; }
-    .plan-secret .ribbon { background: #192029; color: #d9a93f; border: 1px solid #d9a93f; }
-    .plan-secret .secret-small { font-size: 13px; color: var(--muted-foreground); margin-top: 8px; }
-    .riddle { margin-top: 14px; padding: 14px; border-radius: 12px; background: rgba(212,175,55,.12); border: 1px solid rgba(212,175,55,.45); }
+    .plans-main { margin-bottom: 40px; }
+    @media (min-width: 760px) { .plans-main { grid-template-columns: 1fr 1fr; } }
+    .deals { padding: 28px 24px 24px; box-shadow: var(--shadow-soft); }
+    .deals > h2 { font-size: 24px; font-weight: 800; }
+    .deals > p { margin-top: 6px; font-size: 15px; color: var(--muted-foreground); }
+    .deal-grid { margin-top: 20px; display: grid; gap: 14px; }
+    .deal { display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--background); }
+    .deal h3 { font-size: 17px; font-weight: 800; line-height: 1.35; }
+    .deal .who { margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--muted-foreground); }
+    .deal .price { margin-top: 10px; }
+    .deal .price .amount { font-size: 30px; }
+    .deal .coupon { margin-top: 10px; }
+    .deal .choose { margin-top: auto; width: 100%; padding: 11px 18px; font-size: 14.5px; background: var(--muted); color: var(--foreground); border: 1px solid var(--border); }
+    .deal .price + .choose, .deal .coupon + .choose { margin-top: 14px; }
+    .deal-secret { border: 2px dashed #d9a93f; display: grid; gap: 16px; }
+    .deal-secret .tiny { margin-top: 8px; font-size: 13px; color: var(--muted-foreground); }
+    .riddle { margin-top: 12px; padding: 14px; border-radius: 12px; background: rgba(212,175,55,.12); border: 1px solid rgba(212,175,55,.45); }
     .riddle .q { direction: ltr; text-align: left; font-weight: 700; margin: 0 0 10px; }
     .riddle-options { display: flex; flex-wrap: wrap; gap: 8px; direction: ltr; }
     .riddle-options button { flex: 1 1 110px; padding: 10px 12px; border-radius: 10px; border: 1px solid #d9a93f; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
     .riddle-options button.wrong { opacity: .45; text-decoration: line-through; }
     .riddle-msg { min-height: 1.4em; margin: 8px 0 0; font-size: 14px; }
     .secret-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
-    .secret-side .price { margin: 0; transition: filter .4s; }
-    .plan-secret.locked .secret-side .price { display: none; }
-    .plan-secret .lock-note { font-size: 40px; line-height: 1; }
-    .plan-secret .lock-note small { display: block; font-size: 15px; margin-top: 10px; color: var(--muted-foreground); }
-    .plan-secret.locked .secret-unlocked { display: none; }
-    .plan-secret .lock-note { font-size: 14px; color: var(--muted-foreground); }
-    .plan-secret:not(.locked) .lock-note { display: none; }
-    .plan-secret .code-dark { display: inline-block; letter-spacing: 2px; }
-    .plan-secret .wa-step { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.5); font-size: 15px; }
-    .plan-secret .secret-wa { width: 100%; justify-content: center; }
-    .plan-secret .choose { background: var(--accent); color: #fff; border-color: var(--accent); margin: 0; width: 100%; }
-    @media (min-width: 760px) { .plan-secret { grid-template-columns: 1fr 260px; gap: 32px; padding: 30px 32px 24px; } }
+    .secret-side .price { margin: 0; justify-content: center; }
+    .lock-note { font-size: 34px; line-height: 1; }
+    .lock-note small { display: block; font-size: 14px; margin-top: 8px; color: var(--muted-foreground); }
+    /* The prize stays hidden until the visitor answers correctly */
+    .deal-secret.locked .secret-side .price, .deal-secret.locked .secret-unlocked { display: none; }
+    .deal-secret:not(.locked) .lock-note { display: none; }
+    .deal-secret .code-dark { display: inline-block; letter-spacing: 2px; }
+    .deal-secret .wa-step { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.5); font-size: 15px; }
+    .deal-secret .secret-wa { width: 100%; justify-content: center; }
+    @media (min-width: 760px) {
+      .deals { padding: 30px 32px 28px; }
+      .deal-grid { grid-template-columns: repeat(3, 1fr); }
+      .deal-secret { grid-column: 1 / -1; grid-template-columns: 1fr 260px; gap: 28px; }
+    }
   </style>
 </head>
 <body>
@@ -91,48 +107,7 @@
 <p style="margin:10px 0 0;font-size:12px;color:var(--muted-foreground);text-align:center">סה״כ 180 ₪ ל-30 יום</p>
 </div>
 </article>
-<article class="card plan plan-group">
-<span class="ribbon">חדש</span>
-<div class="group-grid">
-<div class="group-main">
-<div class="head"><span class="icon-box"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg></span><div><h3>שיעורים קבוצתיים</h3><p class="subtitle">למידה בקבוצה קטנה של 3 עד 5 משתתפים</p></div></div>
-<span class="tag">מחיר מוזל</span>
-<div class="price"><span class="amount">900</span><span class="cur">₪</span><span class="per">לכל משתתף</span></div>
-<div class="lessons"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M3 9h18"></path><path d="m9 15 2 2 4-4"></path></svg> 10 שיעורים בחבילה</div>
-<p class="desc">10 שיעורים בני שעה, בקבוצה קטנה.</p>
-<div class="group-note"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><p><b>שימו לב:</b> השיעורים הקבוצתיים מתקיימים פרונטלית בלבד, בהרצליה, בסביבה שקטה ונינוחה.</p></div>
-</div>
-<div class="group-side">
-<h4 class="group-options-title">שתי דרכים להצטרף</h4>
-<ol class="group-options">
-<li><span class="num">1</span><div><b>הצטרפות לקבוצה חדשה</b><p>נרשמים וממתינים לפתיחת קבוצה. הקבוצה נפתחת כשיש לפחות 3 משתתפים (עד 5), והמועדים יפורסמו עם פתיחתה.</p></div></li>
-<li><span class="num">2</span><div><b>הרשמה כקבוצה</b><p>חברים, עמיתים או בני משפחה? אפשר להירשם יחד כקבוצה של 3 עד 5 משתתפים.</p></div></li>
-</ol>
-<ul class="features">
-<li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> גישה מהבית לתוכנת האנגלית של דן, ללא עלות נוספת</li>
-</ul>
-<a class="btn choose" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%98%D7%A8%D7%A3%20%D7%9C%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%20%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%AA%D7%99%D7%99%D7%9D%20%2810%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%2C%20900%20%E2%82%AA%20%D7%9C%D7%9E%D7%A9%D7%AA%D7%AA%D7%A3%29." target="_blank" rel="noopener">להצטרפות לקבוצה</a>
-</div>
-</div>
-</article>
-<div class="plans">
-<article class="card plan">
-<span class="ribbon">לומדים עם חבר</span>
-<div class="head"><span class="icon-box"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg></span><div><h3 lang="en">Bring A Buddy</h3><p class="subtitle">הטבה למצטרפים בהמלצה</p></div></div>
-<span class="tag">הטבה לשניכם</span>
-<div class="price"><span class="old">1200 ₪</span><span class="amount">1100</span><span class="cur">₪</span><span class="per">לכל אחד מכם</span></div>
-<div class="lessons"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M3 9h18"></path><path d="m9 15 2 2 4-4"></path></svg> 10 שיעורים בחבילה</div>
-<p class="desc">הבאתם חבר שמתחיל ללמוד אצלי? שניכם משלמים 1100 ₪ על החבילה הבאה (או הראשונה) ומקבלים כל אחד שיעור חינם. ההטבה משותפת, והלימוד נפרד: כל אחד בשיעורים פרטיים משלו.</p>
-<div class="rule"></div>
-<ul class="features">
-<li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> שיעורים פרטיים 1:1, כל אחד בנפרד</li>
-<li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> 1100 ₪ לחבילה לכל אחד מכם</li>
-<li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> שיעור חינם לכל אחד מכם</li>
-<li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> מחיר מיוחד חד־פעמי, לחבילה אחת</li>
-<li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> גישה מהבית לתוכנת האנגלית של דן, ללא עלות נוספת</li>
-</ul>
-<a class="btn choose" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A8%D7%9B%D7%95%D7%A9%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20Bring%20A%20Buddy%20%2810%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%2C%201100%20%E2%82%AA%20%D7%9C%D7%9B%D7%9C%20%D7%90%D7%97%D7%93%29." target="_blank" rel="noopener">להצטרפות עם חבר</a>
-</article>
+<div class="plans plans-main">
 <article class="card plan featured">
 <div class="head"><span class="icon-box"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg></span><div><h3>החבילה הרגילה</h3></div></div>
 <span class="tag">הנפוצה ביותר</span>
@@ -149,45 +124,48 @@
 <a class="btn choose" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A8%D7%9B%D7%95%D7%A9%20%D7%90%D7%AA%20%D7%94%D7%97%D7%91%D7%99%D7%9C%D7%94%20%D7%94%D7%A8%D7%92%D7%99%D7%9C%D7%94%20%2810%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%2C%201200%20%E2%82%AA%29." target="_blank" rel="noopener">לבחירת החבילה</a>
 </article>
 <article class="card plan">
-<span class="ribbon">תודה על השירות</span>
-<div class="head"><span class="icon-box"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg></span><div><h3>חיילים ומילואימניקים</h3><p class="subtitle">הוקרה למשרתים בסדיר ובמילואים.</p></div></div>
-<span class="tag">הנחה למשרתים</span>
-<div class="price"><span class="old">1200 ₪</span><span class="amount">1100</span><span class="cur">₪</span></div>
-<div class="lessons"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M3 9h18"></path><path d="m9 15 2 2 4-4"></path></svg> 10 שיעורים בחבילה</div>
-<div class="coupon">
-<span class="label"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"></path></svg> קוד קופון</span>
-<span class="code-dark">FCKHMS</span>
-</div>
+<span class="ribbon">חדש</span>
+<div class="head"><span class="icon-box"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg></span><div><h3>שיעורים קבוצתיים</h3><p class="subtitle">קבוצה קטנה של 3 עד 5 משתתפים</p></div></div>
+<span class="tag">מחיר מוזל</span>
+<div class="price"><span class="amount">900</span><span class="cur">₪</span><span class="per">לכל משתתף</span></div>
+<div class="lessons"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M3 9h18"></path></svg> 10 שיעורים בחבילה</div>
+<p class="desc">10 שיעורים בני שעה. השיעורים הקבוצתיים מתקיימים פרונטלית בלבד, בהרצליה, בסביבה שקטה ונינוחה.</p>
 <div class="rule"></div>
 <ul class="features">
-<li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> גמישות במועדי השיעורים</li>
-<li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> שיעור פרטי של 60 דקות</li>
+<li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> מצטרפים לקבוצה חדשה, שנפתחת כשיש לפחות 3 משתתפים</li>
+<li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> או נרשמים יחד עם חברים, עמיתים או בני משפחה</li>
 <li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> גישה מהבית לתוכנת האנגלית של דן, ללא עלות נוספת</li>
 </ul>
+<a class="btn choose" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%98%D7%A8%D7%A3%20%D7%9C%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%20%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%AA%D7%99%D7%99%D7%9D%20%2810%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%2C%20900%20%E2%82%AA%20%D7%9C%D7%9E%D7%A9%D7%AA%D7%AA%D7%A3%29." target="_blank" rel="noopener">להצטרפות לקבוצה</a>
+</article>
+</div>
+<section class="card deals" id="discounts" aria-labelledby="discounts-title">
+<h2 id="discounts-title">הנחות</h2>
+<p>כל ההנחות הן על חבילה של 10 שיעורים פרטיים (במקום 1200 ₪), ואפשר לממש הנחה אחת לחבילה.</p>
+<div class="deal-grid">
+<div class="deal">
+<h3><span lang="en">Bring A Buddy</span> – לומדים עם חבר</h3>
+<p class="who">הבאתם חבר שמתחיל ללמוד אצלי? שניכם משלמים 1100 ₪ לחבילה וכל אחד מקבל שיעור חינם. כל אחד לומד בשיעורים פרטיים משלו.</p>
+<div class="price"><span class="old">1200 ₪</span><span class="amount">1100</span><span class="cur">₪</span></div>
+<a class="btn choose" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A8%D7%9B%D7%95%D7%A9%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20Bring%20A%20Buddy%20%2810%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%2C%201100%20%E2%82%AA%20%D7%9C%D7%9B%D7%9C%20%D7%90%D7%97%D7%93%29." target="_blank" rel="noopener">להצטרפות עם חבר</a>
+</div>
+<div class="deal">
+<h3>חיילים ומילואימניקים</h3>
+<p class="who">הוקרה למשרתים בסדיר ובמילואים, עם גמישות במועדי השיעורים.</p>
+<div class="price"><span class="old">1200 ₪</span><span class="amount">1100</span><span class="cur">₪</span></div>
+<div class="coupon"><span class="label"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"></path></svg> קוד קופון</span><span class="code-dark">FCKHMS</span></div>
 <a class="btn choose" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A8%D7%9B%D7%95%D7%A9%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D%20%D7%95%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9E%D7%A0%D7%99%D7%A7%D7%99%D7%9D%20%2810%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%2C%201100%20%E2%82%AA%29." target="_blank" rel="noopener">לבחירת החבילה</a>
-</article>
-<article class="card plan">
-<span class="ribbon">לאנשי חינוך</span>
-<div class="head"><span class="icon-box"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M18 4.933V21"></path><path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6"></path><path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11"></path><path d="M6 4.933V21"></path><circle cx="12" cy="9" r="2"></circle></svg></span><div><h3>חבילת אנשי חינוך</h3><p class="subtitle">הוקרה למי שעוסקים בהוראה ובחינוך.</p></div></div>
-<span class="tag">הנחה לאנשי חינוך</span>
-<div class="price"><span class="old">1200 ₪</span><span class="amount">1100</span><span class="cur">₪</span></div>
-<div class="lessons"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M3 9h18"></path><path d="m9 15 2 2 4-4"></path></svg> 10 שיעורים בחבילה</div>
-<p class="desc">למורים, לסטודנטים להוראה ולאנשי מערכת החינוך.</p>
-<div class="rule"></div>
-<ul class="features">
-<li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> מתאימה גם לסטודנטים להוראה</li>
-<li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> אנגלית לכיתה ולחדר המורים</li>
-<li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> שיעור פרטי של 60 דקות</li>
-<li><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg> גישה מהבית לתוכנת האנגלית של דן, ללא עלות נוספת</li>
-</ul>
-<a class="btn choose" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A8%D7%9B%D7%95%D7%A9%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%90%D7%A0%D7%A9%D7%99%20%D7%97%D7%99%D7%A0%D7%95%D7%9A%20%2810%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%2C%201100%20%E2%82%AA%29." target="_blank" rel="noopener">לבחירת החבילה</a>
-</article>
 </div>
-<article class="card plan plan-secret locked" id="herzliya">
-<span class="ribbon">🤫 סוד מקומי</span>
+<div class="deal">
+<h3>אנשי חינוך</h3>
+<p class="who">למורים, לסטודנטים להוראה ולאנשי מערכת החינוך.</p>
+<div class="price"><span class="old">1200 ₪</span><span class="amount">1100</span><span class="cur">₪</span></div>
+<a class="btn choose" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A8%D7%9B%D7%95%D7%A9%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%90%D7%A0%D7%A9%D7%99%20%D7%97%D7%99%D7%A0%D7%95%D7%9A%20%2810%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%2C%201100%20%E2%82%AA%29." target="_blank" rel="noopener">לבחירת החבילה</a>
+</div>
+<div class="deal deal-secret locked" id="herzliya">
 <div class="secret-text">
-<h3>חבילת תושבי הרצליה</h3>
-<p>גרים בהרצליה? יש לי סוד קטן רק בשבילכם. ענו נכון על שאלה אחת באנגלית, ותגלו מה מחכה לכם.</p>
+<h3>🤫 סוד מקומי לתושבי הרצליה</h3>
+<p class="who">גרים בהרצליה? ענו נכון על שאלה אחת באנגלית, ותגלו מה מחכה לכם.</p>
 <div class="riddle">
 <p class="q" lang="en">What is the name of the old castle on Herzliya's beach?</p>
 <div class="riddle-options" lang="en">
@@ -197,7 +175,7 @@
 </div>
 <p class="riddle-msg" aria-live="polite"></p>
 </div>
-<p class="secret-small"><b>לתושבי הרצליה בלבד</b> · לחבילה הראשונה בלבד · פעם אחת לכל אדם</p>
+<p class="tiny"><b>לתושבי הרצליה בלבד</b> · לחבילה הראשונה בלבד · פעם אחת לכל אדם</p>
 </div>
 <div class="secret-side">
 <div class="price"><span class="old">1200 ₪</span><span class="amount">1050</span><span class="cur">₪</span></div>
@@ -208,7 +186,9 @@
 <p class="wa-step"><b>כדי לקבל את ההנחה:</b> שלחו לי את התשובה שלכם בוואטסאפ 👇</p><a class="btn btn-whatsapp secret-wa" href="https://wa.me/972525174427?text=%D7%94%D7%99%D7%99%20%D7%93%D7%9F%2C%20%D7%90%D7%A0%D7%99%20%D7%92%D7%A8%2F%D7%94%20%D7%91%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94%20%D7%95%D7%A4%D7%AA%D7%A8%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%97%D7%99%D7%93%D7%94!%20%D7%9E%D7%99%D7%9C%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%3A%20APOLLONIA.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A8%D7%9B%D7%95%D7%A9%20%D7%90%D7%AA%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%AA%D7%95%D7%A9%D7%91%D7%99%20%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94%20(10%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%2C%201050%20%E2%82%AA)." target="_blank" rel="noopener"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg> שליחת התשובה בוואטסאפ</a>
 </div>
 </div>
-</article>
+</div>
+</div>
+</section>
 <script>
 (function(){
   var card = document.getElementById('herzliya'); if(!card) return;
