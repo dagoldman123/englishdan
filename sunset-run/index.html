@@ -253,6 +253,13 @@ body.paused #bars,body.picking #bars,body.paused #menuBtn,body.picking #menuBtn{
 .due.late{background:rgba(244,63,94,.2);color:#fecdd3;border-color:var(--pink)}
 .when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .when input{color-scheme:dark}
+.seg.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg.four button{min-height:54px;font-size:13px}
+.seg.four button.on{border-color:#4ade80;background:rgba(74,222,128,.14)}
+.wdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wdays button{min-height:46px;border-radius:11px;background:rgba(255,255,255,.07);border:1.5px solid var(--line);font-weight:700;font-size:13px}
+.wdays button.on{border-color:#4ade80;background:rgba(74,222,128,.2);color:#fff}
+#mday{appearance:auto}
 .seg.tm button.on{border-color:#a78bfa;box-shadow:0 0 18px -6px #a78bfa}
 /* saved places */
 .saved{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
@@ -473,8 +480,17 @@ body.paused #doneBar{bottom:calc(var(--sab) + 20px)}
      <button type="button" data-w="topaz" class="ptopaz"><i></i>Topaz</button>
      <button type="button" data-w="either" class="peither"><i></i>Either</button>
    </div>
-   <button type="button" id="daily" class="dtog" aria-pressed="false"><span class="box"></span><span><b>Every day</b><small>It comes back each morning after it's done</small></span></button>
-   <h3><span>4.</span> When?</h3>
+   <h3><span>4.</span> Repeat?</h3>
+   <div class="seg four" id="rep">
+     <button type="button" data-r="none">No</button>
+     <button type="button" data-r="day">Every day</button>
+     <button type="button" data-r="week">Every week</button>
+     <button type="button" data-r="month">Every month</button>
+   </div>
+   <div id="repWeek" hidden><p class="hint">On which days? Tap one or more.</p><div class="wdays" id="wdays"></div></div>
+   <div id="repMonth" hidden><p class="hint">On which date each month?</p><select id="mday" class="in"></select></div>
+   <p class="hint" id="repNote" hidden></p>
+   <h3><span>5.</span> When?</h3>
    <div class="seg tm" id="tm">
      <button type="button" data-t="any">Any time</button>
      <button type="button" data-t="at">At a set time</button>
@@ -484,7 +500,7 @@ body.paused #doneBar{bottom:calc(var(--sab) + 20px)}
      <input id="dueDate" class="in" type="date" aria-label="Day">
      <input id="dueTime" class="in" type="time" aria-label="Time">
    </div>
-   <h3><span>5.</span> How urgent?</h3>
+   <h3><span>6.</span> How urgent?</h3>
    <div class="seg" id="pri">
      <button type="button" class="main" data-p="main"><i></i>Main job</button>
      <button type="button" class="partner" data-p="partner"><i></i>Partner request</button>
@@ -619,6 +635,7 @@ function clean(m) {
     u: isFinite(+m.u) && +m.u > 0 ? +m.u : (isFinite(+m.doneAt) && +m.doneAt > 0 ? +m.doneAt : isFinite(+m.t) && +m.t > 0 ? +m.t : Date.now()),
     who: WHO[m.who] ? m.who : 'either',
     daily: !!m.daily,
+    rep: m.daily ? cleanRep(m.rep, true) : undefined,
     base: m.daily ? (str(m.base, 40).replace(/[^\w-]/g, '') || undefined) : undefined,
     by: PEOPLE[m.by] ? m.by : undefined,
     pts: isFinite(+m.pts) ? Math.max(0, Math.min(50, +m.pts)) : undefined
@@ -1022,7 +1039,7 @@ function update(first) {
   const d = dist(me, t);
   const arrived = me.real && d <= ARRIVE_M;
   b.classList.toggle('arrived', arrived);
-  $('#bCat').textContent = CAT[t.pri].n + (t.who !== 'either' ? ' · for ' + WHO[t.who] : '') + (t.daily ? ' · daily' : '');
+  $('#bCat').textContent = CAT[t.pri].n + (t.who !== 'either' ? ' · for ' + WHO[t.who] : '') + (t.daily ? ' · ' + repText(t.rep).toLowerCase() : '');
   $('#bCue').textContent = arrived ? 'You\'re here! ' + t.cue : t.cue;
   $('#bPlace').textContent = t.due ? '⏰ ' + dueText(t) + ' · ' + t.place : t.place;
   $('#bDist').innerHTML = esc(fmtD(d)) + '<small>' + (me.real ? 'away' : 'from town centre') + '</small>';
@@ -1081,6 +1098,34 @@ function addPts(i, by, p, t) {
   if (!PEOPLE[by] || S.pts.some(x => x.i === i)) return false;
   S.pts.push({i, by, p, t: t || Date.now()}); S.pts = S.pts.slice(-800); return true;
 }
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const DAYS_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+function cleanRep(r, daily) {
+  if (!r || typeof r !== 'object') return daily ? {f: 'day'} : undefined;
+  if (r.f === 'week') { const d = (Array.isArray(r.days) ? r.days : []).map(Number).filter(x => x >= 0 && x <= 6); const u = [...new Set(d)].sort(); return u.length ? {f: 'week', days: u} : {f: 'day'}; }
+  if (r.f === 'month') { const n = Math.round(+r.dom); return n >= 1 && n <= 31 ? {f: 'month', dom: n} : {f: 'day'}; }
+  return {f: 'day'};
+}
+const ordn = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || 'th');
+function repText(r, short) {
+  if (!r) return '';
+  if (r.f === 'week') return (short ? '' : 'Every ') + (r.days.length === 7 ? 'day' : r.days.length === 5 && !r.days.includes(5) && !r.days.includes(6) ? 'Sun–Thu' : r.days.map(d => DAYS[d]).join(short ? '·' : ' & '));
+  if (r.f === 'month') return (short ? 'Monthly ' : 'Every month on the ') + ordn(r.dom);
+  return short ? 'Daily' : 'Every day';
+}
+function repToday(r, d) {
+  d = d || new Date();
+  if (!r || r.f === 'day') return true;
+  if (r.f === 'week') return r.days.includes(d.getDay());
+  const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  return d.getDate() === Math.min(r.dom, last);
+}
+// midnight of the next day (after today) that this repeat falls on
+function nextOcc(r) {
+  const d = new Date(); d.setHours(0, 0, 0, 0);
+  for (let i = 0; i < 400; i++) { d.setDate(d.getDate() + 1); if (repToday(r, d)) return d.getTime(); }
+  return tomorrow();
+}
 function tomorrow() { const d = new Date(); d.setHours(24, 0, 0, 0); return d.getTime(); }
 function dailyInstance(tpl, t) {
   const base = tpl.base || tpl.id.replace(/_\d{8}$/, '');
@@ -1091,7 +1136,7 @@ function dailyInstance(tpl, t) {
 function parkDaily(m) {
   const base = m.base || m.id.replace(/_\d{8}$/, '');
   S.wait = S.wait.filter(w => (w.m.base || w.m.id) !== base);
-  S.wait.push({m: Object.assign({}, m, {base}), at: tomorrow(), u: Date.now() + 1});
+  S.wait.push({m: Object.assign({}, m, {base}), at: nextOcc(m.rep), u: Date.now() + 1});
 }
 function wakeDaily() {
   const now = Date.now(); let n = 0;
@@ -1386,7 +1431,7 @@ function openChooser() {
   const act = activeMission();
   const list = S.missions.slice().sort((a, b) => (b.id === S.activeId) - (a.id === S.activeId) || jobOrder(a, b));
   $('#chList').innerHTML = list.map(m =>
-    '<button type="button" class="chr ' + m.pri + (m.id === S.activeId ? ' on' : '') + '" data-id="' + esc(m.id) + '"><i class="dia"></i><div><b dir="auto">' + esc(m.cue) + (m.who !== 'either' ? '<span class="who-t p' + m.who + '">' + WHO[m.who] + '</span>' : '') + (m.daily ? '<span class="rep">Daily</span>' : '') + '</b><span dir="auto">' + esc((m.due ? '⏰ ' + dueText(m) + ' · ' : '') + m.place) + '</span></div><em>' + esc(fmtD(dist(me, m))) + '</em></button>').join('');
+    '<button type="button" class="chr ' + m.pri + (m.id === S.activeId ? ' on' : '') + '" data-id="' + esc(m.id) + '"><i class="dia"></i><div><b dir="auto">' + esc(m.cue) + (m.who !== 'either' ? '<span class="who-t p' + m.who + '">' + WHO[m.who] + '</span>' : '') + (m.daily ? '<span class="rep">' + esc(repText(m.rep, true)) + '</span>' : '') + '</b><span dir="auto">' + esc((m.due ? '⏰ ' + dueText(m) + ' · ' : '') + m.place) + '</span></div><em>' + esc(fmtD(dist(me, m))) + '</em></button>').join('');
   $('#chDrive').innerHTML = driveLinks(act);
   $('#chooser').hidden = false;
   audio();
@@ -1422,12 +1467,12 @@ let sureId = null;
 function renderJobs() {
   lastJobsRender = Date.now();
   const list = S.missions.slice().sort(jobOrder);
-  const waitHtml = S.wait.length ? '<div class="wait"><div class="sub" style="margin:0">Daily jobs, back tomorrow</div>' + S.wait.map((w, k) => '<div class="wr"><span dir="auto">' + esc(w.m.cue) + (w.m.who !== 'either' ? ' · ' + WHO[w.m.who] : '') + '</span><button type="button" data-a="unwait" data-k="' + k + '">Stop repeating</button></div>').join('') + '</div>' : '';
+  const waitHtml = S.wait.length ? '<div class="wait"><div class="sub" style="margin:0">Repeating jobs, coming back</div>' + S.wait.map((w, k) => '<div class="wr"><span dir="auto">' + esc(w.m.cue) + ' · ' + esc(repText(w.m.rep)) + ' · next ' + esc(dayLabel(w.at)) + (w.m.who !== 'either' ? ' · ' + WHO[w.m.who] : '') + '</span><button type="button" data-a="unwait" data-k="' + k + '">Stop repeating</button></div>').join('') + '</div>' : '';
   if (!list.length) { $('#jobList').innerHTML = '<div class="empty">No jobs yet. Add one with Partner Mode.</div>' + waitHtml; return; }
   $('#jobList').innerHTML = list.map(m => {
     const act = m.id === S.activeId;
     return '<div class="job ' + m.pri + (act ? ' act' : '') + (mine(m) ? '' : ' other') + '">' +
-      '<div class="jt"><span class="badge"><i></i>' + esc(CAT[m.pri].n) + ' · ' + esc(PRESETS[m.cat].n) + (m.who !== 'either' ? '<span class="who-t p' + m.who + '">' + WHO[m.who] + '</span>' : '') + (m.daily ? '<span class="rep">Daily</span>' : '') + '</span><span class="jd">' + esc(fmtD(dist(me, m))) + '</span></div>' +
+      '<div class="jt"><span class="badge"><i></i>' + esc(CAT[m.pri].n) + ' · ' + esc(PRESETS[m.cat].n) + (m.who !== 'either' ? '<span class="who-t p' + m.who + '">' + WHO[m.who] + '</span>' : '') + (m.daily ? '<span class="rep">' + esc(repText(m.rep, true)) + '</span>' : '') + '</span><span class="jd">' + esc(fmtD(dist(me, m))) + '</span></div>' +
       '<div class="jc" dir="auto">' + esc(m.cue) + '</div>' +
       '<div class="jp" dir="auto">' + esc(m.place) + '</div>' +
       (m.note ? '<div class="jn" dir="auto">' + esc(m.note) + '</div>' : '') +
@@ -1473,7 +1518,7 @@ function dec(t) {
   return JSON.parse(new TextDecoder().decode(b));
 }
 function linkFor(m) {
-  return location.href.split('#')[0] + '#add=' + enc({i: m.id, c: m.cue, n: m.note, p: m.place, k: m.cat === 'cal' ? 'errand' : m.cat, w: m.who, y: m.daily ? 1 : 0, b: m.base, r: m.pri, a: +m.lat.toFixed(6), o: +m.lng.toFixed(6), d: m.due, dk: m.dueKind});
+  return location.href.split('#')[0] + '#add=' + enc({i: m.id, c: m.cue, n: m.note, p: m.place, k: m.cat === 'cal' ? 'errand' : m.cat, w: m.who, y: m.daily ? 1 : 0, rp: m.daily ? m.rep : undefined, b: m.base, r: m.pri, a: +m.lat.toFixed(6), o: +m.lng.toFixed(6), d: m.due, dk: m.dueKind});
 }
 function waFor(m) {
   return 'https://wa.me/?text=' + encodeURIComponent('New job: ' + m.cue + '\n' + m.place + (m.due ? '\n⏰ ' + dueText(m) : '') + '\n\nTap to put it on your map:\n' + linkFor(m));
@@ -1481,9 +1526,9 @@ function waFor(m) {
 function importToken(tok, quiet) {
   if (!tok || tok.length > 3000) { if (!quiet) toast('That link does not look right.'); return false; }
   let o; try { o = dec(tok); } catch (e) { toast('That job link is broken. Ask for it again.'); return false; }
-  const m = clean({id: o.i, cue: o.c, note: o.n, place: o.p, cat: o.k, pri: o.r, lat: o.a, lng: o.o, from: 'link', who: o.w, daily: !!o.y, base: o.b, due: o.d, dueKind: o.dk});
+  const m = clean({id: o.i, cue: o.c, note: o.n, place: o.p, cat: o.k, pri: o.r, lat: o.a, lng: o.o, from: 'link', who: o.w, daily: !!o.y, rep: o.rp, base: o.b, due: o.d, dueKind: o.dk});
   if (!m) { toast('That job link is broken. Ask for it again.'); return false; }
-  if (m.daily) { const base = m.base || m.id; if (S.missions.some(x => x.daily && (x.base || x.id) === base) || S.wait.some(w => (w.m.base || w.m.id) === base)) { toast('You already have this daily job.'); return true; } const di = dailyInstance(Object.assign(m, {base}), Date.now()); if (di) Object.assign(m, di); }
+  if (m.daily) { const base = m.base || m.id; if (S.missions.some(x => x.daily && (x.base || x.id) === base) || S.wait.some(w => (w.m.base || w.m.id) === base)) { toast('You already have this repeating job.'); return true; } if (!repToday(m.rep)) { m.base = base; S.wait.push({m, at: nextOcc(m.rep), u: Date.now() + 1}); save(); toast('Added. It starts ' + dayLabel(nextOcc(m.rep)) + ' and repeats: ' + repText(m.rep) + '.', 4500); if (isPaused()) renderJobs(); return true; } const di = dailyInstance(Object.assign(m, {base}), Date.now()); if (di) Object.assign(m, di); }
   if (S.missions.some(x => x.id === m.id) || S.done.some(x => x.id === m.id)) { toast('You already have this job.'); return true; }
   m.t = Date.now();
   addMission(m, true);
@@ -1528,7 +1573,7 @@ function openShare(m) {
 }
 
 /* ---------- partner mode ---------- */
-let pf = {preset: null, loc: null, pri: 'partner', who: 'either', daily: false, when: 'any'};
+let pf = {preset: null, loc: null, pri: 'partner', who: 'either', rep: 'none', days: [], dom: 1, when: 'any'};
 function formatCue(note, preset) {
   let s = String(note || '').replace(/\s+/g, ' ').trim();
   const P = PRESETS[preset];
@@ -1553,7 +1598,6 @@ function renderPreview() {
 }
 function renderWho() {
   document.querySelectorAll('#who button').forEach(b => b.classList.toggle('on', b.dataset.w === pf.who));
-  $('#daily').setAttribute('aria-pressed', pf.daily ? 'true' : 'false');
 }
 function renderPri() {
   document.querySelectorAll('#pri button').forEach(b => b.classList.toggle('on', b.dataset.p === pf.pri));
@@ -1581,6 +1625,19 @@ function useSaved(id) {
   if (id === 'home' && !pf.preset) { pf.preset = 'home'; renderPresets(); renderPreview(); }
   renderWhere();
 }
+function pfRep() { return pf.rep === 'none' ? undefined : cleanRep({f: pf.rep, days: pf.days, dom: pf.dom}, true); }
+function renderRep() {
+  document.querySelectorAll('#rep button').forEach(b => b.classList.toggle('on', b.dataset.r === pf.rep));
+  $('#repWeek').hidden = pf.rep !== 'week'; $('#repMonth').hidden = pf.rep !== 'month';
+  $('#wdays').innerHTML = DAYS.map((d, i) => '<button type="button" data-d="' + i + '" class="' + (pf.days.includes(i) ? 'on' : '') + '">' + d + '</button>').join('');
+  if (!$('#mday').options.length) $('#mday').innerHTML = Array.from({length: 31}, (_, i) => '<option value="' + (i + 1) + '">' + ordn(i + 1) + (i === 28 ? ' (or the last day)' : i > 28 ? ' (or the last day)' : '') + '</option>').join('');
+  $('#mday').value = String(pf.dom);
+  const r = pfRep(), n = $('#repNote');
+  n.hidden = !r;
+  if (r) n.textContent = repText(r) + '. ' + (repToday(r) ? 'The first one is today.' : 'The first one is on ' + dayLabel(nextOcc(r)) + '.') + ' When it\'s done, it comes back the next time.';
+  $('#dueDate').hidden = !!r;
+  $('#whenRow').style.gridTemplateColumns = r ? '1fr' : '';
+}
 function defaultDue() { const d = new Date(Date.now() + 3600000); d.setMinutes(0, 0, 0); return d; }
 function renderWhen() {
   document.querySelectorAll('#tm button').forEach(b => b.classList.toggle('on', b.dataset.t === pf.when));
@@ -1593,7 +1650,12 @@ function renderWhen() {
 }
 function readDue() {
   if (pf.when === 'any') return undefined;
-  const dv = $('#dueDate').value, tv = $('#dueTime').value;
+  const tv = $('#dueTime').value, r = pfRep();
+  if (r && tv) {
+    const d = new Date(repToday(r) ? Date.now() : nextOcc(r)), [h, mi] = tv.split(':').map(Number);
+    d.setHours(h, mi, 0, 0); return isFinite(d.getTime()) ? d.getTime() : null;
+  }
+  const dv = $('#dueDate').value;
   if (!dv || !tv) return null;
   const [y, mo, da] = dv.split('-').map(Number), [h, mi] = tv.split(':').map(Number);
   const t = new Date(y, mo - 1, da, h, mi, 0, 0).getTime();
@@ -1601,10 +1663,10 @@ function readDue() {
 }
 function openPartner() {
   if (isPaused()) closePause();
-  pf = {preset: null, loc: null, pri: 'partner', who: other(S.me) || 'either', daily: false, when: 'any'};
+  pf = {preset: null, loc: null, pri: 'partner', who: other(S.me) || 'either', rep: 'none', days: [new Date().getDay()], dom: new Date().getDate(), when: 'any'};
   $('#note').value = ''; $('#q').value = ''; $('#results').innerHTML = '';
   $('#dueDate').value = ''; $('#dueTime').value = '';
-  renderPresets(); renderPreview(); renderPri(); renderWhere(); renderWho(); renderWhen();
+  renderPresets(); renderPreview(); renderPri(); renderWhere(); renderWho(); renderRep(); renderWhen();
   $('#pForm').hidden = false; $('#pSent').hidden = true;
   $('#partner').hidden = false; $('#partner').scrollTop = 0;
   audio();
@@ -1675,12 +1737,19 @@ function sendJob() {
   const due = readDue();
   if (due === null) { toast('Pick a day and a time in step 4, or choose Any time.'); $('#whenRow').scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
   const raw = $('#note').value.trim();
-  const m = clean({id: uid(), cue, note: '', place: pf.loc.place, cat: pf.preset || 'errand', pri: pf.pri, lat: pf.loc.lat, lng: pf.loc.lng, from: 'partner', t: Date.now(), who: pf.who, daily: pf.daily, due, dueKind: pf.when, pid: pf.loc.pid});
-  if (m && m.daily) { m.base = m.id; m.id = m.base + '_' + dayKey(); }
+  const m = clean({id: uid(), cue, note: '', place: pf.loc.place, cat: pf.preset || 'errand', pri: pf.pri, lat: pf.loc.lat, lng: pf.loc.lng, from: 'partner', t: Date.now(), who: pf.who, daily: !!pfRep(), rep: pfRep(), due, dueKind: pf.when, pid: pf.loc.pid});
   if (!m) return;
+  if (m.daily) { m.base = m.id; m.id = m.base + '_' + dayKey(); }
   if (raw && !pf.preset && cue.length > 60) { m.note = str(raw, 200); }
-  addMission(m, 'quiet');
-  $('#sentCue').textContent = m.cue + ' · ' + m.place + (m.due ? ' · ' + dueText(m) : '');
+  let later = '';
+  if (m.daily && !repToday(m.rep)) {
+    // not today: it waits until its first day
+    m.u = Date.now();
+    S.wait.push({m: Object.assign({}, m), at: nextOcc(m.rep), u: Date.now() + 1});
+    save(); later = ' · first one ' + dayLabel(nextOcc(m.rep));
+    if (isPaused()) renderJobs();
+  } else addMission(m, 'quiet');
+  $('#sentCue').textContent = m.cue + ' · ' + m.place + (m.daily ? ' · ' + repText(m.rep) : '') + (m.due ? ' · ' + (m.dueKind === 'at' ? 'at ' : 'by ') + hm(m.due) : '') + later;
   $('#waBtn').href = waFor(m);
   $('#linkOut').value = linkFor(m);
   shareM = m;
@@ -1766,7 +1835,7 @@ $('#chooser').addEventListener('click', e => {
 document.querySelectorAll('#pTop nav button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 $('#jobList').addEventListener('click', e => {
   const b = e.target.closest('button[data-a]'); if (!b) return;
-  if (b.dataset.a === 'unwait') { const w = S.wait.splice(+b.dataset.k, 1)[0]; if (w) goneMark('wait', w.m.base || w.m.id); save(); renderJobs(); toast('That daily job will not come back.'); return; }
+  if (b.dataset.a === 'unwait') { const w = S.wait.splice(+b.dataset.k, 1)[0]; if (w) goneMark('wait', w.m.base || w.m.id); save(); renderJobs(); toast('That job will not repeat any more.'); return; }
   const id = b.dataset.id, m = S.missions.find(x => x.id === id); if (!m) return;
   const a = b.dataset.a;
   if (a !== 'del') sureId = null;
@@ -1789,7 +1858,7 @@ $('#doneList').addEventListener('click', e => {
       const base = src.base || src.id.replace(/_\d{8}$/, '');
       if (S.missions.some(x => (x.base || x.id) === base)) { toast('That job is already on your list.'); return; }
       S.wait = S.wait.filter(w => (w.m.base || w.m.id) !== base); goneMark('wait', base);
-      const m = dailyInstance(Object.assign({}, src, {base: daily && !src.daily ? uid() : base, daily: true}), Date.now());
+      const m = dailyInstance(Object.assign({}, src, {base: daily && !src.daily ? uid() : base, daily: true, rep: daily && !src.daily ? {f: 'day'} : src.rep}), Date.now());
       if (!m) return;
       if (S.pts.some(x => x.i === m.id)) { m.id = m.base + '_' + dayKey() + 'b'; }
       addMission(m, false); renderDone(); toast(daily ? 'Back on the list, and it will come back every day.' : 'Back on the list: ' + m.cue); return;
@@ -1892,7 +1961,15 @@ $('#results').addEventListener('click', e => {
   $('#results').innerHTML = ''; $('#q').value = ''; $('#q').blur();
 });
 $('#who').addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (!b) return; pf.who = b.dataset.w; renderWho(); });
-$('#daily').addEventListener('click', () => { pf.daily = !pf.daily; renderWho(); });
+$('#rep').addEventListener('click', e => { const b = e.target.closest('button[data-r]'); if (!b) return; pf.rep = b.dataset.r; renderRep(); });
+$('#wdays').addEventListener('click', e => {
+  const b = e.target.closest('button[data-d]'); if (!b) return;
+  const d = +b.dataset.d;
+  pf.days = pf.days.includes(d) ? pf.days.filter(x => x !== d) : pf.days.concat(d);
+  if (!pf.days.length) { pf.days = [d]; toast('Pick at least one day.'); }
+  renderRep();
+});
+$('#mday').addEventListener('change', () => { pf.dom = +$('#mday').value || 1; renderRep(); });
 $('#whoami').addEventListener('click', e => {
   const b = e.target.closest('button[data-me]'); if (!b) return;
   S.me = b.dataset.me; save(); $('#whoami').hidden = true;
