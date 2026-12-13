@@ -9,7 +9,7 @@
 <meta name="claude:search" content="Sunset Run is a phone to-do app that shows errands as jobs on a live dark map with GPS, a street route and a round mini radar. A partner can add jobs with big buttons and send them by link. Night-time game look with gold, cyan and pink.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 :root{--glass:rgba(12,12,18,.82);--gold:#F5B841;--cyan:#38BDF8;--pink:#F43F5E;--ink:#f6f3ec;--mute:#a7a6b5;--line:rgba(255,255,255,.13);
@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 /* map */
 #world{position:fixed;inset:0;z-index:0;background:#0a1020}
 .leaflet-container{background:#0a1020;font:inherit}
-.leaflet-tile-pane{filter:invert(1) hue-rotate(195deg) saturate(.55) brightness(.78) contrast(1.15)}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(205deg) saturate(.75) brightness(.8) contrast(1.15)}
 .leaflet-top{top:calc(var(--sat) + 70px)}
 .leaflet-control-attribution{background:rgba(12,12,18,.6)!important;color:#888!important;font-size:10px!important}
 .leaflet-control-attribution a{color:#aaa!important}
@@ -42,7 +42,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 .pop .pb{display:flex;gap:8px;margin-top:10px}
 .pop .pb button{flex:1;min-height:40px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-weight:600}
 .pop .pb button:first-child{background:var(--c);color:#111;border-color:transparent}
-#vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 120% 90% at 50% 45%,transparent 50%,rgba(4,4,10,.6) 100%),linear-gradient(180deg,rgba(245,184,65,.14),transparent 22%,transparent 75%,rgba(244,63,94,.10))}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 120% 90% at 50% 45%,transparent 50%,rgba(4,4,10,.6) 100%),linear-gradient(180deg,rgba(124,58,237,.22),rgba(245,120,65,.08) 18%,transparent 30%,transparent 68%,rgba(244,63,94,.16) 92%,rgba(245,150,65,.18))}
 .nomap{position:absolute;top:40%;left:0;right:0;text-align:center;color:var(--mute);padding:0 24px}
 
 /* markers */
@@ -87,11 +87,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 @keyframes arrive{50%{box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 3px var(--c),0 0 40px 4px var(--c)}}
 
 /* radar */
-#radarWrap{position:fixed;z-index:19;left:calc(var(--sal) + 12px);bottom:calc(var(--sab) + 108px);width:124px;height:124px;border-radius:50%;overflow:hidden;border:3px solid rgba(10,10,16,.92);box-shadow:0 0 0 1px rgba(245,184,65,.45),0 8px 26px rgba(0,0,0,.6);cursor:pointer;background:#0a1020}
+#radarWrap{position:fixed;z-index:19;left:calc(var(--sal) + 12px);bottom:calc(var(--sab) + 118px);width:124px;height:124px;border-radius:50%;overflow:hidden;border:3px solid rgba(10,10,16,.92);box-shadow:0 0 0 1px rgba(245,184,65,.45),0 8px 26px rgba(0,0,0,.6);cursor:pointer;background:#0a1020}
 #radar{position:absolute;inset:0;pointer-events:none}
 #radarWrap::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 22px rgba(0,0,0,.85);pointer-events:none;z-index:500}
 #north{position:absolute;z-index:600;top:3px;left:50%;transform:translateX(-50%);font:800 12px/1 "Barlow Condensed",sans-serif;color:var(--gold);text-shadow:0 0 4px #000}
-#recenter{position:fixed;z-index:19;right:calc(var(--sar) + 12px);bottom:calc(var(--sab) + 112px);width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
+#recenter{position:fixed;z-index:19;right:calc(var(--sar) + 12px);bottom:calc(var(--sab) + 120px);width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
 #recenter svg{width:24px;height:24px}
 #recenter.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 14px rgba(245,184,65,.5)}
 
@@ -99,10 +99,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 #pTop{position:fixed;z-index:30;top:calc(var(--sat) + 10px);left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);border-radius:16px;padding:10px;display:none;align-items:center;gap:8px}
 body.paused #pTop{display:flex}
 body.paused #top,body.paused #banner,body.paused #radarWrap,body.paused #recenter{display:none}
-#pTop .brand{font-size:22px;color:var(--gold);margin-right:auto;padding-left:6px}
+#pTop .brand{font-size:32px;line-height:1.1;margin-right:auto;padding:0 6px;white-space:nowrap}
 #pTop nav{display:flex;gap:4px;background:rgba(255,255,255,.06);padding:3px;border-radius:11px}
-#pTop nav button{min-height:40px;padding:0 12px;border-radius:9px;font:800 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--mute)}
-#pTop nav button.on{background:var(--gold);color:#16110a}
+#pTop nav button{min-height:40px;padding:0 12px;border-radius:9px;font:italic 800 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--mute)}
+#pTop nav button.on{background:linear-gradient(135deg,#F5B841,#ff7a59);color:#16110a;box-shadow:0 0 14px rgba(255,122,89,.45)}
 #resume{min-height:44px;width:44px;border-radius:11px;background:rgba(255,255,255,.08);display:grid;place-items:center}
 #resume svg{width:20px;height:20px}
 .sheet{position:fixed;z-index:29;left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);top:calc(var(--sat) + 80px);bottom:calc(var(--sab) + 10px);border-radius:18px;overflow:auto;padding:14px;-webkit-overflow-scrolling:touch;display:none}
@@ -190,7 +190,7 @@ body.picking #world{cursor:crosshair}
 #dispatch .dc{font-weight:700;font-size:16px;margin-top:4px}
 #dispatch .dp{color:var(--mute);font-size:13px}
 #flash{position:fixed;inset:0;z-index:55;display:grid;place-items:center;pointer-events:none}
-#flash .band{width:100%;padding:22px 16px;text-align:center;background:linear-gradient(90deg,transparent,rgba(5,5,10,.78) 18%,rgba(5,5,10,.78) 82%,transparent);opacity:0}
+#flash .band{width:100%;padding:22px 16px;text-align:center;background:linear-gradient(90deg,transparent,rgba(22,6,28,.86) 16%,rgba(22,6,28,.86) 84%,transparent);box-shadow:0 -1px 0 rgba(255,122,89,.5),0 1px 0 rgba(192,38,211,.5);opacity:0}
 #flash .ft{font-size:clamp(46px,13vw,76px);color:var(--c);text-shadow:0 0 22px var(--c),0 2px 2px #000}
 #flash .fs{margin-top:8px;font-weight:600;color:#fff}
 #flash.go .band{animation:flash 2.3s ease forwards}
@@ -198,9 +198,40 @@ body.picking #world{cursor:crosshair}
 #toast{position:fixed;z-index:60;left:50%;bottom:calc(var(--sab) + 120px);transform:translate(-50%,10px);opacity:0;transition:.3s;background:rgba(12,12,18,.92);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;width:max-content;max-width:88vw;pointer-events:none}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
+
+.hd{font-style:italic}
+.neon{font-family:Yellowtail,cursive;font-weight:400;font-style:normal;text-transform:none;letter-spacing:0;background:linear-gradient(180deg,#ffe08a 0%,#ff9a4d 40%,#f43f5e 72%,#d946ef 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(244,63,94,.55)) drop-shadow(0 2px 0 rgba(0,0,0,.7))}
+body.paused #vig{background:linear-gradient(180deg,rgba(76,16,92,.45),rgba(10,10,20,.25) 35%,rgba(10,10,20,.25) 70%,rgba(244,63,94,.18))}
+.sheet{background:linear-gradient(180deg,rgba(38,12,46,.88),rgba(12,12,18,.9) 40%)}
+#flash .fp{margin-top:6px;font-size:22px;color:#4ade80;text-shadow:0 0 10px rgba(74,222,128,.7)}
+#cnt .dt{color:#ffd27a}
+/* game bars under the radar */
+#bars{position:fixed;z-index:19;left:calc(var(--sal) + 12px);bottom:calc(var(--sab) + 104px);width:124px;display:flex;gap:3px;padding:2px;border-radius:4px;background:rgba(8,8,14,.85);box-shadow:0 2px 10px rgba(0,0,0,.5)}
+#bars .bar{height:7px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+#bars .day{flex:3}#bars .sig{flex:2}
+#bars i{display:block;height:100%;width:0;transition:width .6s ease}
+#barDay{background:linear-gradient(90deg,#F5B841,#ff7a59,#F43F5E);box-shadow:0 0 6px rgba(255,122,89,.8)}
+#barSig{background:linear-gradient(90deg,#38BDF8,#818cf8);box-shadow:0 0 6px rgba(56,189,248,.8)}
+body.paused #bars,body.picking #bars{display:none}
+/* intro screen */
+#splash{position:fixed;inset:0;z-index:80;overflow:hidden;cursor:pointer;transition:opacity .7s ease;
+ background:linear-gradient(180deg,#14081f 0%,#2e0c45 22%,#6d1a63 42%,#c8325a 58%,#f2753f 70%,#f9b14a 76%,#1b0a22 76.2%,#0c0613 100%)}
+#splash.out{opacity:0;pointer-events:none}
+#splash .glow{position:absolute;left:50%;top:76%;width:140vw;height:70vh;transform:translate(-50%,-55%);background:radial-gradient(ellipse at center,rgba(255,170,80,.55),rgba(244,63,94,.2) 40%,transparent 70%)}
+#splash .sun{position:absolute;left:50%;top:76%;width:min(70vw,340px);aspect-ratio:1;transform:translate(-50%,-62%);border-radius:50%;
+ background:linear-gradient(180deg,#fff0a8,#ffb347 45%,#ff5e62 80%,#e8336d);
+ -webkit-mask:linear-gradient(#000 0 0) top/100% 52% no-repeat,repeating-linear-gradient(180deg,#000 0 12px,transparent 12px 17px) bottom/100% 48% no-repeat;
+ mask:linear-gradient(#000 0 0) top/100% 52% no-repeat,repeating-linear-gradient(180deg,#000 0 12px,transparent 12px 17px) bottom/100% 48% no-repeat}
+#splash svg.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:42vh}
+#splash .title{position:absolute;left:0;right:0;top:calc(var(--sat) + 13vh);text-align:center;padding:0 16px}
+#splash .title .neon{font-size:clamp(64px,19vw,112px);line-height:1}
+#splash .title .hd{margin-top:10px;font-size:18px;color:#ffd9b0;letter-spacing:.06em;text-shadow:0 0 12px rgba(244,63,94,.8)}
+#splash .tap{position:absolute;left:0;right:0;bottom:calc(var(--sab) + 7vh);text-align:center;font:italic 800 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 0 10px #f43f5e;animation:tap 1.3s ease-in-out infinite}
+@keyframes tap{50%{opacity:.35}}
 @media (min-width:760px){
  #banner{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:calc(var(--sab) + 18px)}
- #radarWrap{width:170px;height:170px;bottom:calc(var(--sab) + 18px);left:18px}
+ #radarWrap{width:170px;height:170px;bottom:calc(var(--sab) + 34px);left:18px}
+ #bars{width:170px;left:18px;bottom:calc(var(--sab) + 18px)}
  #recenter{bottom:calc(var(--sab) + 22px);right:18px}
  .sheet{left:auto;width:480px}
  #toast{bottom:calc(var(--sab) + 130px)}
@@ -209,6 +240,7 @@ body.picking #world{cursor:crosshair}
 </style>
 </head>
 <body>
+<div id="splash" role="button" tabindex="0" aria-label="Start"><div class="glow"></div><div class="sun"></div><svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#1b0a22" d="M0 132h18v-22h10v-14h12v36h14v-48h16v48h10v-30h12v30h16v-62h8v-8h12v70h14v-26h12v26h10v-40h18v40h12v-56h6v-6h10v62h12v-34h14v34h16v-44h12v44h10v-28h14v28h16v-52h12v52h12v-20h14v20h8v108H0z"/><rect y="132" width="400" height="108" fill="#0c0613"/><g stroke="#f43f5e" stroke-opacity=".35" stroke-width="1"><line x1="110.0" y1="132" x2="-400" y2="240"/><line x1="117.5" y1="132" x2="-350" y2="240"/><line x1="125.0" y1="132" x2="-300" y2="240"/><line x1="132.5" y1="132" x2="-250" y2="240"/><line x1="140.0" y1="132" x2="-200" y2="240"/><line x1="147.5" y1="132" x2="-150" y2="240"/><line x1="155.0" y1="132" x2="-100" y2="240"/><line x1="162.5" y1="132" x2="-50" y2="240"/><line x1="170.0" y1="132" x2="0" y2="240"/><line x1="177.5" y1="132" x2="50" y2="240"/><line x1="185.0" y1="132" x2="100" y2="240"/><line x1="192.5" y1="132" x2="150" y2="240"/><line x1="200.0" y1="132" x2="200" y2="240"/><line x1="207.5" y1="132" x2="250" y2="240"/><line x1="215.0" y1="132" x2="300" y2="240"/><line x1="222.5" y1="132" x2="350" y2="240"/><line x1="230.0" y1="132" x2="400" y2="240"/><line x1="237.5" y1="132" x2="450" y2="240"/><line x1="245.0" y1="132" x2="500" y2="240"/><line x1="252.5" y1="132" x2="550" y2="240"/><line x1="260.0" y1="132" x2="600" y2="240"/><line x1="267.5" y1="132" x2="650" y2="240"/><line x1="275.0" y1="132" x2="700" y2="240"/><line x1="282.5" y1="132" x2="750" y2="240"/><line x1="290.0" y1="132" x2="800" y2="240"/><line x1="0" y1="140" x2="400" y2="140"/><line x1="0" y1="152" x2="400" y2="152"/><line x1="0" y1="170" x2="400" y2="170"/><line x1="0" y1="196" x2="400" y2="196"/><line x1="0" y1="232" x2="400" y2="232"/></g><g transform="translate(40 236) scale(1.05)"><g fill="#0c0613"><path d="M0 0c-4-60-2-120 14-176l7 2C7 -120 5 -60 10 0z"/><path d="M17 -176c-30-14-62-8-84 14 24-14 52-14 82-8z"/><path d="M17 -176c-22-26-54-34-82-24 30 0 56 10 78 30z"/><path d="M17 -176c4-30 26-52 54-58-22 14-38 34-48 60z"/><path d="M17 -176c30-14 64-10 88 10-28-8-56-8-84 0z"/><path d="M17 -176c26 4 50 22 62 50-18-20-40-34-64-40z"/><path d="M17 -176c-16 16-26 38-28 64 0-24 10-48 24-68z"/></g></g><g transform="translate(372 236) scale(-.85 .85)"><g fill="#0c0613"><path d="M0 0c-4-60-2-120 14-176l7 2C7 -120 5 -60 10 0z"/><path d="M17 -176c-30-14-62-8-84 14 24-14 52-14 82-8z"/><path d="M17 -176c-22-26-54-34-82-24 30 0 56 10 78 30z"/><path d="M17 -176c4-30 26-52 54-58-22 14-38 34-48 60z"/><path d="M17 -176c30-14 64-10 88 10-28-8-56-8-84 0z"/><path d="M17 -176c26 4 50 22 62 50-18-20-40-34-64-40z"/><path d="M17 -176c-16 16-26 38-28 64 0-24 10-48 24-68z"/></g></g><g transform="translate(328 236) scale(-.6 .6)"><g fill="#0c0613"><path d="M0 0c-4-60-2-120 14-176l7 2C7 -120 5 -60 10 0z"/><path d="M17 -176c-30-14-62-8-84 14 24-14 52-14 82-8z"/><path d="M17 -176c-22-26-54-34-82-24 30 0 56 10 78 30z"/><path d="M17 -176c4-30 26-52 54-58-22 14-38 34-48 60z"/><path d="M17 -176c30-14 64-10 88 10-28-8-56-8-84 0z"/><path d="M17 -176c26 4 50 22 62 50-18-20-40-34-64-40z"/><path d="M17 -176c-16 16-26 38-28 64 0-24 10-48 24-68z"/></g></g></svg><div class="title"><div class="neon">Sunset Run</div><div class="hd">Jobs · Map · Dispatch</div></div><div class="tap">Tap to start</div></div>
 <div id="world" aria-label="Map"></div>
 <div id="vig"></div>
 
@@ -216,12 +248,13 @@ body.picking #world{cursor:crosshair}
   <button id="pmBtn" class="hd" type="button">Partner Mode<small>Add a job</small></button>
   <div id="stat" class="glass">
     <div id="clock" class="hd">--:--</div>
-    <div id="cnt"><b id="cntN">0 jobs</b><span><i id="gps" class="wait"></i><span id="gpsT">GPS</span></span></div>
+    <div id="cnt"><b id="cntN">0 jobs</b><span class="dt" id="cntD">0 done today</span><span><i id="gps" class="wait"></i><span id="gpsT">GPS</span></span></div>
     <button id="mute" class="ib" type="button" aria-label="Sound on"></button>
     <button id="quick" class="ib" type="button" aria-label="Quick add a job"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
 </header>
 
+<div id="bars" aria-hidden="true"><div class="bar day"><i id="barDay"></i></div><div class="bar sig"><i id="barSig"></i></div></div>
 <div id="radarWrap" role="button" tabindex="0" aria-label="Open the full map"><div id="radar"></div><span id="north">N</span></div>
 <button id="recenter" class="glass" type="button" aria-label="Back to my position"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button>
 
@@ -233,7 +266,7 @@ body.picking #world{cursor:crosshair}
 </div>
 
 <div id="pTop" class="glass">
-  <div class="brand hd">Sunset Run</div>
+  <div class="brand neon">Sunset Run</div>
   <nav><button data-tab="map" type="button">Map</button><button data-tab="jobs" type="button">Jobs</button><button data-tab="done" type="button">Done</button></nav>
   <button id="resume" type="button" aria-label="Back to the game view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
@@ -306,7 +339,7 @@ body.picking #world{cursor:crosshair}
 
 <div id="pickBar" class="glass" hidden><div>Tap the map to drop the pin</div><button id="pickCancel" class="btn" type="button">Cancel</button></div>
 <div id="dispatch" class="glass partner" role="status"><div class="hd">Incoming job</div><div class="dc" id="dCue" dir="auto"></div><div class="dp" id="dPlace" dir="auto"></div></div>
-<div id="flash" aria-live="polite"><div class="band"><div class="ft hd">Job done</div><div class="fs" id="fSub" dir="auto"></div></div></div>
+<div id="flash" aria-live="polite"><div class="band"><div class="ft hd">Job done</div><div class="fs" id="fSub" dir="auto"></div><div class="fp hd" id="fPlus"></div></div></div>
 <div id="toast" role="status"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -560,9 +593,19 @@ function removeMission(id) {
   if (S.activeId === id) S.activeId = null;
   save(); renderPins(); renderCount(); update(); renderJobs();
 }
+function doneToday() {
+  const d = new Date(); d.setHours(0, 0, 0, 0);
+  return S.done.filter(m => m.doneAt && m.doneAt >= d.getTime()).length;
+}
 function renderCount() {
-  const n = S.missions.length;
+  const n = S.missions.length, dt = doneToday();
   $('#cntN').textContent = n + (n === 1 ? ' job' : ' jobs');
+  $('#cntD').textContent = dt + ' done today';
+  $('#barDay').style.width = (dt + n ? Math.round(dt / (dt + n) * 100) : 0) + '%';
+}
+function renderSignal() {
+  const w = !me.real ? 8 : (me.acc == null || me.acc <= 20) ? 100 : me.acc <= 60 ? 65 : 30;
+  $('#barSig').style.width = w + '%';
 }
 
 /* ---------- route (OSRM, polite) ---------- */
@@ -670,6 +713,7 @@ function flash(m) {
   const f = $('#flash');
   f.className = m.pri;
   $('#fSub').textContent = m.cue;
+  $('#fPlus').textContent = '+1 today · ' + doneToday() + ' done';
   void f.offsetWidth; f.classList.add('go');
   clearTimeout(f._t); f._t = setTimeout(() => f.classList.remove('go'), 2400);
 }
@@ -904,6 +948,7 @@ function onPos(p) {
   const gpsHead = (c.heading != null && !isNaN(c.heading)) ? c.heading : null;
   me = {lat: n.lat, lng: n.lng, acc: c.accuracy, head, gpsHead, speed: c.speed || 0, real: true};
   setGps('ok', c.accuracy && c.accuracy > 60 ? 'GPS weak' : 'GPS on');
+  renderSignal();
   if (first) { routeKey = null; }
   update(first);
 }
@@ -1018,7 +1063,7 @@ $('#shCopy').addEventListener('click', () => copyText($('#shLink').value, $('#sh
 $('#shClose').addEventListener('click', () => { $('#share').hidden = true; });
 $('#share').addEventListener('click', e => { if (e.target.id === 'share') $('#share').hidden = true; });
 document.addEventListener('pointerdown', () => audio(), {once: true});
-window.addEventListener('hashchange', checkHash);
+window.addEventListener('hashchange', () => { if (splashGone) checkHash(); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('#share').hidden) $('#share').hidden = true;
@@ -1035,8 +1080,16 @@ if (!load()) {
 }
 drawMute(); tick(); renderCount();
 initMaps(); renderPins(); update();
-startGPS();
-checkHash();
+startGPS(); renderSignal();
+let splashGone = false;
+function hideSplash() {
+  if (splashGone) return; splashGone = true;
+  $('#splash').classList.add('out');
+  setTimeout(() => { $('#splash').hidden = true; checkHash(); }, 700);
+}
+$('#splash').addEventListener('click', () => { audio(); hideSplash(); });
+$('#splash').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') hideSplash(); });
+setTimeout(hideSplash, 3200);
 setInterval(tick, 10000);
 setInterval(() => update(), 15000);
 })();
