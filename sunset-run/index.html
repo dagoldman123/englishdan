@@ -289,13 +289,23 @@ body.paused #turn,body.picking #turn{display:none}
 .pinw.pdan,.pinw.ptopaz{position:relative}
 .pinw .pi{position:absolute;right:-2px;top:-4px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font:800 10px/1 Inter,sans-serif;color:#111;border:1.5px solid #fff}
 .pinw .pi.pdan{background:#60a5fa}.pinw .pi.ptopaz{background:#e879f9}
-#board{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
-.sc{position:relative;padding:14px 12px 12px;border-radius:16px;background:rgba(255,255,255,.05);border:1.5px solid var(--line);text-align:center}
-.sc.lead{border-color:var(--c);box-shadow:0 0 22px -6px var(--c)}
-.sc .nm{font:italic 800 22px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--c)}
-.sc .wk{font:800 44px/1.05 "Barlow Condensed",sans-serif;color:#fff;margin-top:6px}
-.sc .lb{font-size:12px;color:var(--mute)}
-.sc .crown{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:20px}
+#board{margin-bottom:8px}
+.team{padding:16px 14px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(96,165,250,.12),rgba(232,121,249,.12));border:1.5px solid rgba(245,184,65,.5);box-shadow:0 0 26px -10px var(--gold)}
+.team .tt{font:italic 800 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#ffd27a;letter-spacing:.5px}
+.team .big{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.team .big b{font:800 52px/1 "Barlow Condensed",sans-serif;color:#fff}
+.team .big span{color:var(--mute);font-size:15px}
+.gbar{position:relative;height:16px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px;display:flex}
+.gbar i{display:block;height:100%}
+.gbar i.pdan{background:#60a5fa}.gbar i.ptopaz{background:#e879f9}
+.team .note{margin-top:10px;font-size:14px;color:#e8e2f0}
+.team .note.win{color:#4ade80;font-weight:700}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.chips div{padding:9px 6px;border-radius:12px;background:rgba(0,0,0,.25);text-align:center}
+.chips b{display:block;font:800 26px/1 "Barlow Condensed",sans-serif;color:#fff}
+.chips small{font-size:11px;color:var(--mute)}
+.key{display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:13px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c);vertical-align:-1px}
 .meswap{color:var(--gold);font-weight:700;text-decoration:underline;background:none;padding:0}
 .dn .by{font:800 15px/1 "Barlow Condensed",sans-serif;color:var(--c);white-space:nowrap;text-align:right}
 .wait{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
@@ -356,7 +366,7 @@ body.paused #doneBar{bottom:calc(var(--sab) + 20px)}
 
 <div id="pTop" class="glass">
   <div class="brand neon">Sunset Run</div>
-  <nav><button data-tab="map" type="button">Map</button><button data-tab="jobs" type="button">Jobs</button><button data-tab="cal" type="button">Calendar</button><button data-tab="done" type="button">Scores</button></nav>
+  <nav><button data-tab="map" type="button">Map</button><button data-tab="jobs" type="button">Jobs</button><button data-tab="cal" type="button">Calendar</button><button data-tab="done" type="button">Team</button></nav>
   <button id="resume" type="button" aria-label="Back to the game view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
 <section id="pJobs" class="glass sheet">
@@ -421,7 +431,7 @@ function doGet(e) {
   </div>
 </section>
 <section id="pDone" class="glass sheet">
-  <h2 class="hd">Scores</h2>
+  <h2 class="hd">Team</h2>
   <div id="board"></div>
   <p class="sub" id="meLine"></p>
   <h2 class="hd" style="margin-top:16px">Done</h2>
@@ -501,11 +511,11 @@ function doGet(e) {
 <div id="whoami" hidden>
  <div class="box glass">
   <div class="hd">Whose phone is this?</div>
-  <p class="sub">Points for jobs done on this phone go to this person.</p>
+  <p class="sub">Jobs ticked off on this phone show who did them.</p>
   <div class="two"><button type="button" class="big pdan" data-me="dan">Dan</button><button type="button" class="big ptopaz" data-me="topaz">Topaz</button></div>
  </div>
 </div>
-<div id="doneBar" class="glass" hidden><div><b id="dbT"></b><span>Send it so the score updates on the other phone too.</span></div><a id="dbWa" class="wa" href="#" target="_blank" rel="noopener">Send</a><button id="dbX" type="button" aria-label="Close">✕</button></div>
+<div id="doneBar" class="glass" hidden><div><b id="dbT"></b><span>It ticks the job off on their phone and adds to the team score.</span></div><a id="dbWa" class="wa" href="#" target="_blank" rel="noopener">Send</a><button id="dbX" type="button" aria-label="Close">✕</button></div>
 <div id="pickBar" class="glass" hidden><div>Tap the map to drop the pin</div><button id="pickCancel" class="btn" type="button">Cancel</button></div>
 <div id="dispatch" class="glass partner" role="status"><div class="hd" id="dHead">Incoming job</div><div class="dc" id="dCue" dir="auto"></div><div class="dp" id="dPlace" dir="auto"></div></div>
 <div id="flash" aria-live="polite"><div class="band"><div class="ft hd">Job done</div><div class="fs" id="fSub" dir="auto"></div><div class="fp hd" id="fPlus"></div></div></div>
@@ -767,6 +777,7 @@ function complete(id) {
   if (!S.me) { askWho(() => complete(id)); return; }
   const m = S.missions.splice(i, 1)[0];
   m.doneAt = Date.now(); m.by = S.me; m.pts = ptsFor(m);
+  const before = teamWeek().total;
   addPts(m.id, m.by, m.pts, m.doneAt);
   if (m.daily) parkDaily(m);
   if (m.cat === 'cal' && S.cal && m.ev && !S.cal.done.includes(m.ev)) S.cal.done.push(m.ev);
@@ -775,7 +786,7 @@ function complete(id) {
   arrivedFor = null;
   save(); renderPins(); renderCount(); update();
   if (isPaused()) { renderJobs(); renderDone(); }
-  chime('done'); flash(m); setTimeout(() => showDoneBar(m), 1400);
+  chime('done'); flash(m); setTimeout(() => showDoneBar(m), 1400); cheerGoal(before);
   if (navigator.vibrate) try { navigator.vibrate([40, 60, 40]); } catch (e) {}
 }
 function removeMission(id) {
@@ -794,8 +805,8 @@ function doneToday() {
 function renderCount() {
   const n = S.missions.length, dt = doneToday();
   $('#cntN').textContent = n + (n === 1 ? ' job' : ' jobs');
-  const sc = scores();
-  $('#cntD').textContent = 'Dan ' + sc.dan.wk + ' · Topaz ' + sc.topaz.wk;
+  const tw = teamWeek();
+  $('#cntD').textContent = 'Team ' + tw.total + ' / ' + GOAL;
   $('#barDay').style.width = (dt + n ? Math.round(dt / (dt + n) * 100) : 0) + '%';
 }
 function renderSignal() {
@@ -967,7 +978,7 @@ function flash(m) {
   const f = $('#flash');
   f.className = m.pri;
   $('#fSub').textContent = m.cue;
-  $('#fPlus').textContent = '+' + m.pts + ' points for ' + PEOPLE[m.by].n;
+  $('#fPlus').textContent = '+' + m.pts + ' for the team';
   void f.offsetWidth; f.classList.add('go');
   clearTimeout(f._t); f._t = setTimeout(() => f.classList.remove('go'), 2400);
 }
@@ -982,6 +993,19 @@ function scores() {
   const w = weekStart(), r = {dan: {wk: 0, all: 0}, topaz: {wk: 0, all: 0}};
   S.pts.forEach(x => { r[x.by].all += x.p; if (x.t >= w) r[x.by].wk += x.p; });
   return r;
+}
+const GOAL = 300;
+function teamWeek() {
+  const w = weekStart(), r = {total: 0, jobs: 0, dan: 0, topaz: 0, streak: 0};
+  const days = new Set();
+  S.pts.forEach(x => { days.add(dayKey(x.t)); if (x.t >= w) { r.total += x.p; r.jobs++; r[x.by] += x.p; } });
+  const d = new Date(); if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  while (days.has(dayKey(d))) { r.streak++; d.setDate(d.getDate() - 1); }
+  return r;
+}
+function cheerGoal(before) {
+  const now = teamWeek().total;
+  if (before < GOAL && now >= GOAL) setTimeout(() => { chime('done'); toast('Team goal reached this week. Well done, you two!', 5000); }, 1600);
 }
 function addPts(i, by, p, t) {
   if (!PEOPLE[by] || S.pts.some(x => x.i === i)) return false;
@@ -1015,8 +1039,8 @@ function doneToken(m) { return enc({i: m.id, b: m.by, p: m.pts, c: m.cue, t: m.d
 function doneLink(m) { return location.href.split('#')[0] + '#done=' + doneToken(m); }
 function showDoneBar(m) {
   const o = other(m.by); if (!o) return;
-  $('#dbT').textContent = '+' + m.pts + ' for ' + PEOPLE[m.by].n + '. Tell ' + PEOPLE[o].n + '?';
-  $('#dbWa').href = 'https://wa.me/?text=' + encodeURIComponent('Done: ' + m.cue + ' (+' + m.pts + ' for ' + PEOPLE[m.by].n + ')\n\nTap to update the score:\n' + doneLink(m));
+  $('#dbT').textContent = 'Let ' + PEOPLE[o].n + ' know it\'s done?';
+  $('#dbWa').href = 'https://wa.me/?text=' + encodeURIComponent('Done ✓ ' + m.cue + '\n+' + m.pts + ' for the team\n\nTap to tick it off on your phone too:\n' + doneLink(m));
   $('#doneBar').hidden = false;
   clearTimeout($('#doneBar')._t); $('#doneBar')._t = setTimeout(() => { $('#doneBar').hidden = true; }, 30000);
 }
@@ -1024,7 +1048,9 @@ function importDone(tok) {
   let o; try { o = dec(tok); } catch (e) { toast('That link is broken.'); return; }
   const i = str(o && o.i, 60).replace(/[^\w-]/g, ''), by = o && o.b, p = Math.max(0, Math.min(50, +o.p || 0));
   if (!i || !PEOPLE[by]) { toast('That link is broken.'); return; }
-  if (!addPts(i, by, p, isFinite(+o.t) ? +o.t : Date.now())) { toast('That one is already counted.'); return; }
+  const before = teamWeek().total;
+  if (!addPts(i, by, p, isFinite(+o.t) ? +o.t : Date.now())) { toast('That one is already ticked off.'); return; }
+  cheerGoal(before);
   const k = S.missions.findIndex(x => x.id === i);
   if (k >= 0) {
     const m = S.missions.splice(k, 1)[0];
@@ -1037,7 +1063,7 @@ function importDone(tok) {
     S.done = S.done.slice(0, 60);
   }
   save(); renderPins(); renderCount(); update();
-  chime('done'); toast(PEOPLE[by].n + ' did it: ' + str(o.c, 60) + ' · +' + p, 4500);
+  chime('done'); toast(PEOPLE[by].n + ' did it: ' + str(o.c, 60) + '. +' + p + ' for the team', 4500);
   if (isPaused()) { renderJobs(); renderDone(); }
 }
 
@@ -1308,9 +1334,14 @@ function renderJobs() {
 }
 let sureClear = false;
 function renderDone() {
-  const sc = scores(), lead = sc.dan.wk === sc.topaz.wk ? null : sc.dan.wk > sc.topaz.wk ? 'dan' : 'topaz';
-  $('#board').innerHTML = ['dan', 'topaz'].map(p => '<div class="sc p' + p + (lead === p ? ' lead' : '') + '">' + (lead === p ? '<span class="crown">👑</span>' : '') +
-    '<div class="nm">' + PEOPLE[p].n + '</div><div class="wk">' + sc[p].wk + '</div><div class="lb">points this week</div><div class="lb">' + sc[p].all + ' all time</div></div>').join('');
+  const tw = teamWeek(), cap = Math.max(GOAL, tw.total), left = GOAL - tw.total;
+  const note = tw.total >= GOAL ? 'Goal reached. Great teamwork this week!' : tw.total === 0 ? 'A fresh week. Every job either of you does fills the bar.' : left + ' to go. You\'re in this together.';
+  $('#board').innerHTML = '<div class="team"><div class="tt">Team Dan &amp; Topaz · this week</div>' +
+    '<div class="big"><b>' + tw.total + '</b><span>of ' + GOAL + ' points</span></div>' +
+    '<div class="gbar"><i class="pdan" style="width:' + (tw.dan / cap * 100) + '%"></i><i class="ptopaz" style="width:' + (tw.topaz / cap * 100) + '%"></i></div>' +
+    '<div class="key"><span class="pdan">Dan</span><span class="ptopaz">Topaz</span></div>' +
+    '<div class="note' + (tw.total >= GOAL ? ' win' : '') + '">' + note + '</div>' +
+    '<div class="chips"><div><b>' + tw.jobs + '</b><small>jobs done</small></div><div><b>' + tw.streak + '</b><small>days in a row</small></div><div><b>' + S.missions.length + '</b><small>still to do</small></div></div></div>';
   $('#meLine').innerHTML = (S.me ? 'This phone is <b>' + PEOPLE[S.me].n + '</b>. ' : 'Nobody is set on this phone yet. ') + '<button type="button" class="meswap" id="meSwap">Change</button> · Main job 30, partner request 20, whenever 10. The week starts on Sunday.';
   if (!S.done.length) { $('#doneList').innerHTML = '<div class="empty">Nothing finished yet.</div>'; return; }
   $('#doneList').innerHTML = S.done.map((m, k) =>
