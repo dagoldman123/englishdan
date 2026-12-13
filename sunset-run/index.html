@@ -87,11 +87,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 @keyframes arrive{50%{box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 3px var(--c),0 0 40px 4px var(--c)}}
 
 /* radar */
-#radarWrap{position:fixed;z-index:19;left:calc(var(--sal) + 12px);bottom:calc(var(--sab) + 118px);width:124px;height:124px;border-radius:50%;overflow:hidden;border:3px solid rgba(10,10,16,.92);box-shadow:0 0 0 1px rgba(245,184,65,.45),0 8px 26px rgba(0,0,0,.6);cursor:pointer;background:#0a1020}
+#radarWrap{position:fixed;z-index:19;left:calc(var(--sal) + 12px);bottom:calc(var(--sab) + 176px);width:124px;height:124px;border-radius:50%;overflow:hidden;border:3px solid rgba(10,10,16,.92);box-shadow:0 0 0 1px rgba(245,184,65,.45),0 8px 26px rgba(0,0,0,.6);cursor:pointer;background:#0a1020}
 #radar{position:absolute;inset:0;pointer-events:none}
 #radarWrap::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 22px rgba(0,0,0,.85);pointer-events:none;z-index:500}
 #north{position:absolute;z-index:600;top:3px;left:50%;transform:translateX(-50%);font:800 12px/1 "Barlow Condensed",sans-serif;color:var(--gold);text-shadow:0 0 4px #000}
-#recenter{position:fixed;z-index:19;right:calc(var(--sar) + 12px);bottom:calc(var(--sab) + 120px);width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
+#recenter{position:fixed;z-index:19;right:calc(var(--sar) + 12px);bottom:calc(var(--sab) + 178px);width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
 #recenter svg{width:24px;height:24px}
 #recenter.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 14px rgba(245,184,65,.5)}
 
@@ -106,7 +106,7 @@ body.paused #top,body.paused #banner,body.paused #radarWrap,body.paused #recente
 #resume{min-height:44px;width:44px;border-radius:11px;background:rgba(255,255,255,.08);display:grid;place-items:center}
 #resume svg{width:20px;height:20px}
 .sheet{position:fixed;z-index:29;left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);top:calc(var(--sat) + 80px);bottom:calc(var(--sab) + 10px);border-radius:18px;overflow:auto;padding:14px;-webkit-overflow-scrolling:touch;display:none}
-body.tab-jobs #pJobs,body.tab-done #pDone,body.tab-cal #pCal{display:block}
+body.tab-jobs #pJobs,body.tab-done #pDone,body.tab-places #pPlaces{display:block}
 .sheet h2{font-size:26px;margin:2px 2px 4px}
 .sub{color:var(--mute);font-size:13px;margin:0 2px 12px}
 .job{padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:10px}
@@ -195,7 +195,7 @@ body.picking #world{cursor:crosshair}
 #flash .fs{margin-top:8px;font-weight:600;color:#fff}
 #flash.go .band{animation:flash 2.3s ease forwards}
 @keyframes flash{0%{opacity:0;transform:scaleY(.4)}12%{opacity:1;transform:scaleY(1)}78%{opacity:1}100%{opacity:0}}
-#toast{position:fixed;z-index:60;left:50%;bottom:calc(var(--sab) + 120px);transform:translate(-50%,10px);opacity:0;transition:.3s;background:rgba(12,12,18,.92);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;width:max-content;max-width:88vw;pointer-events:none}
+#toast{position:fixed;z-index:60;left:50%;bottom:calc(var(--sab) + 178px);transform:translate(-50%,10px);opacity:0;transition:.3s;background:rgba(12,12,18,.92);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;width:max-content;max-width:88vw;pointer-events:none}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 
@@ -206,13 +206,13 @@ body.paused #vig{background:linear-gradient(180deg,rgba(76,16,92,.45),rgba(10,10
 #flash .fp{margin-top:6px;font-size:22px;color:#4ade80;text-shadow:0 0 10px rgba(74,222,128,.7)}
 #cnt .dt{color:#ffd27a}
 /* game bars under the radar */
-#bars{position:fixed;z-index:19;left:calc(var(--sal) + 12px);bottom:calc(var(--sab) + 104px);width:124px;display:flex;gap:3px;padding:2px;border-radius:4px;background:rgba(8,8,14,.85);box-shadow:0 2px 10px rgba(0,0,0,.5)}
+#bars{position:fixed;z-index:19;left:calc(var(--sal) + 12px);bottom:calc(var(--sab) + 162px);width:124px;display:flex;gap:3px;padding:2px;border-radius:4px;background:rgba(8,8,14,.85);box-shadow:0 2px 10px rgba(0,0,0,.5)}
 #bars .bar{height:7px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
 #bars .day{flex:3}#bars .sig{flex:2}
 #bars i{display:block;height:100%;width:0;transition:width .6s ease}
 #barDay{background:linear-gradient(90deg,#F5B841,#ff7a59,#F43F5E);box-shadow:0 0 6px rgba(255,122,89,.8)}
 #barSig{background:linear-gradient(90deg,#38BDF8,#818cf8);box-shadow:0 0 6px rgba(56,189,248,.8)}
-body.paused #bars,body.picking #bars{display:none}
+body.paused #bars,body.picking #bars,body.paused #menuBtn,body.picking #menuBtn{display:none}
 /* intro screen */
 #splash{position:fixed;inset:0;z-index:80;overflow:hidden;cursor:pointer;transition:opacity .7s ease;
  background:linear-gradient(180deg,#14081f 0%,#2e0c45 22%,#6d1a63 42%,#c8325a 58%,#f2753f 70%,#f9b14a 76%,#1b0a22 76.2%,#0c0613 100%)}
@@ -229,24 +229,45 @@ body.paused #bars,body.picking #bars{display:none}
 #splash .tap{position:absolute;left:0;right:0;bottom:calc(var(--sab) + 7vh);text-align:center;font:italic 800 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 0 10px #f43f5e;animation:tap 1.3s ease-in-out infinite}
 @keyframes tap{50%{opacity:.35}}
 
-.cday{font:italic 800 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#ffd27a;margin:14px 2px 8px}
-.cday:first-child{margin-top:2px}
-.cev{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:8px}
-.cev time{font:800 18px/1.1 "Barlow Condensed",sans-serif;color:#fff;min-width:46px}
-.cev .ct{font-weight:700}
-.cev .cp{color:var(--mute);font-size:13px;margin-top:2px}
-.cev .cmap{font-size:12px;font-weight:700;color:var(--gold);margin-top:4px}
-.cev .ja{margin-top:6px}
-.cev .ja button{min-height:36px;font-size:13px;padding:0 10px}
-.cev.past{opacity:.5}
 .calst{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:8px}
 .calst i{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}
 .calst.bad i{background:#f87171;box-shadow:0 0 8px #f87171}
 .steps{margin:6px 0 12px;padding-left:20px;color:#ddd;font-size:14px;line-height:1.45}
 .steps li{margin-bottom:6px}
 .mini{display:inline-block;margin-left:4px;padding:3px 8px;border-radius:7px;background:var(--gold);color:#16110a;font-weight:700;font-size:12px}
-#dispatch.cal{--c:#a78bfa;box-shadow:0 0 0 1px #a78bfa,0 0 30px -4px #a78bfa,0 12px 30px rgba(0,0,0,.6)}
-#dispatch.cal .hd{color:#c4b5fd}
+#dispatch.time{--c:#a78bfa;box-shadow:0 0 0 1px #a78bfa,0 0 30px -4px #a78bfa,0 12px 30px rgba(0,0,0,.6)}
+#dispatch.time .hd{color:#c4b5fd}
+/* menu button */
+#menuBtn{position:fixed;z-index:19;right:calc(var(--sar) + 12px);bottom:calc(var(--sab) + 240px);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font-size:20px;color:#16110a;background:linear-gradient(135deg,#F5B841,#ff7a59);box-shadow:0 0 14px rgba(255,122,89,.45);border:1px solid rgba(255,255,255,.3)}
+#menuBtn svg{width:20px;height:20px}
+/* mission passed */
+#passBtn{grid-column:1/-1;min-height:50px;border-radius:12px;font-size:23px;color:#062b12;background:linear-gradient(135deg,#4ade80,#22c55e);box-shadow:0 0 18px rgba(74,222,128,.45);display:flex;align-items:center;justify-content:center;gap:8px}
+#passBtn svg{width:22px;height:22px}
+#banner.arrived #passBtn{animation:arrive 1s ease-in-out infinite;--c:#4ade80}
+.ja button.pass{background:#4ade80;color:#062b12;border-color:transparent;font-weight:800}
+.pop .pb button.pass{background:#4ade80;color:#062b12;border-color:transparent}
+.again button[data-a="undo"]{border-color:#4ade80;color:#4ade80}
+#doneBar #dbUndo{width:auto;padding:0 12px;font-weight:700;font-size:13px;color:#4ade80;border:1px solid #4ade80}
+/* time */
+.due{display:inline-block;margin-top:4px;padding:3px 8px;border-radius:7px;font-weight:700;font-size:13px;background:rgba(167,139,250,.18);color:#d8ccff;border:1px solid rgba(167,139,250,.5)}
+.due.late{background:rgba(244,63,94,.2);color:#fecdd3;border-color:var(--pink)}
+.when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.when input{color-scheme:dark}
+.seg.tm button.on{border-color:#a78bfa;box-shadow:0 0 18px -6px #a78bfa}
+/* saved places */
+.saved{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.saved button{flex:1 1 40%;min-height:52px;border-radius:14px;background:rgba(255,255,255,.08);border:1.5px solid var(--line);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px}
+.saved button svg{width:20px;height:20px;flex:none}
+.saved button.home{border-color:rgba(245,184,65,.6)}
+.saved button.on{border-color:#4ade80;background:rgba(74,222,128,.14)}
+.pl{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:10px}
+.pl svg{width:24px;height:24px;flex:none;color:var(--gold)}
+.pl>div{flex:1;min-width:0}
+.pl b{display:block;font-size:16px}
+.pl span{display:block;color:var(--mute);font-size:13px}
+.pl .ja{margin-top:6px}
+.pl .ja button{min-height:36px;font-size:13px;padding:0 10px}
+#plForm label{margin-top:10px}
 @media (max-width:520px){#pTop .brand{font-size:24px}#pTop nav button{padding:0 8px;font-size:16px}}
 @media (max-width:400px){#pTop .brand{display:none}}
 
@@ -316,7 +337,7 @@ body.paused #turn,body.picking #turn{display:none}
 #whoami .box{width:min(100%,400px);border-radius:20px;padding:20px 16px;text-align:center}
 #whoami .hd{font-size:30px;color:#ffd27a}
 #whoami .big{font:italic 800 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--c);border:1.5px solid var(--c);min-height:70px}
-#doneBar{position:fixed;z-index:52;left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);bottom:calc(var(--sab) + 112px);border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 0 0 1px #4ade80,0 10px 26px rgba(0,0,0,.6)}
+#doneBar{position:fixed;z-index:52;left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);bottom:calc(var(--sab) + 170px);border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 0 0 1px #4ade80,0 10px 26px rgba(0,0,0,.6)}
 #doneBar[hidden]{display:none}
 #doneBar>div{flex:1;min-width:0}
 #doneBar b{display:block;color:#4ade80;font-size:15px}
@@ -331,9 +352,11 @@ body.paused #doneBar{bottom:calc(var(--sab) + 20px)}
  #banner{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:calc(var(--sab) + 18px)}
  #radarWrap{width:170px;height:170px;bottom:calc(var(--sab) + 34px);left:18px}
  #bars{width:170px;left:18px;bottom:calc(var(--sab) + 18px)}
+ #banner{left:auto;right:18px;transform:none;width:min(560px,calc(100vw - 230px))}
  #recenter{bottom:calc(var(--sab) + 22px);right:18px}
+ #menuBtn{bottom:auto;top:calc(var(--sat) + 140px);right:18px}
  .sheet{left:auto;width:480px}
- #toast{bottom:calc(var(--sab) + 130px)}
+ #toast{bottom:calc(var(--sab) + 190px)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -345,6 +368,7 @@ body.paused #doneBar{bottom:calc(var(--sab) + 20px)}
 
 <header id="top">
   <button id="pmBtn" class="hd" type="button">Partner Mode<small>Add a job</small></button>
+
   <div id="stat" class="glass">
     <div id="clock" class="hd">--:--</div>
     <div id="cnt"><b id="cntN">0 jobs</b><span class="dt" id="cntD">0 done today</span><span><i id="gps" class="wait"></i><span id="gpsT">GPS</span></span></div>
@@ -353,6 +377,7 @@ body.paused #doneBar{bottom:calc(var(--sab) + 20px)}
   </div>
 </header>
 
+<button id="menuBtn" class="hd" type="button" aria-label="Open the menu: map, jobs, places and team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
 <div id="bars" aria-hidden="true"><div class="bar day"><i id="barDay"></i></div><div class="bar sig"><i id="barSig"></i></div></div>
 <div id="radarWrap" role="button" tabindex="0" aria-label="Open the full map"><div id="radar"></div><span id="north">N</span></div>
 <button id="recenter" class="glass" type="button" aria-label="Back to my position"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button>
@@ -362,11 +387,12 @@ body.paused #doneBar{bottom:calc(var(--sab) + 20px)}
   <div id="bWay"><svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z" fill="var(--c)" stroke="#fff" stroke-width="2.5"/><path d="M20 12v10M20 26v2" stroke="#111" stroke-width="3.2" stroke-linecap="round"/></svg></div>
   <div><div id="bCat" class="hd">Main job</div><div id="bCue" dir="auto">Loading…</div><div id="bPlace" dir="auto"></div></div>
   <div id="bDist" class="hd"></div>
+  <button id="passBtn" class="hd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Mission passed</button>
 </div>
 
 <div id="pTop" class="glass">
   <div class="brand neon">Sunset Run</div>
-  <nav><button data-tab="map" type="button">Map</button><button data-tab="jobs" type="button">Jobs</button><button data-tab="cal" type="button">Calendar</button><button data-tab="done" type="button">Team</button></nav>
+  <nav><button data-tab="map" type="button">Map</button><button data-tab="jobs" type="button">Jobs</button><button data-tab="places" type="button">Places</button><button data-tab="done" type="button">Team</button></nav>
   <button id="resume" type="button" aria-label="Back to the game view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
 <section id="pJobs" class="glass sheet">
@@ -378,62 +404,47 @@ body.paused #doneBar{bottom:calc(var(--sab) + 20px)}
     <div class="irow"><input id="impIn" class="in" placeholder="Paste the link" autocomplete="off"><button id="impBtn" class="btn" type="button">Add</button></div>
   </div>
 </section>
-<section id="pCal" class="glass sheet">
-  <h2 class="hd">Calendar</h2>
-  <p class="sub" id="calSub">Your next 7 days: events you made, and ones you're both on. Events with a place go on the map as jobs, and you get a heads-up 30 minutes before each one.</p>
-  <div id="calList"></div>
-  <div class="imp" id="calSetup">
-    <div id="calOn" hidden>
-      <div class="calst"><i></i><span id="calState">Connected</span></div>
-      <div class="ja"><button type="button" id="calRefresh">Check now</button><button type="button" id="calOff" class="warn">Disconnect</button></div>
+<section id="pPlaces" class="glass sheet">
+  <h2 class="hd">My places</h2>
+  <p class="sub">Save your home and other places you use a lot. Then, when you add a job, one tap puts it there.</p>
+  <div id="plList"></div>
+  <button id="plAdd" class="big" type="button" style="width:100%">+ Add another place</button>
+  <div class="imp" id="plForm" hidden>
+    <label for="plName">Name of the place</label>
+    <input id="plName" class="in" dir="auto" maxlength="40" placeholder="e.g. Work, Mum's house" autocomplete="off">
+    <label for="plQ">Address</label>
+    <input id="plQ" class="in" type="search" dir="auto" placeholder="Type the address, e.g. Sokolov 20, Herzliya" autocomplete="off">
+    <div id="plRes"></div>
+    <div class="two" style="margin-top:8px">
+      <button id="plHere" class="big" type="button">Where I am now</button>
+      <button id="plPick" class="big" type="button">Pick on the map</button>
     </div>
-    <div id="calOffBox">
-      <label for="calIn">Connect your Google Calendar</label>
-      <ol class="steps">
-        <li>On a computer, open this page and <b>script.google.com</b>. Click <b>New project</b>.</li>
-        <li>Type your partner's email here, so events you're both on come in too. Your own events always do.<input id="calMate" class="in" type="email" placeholder="Partner's email (optional)" autocomplete="off" style="margin-top:6px"></li>
-        <li>Click <button type="button" id="calCopy" class="mini">Copy the script</button>, then delete what is in the script page and paste.</li>
-        <li>Click <b>Deploy</b>, then <b>New deployment</b>. Pick <b>Web app</b>, set <b>Who has access</b> to <b>Anyone</b>, and click <b>Deploy</b>.</li>
-        <li>Allow access. If Google says the app isn't verified, click <b>Advanced</b>, then <b>Go to</b> your project. It's your own script.</li>
-        <li>Copy the <b>Web app</b> link and paste it below.</li>
-      </ol>
-      <div class="irow"><input id="calIn" class="in" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><button id="calBtn" class="btn" type="button">Connect</button></div>
-      <p class="sub" style="margin-top:8px">Keep this link between the two of you. Anyone who has it can see your event titles, times and places.</p>
-    </div>
-    <textarea id="calCode" hidden readonly>// Sunset Run calendar feed. Sends only titles, times and places.
-// It keeps events you made, and events your partner is also on.
-var PARTNER = &#x27;__PARTNER__&#x27;;
-function doGet(e) {
-  var days = Math.min(14, Math.max(1, Number(e &amp;&amp; e.parameter &amp;&amp; e.parameter.days) || 7));
-  var now = new Date(), end = new Date(now.getTime() + days * 864e5);
-  var partner = PARTNER.toLowerCase(), out = [];
-  CalendarApp.getDefaultCalendar().getEvents(now, end).forEach(function (ev) {
-    if (ev.getMyStatus() === CalendarApp.GuestStatus.NO) return;
-    var mine = ev.isOwnedByMe(), shared = false;
-    if (partner) {
-      var who = ev.getCreators().map(function (x) { return String(x).toLowerCase(); });
-      ev.getGuestList(true).forEach(function (g) { who.push(String(g.getEmail()).toLowerCase()); });
-      shared = who.indexOf(partner) &gt; -1;
-    }
-    if (!mine &amp;&amp; !shared) return;
-    out.push({
-      id: ev.getId() + &#x27;_&#x27; + ev.getStartTime().getTime(),
-      title: ev.getTitle(),
-      start: ev.getStartTime().getTime(),
-      end: ev.getEndTime().getTime(),
-      allDay: ev.isAllDayEvent(),
-      location: ev.getLocation()
-    });
-  });
-  return ContentService.createTextOutput(JSON.stringify({events: out}))
-    .setMimeType(ContentService.MimeType.JSON);
-}</textarea>
+    <button id="plCancel" class="btn" type="button" style="width:100%">Cancel</button>
   </div>
 </section>
 <section id="pDone" class="glass sheet">
   <h2 class="hd">Team</h2>
   <div id="board"></div>
   <p class="sub" id="meLine"></p>
+  <div class="imp" id="syncBox" style="margin:4px 0 14px">
+    <h2 class="hd" style="font-size:22px">Laptop &amp; phones in step</h2>
+    <div id="syncOn" hidden>
+      <div class="calst"><i></i><span id="syncState">Synced</span></div>
+      <p class="sub">Jobs, ticks, points and places are shared between every phone and laptop you connect.</p>
+      <div class="ja"><button type="button" id="syncNowBtn">Sync now</button><a id="syncWa" class="btn wa" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:42px;border-radius:10px;padding:0 13px;font-weight:600;font-size:14px">Send link to a phone</a><button type="button" id="syncCopy">Copy link</button><button type="button" id="syncOff" class="warn">Disconnect</button></div>
+    </div>
+    <div id="syncOffBox">
+      <p class="sub">Right now each phone and laptop keeps its own list. Set this up once (about 5 minutes, on the laptop) and they all show the same jobs.</p>
+      <ol class="steps">
+        <li>On the laptop, open <b>script.google.com</b> and click <b>New project</b>.</li>
+        <li>Click <button type="button" id="syncScript" class="mini">Copy the script</button>, then delete what is in the script page and paste.</li>
+        <li>Click <b>Deploy</b>, then <b>New deployment</b>. Click the cog, pick <b>Web app</b>. Set <b>Execute as</b> to <b>Me</b> and <b>Who has access</b> to <b>Anyone</b>. Click <b>Deploy</b>.</li>
+        <li>Copy the <b>Web app</b> link and paste it here.</li>
+      </ol>
+      <div class="irow"><input id="syncIn" class="in" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><button id="syncBtn" class="btn" type="button">Connect</button></div>
+      <p class="sub" style="margin-top:8px">Then tap <b>Send link to a phone</b> and open that link on your phone (and Topaz's).</p>
+    </div>
+  </div>
   <h2 class="hd" style="margin-top:16px">Done</h2>
   <p class="sub">Finished jobs, newest first.</p>
   <div id="doneList"></div>
@@ -452,6 +463,7 @@ function doGet(e) {
      <button id="useHere" class="big" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="8"/></svg>Where I am now</button>
      <button id="pickMap" class="big" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Pick on the map</button>
    </div>
+   <div class="saved" id="saved"></div>
    <input id="q" class="in" type="search" dir="auto" placeholder="Or search a shop, place or address" autocomplete="off">
    <div id="results"></div>
    <div id="where">No place set yet.</div>
@@ -462,7 +474,17 @@ function doGet(e) {
      <button type="button" data-w="either" class="peither"><i></i>Either</button>
    </div>
    <button type="button" id="daily" class="dtog" aria-pressed="false"><span class="box"></span><span><b>Every day</b><small>It comes back each morning after it's done</small></span></button>
-   <h3><span>4.</span> How urgent?</h3>
+   <h3><span>4.</span> When?</h3>
+   <div class="seg tm" id="tm">
+     <button type="button" data-t="any">Any time</button>
+     <button type="button" data-t="at">At a set time</button>
+     <button type="button" data-t="by">By a set time</button>
+   </div>
+   <div class="when" id="whenRow" hidden>
+     <input id="dueDate" class="in" type="date" aria-label="Day">
+     <input id="dueTime" class="in" type="time" aria-label="Time">
+   </div>
+   <h3><span>5.</span> How urgent?</h3>
    <div class="seg" id="pri">
      <button type="button" class="main" data-p="main"><i></i>Main job</button>
      <button type="button" class="partner" data-p="partner"><i></i>Partner request</button>
@@ -515,11 +537,34 @@ function doGet(e) {
   <div class="two"><button type="button" class="big pdan" data-me="dan">Dan</button><button type="button" class="big ptopaz" data-me="topaz">Topaz</button></div>
  </div>
 </div>
-<div id="doneBar" class="glass" hidden><div><b id="dbT"></b><span>It ticks the job off on their phone and adds to the team score.</span></div><a id="dbWa" class="wa" href="#" target="_blank" rel="noopener">Send</a><button id="dbX" type="button" aria-label="Close">✕</button></div>
+<div id="doneBar" class="glass" hidden><div><b id="dbT"></b><span>It ticks the job off on their phone and adds to the team score.</span></div><a id="dbWa" class="wa" href="#" target="_blank" rel="noopener">Send</a><button id="dbUndo" type="button">Undo</button><button id="dbX" type="button" aria-label="Close">✕</button></div>
 <div id="pickBar" class="glass" hidden><div>Tap the map to drop the pin</div><button id="pickCancel" class="btn" type="button">Cancel</button></div>
 <div id="dispatch" class="glass partner" role="status"><div class="hd" id="dHead">Incoming job</div><div class="dc" id="dCue" dir="auto"></div><div class="dp" id="dPlace" dir="auto"></div></div>
-<div id="flash" aria-live="polite"><div class="band"><div class="ft hd">Job done</div><div class="fs" id="fSub" dir="auto"></div><div class="fp hd" id="fPlus"></div></div></div>
+<div id="flash" aria-live="polite"><div class="band"><div class="ft hd">Mission passed</div><div class="fs" id="fSub" dir="auto"></div><div class="fp hd" id="fPlus"></div></div></div>
 <div id="toast" role="status"></div>
+<textarea id="syncCode" hidden readonly>// Sunset Run sync. Keeps one shared copy of your jobs list.
+// It stores the list inside this script only. It does not read your Drive, mail or calendar.
+var KEY = &#x27;__KEY__&#x27;;
+function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function read_() {
+  var p = PropertiesService.getScriptProperties(), n = Number(p.getProperty(&#x27;n&#x27;) || 0), s = &#x27;&#x27;;
+  for (var i = 0; i &lt; n; i++) s += p.getProperty(&#x27;p&#x27; + i) || &#x27;&#x27;;
+  return s ? JSON.parse(s) : null;
+}
+function doGet(e) {
+  if (!e || !e.parameter || e.parameter.k !== KEY) return out_({error: &#x27;key&#x27;});
+  return out_({ok: true, data: read_()});
+}
+function doPost(e) {
+  var b = JSON.parse(e.postData.contents);
+  if (b.k !== KEY) return out_({error: &#x27;key&#x27;});
+  var s = JSON.stringify(b.data), parts = {}, n = 0;
+  for (var i = 0; i &lt; s.length; i += 8000) parts[&#x27;p&#x27; + (n++)] = s.slice(i, i + 8000);
+  parts.n = String(n);
+  var lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try { PropertiesService.getScriptProperties().setProperties(parts, true); } finally { lock.releaseLock(); }
+  return out_({ok: true});
+}</textarea>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
@@ -551,14 +596,8 @@ const PTS = {main: 30, partner: 20, whenever: 10};
 const other = p => p === 'dan' ? 'topaz' : p === 'topaz' ? 'dan' : null;
 const dayKey = t => { const d = new Date(t || Date.now()); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); };
 const VERBS = 'buy get pick go drop collect call pay fix take bring return send clean book head grab post wash cook make meet fetch visit check order sort feed walk empty fill renew print change charge water hang tidy put'.split(' ');
-const SAMPLES = [
-  {cue:'Go to the supermarket.', note:'Milk, bread, eggs and tomatoes.', place:'Supermarket near Sokolov St (sample)', cat:'groceries', pri:'main', lat:32.1631, lng:34.8402},
-  {cue:'Pick up the package.', note:'Parcel waiting at the pickup point.', place:'Post office pickup point (sample)', cat:'pickup', pri:'partner', lat:32.1689, lng:34.8478},
-  {cue:'Pick up the prescription.', note:'From the pharmacy before 19:00.', place:'Pharmacy (sample)', cat:'errand', pri:'whenever', lat:32.1602, lng:34.8352}
-];
-
 /* ---------- state ---------- */
-let S = {missions: [], done: [], activeId: null, muted: false, cal: null, me: null, pts: [], wait: []};
+let S = {missions: [], done: [], activeId: null, muted: false, me: null, pts: [], wait: [], places: [], told: [], gone: {items: {}, pts: {}, wait: {}, places: {}}, sync: null, syncKey: ''};
 function clean(m) {
   if (!m || typeof m !== 'object') return null;
   const lat = +m.lat, lng = +m.lng;
@@ -568,15 +607,16 @@ function clean(m) {
     cue: str(m.cue, 140) || 'New job.',
     note: str(m.note, 200),
     place: str(m.place, 120) || 'Pinned spot',
-    cat: PRESETS[m.cat] || m.cat === 'cal' ? m.cat : 'errand',
+    cat: PRESETS[m.cat] ? m.cat : 'errand',
     pri: CAT[m.pri] ? m.pri : 'partner',
     lat, lng,
     from: str(m.from, 20),
     t: isFinite(+m.t) && +m.t > 0 ? +m.t : Date.now(),
     doneAt: isFinite(+m.doneAt) ? +m.doneAt : undefined,
-    ev: m.cat === 'cal' ? str(m.ev, 200) : undefined,
-    at: m.cat === 'cal' && isFinite(+m.at) ? +m.at : undefined,
-    endAt: m.cat === 'cal' && isFinite(+m.endAt) ? +m.endAt : undefined,
+    due: isFinite(+m.due) && +m.due > 0 ? +m.due : undefined,
+    dueKind: isFinite(+m.due) && +m.due > 0 ? (m.dueKind === 'at' ? 'at' : 'by') : undefined,
+    pid: str(m.pid, 40).replace(/[^\w-]/g, '') || undefined,
+    u: isFinite(+m.u) && +m.u > 0 ? +m.u : (isFinite(+m.doneAt) && +m.doneAt > 0 ? +m.doneAt : isFinite(+m.t) && +m.t > 0 ? +m.t : Date.now()),
     who: WHO[m.who] ? m.who : 'either',
     daily: !!m.daily,
     base: m.daily ? (str(m.base, 40).replace(/[^\w-]/g, '') || undefined) : undefined,
@@ -589,18 +629,47 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (!raw) return false;
     const o = JSON.parse(raw);
-    S.missions = (Array.isArray(o.missions) ? o.missions : []).map(clean).filter(Boolean);
-    S.done = (Array.isArray(o.done) ? o.done : []).map(clean).filter(Boolean);
+    // calendar jobs and the old sample jobs are no longer used
+    const keep = x => x && x.from !== 'sample' && x.from !== 'calendar' && x.cat !== 'cal';
+    S.missions = (Array.isArray(o.missions) ? o.missions : []).filter(keep).map(clean).filter(Boolean);
+    S.done = (Array.isArray(o.done) ? o.done : []).filter(x => x && x.from !== 'sample').map(clean).filter(Boolean);
     S.activeId = typeof o.activeId === 'string' ? o.activeId : null;
     S.muted = !!o.muted;
-    S.cal = cleanCal(o.cal);
     S.me = PEOPLE[o.me] ? o.me : null;
     S.pts = (Array.isArray(o.pts) ? o.pts : []).map(x => x && PEOPLE[x.by] && isFinite(+x.p) && isFinite(+x.t) ? {i: str(x.i, 60), by: x.by, p: Math.max(0, Math.min(50, +x.p)), t: +x.t} : null).filter(Boolean).slice(-800);
-    S.wait = (Array.isArray(o.wait) ? o.wait : []).map(x => { const m = x && clean(x.m); return m && isFinite(+x.at) ? {m, at: +x.at} : null; }).filter(Boolean).slice(0, 60);
+    S.wait = cleanWait(o.wait);
+    S.places = (Array.isArray(o.places) ? o.places : []).map(cleanPlace).filter(Boolean).slice(0, 30);
+    S.gone = cleanGone(o.gone);
+    S.sync = cleanSync(o.sync);
+    S.syncKey = str(o.syncKey, 64).replace(/[^\w-]/g, '');
+    S.told = (Array.isArray(o.told) ? o.told : []).map(x => str(x, 60)).filter(Boolean).slice(-200);
     return true;
   } catch (e) { return false; }
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function cleanPlace(p) {
+  if (!p || typeof p !== 'object') return null;
+  const lat = +p.lat, lng = +p.lng;
+  if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return {id: str(p.id, 40).replace(/[^\w-]/g, '') || uid(), name: str(p.name, 40) || 'Place', addr: str(p.addr, 120), lat, lng, u: +p.u > 0 ? +p.u : Date.now()};
+}
+function cleanGone(g) {
+  const out = {items: {}, pts: {}, wait: {}, places: {}}, old = Date.now() - 45 * 864e5;
+  if (!g || typeof g !== 'object') return out;
+  Object.keys(out).forEach(k => { const o = g[k]; if (o && typeof o === 'object') Object.entries(o).slice(-1500).forEach(([id, t]) => { if (+t > old) out[k][str(id, 60)] = +t; }); });
+  return out;
+}
+function goneMark(kind, id) { if (id) S.gone[kind][id] = Date.now(); }
+const SYNC_OK = /^https:\/\/script\.google(usercontent)?\.com\/macros\/s\/[\w-]+\/exec$/;
+function cleanSync(c) {
+  if (!c || typeof c !== 'object') return null;
+  const url = String(c.url || '').trim(), k = str(c.k, 64).replace(/[^\w-]/g, '');
+  if (!SYNC_OK.test(url) || k.length < 12) return null;
+  return {url, k, at: +c.at || 0, err: str(c.err, 160)};
+}
+function cleanWait(a) {
+  return (Array.isArray(a) ? a : []).filter(x => x && x.m && x.m.from !== 'sample').map(x => { const m = clean(x.m); return m && isFinite(+x.at) ? {m, at: +x.at, u: +x.u > 0 ? +x.u : +x.at} : null; }).filter(Boolean).slice(0, 60);
+}
+function save(quiet) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (!quiet) syncSoon(); }
 
 /* ---------- geo helpers ---------- */
 const rad = d => d * Math.PI / 180;
@@ -724,10 +793,10 @@ function setLine(pts, color, dashed) {
 function popEl(m) {
   const d = document.createElement('div');
   d.className = 'pop ' + m.pri;
-  d.innerHTML = '<b class="hd"></b><div class="pc" dir="auto"></div><div class="pp" dir="auto"></div><div class="pb"><button type="button" data-a="gps">Go here</button><button type="button" data-a="done">Done</button></div>';
+  d.innerHTML = '<b class="hd"></b><div class="pc" dir="auto"></div><div class="pp" dir="auto"></div><div class="pb"><button type="button" data-a="gps">Go here</button><button type="button" class="pass" data-a="done">✓ Mission passed</button></div>';
   d.querySelector('b').textContent = CAT[m.pri].n;
   d.querySelector('.pc').textContent = m.cue;
-  d.querySelector('.pp').textContent = m.place + ' · ' + fmtD(dist(me, m));
+  d.querySelector('.pp').textContent = m.place + ' · ' + fmtD(dist(me, m)) + (m.due ? ' · ' + dueText(m) : '');
   d.addEventListener('click', e => {
     const a = e.target.dataset && e.target.dataset.a;
     if (!a) return;
@@ -755,7 +824,7 @@ function renderPins() {
 function activeMission() {
   let m = S.missions.find(x => x.id === S.activeId);
   if (!m && S.missions.length) {
-    m = S.missions.slice().sort((a, b) => mine(b) - mine(a) || CAT[a.pri].r - CAT[b.pri].r || dist(me, a) - dist(me, b))[0];
+    m = S.missions.slice().sort((a, b) => mine(b) - mine(a) || (a.due ? 0 : 1) - (b.due ? 0 : 1) || (a.due && b.due ? a.due - b.due : 0) || CAT[a.pri].r - CAT[b.pri].r || dist(me, a) - dist(me, b))[0];
     S.activeId = m.id; save(); renderPins();
   }
   return m || null;
@@ -765,6 +834,7 @@ function setActive(id) {
   renderPins(); update(); if (isPaused()) renderJobs();
 }
 function addMission(m, notify) {
+  m.u = Date.now();
   S.missions.push(m);
   if (!S.missions.some(x => x.id === S.activeId)) S.activeId = m.id;
   save(); renderPins(); update(); renderCount();
@@ -776,11 +846,10 @@ function complete(id) {
   if (i < 0) return;
   if (!S.me) { askWho(() => complete(id)); return; }
   const m = S.missions.splice(i, 1)[0];
-  m.doneAt = Date.now(); m.by = S.me; m.pts = ptsFor(m);
+  m.doneAt = Date.now(); m.u = m.doneAt; m.by = S.me; m.pts = ptsFor(m);
   const before = teamWeek().total;
   addPts(m.id, m.by, m.pts, m.doneAt);
   if (m.daily) parkDaily(m);
-  if (m.cat === 'cal' && S.cal && m.ev && !S.cal.done.includes(m.ev)) S.cal.done.push(m.ev);
   S.done.unshift(m); S.done = S.done.slice(0, 60);
   if (S.activeId === id) S.activeId = null;
   arrivedFor = null;
@@ -791,9 +860,8 @@ function complete(id) {
 }
 function removeMission(id) {
   const dm = S.missions.find(x => x.id === id);
-  if (dm && dm.daily) { const b = dm.base || id.replace(/_\d{8}$/, ''); S.wait = S.wait.filter(w => (w.m.base || w.m.id) !== b); }
-  const rm = S.missions.find(x => x.id === id);
-  if (rm && rm.cat === 'cal' && S.cal && rm.ev && !S.cal.hide.includes(rm.ev)) S.cal.hide.push(rm.ev);
+  if (dm && dm.daily) { const b = dm.base || id.replace(/_\d{8}$/, ''); S.wait = S.wait.filter(w => (w.m.base || w.m.id) !== b); goneMark('wait', b); }
+  goneMark('items', id);
   S.missions = S.missions.filter(x => x.id !== id);
   if (S.activeId === id) S.activeId = null;
   save(); renderPins(); renderCount(); update(); renderJobs();
@@ -945,16 +1013,18 @@ function update(first) {
     $('#bCue').textContent = 'No jobs right now.';
     $('#bPlace').textContent = 'Tap Partner Mode to add one.';
     $('#bDist').textContent = '';
+    $('#passBtn').hidden = true;
     drawRoute(null); routeKey = null; $('#turn').hidden = true;
     return;
   }
   b.classList.add(t.pri);
+  $('#passBtn').hidden = false;
   const d = dist(me, t);
   const arrived = me.real && d <= ARRIVE_M;
   b.classList.toggle('arrived', arrived);
   $('#bCat').textContent = CAT[t.pri].n + (t.who !== 'either' ? ' · for ' + WHO[t.who] : '') + (t.daily ? ' · daily' : '');
-  $('#bCue').textContent = arrived ? 'Arrived. Tap to complete' : t.cue;
-  $('#bPlace').textContent = t.place;
+  $('#bCue').textContent = arrived ? 'You\'re here! ' + t.cue : t.cue;
+  $('#bPlace').textContent = t.due ? '⏰ ' + dueText(t) + ' · ' + t.place : t.place;
   $('#bDist').innerHTML = esc(fmtD(d)) + '<small>' + (me.real ? 'away' : 'from town centre') + '</small>';
   if (arrived && arrivedFor !== t.id) {
     arrivedFor = t.id; chime('in');
@@ -970,7 +1040,7 @@ function showDispatch(m) {
   const el = $('#dispatch');
   $('#dCue').textContent = m.cue; $('#dPlace').textContent = m.place;
   $('#dHead').textContent = m.head || 'Incoming job';
-  el.classList.remove('main', 'partner', 'whenever', 'cal'); el.classList.add(m.kind || m.pri);
+  el.classList.remove('main', 'partner', 'whenever', 'time'); el.classList.add(m.kind || m.pri);
   el.classList.add('show'); el.dataset.id = m.id;
   clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 5000);
 }
@@ -986,7 +1056,7 @@ function flash(m) {
 
 
 /* ---------- people, points, daily ---------- */
-const ptsFor = m => m.cat === 'cal' ? 10 : (PTS[m.pri] || 10);
+const ptsFor = m => PTS[m.pri] || 10;
 const mine = m => !S.me || m.who === 'either' || m.who === S.me;
 function weekStart() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - d.getDay()); return d.getTime(); }
 function scores() {
@@ -1014,19 +1084,22 @@ function addPts(i, by, p, t) {
 function tomorrow() { const d = new Date(); d.setHours(24, 0, 0, 0); return d.getTime(); }
 function dailyInstance(tpl, t) {
   const base = tpl.base || tpl.id.replace(/_\d{8}$/, '');
-  return clean(Object.assign({}, tpl, {id: base + '_' + dayKey(t), base, daily: true, by: undefined, pts: undefined, doneAt: undefined, t: Date.now()}));
+  let due = tpl.due;
+  if (due) { const d = new Date(t || Date.now()), o = new Date(due); d.setHours(o.getHours(), o.getMinutes(), 0, 0); due = d.getTime(); }
+  return clean(Object.assign({}, tpl, {id: base + '_' + dayKey(t), base, daily: true, by: undefined, pts: undefined, doneAt: undefined, t: Date.now(), due}));
 }
 function parkDaily(m) {
   const base = m.base || m.id.replace(/_\d{8}$/, '');
   S.wait = S.wait.filter(w => (w.m.base || w.m.id) !== base);
-  S.wait.push({m: Object.assign({}, m, {base}), at: tomorrow()});
+  S.wait.push({m: Object.assign({}, m, {base}), at: tomorrow(), u: Date.now() + 1});
 }
 function wakeDaily() {
   const now = Date.now(); let n = 0;
   S.wait = S.wait.filter(w => {
     if (w.at > now) return true;
+    goneMark('wait', w.m.base || w.m.id);
     const m = dailyInstance(w.m, now);
-    if (m && !S.missions.some(x => x.id === m.id) && !S.pts.some(x => x.i === m.id)) { S.missions.push(m); n++; }
+    if (m && !S.missions.some(x => x.id === m.id) && !S.done.some(x => x.id === m.id) && !S.pts.some(x => x.i === m.id)) { S.missions.push(m); n++; }
     return false;
   });
   if (n) { save(); renderPins(); renderCount(); update(); if (isPaused()) renderJobs(); }
@@ -1039,8 +1112,11 @@ function doneToken(m) { return enc({i: m.id, b: m.by, p: m.pts, c: m.cue, t: m.d
 function doneLink(m) { return location.href.split('#')[0] + '#done=' + doneToken(m); }
 function showDoneBar(m) {
   const o = other(m.by); if (!o) return;
-  $('#dbT').textContent = 'Let ' + PEOPLE[o].n + ' know it\'s done?';
+  $('#dbWa').hidden = !!S.sync;
+  $('#doneBar span').textContent = S.sync ? 'It shows as done on your other devices too.' : 'It ticks the job off on their phone and adds to the team score.';
+  $('#dbT').textContent = S.sync ? 'Mission passed. Done by mistake?' : 'Let ' + PEOPLE[o].n + ' know it\'s done?';
   $('#dbWa').href = 'https://wa.me/?text=' + encodeURIComponent('Done ✓ ' + m.cue + '\n+' + m.pts + ' for the team\n\nTap to tick it off on your phone too:\n' + doneLink(m));
+  $('#doneBar').dataset.id = m.id;
   $('#doneBar').hidden = false;
   clearTimeout($('#doneBar')._t); $('#doneBar')._t = setTimeout(() => { $('#doneBar').hidden = true; }, 30000);
 }
@@ -1054,7 +1130,7 @@ function importDone(tok) {
   const k = S.missions.findIndex(x => x.id === i);
   if (k >= 0) {
     const m = S.missions.splice(k, 1)[0];
-    m.doneAt = +o.t || Date.now(); m.by = by; m.pts = p;
+    m.doneAt = +o.t || Date.now(); m.u = Date.now(); m.by = by; m.pts = p;
     S.done.unshift(m); S.done = S.done.slice(0, 60);
     if (m.daily) parkDaily(m);
     if (S.activeId === i) S.activeId = null;
@@ -1067,204 +1143,227 @@ function importDone(tok) {
   if (isPaused()) { renderJobs(); renderDone(); }
 }
 
-/* ---------- calendar ---------- */
-const CAL_OK = /^https:\/\/script\.google(usercontent)?\.com\/macros\/(s|echo)\b[^\s]*$/;
-function calUrlOk(u) {
-  u = String(u || '').trim();
-  if (CAL_OK.test(u)) return u;
-  try { const x = new URL(u, location.href); if (x.origin === location.origin && /\.json$/.test(x.pathname)) return x.href; } catch (e) {}
-  return '';
-}
-function cleanCal(c) {
-  if (!c || typeof c !== 'object') return null;
-  const url = calUrlOk(c.url); if (!url) return null;
-  const obj = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
-  const ids = v => (Array.isArray(v) ? v : []).map(x => str(x, 200)).filter(Boolean).slice(-300);
-  const places = {};
-  Object.entries(obj(c.places)).slice(0, 200).forEach(([k, p]) => { if (p && isFinite(+p.lat) && isFinite(+p.lng)) places[str(k, 80)] = {lat: +p.lat, lng: +p.lng, name: str(p.name, 120) || 'Pinned spot'}; });
-  const geo = {};
-  Object.entries(obj(c.geo)).slice(-300).forEach(([k, p]) => { geo[str(k, 160)] = (p && isFinite(+p.lat) && isFinite(+p.lng)) ? {lat: +p.lat, lng: +p.lng, name: str(p.name, 120), t: +p.t || 0} : {miss: true, t: +(p && p.t) || 0}; });
-  return {url, events: cleanEvents(c.events), at: +c.at || 0, err: str(c.err, 120), places, geo, done: ids(c.done), hide: ids(c.hide), told: ids(c.told)};
-}
-function cleanEvents(a) {
-  return (Array.isArray(a) ? a : []).map(e => {
-    if (!e || typeof e !== 'object') return null;
-    const start = +e.start, end = +e.end;
-    if (!isFinite(start) || start <= 0) return null;
-    return {id: str(e.id, 200) || String(start), title: calTitle(e.title) || 'Event', start, end: isFinite(end) && end > start ? end : start + 3600000, allDay: !!e.allDay, location: str(e.location, 160)};
-  }).filter(Boolean).sort((a, b) => a.start - b.start).slice(0, 200);
-}
-function calTitle(t) {
-  return str(String(t == null ? '' : t).replace(/[\p{Extended_Pictographic}‍️]/gu, '').replace(/\s+/g, ' '), 100);
-}
-const calKey = t => calTitle(t).toLowerCase().slice(0, 80);
-function locText(l) {
-  l = String(l || '').split('\n')[0].trim();
-  if (!l || /^https?:|meet\.google|zoom\.us|teams\.microsoft/i.test(l)) return '';
-  return l.slice(0, 160);
-}
+/* ---------- times ---------- */
 function hm(t) { return new Date(t).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit', hour12: false}); }
 function dayLabel(t) {
   const d = new Date(t); d.setHours(0, 0, 0, 0);
   const n = new Date(); n.setHours(0, 0, 0, 0);
   const diff = Math.round((d - n) / 864e5);
-  if (diff === 0) return 'Today';
-  if (diff === 1) return 'Tomorrow';
-  return d.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'short'});
+  if (diff === 0) return 'today';
+  if (diff === 1) return 'tomorrow';
+  if (diff === -1) return 'yesterday';
+  return d.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'});
 }
-function whenLabel(e) {
-  if (e.allDay) return dayLabel(e.start) + ', all day';
-  const dl = dayLabel(e.start);
-  return (dl === 'Today' || dl === 'Tomorrow' ? dl : new Date(e.start).toLocaleDateString('en-GB', {weekday: 'short'})) + ' ' + hm(e.start);
+const isLate = m => !!m.due && Date.now() > m.due;
+function dueText(m) {
+  if (!m.due) return '';
+  return (m.dueKind === 'at' ? 'At ' : 'By ') + hm(m.due) + ' ' + dayLabel(m.due) + (isLate(m) ? ' · Late' : '');
 }
-function evPlace(e) {
-  if (!S.cal) return null;
-  const k = calKey(e.title);
-  if (S.cal.places[k]) return Object.assign({by: 'you'}, S.cal.places[k]);
-  const lt = locText(e.location);
-  const g = lt && S.cal.geo[lt];
-  if (g && !g.miss) return {lat: g.lat, lng: g.lng, name: lt, by: 'cal'};
-  return null;
+const dueTag = m => m.due ? '<div class="due' + (isLate(m) ? ' late' : '') + '">⏰ ' + esc(dueText(m)) + '</div>' : '';
+// jobs with a time come first, soonest first; then the rest by distance
+function jobOrder(a, b) {
+  return mine(b) - mine(a) || (a.due ? 0 : 1) - (b.due ? 0 : 1) || (a.due && b.due ? a.due - b.due : 0) || dist(me, a) - dist(me, b);
 }
-let calBusy = false, geoQ = [], geoBusy = false;
-async function calFetch(force) {
-  if (!S.cal || calBusy) return;
-  if (!force && Date.now() - S.cal.at < 5 * 60000) { calSync(); return; }
-  calBusy = true;
-  if (isPaused()) renderCalState('Checking…');
-  try {
-    const u = S.cal.url + (S.cal.url.includes('?') ? '&' : '?') + 'days=7';
-    const r = await fetch(u, {cache: 'no-store', redirect: 'follow'});
-    if (!r.ok) throw new Error('bad');
-    const j = await r.json();
-    if (!j || !Array.isArray(j.events)) throw new Error('shape');
-    S.cal.events = cleanEvents(j.events); S.cal.at = Date.now(); S.cal.err = '';
-    const live = new Set(S.cal.events.map(e => e.id));
-    S.cal.done = S.cal.done.filter(id => live.has(id)); S.cal.hide = S.cal.hide.filter(id => live.has(id)); S.cal.told = S.cal.told.filter(id => live.has(id));
-    save(); calGeo(); calSync();
-    if (force) toast('Calendar checked: ' + S.cal.events.length + (S.cal.events.length === 1 ? ' event' : ' events') + ' this week.');
-  } catch (e) {
-    S.cal.err = 'Could not reach your calendar. Check the link, or try again later.'; save();
-    if (force) toast(S.cal.err, 4500);
-  } finally {
-    calBusy = false;
-    if (isPaused() && document.body.classList.contains('tab-cal')) renderCal();
-  }
-}
-function calGeo() {
-  if (!S.cal) return;
-  S.cal.events.forEach(e => {
-    const lt = locText(e.location); if (!lt || S.cal.places[calKey(e.title)]) return;
-    const g = S.cal.geo[lt];
-    if (g && (!g.miss || Date.now() - g.t < 864e5)) return;
-    if (!geoQ.includes(lt)) geoQ.push(lt);
-  });
-  geoNext();
-}
-async function geoNext() {
-  if (geoBusy || !geoQ.length || !S.cal) return;
-  geoBusy = true;
-  const lt = geoQ.shift();
-  try {
-    const vb = [me.lng - 0.5, me.lat + 0.5, me.lng + 0.5, me.lat - 0.5].map(x => x.toFixed(4)).join(',');
-    const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=il&accept-language=en,he&viewbox=' + vb + '&q=' + encodeURIComponent(lt));
-    const j = await r.json();
-    const x = Array.isArray(j) && j[0];
-    S.cal.geo[lt] = x && isFinite(+x.lat) ? {lat: +x.lat, lng: +x.lon, name: lt, t: Date.now()} : {miss: true, t: Date.now()};
-    save(); calSync();
-    if (isPaused() && document.body.classList.contains('tab-cal')) renderCal();
-  } catch (e) { /* try again next check */ }
-  setTimeout(() => { geoBusy = false; geoNext(); }, 1200);
-}
-function calSync() {
-  if (!S.cal) { const n = S.missions.length; S.missions = S.missions.filter(m => m.cat !== 'cal'); if (n !== S.missions.length) afterCal(); return; }
-  const now = Date.now(), byEv = new Map(S.cal.events.map(e => [e.id, e]));
-  let changed = false;
-  // drop jobs whose event ended, vanished or was hidden
-  S.missions = S.missions.filter(m => {
-    if (m.cat !== 'cal') return true;
-    const e = byEv.get(m.ev);
-    const keep = e && e.end > now && !S.cal.hide.includes(e.id) && !S.cal.done.includes(e.id) && evPlace(e);
-    if (!keep) changed = true;
-    return keep;
-  });
-  S.cal.events.forEach(e => {
-    if (e.end <= now || e.start - now > 48 * 3600000 || S.cal.hide.includes(e.id) || S.cal.done.includes(e.id)) return;
-    const pl = evPlace(e); if (!pl) return;
-    const id = 'cal_' + e.id.replace(/[^\w-]/g, '').slice(-34);
-    const soon = e.start - now < 3 * 3600000;
-    const want = {id, cue: e.title + ' · ' + whenLabel(e), note: '', place: pl.name, cat: 'cal', who: S.me || 'either', pri: soon ? 'main' : 'whenever', lat: pl.lat, lng: pl.lng, from: 'calendar', ev: e.id, at: e.start, endAt: e.end};
-    const old = S.missions.find(m => m.id === id);
-    if (!old) { const m = clean(Object.assign({t: now}, want)); if (m) { S.missions.push(m); changed = true; } }
-    else if (old.cue !== want.cue || old.pri !== want.pri || old.lat !== want.lat || old.lng !== want.lng || old.place !== want.place) { Object.assign(old, want); changed = true; }
-  });
-  if (changed) afterCal();
-}
-function afterCal() {
-  if (!S.missions.some(x => x.id === S.activeId)) S.activeId = null;
-  save(); renderPins(); renderCount(); update();
-  if (isPaused() && document.body.classList.contains('tab-jobs')) renderJobs();
-}
-function calHeadsUp() {
-  if (!S.cal) return;
+function timeHeadsUp() {
   const now = Date.now();
-  S.cal.events.forEach(e => {
-    if (e.allDay || S.cal.told.includes(e.id) || S.cal.hide.includes(e.id)) return;
-    const mins = (e.start - now) / 60000;
-    if (mins > 30 || mins < 0) return;
-    S.cal.told.push(e.id); save();
-    const pl = evPlace(e), mid = 'cal_' + e.id.replace(/[^\w-]/g, '').slice(-34);
-    chime('in');
-    showDispatch({id: S.missions.some(x => x.id === mid) ? mid : '', cue: e.title, place: 'Starts at ' + hm(e.start) + (pl ? ' · ' + pl.name : locText(e.location) ? ' · ' + locText(e.location) : ''), head: 'Coming up in ' + Math.max(1, Math.round(mins)) + ' min', kind: 'cal', pri: 'main'});
-    if (navigator.vibrate) try { navigator.vibrate([60, 80, 60]); } catch (x) {}
+  S.missions.forEach(m => {
+    if (!m.due || !mine(m)) return;
+    const mins = (m.due - now) / 60000;
+    const k30 = m.id + '@30', kNow = m.id + '@0';
+    if (mins <= 30 && mins > 0 && !S.told.includes(k30)) {
+      S.told.push(k30); S.told = S.told.slice(-200); save();
+      chime('in');
+      showDispatch({id: m.id, cue: m.cue, place: dueText(m) + ' · ' + m.place, head: (m.dueKind === 'at' ? 'Starts in ' : 'Due in ') + Math.max(1, Math.round(mins)) + ' min', kind: 'time', pri: m.pri});
+      if (navigator.vibrate) try { navigator.vibrate([60, 80, 60]); } catch (x) {}
+    } else if (mins <= 0 && mins > -60 && !S.told.includes(kNow)) {
+      S.told.push(kNow); S.told = S.told.slice(-200); save();
+      chime('in');
+      showDispatch({id: m.id, cue: m.cue, place: m.place, head: m.dueKind === 'at' ? 'Time to go' : 'Time is up', kind: 'time', pri: m.pri});
+      if (isPaused() && document.body.classList.contains('tab-jobs')) renderJobs();
+    }
   });
-}
-function renderCalState(msg) {
-  const st = $('#calOn .calst');
-  st.classList.toggle('bad', !!(S.cal && S.cal.err) && !msg);
-  $('#calState').textContent = msg || (S.cal.err ? S.cal.err : 'Connected' + (S.cal.at ? ' · checked ' + hm(S.cal.at) : ''));
-}
-function renderCal() {
-  const on = !!S.cal;
-  $('#calOn').hidden = !on; $('#calOffBox').hidden = on;
-  $('#calSub').hidden = !on;
-  if (!on) { $('#calList').innerHTML = '<div class="empty" style="padding:12px 4px 0">Connect your calendar once, and lessons and appointments show up here and on the map.</div>'; return; }
-  renderCalState();
-  const now = Date.now();
-  const ev = S.cal.events.filter(e => e.end > now);
-  if (!ev.length) { $('#calList').innerHTML = '<div class="empty">' + (S.cal.at ? 'Nothing on your calendar in the next 7 days.' : 'Checking your calendar…') + '</div>'; return; }
-  let day = '', out = '';
-  ev.forEach(e => {
-    const d = dayLabel(e.start);
-    if (d !== day) { day = d; out += '<div class="cday">' + esc(d) + '</div>'; }
-    const pl = evPlace(e), lt = locText(e.location), k = calKey(e.title);
-    const hidden = S.cal.hide.includes(e.id), done = S.cal.done.includes(e.id);
-    const geoMiss = lt && S.cal.geo[lt] && S.cal.geo[lt].miss;
-    let status = '';
-    if (done) status = '<div class="cmap">Done</div>';
-    else if (pl && hidden) status = '<div class="cp">Hidden from the map</div>';
-    else if (pl) status = '<div class="cmap">' + (e.start - now > 48 * 3600000 ? 'Goes on the map 2 days before' : 'On the map') + '</div>';
-    out += '<div class="cev' + (done ? ' past' : '') + '"><time>' + esc(e.allDay ? 'All day' : hm(e.start)) + '</time><div style="flex:1;min-width:0">' +
-      '<div class="ct" dir="auto">' + esc(e.title) + '</div>' +
-      (pl ? '<div class="cp" dir="auto">' + esc(pl.name) + '</div>' : lt ? '<div class="cp" dir="auto">' + esc(lt) + (geoMiss ? ' · not found on the map' : ' · finding it…') + '</div>' : '<div class="cp">No place</div>') +
-      status +
-      '<div class="ja">' +
-        (done ? '' : pl && !hidden ? '<button type="button" data-c="hide" data-id="' + esc(e.id) + '">Hide</button>' : '') +
-        (hidden ? '<button type="button" data-c="show" data-id="' + esc(e.id) + '">Show on map</button>' : '') +
-        (!done && (!pl || pl.by === 'you') ? '<button type="button" data-c="pin" data-k="' + esc(k) + '">' + (pl ? 'Move place' : 'Add a place') + '</button>' : '') +
-        (pl && pl.by === 'you' ? '<button type="button" class="warn" data-c="unpin" data-k="' + esc(k) + '">Remove place</button>' : '') +
-      '</div></div></div>';
-  });
-  $('#calList').innerHTML = out;
-}
-function calConnect() {
-  const u = calUrlOk($('#calIn').value);
-  if (!u) { toast('Paste the Web app link. It starts with https://script.google.com', 4500); return; }
-  const old = S.cal;
-  S.cal = cleanCal({url: u, places: old ? old.places : {}, geo: old ? old.geo : {}});
-  $('#calIn').value = ''; save(); renderCal(); calFetch(true);
 }
 
+/* ---------- put a finished job back ---------- */
+function undoDone(id) {
+  const k = S.done.findIndex(x => x.id === id);
+  if (k < 0) return;
+  const d = S.done[k];
+  if (!d.lat && !d.lng) { toast('This one has no place, so it can\'t go back on the map.'); return; }
+  S.done.splice(k, 1);
+  S.pts = S.pts.filter(x => x.i !== d.id); goneMark('pts', d.id);
+  if (d.daily) { const b = d.base || d.id.replace(/_\d{8}$/, ''); S.wait = S.wait.filter(w => (w.m.base || w.m.id) !== b); goneMark('wait', b); }
+  const m = clean(Object.assign({}, d, {doneAt: undefined, by: undefined, pts: undefined, u: Date.now()}));
+  if (m && !S.missions.some(x => x.id === m.id)) S.missions.push(m);
+  if (m) S.activeId = m.id;
+  $('#doneBar').hidden = true;
+  save(); renderPins(); renderCount(); update();
+  if (isPaused()) { renderJobs(); renderDone(); }
+  toast('Back on your to-do list: ' + d.cue, 4000);
+}
+
+/* ---------- my places ---------- */
+const PIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const homePlace = () => S.places.find(p => p.id === 'home') || null;
+const placeLabel = p => p.name + (p.addr && p.addr !== p.name ? ' · ' + p.addr : '');
+function orderedPlaces() { const h = homePlace(); return (h ? [h] : []).concat(S.places.filter(p => p.id !== 'home')); }
+let plEdit = null, plBack = false, plCtl = null, plTimer = null, plResults = [];
+function renderPlaces() {
+  const h = homePlace();
+  let out = h ? '' : '<div class="pl">' + ICON.home + '<div><b>Home</b><span>Not set yet</span><div class="ja"><button type="button" class="pri" data-p="edit" data-id="home" style="--c:var(--gold)">Set my home address</button></div></div></div>';
+  out += orderedPlaces().map(p => '<div class="pl">' + (p.id === 'home' ? ICON.home : PIN_SVG) + '<div><b dir="auto">' + esc(p.name) + '</b><span dir="auto">' + esc(p.addr || 'Pinned spot') + '</span><div class="ja"><button type="button" data-p="edit" data-id="' + esc(p.id) + '">Change</button><button type="button" class="warn" data-p="del" data-id="' + esc(p.id) + '">Remove</button></div></div></div>').join('');
+  $('#plList').innerHTML = out;
+  $('#plAdd').hidden = !$('#plForm').hidden;
+}
+function openPlaceForm(id) {
+  plEdit = id || 'new';
+  const p = S.places.find(x => x.id === plEdit);
+  $('#plName').value = plEdit === 'home' ? 'Home' : (p ? p.name : '');
+  $('#plName').readOnly = plEdit === 'home';
+  $('#plQ').value = ''; $('#plRes').innerHTML = '';
+  $('#plForm').hidden = false; $('#plAdd').hidden = true;
+  setTimeout(() => { (plEdit === 'home' ? $('#plQ') : $('#plName')).focus(); $('#plForm').scrollIntoView({block: 'start', behavior: 'smooth'}); }, 50);
+}
+function closePlaceForm() { plEdit = null; $('#plForm').hidden = true; $('#plRes').innerHTML = ''; renderPlaces(); }
+function savePlace(lat, lng, addr) {
+  if (!plEdit) return null;
+  const name = plEdit === 'home' ? 'Home' : (str($('#plName').value, 40) || 'Place ' + (S.places.length + 1));
+  const id = plEdit === 'new' ? uid() : plEdit;
+  const p = cleanPlace({id, name, addr, lat, lng, u: Date.now()});
+  if (!p) return null;
+  const k = S.places.findIndex(x => x.id === id);
+  if (k >= 0) S.places[k] = p; else S.places.push(p);
+  save(); closePlaceForm();
+  toast('Saved: ' + p.name + '.');
+  if (plBack) {
+    plBack = false; closePause();
+    $('#partner').hidden = false; useSaved(p.id);
+  }
+  return p;
+}
+function lookUpPlace(id, lat, lng) {
+  placeName(lat, lng).then(n => { const p = S.places.find(x => x.id === id); if (n && p && p.lat === lat && p.lng === lng) { p.addr = n; p.u = Date.now(); save(); if (isPaused()) renderPlaces(); renderSaved(); renderWhere(); } });
+}
+async function geocode(v, signal, limit) {
+  const vb = [me.lng - 0.3, me.lat + 0.3, me.lng + 0.3, me.lat - 0.3].map(x => x.toFixed(4)).join(',');
+  const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=' + (limit || 6) + '&countrycodes=il&accept-language=en,he&viewbox=' + vb + '&q=' + encodeURIComponent(v), {signal});
+  const j = await r.json();
+  return (Array.isArray(j) ? j : []).map(x => {
+    const dn = String(x.display_name || '');
+    return {lat: +x.lat, lng: +x.lon, name: str(x.name || dn.split(',')[0], 80), sub: str(dn.split(',').slice(1, 4).join(','), 120)};
+  }).filter(x => isFinite(x.lat) && isFinite(x.lng));
+}
+async function placeSearch(v) {
+  if (plCtl) plCtl.abort();
+  plCtl = new AbortController();
+  $('#plRes').innerHTML = '<div class="hint">Searching…</div>';
+  try {
+    plResults = await geocode(v, plCtl.signal);
+    if (!plResults.length) { $('#plRes').innerHTML = '<div class="hint">Nothing found. Try the street and town, or pick on the map.</div>'; return; }
+    $('#plRes').innerHTML = plResults.map((x, i) => '<button type="button" class="res" data-i="' + i + '"><b dir="auto">' + esc(x.name) + '</b><span dir="auto">' + esc(x.sub) + '</span></button>').join('');
+  } catch (e) {
+    if (e.name !== 'AbortError') $('#plRes').innerHTML = '<div class="hint">Search is not working right now. Try “Pick on the map”.</div>';
+  }
+}
+
+/* ---------- sync between devices ---------- */
+let syncT = null, syncBusy = false, syncAgain = false, syncFails = 0;
+function syncSoon(ms) { if (!S.sync) return; clearTimeout(syncT); syncT = setTimeout(syncNow, ms == null ? 1500 : ms); }
+function sharedPart(o) {
+  const byId = (a, k) => a.slice().sort((x, y) => String(x[k]).localeCompare(String(y[k])));
+  return {
+    missions: byId(o.missions, 'id'), done: byId(o.done, 'id'), pts: byId(o.pts, 'i'),
+    wait: o.wait.slice().sort((x, y) => String(x.m.base || x.m.id).localeCompare(String(y.m.base || y.m.id))),
+    places: byId(o.places, 'id'), gone: o.gone
+  };
+}
+function mergeShared(a, b) {
+  const gone = {items: {}, pts: {}, wait: {}, places: {}};
+  ['items', 'pts', 'wait', 'places'].forEach(k => [a.gone[k], b.gone[k]].forEach(g => Object.entries(g).forEach(([id, t]) => { if (!(gone[k][id] >= t)) gone[k][id] = t; })));
+  // jobs: newest change wins; it is either still to do or done
+  const items = new Map();
+  [[a.missions, 'todo'], [a.done, 'done'], [b.missions, 'todo'], [b.done, 'done']].forEach(([list, st]) => list.forEach(m => {
+    const o = items.get(m.id);
+    if (!o || m.u > o.m.u || (m.u === o.m.u && st === 'done' && o.st !== 'done')) items.set(m.id, {m, st});
+  }));
+  const missions = [], done = [];
+  items.forEach(({m, st}, id) => { if (gone.items[id] >= m.u) return; (st === 'done' ? done : missions).push(m); });
+  done.sort((x, y) => (y.doneAt || 0) - (x.doneAt || 0));
+  const pts = new Map();
+  a.pts.concat(b.pts).forEach(x => { if (!pts.has(x.i) && !(gone.pts[x.i] >= x.t)) pts.set(x.i, x); });
+  const wait = new Map();
+  a.wait.concat(b.wait).forEach(w => { const k = w.m.base || w.m.id; if (gone.wait[k] >= w.u) return; const o = wait.get(k); if (!o || w.u > o.u) wait.set(k, w); });
+  const places = new Map();
+  a.places.concat(b.places).forEach(p => { if (gone.places[p.id] >= p.u) return; const o = places.get(p.id); if (!o || p.u > o.u) places.set(p.id, p); });
+  return {missions, done: done.slice(0, 60), pts: [...pts.values()].sort((x, y) => x.t - y.t).slice(-800), wait: [...wait.values()].slice(0, 60), places: [...places.values()].slice(0, 30), gone};
+}
+function remoteShared(d) {
+  d = d && typeof d === 'object' ? d : {};
+  const arr = v => Array.isArray(v) ? v : [];
+  return {
+    missions: arr(d.missions).map(clean).filter(Boolean), done: arr(d.done).map(clean).filter(Boolean),
+    pts: arr(d.pts).map(x => x && PEOPLE[x.by] && isFinite(+x.p) && isFinite(+x.t) ? {i: str(x.i, 60), by: x.by, p: Math.max(0, Math.min(50, +x.p)), t: +x.t} : null).filter(Boolean),
+    wait: cleanWait(d.wait), places: arr(d.places).map(cleanPlace).filter(Boolean), gone: cleanGone(d.gone)
+  };
+}
+async function syncNow(manual) {
+  if (!S.sync) return;
+  if (syncBusy) { syncAgain = true; return; }
+  syncBusy = true; clearTimeout(syncT);
+  const cfg = S.sync;
+  try {
+    const r = await fetch(cfg.url + '?k=' + encodeURIComponent(cfg.k) + '&t=' + Date.now(), {cache: 'no-store', redirect: 'follow'});
+    const j = await r.json();
+    if (!j || j.error || !j.ok) throw new Error(j && j.error === 'key' ? 'key' : 'bad');
+    if (S.sync !== cfg) return;
+    const remote = remoteShared(j.data);
+    const before = JSON.stringify(sharedPart(S));
+    const merged = mergeShared(sharedPart(S), remote);
+    Object.assign(S, merged);
+    if (!S.missions.some(x => x.id === S.activeId)) S.activeId = null;
+    const after = JSON.stringify(sharedPart(S));
+    S.sync.at = Date.now(); S.sync.err = ''; syncFails = 0;
+    save(true);
+    if (after !== before) {
+      renderPins(); renderCount(); update();
+      if (isPaused()) { renderJobs(); renderDone(); renderPlaces(); }
+      if (!$('#partner').hidden) renderSaved();
+    }
+    if (after !== JSON.stringify(sharedPart(remote))) {
+      const p = await fetch(cfg.url, {method: 'POST', body: JSON.stringify({k: cfg.k, data: sharedPart(S)}), redirect: 'follow'});
+      const pj = await p.json();
+      if (!pj || !pj.ok) throw new Error('bad');
+    }
+    if (manual) toast('All synced.');
+  } catch (e) {
+    if (S.sync) {
+      syncFails++;
+      S.sync.err = String(e && e.message) === 'key' ? 'The sync link doesn\'t match the script. Disconnect and set it up again.' : 'Could not sync. Check the internet, or try again.';
+      save(true);
+      if (manual) toast(S.sync.err, 4500);
+    }
+  } finally {
+    syncBusy = false;
+    if (isPaused() && document.body.classList.contains('tab-done')) renderSyncBox();
+    if (syncAgain) { syncAgain = false; syncSoon(800); }
+  }
+}
+function syncLink() { return S.sync ? location.href.split('#')[0] + '#sync=' + enc({u: S.sync.url, k: S.sync.k}) : ''; }
+function renderSyncBox() {
+  const on = !!S.sync;
+  $('#syncOn').hidden = !on; $('#syncOffBox').hidden = on;
+  if (!on) return;
+  $('#syncState').textContent = S.sync.err || (S.sync.at ? 'Synced · last checked ' + hm(S.sync.at) : 'Connecting…');
+  $('#syncOn .calst').classList.toggle('bad', !!S.sync.err);
+  $('#syncWa').href = 'https://wa.me/?text=' + encodeURIComponent('Sunset Run: tap this on your phone so it shares the same jobs list:\n' + syncLink());
+}
+function connectSync(url, k, quiet) {
+  const c = cleanSync({url, k});
+  if (!c) { toast('Paste the Web app link. It starts with https://script.google.com and ends with /exec', 5000); return false; }
+  S.sync = c; save(true); renderSyncBox(); syncNow(!quiet);
+  if (!quiet) toast('Connected. Now send the link to your phone.', 4000);
+  return true;
+}
 
 /* ---------- job chooser ---------- */
 function driveLinks(m) {
@@ -1276,9 +1375,9 @@ function driveLinks(m) {
 function openChooser() {
   if (!S.missions.length) { openPartner(); return; }
   const act = activeMission();
-  const list = S.missions.slice().sort((a, b) => (b.id === S.activeId) - (a.id === S.activeId) || mine(b) - mine(a) || dist(me, a) - dist(me, b));
+  const list = S.missions.slice().sort((a, b) => (b.id === S.activeId) - (a.id === S.activeId) || jobOrder(a, b));
   $('#chList').innerHTML = list.map(m =>
-    '<button type="button" class="chr ' + m.pri + (m.id === S.activeId ? ' on' : '') + '" data-id="' + esc(m.id) + '"><i class="dia"></i><div><b dir="auto">' + esc(m.cue) + (m.who !== 'either' ? '<span class="who-t p' + m.who + '">' + WHO[m.who] + '</span>' : '') + (m.daily ? '<span class="rep">Daily</span>' : '') + '</b><span dir="auto">' + esc(m.place) + '</span></div><em>' + esc(fmtD(dist(me, m))) + '</em></button>').join('');
+    '<button type="button" class="chr ' + m.pri + (m.id === S.activeId ? ' on' : '') + '" data-id="' + esc(m.id) + '"><i class="dia"></i><div><b dir="auto">' + esc(m.cue) + (m.who !== 'either' ? '<span class="who-t p' + m.who + '">' + WHO[m.who] + '</span>' : '') + (m.daily ? '<span class="rep">Daily</span>' : '') + '</b><span dir="auto">' + esc((m.due ? '⏰ ' + dueText(m) + ' · ' : '') + m.place) + '</span></div><em>' + esc(fmtD(dist(me, m))) + '</em></button>').join('');
   $('#chDrive').innerHTML = driveLinks(act);
   $('#chooser').hidden = false;
   audio();
@@ -1292,17 +1391,17 @@ function openPause(tab) {
   setTab(tab || 'map');
 }
 function closePause() {
-  document.body.classList.remove('paused', 'tab-map', 'tab-jobs', 'tab-done', 'tab-cal');
+  document.body.classList.remove('paused', 'tab-map', 'tab-jobs', 'tab-done', 'tab-places');
   if (world) world.closePopup();
   recenter();
 }
 function setTab(tab) {
-  document.body.classList.remove('tab-map', 'tab-jobs', 'tab-done', 'tab-cal');
+  document.body.classList.remove('tab-map', 'tab-jobs', 'tab-done', 'tab-places');
   document.body.classList.add('tab-' + tab);
   document.querySelectorAll('#pTop nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   if (tab === 'jobs') renderJobs();
-  if (tab === 'done') renderDone();
-  if (tab === 'cal') { renderCal(); calFetch(false); }
+  if (tab === 'done') { renderDone(); renderSyncBox(); }
+  if (tab === 'places') renderPlaces();
   if (tab === 'map' && world) {
     follow = false;
     const pts = S.missions.map(m => [m.lat, m.lng]).concat([[me.lat, me.lng]]);
@@ -1313,20 +1412,21 @@ function setTab(tab) {
 let sureId = null;
 function renderJobs() {
   lastJobsRender = Date.now();
-  const list = S.missions.slice().sort((a, b) => mine(b) - mine(a) || dist(me, a) - dist(me, b));
+  const list = S.missions.slice().sort(jobOrder);
   const waitHtml = S.wait.length ? '<div class="wait"><div class="sub" style="margin:0">Daily jobs, back tomorrow</div>' + S.wait.map((w, k) => '<div class="wr"><span dir="auto">' + esc(w.m.cue) + (w.m.who !== 'either' ? ' · ' + WHO[w.m.who] : '') + '</span><button type="button" data-a="unwait" data-k="' + k + '">Stop repeating</button></div>').join('') + '</div>' : '';
   if (!list.length) { $('#jobList').innerHTML = '<div class="empty">No jobs yet. Add one with Partner Mode.</div>' + waitHtml; return; }
   $('#jobList').innerHTML = list.map(m => {
     const act = m.id === S.activeId;
     return '<div class="job ' + m.pri + (act ? ' act' : '') + (mine(m) ? '' : ' other') + '">' +
-      '<div class="jt"><span class="badge"><i></i>' + esc(CAT[m.pri].n) + ' · ' + esc(m.cat === 'cal' ? 'Calendar' : PRESETS[m.cat].n) + (m.who !== 'either' ? '<span class="who-t p' + m.who + '">' + WHO[m.who] + '</span>' : '') + (m.daily ? '<span class="rep">Daily</span>' : '') + '</span><span class="jd">' + esc(fmtD(dist(me, m))) + '</span></div>' +
+      '<div class="jt"><span class="badge"><i></i>' + esc(CAT[m.pri].n) + ' · ' + esc(PRESETS[m.cat].n) + (m.who !== 'either' ? '<span class="who-t p' + m.who + '">' + WHO[m.who] + '</span>' : '') + (m.daily ? '<span class="rep">Daily</span>' : '') + '</span><span class="jd">' + esc(fmtD(dist(me, m))) + '</span></div>' +
       '<div class="jc" dir="auto">' + esc(m.cue) + '</div>' +
       '<div class="jp" dir="auto">' + esc(m.place) + '</div>' +
       (m.note ? '<div class="jn" dir="auto">' + esc(m.note) + '</div>' : '') +
+      dueTag(m) +
       (act ? '<div class="tag">You are on this job</div><div class="drive">' + driveLinks(m) + '</div>' : '') +
       '<div class="ja">' +
         (act ? '' : '<button type="button" class="pri" data-a="gps" data-id="' + esc(m.id) + '">Go here</button>') +
-        '<button type="button" data-a="done" data-id="' + esc(m.id) + '">Done</button>' +
+        '<button type="button" class="pass" data-a="done" data-id="' + esc(m.id) + '">✓ Mission passed</button>' +
         '<button type="button" data-a="share" data-id="' + esc(m.id) + '">Send</button>' +
         '<button type="button" class="' + (sureId === m.id ? 'sure' : 'warn') + '" data-a="del" data-id="' + esc(m.id) + '">' + (sureId === m.id ? 'Tap again to delete' : 'Delete') + '</button>' +
       '</div></div>';
@@ -1346,7 +1446,7 @@ function renderDone() {
   if (!S.done.length) { $('#doneList').innerHTML = '<div class="empty">Nothing finished yet.</div>'; return; }
   $('#doneList').innerHTML = S.done.map((m, k) =>
     '<div class="dn ' + m.pri + '"><div><div dir="auto">' + esc(m.cue) + '</div>' + (m.place && (m.lat || m.lng) ? '<div class="jp" dir="auto">' + esc(m.place) + '</div>' : '') + '<time>' + esc(m.doneAt ? new Date(m.doneAt).toLocaleString('en-GB', {weekday: 'short', hour: '2-digit', minute: '2-digit'}) : '') + '</time>' +
-    ((m.lat || m.lng) ? '<div class="again"><button type="button" data-a="again" data-k="' + k + '">↻ Do it again</button>' + (m.daily ? '' : '<button type="button" data-a="everyday" data-k="' + k + '">Every day</button>') + '</div>' : '') + '</div>' +
+    ((m.lat || m.lng) ? '<div class="again"><button type="button" data-a="undo" data-k="' + k + '">↩ Not done yet</button><button type="button" data-a="again" data-k="' + k + '">↻ Do it again</button>' + (m.daily ? '' : '<button type="button" data-a="everyday" data-k="' + k + '">Every day</button>') + '</div>' : '') + '</div>' +
     (m.by ? '<div class="by p' + m.by + '">' + PEOPLE[m.by].n + '<br>+' + (m.pts || 0) + '</div>' : '') + '</div>'
   ).join('') + '<div class="ja" style="margin-top:14px"><button type="button" id="clearDone" class="' + (sureClear ? 'sure' : 'warn') + '">' + (sureClear ? 'Tap again to clear' : 'Clear the list') + '</button></div>';
 }
@@ -1364,15 +1464,15 @@ function dec(t) {
   return JSON.parse(new TextDecoder().decode(b));
 }
 function linkFor(m) {
-  return location.href.split('#')[0] + '#add=' + enc({i: m.id, c: m.cue, n: m.note, p: m.place, k: m.cat === 'cal' ? 'errand' : m.cat, w: m.who, y: m.daily ? 1 : 0, b: m.base, r: m.pri, a: +m.lat.toFixed(6), o: +m.lng.toFixed(6)});
+  return location.href.split('#')[0] + '#add=' + enc({i: m.id, c: m.cue, n: m.note, p: m.place, k: m.cat === 'cal' ? 'errand' : m.cat, w: m.who, y: m.daily ? 1 : 0, b: m.base, r: m.pri, a: +m.lat.toFixed(6), o: +m.lng.toFixed(6), d: m.due, dk: m.dueKind});
 }
 function waFor(m) {
-  return 'https://wa.me/?text=' + encodeURIComponent('New job: ' + m.cue + '\n' + m.place + '\n\nTap to put it on your map:\n' + linkFor(m));
+  return 'https://wa.me/?text=' + encodeURIComponent('New job: ' + m.cue + '\n' + m.place + (m.due ? '\n⏰ ' + dueText(m) : '') + '\n\nTap to put it on your map:\n' + linkFor(m));
 }
 function importToken(tok, quiet) {
   if (!tok || tok.length > 3000) { if (!quiet) toast('That link does not look right.'); return false; }
   let o; try { o = dec(tok); } catch (e) { toast('That job link is broken. Ask for it again.'); return false; }
-  const m = clean({id: o.i, cue: o.c, note: o.n, place: o.p, cat: o.k, pri: o.r, lat: o.a, lng: o.o, from: 'link', who: o.w, daily: !!o.y, base: o.b});
+  const m = clean({id: o.i, cue: o.c, note: o.n, place: o.p, cat: o.k, pri: o.r, lat: o.a, lng: o.o, from: 'link', who: o.w, daily: !!o.y, base: o.b, due: o.d, dueKind: o.dk});
   if (!m) { toast('That job link is broken. Ask for it again.'); return false; }
   if (m.daily) { const base = m.base || m.id; if (S.missions.some(x => x.daily && (x.base || x.id) === base) || S.wait.some(w => (w.m.base || w.m.id) === base)) { toast('You already have this daily job.'); return true; } const di = dailyInstance(Object.assign(m, {base}), Date.now()); if (di) Object.assign(m, di); }
   if (S.missions.some(x => x.id === m.id) || S.done.some(x => x.id === m.id)) { toast('You already have this job.'); return true; }
@@ -1381,12 +1481,13 @@ function importToken(tok, quiet) {
   return true;
 }
 function checkHash() {
-  const su = location.hash.match(/^#setup=([^&]{3,120})$/);
-  if (su) {
+  const sy = location.hash.match(/^#sync=([A-Za-z0-9_-]{10,600})$/);
+  if (sy) {
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-    let em = ''; try { em = decodeURIComponent(su[1]).trim().toLowerCase(); } catch (e) {}
-    if (/^[^\s@'"\\]+@[^\s@'"\\]+\.[a-z]{2,}$/.test(em)) $('#calMate').value = em;
-    openPause('cal'); return;
+    let o = null; try { o = dec(sy[1]); } catch (e) {}
+    if (o && connectSync(o.u, o.k, true)) toast('This device now shares the same jobs list. Syncing…', 4500);
+    else toast('That sync link is broken. Send it again from the laptop.', 4500);
+    return;
   }
   const dn = location.hash.match(/^#done=([A-Za-z0-9_-]{4,3000})$/);
   if (dn) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} importDone(dn[1]); return; }
@@ -1418,7 +1519,7 @@ function openShare(m) {
 }
 
 /* ---------- partner mode ---------- */
-let pf = {preset: null, loc: null, pri: 'partner', who: 'either', daily: false};
+let pf = {preset: null, loc: null, pri: 'partner', who: 'either', daily: false, when: 'any'};
 function formatCue(note, preset) {
   let s = String(note || '').replace(/\s+/g, ' ').trim();
   const P = PRESETS[preset];
@@ -1450,14 +1551,51 @@ function renderPri() {
 }
 function renderWhere(bad) {
   const w = $('#where');
+  if (pf.loc && pf.loc.pid) { const p = S.places.find(x => x.id === pf.loc.pid); if (p) pf.loc.place = placeLabel(p); }
   w.classList.toggle('set', !!pf.loc); w.classList.toggle('bad', !!bad && !pf.loc);
-  w.textContent = pf.loc ? 'Place: ' + pf.loc.place : (bad ? 'Choose a place in step 2 first.' : 'No place set yet.');
+  w.textContent = pf.loc ? 'Place: ' + pf.loc.place : (bad === 'home' ? 'No home address saved yet. Tap the Home button below “Where?” to add it.' : bad ? 'Choose a place in step 2 first.' : 'No place set yet.');
+  renderSaved();
+}
+function renderSaved() {
+  const h = homePlace();
+  const btn = (id, label, icon, cls) => '<button type="button" class="' + cls + (pf.loc && pf.loc.pid === id ? ' on' : '') + '" data-pid="' + esc(id) + '">' + icon + '<span dir="auto">' + esc(label) + '</span></button>';
+  $('#saved').innerHTML = btn('home', h ? 'Home' : 'Home (set it up)', ICON.home, 'home') +
+    S.places.filter(p => p.id !== 'home').map(p => btn(p.id, p.name, PIN_SVG, '')).join('');
+}
+function useSaved(id) {
+  const p = S.places.find(x => x.id === id);
+  if (!p) {
+    if (id === 'home') { plBack = true; $('#partner').hidden = true; openPause('places'); openPlaceForm('home'); toast('Type your home address once. It\'s saved for next time.', 4500); }
+    return;
+  }
+  pf.loc = {lat: p.lat, lng: p.lng, place: placeLabel(p), pid: p.id};
+  if (id === 'home' && !pf.preset) { pf.preset = 'home'; renderPresets(); renderPreview(); }
+  renderWhere();
+}
+function defaultDue() { const d = new Date(Date.now() + 3600000); d.setMinutes(0, 0, 0); return d; }
+function renderWhen() {
+  document.querySelectorAll('#tm button').forEach(b => b.classList.toggle('on', b.dataset.t === pf.when));
+  $('#whenRow').hidden = pf.when === 'any';
+  if (pf.when !== 'any' && !$('#dueDate').value) {
+    const d = defaultDue(), pad = n => String(n).padStart(2, '0');
+    $('#dueDate').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    $('#dueTime').value = pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+}
+function readDue() {
+  if (pf.when === 'any') return undefined;
+  const dv = $('#dueDate').value, tv = $('#dueTime').value;
+  if (!dv || !tv) return null;
+  const [y, mo, da] = dv.split('-').map(Number), [h, mi] = tv.split(':').map(Number);
+  const t = new Date(y, mo - 1, da, h, mi, 0, 0).getTime();
+  return isFinite(t) ? t : null;
 }
 function openPartner() {
   if (isPaused()) closePause();
-  pf = {preset: null, loc: null, pri: 'partner', who: other(S.me) || 'either', daily: false};
+  pf = {preset: null, loc: null, pri: 'partner', who: other(S.me) || 'either', daily: false, when: 'any'};
   $('#note').value = ''; $('#q').value = ''; $('#results').innerHTML = '';
-  renderPresets(); renderPreview(); renderPri(); renderWhere(); renderWho();
+  $('#dueDate').value = ''; $('#dueTime').value = '';
+  renderPresets(); renderPreview(); renderPri(); renderWhere(); renderWho(); renderWhen();
   $('#pForm').hidden = false; $('#pSent').hidden = true;
   $('#partner').hidden = false; $('#partner').scrollTop = 0;
   audio();
@@ -1474,7 +1612,7 @@ async function placeName(lat, lng) {
   } catch (e) { return null; }
 }
 function setLoc(lat, lng, place, lookUp) {
-  pf.loc = {lat, lng, place};
+  pf.loc = {lat, lng, place, pid: undefined};
   renderWhere();
   if (lookUp) placeName(lat, lng).then(n => { if (n && pf.loc && pf.loc.lat === lat && pf.loc.lng === lng) { pf.loc.place = n; renderWhere(); } });
 }
@@ -1484,13 +1622,7 @@ async function search(v) {
   qCtl = new AbortController();
   $('#results').innerHTML = '<div class="hint">Searching…</div>';
   try {
-    const vb = [me.lng - 0.3, me.lat + 0.3, me.lng + 0.3, me.lat - 0.3].map(x => x.toFixed(4)).join(',');
-    const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=il&accept-language=en,he&viewbox=' + vb + '&q=' + encodeURIComponent(v), {signal: qCtl.signal});
-    const j = await r.json();
-    results = (Array.isArray(j) ? j : []).map(x => {
-      const dn = String(x.display_name || '');
-      return {lat: +x.lat, lng: +x.lon, name: str(x.name || dn.split(',')[0], 80), sub: str(dn.split(',').slice(1, 4).join(','), 120)};
-    }).filter(x => isFinite(x.lat) && isFinite(x.lng));
+    results = await geocode(v, qCtl.signal);
     if (!results.length) { $('#results').innerHTML = '<div class="hint">Nothing found. Try other words, or pick on the map.</div>'; return; }
     $('#results').innerHTML = results.map((x, i) =>
       '<button type="button" class="res" data-i="' + i + '"><b dir="auto">' + esc(x.name) + '</b><span dir="auto">' + esc(x.sub) + ' · ' + esc(fmtD(dist(me, x))) + '</span></button>').join('');
@@ -1498,30 +1630,32 @@ async function search(v) {
     if (e.name !== 'AbortError') $('#results').innerHTML = '<div class="hint">Search is not working right now. Try “Pick on the map”.</div>';
   }
 }
-let calPickKey = null;
-function startPick(calKey) {
-  calPickKey = calKey || null;
-  if (calPickKey) { document.body.classList.remove('paused', 'tab-map', 'tab-jobs', 'tab-done', 'tab-cal'); $('#pickBar div').textContent = 'Tap the map where this happens'; }
-  else $('#pickBar div').textContent = 'Tap the map to drop the pin';
-  picking = true; closePartner();
+let pickForPlace = false;
+function startPick(forPlace) {
+  pickForPlace = forPlace === true;
+  if (pickForPlace) { document.body.classList.remove('paused', 'tab-map', 'tab-jobs', 'tab-done', 'tab-places'); $('#pickBar div').textContent = 'Tap the map where this place is'; }
+  else { $('#pickBar div').textContent = 'Tap the map to drop the pin'; closePartner(); }
+  picking = true;
   document.body.classList.add('picking'); $('#pickBar').hidden = false;
   follow = false;
   if (world) world.setView([me.lat, me.lng], Math.max(world.getZoom(), 15));
 }
 function endPick() {
   picking = false; document.body.classList.remove('picking'); $('#pickBar').hidden = true;
-  if (calPickKey) { calPickKey = null; openPause('cal'); return; }
+  if (pickForPlace) { pickForPlace = false; if (plEdit) openPause('places'); return; }
   $('#partner').hidden = false;
 }
 function pickAt(ll) {
-  if (calPickKey) {
-    const key = calPickKey, lat = ll.lat, lng = ll.lng;
-    S.cal.places[key] = {lat, lng, name: 'Pinned spot'};
-    save(); calSync(); endPick();
-    toast('Place saved. It will be used every time this event comes up.');
-    placeName(lat, lng).then(n => { const p = S.cal && S.cal.places[key]; if (n && p && p.lat === lat) { p.name = n; save(); calSync(); if (isPaused()) renderCal(); } });
+  if (pickForPlace) {
+    const lat = ll.lat, lng = ll.lng, back = plBack;
+    pickForPlace = false; picking = false; document.body.classList.remove('picking'); $('#pickBar').hidden = true;
+    openPause('places');
+    const p = savePlace(lat, lng, 'Pinned spot');
+    if (p) lookUpPlace(p.id, lat, lng);
+    if (!back && !p) openPause('places');
     return;
   }
+  pf.loc = null;
   setLoc(ll.lat, ll.lng, 'Pinned spot', true);
   endPick();
 }
@@ -1529,13 +1663,15 @@ function sendJob() {
   const cue = formatCue($('#note').value, pf.preset);
   if (!cue) { toast('Tap a button in step 1 or type what needs doing.'); $('#note').focus(); return; }
   if (!pf.loc) { renderWhere(true); $('#where').scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
+  const due = readDue();
+  if (due === null) { toast('Pick a day and a time in step 4, or choose Any time.'); $('#whenRow').scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
   const raw = $('#note').value.trim();
-  const m = clean({id: uid(), cue, note: '', place: pf.loc.place, cat: pf.preset || 'errand', pri: pf.pri, lat: pf.loc.lat, lng: pf.loc.lng, from: 'partner', t: Date.now(), who: pf.who, daily: pf.daily});
+  const m = clean({id: uid(), cue, note: '', place: pf.loc.place, cat: pf.preset || 'errand', pri: pf.pri, lat: pf.loc.lat, lng: pf.loc.lng, from: 'partner', t: Date.now(), who: pf.who, daily: pf.daily, due, dueKind: pf.when, pid: pf.loc.pid});
   if (m && m.daily) { m.base = m.id; m.id = m.base + '_' + dayKey(); }
   if (!m) return;
   if (raw && !pf.preset && cue.length > 60) { m.note = str(raw, 200); }
   addMission(m, 'quiet');
-  $('#sentCue').textContent = m.cue + ' · ' + m.place;
+  $('#sentCue').textContent = m.cue + ' · ' + m.place + (m.due ? ' · ' + dueText(m) : '');
   $('#waBtn').href = waFor(m);
   $('#linkOut').value = linkFor(m);
   shareM = m;
@@ -1603,10 +1739,8 @@ $('#banner').addEventListener('touchstart', e => { y0 = e.touches[0].clientY; sw
 $('#banner').addEventListener('touchmove', e => { if (y0 != null && y0 - e.touches[0].clientY > 45) { swiped = true; y0 = null; openPause('jobs'); } }, {passive: true});
 $('#banner').addEventListener('click', e => {
   if (swiped) { swiped = false; return; }
-  if (e.target.closest('#grab')) { openChooser(); return; }
-  const t = activeMission();
-  if (t && $('#banner').classList.contains('arrived')) complete(t.id);
-  else openChooser();
+  if (e.target.closest('#passBtn')) { const t = activeMission(); if (t) complete(t.id); return; }
+  openChooser();
 });
 $('#banner').addEventListener('keydown', e => { if (e.key === 'Enter') $('#banner').click(); });
 $('#resume').addEventListener('click', closePause);
@@ -1623,7 +1757,7 @@ $('#chooser').addEventListener('click', e => {
 document.querySelectorAll('#pTop nav button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 $('#jobList').addEventListener('click', e => {
   const b = e.target.closest('button[data-a]'); if (!b) return;
-  if (b.dataset.a === 'unwait') { S.wait.splice(+b.dataset.k, 1); save(); renderJobs(); toast('That daily job will not come back.'); return; }
+  if (b.dataset.a === 'unwait') { const w = S.wait.splice(+b.dataset.k, 1)[0]; if (w) goneMark('wait', w.m.base || w.m.id); save(); renderJobs(); toast('That daily job will not come back.'); return; }
   const id = b.dataset.id, m = S.missions.find(x => x.id === id); if (!m) return;
   const a = b.dataset.a;
   if (a !== 'del') sureId = null;
@@ -1639,12 +1773,13 @@ $('#doneList').addEventListener('click', e => {
   const ab = e.target.closest('button[data-a]');
   if (ab) {
     const s0 = S.done[+ab.dataset.k]; if (!s0) return;
-    const src = Object.assign({}, s0, s0.cat === 'cal' ? {cat: 'errand', ev: undefined, at: undefined, endAt: undefined, cue: s0.cue.split(' · ')[0]} : {});
+    if (ab.dataset.a === 'undo') { undoDone(s0.id); return; }
+    const src = Object.assign({}, s0, s0.from === 'calendar' ? {cue: s0.cue.split(' · ')[0]} : {}, {due: undefined});
     const daily = ab.dataset.a === 'everyday';
     if (src.daily || daily) {
       const base = src.base || src.id.replace(/_\d{8}$/, '');
       if (S.missions.some(x => (x.base || x.id) === base)) { toast('That job is already on your list.'); return; }
-      S.wait = S.wait.filter(w => (w.m.base || w.m.id) !== base);
+      S.wait = S.wait.filter(w => (w.m.base || w.m.id) !== base); goneMark('wait', base);
       const m = dailyInstance(Object.assign({}, src, {base: daily && !src.daily ? uid() : base, daily: true}), Date.now());
       if (!m) return;
       if (S.pts.some(x => x.i === m.id)) { m.id = m.base + '_' + dayKey() + 'b'; }
@@ -1655,7 +1790,7 @@ $('#doneList').addEventListener('click', e => {
     addMission(m, false); renderDone(); toast('Back on the list: ' + m.cue); return;
   }
   if (e.target.id !== 'clearDone') return;
-  if (sureClear) { S.done = []; sureClear = false; save(); } else sureClear = true;
+  if (sureClear) { S.done.forEach(m => goneMark('items', m.id)); S.done = []; sureClear = false; save(); } else sureClear = true;
   // scores are kept; only the list is cleared
   renderDone();
 });
@@ -1671,42 +1806,68 @@ $('#dispatch').addEventListener('click', () => {
   if (id && S.missions.some(x => x.id === id)) setActive(id);
 });
 
-$('#calBtn').addEventListener('click', calConnect);
-$('#calIn').addEventListener('keydown', e => { if (e.key === 'Enter') calConnect(); });
-$('#calCopy').addEventListener('click', () => {
-  const mate = $('#calMate').value.trim().toLowerCase();
-  if (mate && !/^[^\s@'"\\]+@[^\s@'"\\]+\.[a-z]{2,}$/.test(mate)) { toast('That email does not look right.'); return; }
-  copyText($('#calCode').value.replace('__PARTNER__', mate), null, mate ? 'Script copied with ' + mate + '. Paste it into the script page.' : 'Script copied. Paste it into the script page.');
+$('#menuBtn').addEventListener('click', () => openPause('jobs'));
+$('#syncScript').addEventListener('click', () => {
+  if (!S.syncKey) { S.syncKey = (uid() + uid() + uid()).replace(/[^\w]/g, '').slice(0, 30); save(true); }
+  copyText($('#syncCode').value.replace('__KEY__', S.syncKey), null, 'Script copied. Paste it into the script page.');
 });
-$('#calRefresh').addEventListener('click', () => calFetch(true));
-let sureOff = false;
-$('#calOff').addEventListener('click', () => {
-  if (!sureOff) { sureOff = true; $('#calOff').textContent = 'Tap again to disconnect'; $('#calOff').className = 'sure'; return; }
-  sureOff = false; $('#calOff').textContent = 'Disconnect'; $('#calOff').className = 'warn';
-  S.cal = null; save(); calSync(); renderCal(); toast('Calendar disconnected.');
+$('#syncBtn').addEventListener('click', () => {
+  if (!S.syncKey) { toast('Do step 2 first: copy the script and paste it into the script page.', 4500); return; }
+  if (connectSync($('#syncIn').value.trim(), S.syncKey)) $('#syncIn').value = '';
 });
-$('#calList').addEventListener('click', e => {
-  const b = e.target.closest('button[data-c]'); if (!b || !S.cal) return;
-  const c = b.dataset.c, id = b.dataset.id, k = b.dataset.k;
-  if (c === 'hide' && !S.cal.hide.includes(id)) S.cal.hide.push(id);
-  if (c === 'show') S.cal.hide = S.cal.hide.filter(x => x !== id);
-  if (c === 'unpin') delete S.cal.places[k];
-  if (c === 'pin') { startPick(k); return; }
-  save(); calSync(); renderCal();
+$('#syncNowBtn').addEventListener('click', () => syncNow(true));
+$('#syncCopy').addEventListener('click', () => copyText(syncLink(), null, 'Link copied. Open it on your phone.'));
+$('#syncOff').addEventListener('click', e => {
+  const b = e.target;
+  if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to disconnect'; b.className = 'sure'; return; }
+  b.dataset.sure = ''; b.textContent = 'Disconnect'; b.className = 'warn';
+  S.sync = null; save(true); renderSyncBox(); toast('This device no longer syncs. Its jobs stay on it.');
 });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) calFetch(false); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncSoon(200); });
+$('#dbUndo').addEventListener('click', () => undoDone($('#doneBar').dataset.id));
+$('#tm').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b) return; pf.when = b.dataset.t; renderWhen(); });
+$('#saved').addEventListener('click', e => { const b = e.target.closest('button[data-pid]'); if (b) useSaved(b.dataset.pid); });
+$('#plAdd').addEventListener('click', () => openPlaceForm('new'));
+$('#plCancel').addEventListener('click', () => { if (plBack) { plBack = false; closePlaceForm(); closePause(); $('#partner').hidden = false; return; } closePlaceForm(); });
+$('#plList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-p]'); if (!b) return;
+  if (b.dataset.p === 'edit') { openPlaceForm(b.dataset.id); return; }
+  if (b.dataset.p === 'del') {
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; b.className = 'sure'; return; }
+    S.places = S.places.filter(x => x.id !== b.dataset.id); goneMark('places', b.dataset.id); save(); renderPlaces(); toast('Place removed.');
+  }
+});
+$('#plQ').addEventListener('input', () => {
+  clearTimeout(plTimer);
+  const v = $('#plQ').value.trim();
+  if (v.length < 3) { if (plCtl) plCtl.abort(); $('#plRes').innerHTML = ''; return; }
+  plTimer = setTimeout(() => placeSearch(v), 750);
+});
+$('#plQ').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(plTimer); const v = $('#plQ').value.trim(); if (v.length >= 2) placeSearch(v); } });
+$('#plRes').addEventListener('click', e => {
+  const b = e.target.closest('.res'); if (!b) return;
+  const x = plResults[+b.dataset.i]; if (!x) return;
+  savePlace(x.lat, x.lng, x.name + (x.sub ? ', ' + x.sub.split(',')[0] : ''));
+});
+$('#plHere').addEventListener('click', () => {
+  if (!me.real) { toast('No GPS yet. Type the address or pick on the map.'); return; }
+  const lat = me.lat, lng = me.lng, p = savePlace(lat, lng, 'Where I was standing');
+  if (p) lookUpPlace(p.id, lat, lng);
+});
+$('#plPick').addEventListener('click', () => startPick(true));
 $('#pClose').addEventListener('click', closePartner);
 $('#presets').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   pf.preset = pf.preset === b.dataset.k ? null : b.dataset.k;
   renderPresets(); renderPreview();
+  if (pf.preset === 'home') { if (homePlace()) useSaved('home'); else if (!pf.loc) renderWhere('home'); }
 });
 $('#note').addEventListener('input', renderPreview);
 $('#useHere').addEventListener('click', () => {
   if (!me.real) toast('No GPS yet, so this uses Herzliya town centre.');
   setLoc(me.lat, me.lng, me.real ? 'Where you were standing' : 'Herzliya town centre', me.real);
 });
-$('#pickMap').addEventListener('click', startPick);
+$('#pickMap').addEventListener('click', () => startPick(false));
 $('#pickCancel').addEventListener('click', endPick);
 $('#q').addEventListener('input', () => {
   clearTimeout(qTimer);
@@ -1753,18 +1914,14 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- start ---------- */
-if (!load()) {
-  S.missions = SAMPLES.map((m, i) => clean(Object.assign({id: 'sample' + (i + 1), from: 'sample', t: Date.now()}, m)));
-  S.activeId = 'sample1';
-  save();
-}
+load(); save();
 drawMute(); tick(); renderCount();
 initMaps(); renderPins(); update();
 startGPS(); renderSignal();
-if (S.cal) { calSync(); calFetch(true); calGeo(); }
-setInterval(() => calFetch(true), 15 * 60000);
-setInterval(() => { calHeadsUp(); if (S.cal) calSync(); }, 30000);
-setTimeout(calHeadsUp, 4000);
+setInterval(timeHeadsUp, 30000);
+setInterval(() => { if (!document.hidden) syncSoon(0); }, 20000);
+syncSoon(500);
+setTimeout(timeHeadsUp, 4000);
 let splashGone = false;
 function hideSplash() {
   if (splashGone) return; splashGone = true;
