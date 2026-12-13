@@ -540,7 +540,7 @@ function addMission(m, notify) {
   if (!S.missions.some(x => x.id === S.activeId)) S.activeId = m.id;
   save(); renderPins(); update(); renderCount();
   if (isPaused()) renderJobs();
-  if (notify) { chime('in'); showDispatch(m); }
+  if (notify) { chime('in'); if (notify !== 'quiet') showDispatch(m); }
 }
 function complete(id) {
   const i = S.missions.findIndex(x => x.id === id);
@@ -880,7 +880,7 @@ function sendJob() {
   const m = clean({id: uid(), cue, note: '', place: pf.loc.place, cat: pf.preset || 'errand', pri: pf.pri, lat: pf.loc.lat, lng: pf.loc.lng, from: 'partner', t: Date.now()});
   if (!m) return;
   if (raw && !pf.preset && cue.length > 60) { m.note = str(raw, 200); }
-  addMission(m, true);
+  addMission(m, 'quiet');
   $('#sentCue').textContent = m.cue + ' · ' + m.place;
   $('#waBtn').href = waFor(m);
   $('#linkOut').value = linkFor(m);
