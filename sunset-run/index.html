@@ -29,7 +29,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 #world{position:fixed;inset:0;z-index:0;background:#0a1020}
 .leaflet-container{background:#0a1020;font:inherit}
 .leaflet-tile-pane{filter:invert(1) hue-rotate(205deg) saturate(.75) brightness(.8) contrast(1.15)}
-.leaflet-top{top:calc(var(--sat) + 70px)}
+.leaflet-top{top:var(--th,70px)}
 .leaflet-control-attribution{background:rgba(12,12,18,.6)!important;color:#888!important;font-size:10px!important}
 .leaflet-control-attribution a{color:#aaa!important}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:rgba(12,12,18,.94);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.6)}
@@ -58,28 +58,40 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 @keyframes blip{50%{box-shadow:0 0 26px 6px var(--c),0 0 2px #000}}
 
 /* top */
-#top{position:fixed;z-index:20;top:calc(var(--sat) + 10px);left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
-#top>*{pointer-events:auto}
-#pmBtn{display:flex;flex-direction:column;align-items:flex-start;padding:9px 14px 8px;border-radius:14px;color:#fff;font-size:21px;background:linear-gradient(135deg,rgba(244,63,94,.95),rgba(176,24,90,.92));border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 22px rgba(244,63,94,.35);min-height:50px}
-#pmBtn small{font:600 12px/1.2 Inter,sans-serif;text-transform:none;opacity:.92;margin-top:3px}
-#stat{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 12px;border-radius:14px}
-#clock{font-size:24px;color:#fff}
-#cnt{display:flex;flex-direction:column;align-items:flex-start;font-size:12px;color:var(--mute);line-height:1.15;padding-right:2px}
+#hud{position:fixed;z-index:20;top:calc(var(--sat) + 8px);left:calc(var(--sal) + 8px);right:calc(var(--sar) + 8px);max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#top{display:flex;justify-content:space-between;align-items:stretch;gap:8px}
+#top>*,#turn{pointer-events:auto}
+#pmBtn{flex:none;display:flex;align-items:center;gap:6px;padding:0 14px 0 11px;border-radius:14px;color:#fff;font-size:20px;white-space:nowrap;background:linear-gradient(135deg,rgba(244,63,94,.95),rgba(176,24,90,.92));border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 22px rgba(244,63,94,.35);min-height:50px}
+#pmBtn svg{width:19px;height:19px}
+#stat{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:14px;white-space:nowrap;overflow:hidden}
+#clock{flex:none;font-size:24px;color:#fff}
+#cnt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:12px;color:var(--mute);line-height:1.15;overflow:hidden}
+#gps.ok+#gpsT{display:none}
+#gps:not(.ok)~#cntD{display:none}
 #cnt b{font:800 16px/1 "Barlow Condensed",sans-serif;color:var(--gold)}
 #gps{width:8px;height:8px;border-radius:50%;background:#777;display:inline-block;margin-right:4px}
 #gps.ok{background:#4ade80;box-shadow:0 0 6px #4ade80}#gps.wait{background:var(--gold)}
 .ib{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.07)}
 .ib svg{width:20px;height:20px}
-#quick{background:rgba(244,63,94,.25);color:#fff}
+@media (max-width:360px){#clock{font-size:20px}#pmBtn{font-size:18px;padding:0 10px 0 8px}#stat{padding-left:8px;gap:6px}}
 
 /* banner */
-#banner{position:fixed;z-index:20;left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);bottom:calc(var(--sab) + 10px);border-radius:16px;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 14px 12px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 26px -8px var(--c);touch-action:pan-x}
-#bWay svg{width:40px;height:40px;display:block;filter:drop-shadow(0 0 7px var(--c))}
-#bCat{font-size:14px;color:var(--c)}
-#bCue{font-size:19px;font-weight:700;color:#fff;line-height:1.2;margin-top:3px}
-#bPlace{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-#bDist{text-align:right;color:var(--c);font-size:27px}
-#bDist small{display:block;font:500 11px Inter,sans-serif;color:var(--mute);text-transform:none;margin-top:3px}
+#dock{position:fixed;z-index:19;left:calc(var(--sal) + 8px);right:calc(var(--sar) + 8px);bottom:calc(var(--sab) + 8px);max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:20px;pointer-events:none}
+#tools{display:flex;align-items:flex-end;justify-content:space-between}
+#mini{display:flex;flex-direction:column;align-items:center;gap:5px}
+#side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto}
+#mini>*,#side>*,#banner{pointer-events:auto}
+#banner{position:relative;border-radius:16px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:10px;row-gap:3px;align-items:center;padding:16px 12px 10px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 26px -8px var(--c);touch-action:pan-x}
+.bt{display:contents}
+#bWay{grid-column:1;grid-row:1/4}
+#bWay svg{width:34px;height:34px;display:block;filter:drop-shadow(0 0 7px var(--c))}
+#bCat{grid-column:2;grid-row:1;font-size:14px;color:var(--c)}
+#bCue{grid-column:2/4;grid-row:2;font-size:18px;font-weight:700;color:#fff;line-height:1.25;text-align:start;overflow-wrap:anywhere}
+#bCue bdi{display:block}
+#bCue[dir=rtl] bdi{text-align:right}
+#bPlace{grid-column:2/4;grid-row:3;font-size:13px;color:var(--mute);text-align:start;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#bDist{grid-column:3;grid-row:1;text-align:right;color:var(--c);font-size:19px;white-space:nowrap}
+#bDist small{margin-left:4px;font:500 11px Inter,sans-serif;color:var(--mute);text-transform:none}
 #grab{position:absolute;top:-13px;left:50%;transform:translateX(-50%);height:26px;padding:0 14px;border-radius:13px;background:rgba(12,12,18,.95);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px}
 #grab svg{width:12px;height:12px}
 #banner.arrived{animation:arrive 1s ease-in-out infinite}
@@ -87,11 +99,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 @keyframes arrive{50%{box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 3px var(--c),0 0 40px 4px var(--c)}}
 
 /* radar */
-#radarWrap{position:fixed;z-index:19;left:calc(var(--sal) + 12px);bottom:calc(var(--sab) + 176px);width:124px;height:124px;border-radius:50%;overflow:hidden;border:3px solid rgba(10,10,16,.92);box-shadow:0 0 0 1px rgba(245,184,65,.45),0 8px 26px rgba(0,0,0,.6);cursor:pointer;background:#0a1020}
+#radarWrap{position:relative;width:100px;height:100px;border-radius:50%;overflow:hidden;border:3px solid rgba(10,10,16,.92);box-shadow:0 0 0 1px rgba(245,184,65,.45),0 8px 26px rgba(0,0,0,.6);cursor:pointer;background:#0a1020;isolation:isolate}
 #radar{position:absolute;inset:0;pointer-events:none}
 #radarWrap::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 22px rgba(0,0,0,.85);pointer-events:none;z-index:500}
 #north{position:absolute;z-index:600;top:3px;left:50%;transform:translateX(-50%);font:800 12px/1 "Barlow Condensed",sans-serif;color:var(--gold);text-shadow:0 0 4px #000}
-#recenter{position:fixed;z-index:19;right:calc(var(--sar) + 12px);bottom:calc(var(--sab) + 178px);width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
+#recenter{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
 #recenter svg{width:24px;height:24px}
 #recenter.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 14px rgba(245,184,65,.5)}
 
@@ -140,7 +152,7 @@ body.tab-jobs #pJobs,body.tab-done #pDone,body.tab-places #pPlaces{display:block
 .btn{min-height:48px;padding:0 16px;border-radius:12px;background:rgba(255,255,255,.09);border:1px solid var(--line);font-weight:600}
 
 /* partner */
-#partner{position:fixed;inset:0;z-index:40;background:rgba(10,8,15,.96);overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--sat) + 14px) calc(var(--sar) + 16px) calc(var(--sab) + 24px) calc(var(--sal) + 16px)}
+#partner{position:fixed;inset:0;z-index:40;background:#0c0a11;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--sat) + 14px) calc(var(--sar) + 16px) calc(var(--sab) + 24px) calc(var(--sal) + 16px)}
 .pw{max-width:560px;margin:0 auto}
 .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .ph .hd{font-size:34px;color:var(--pink)}
@@ -195,7 +207,7 @@ body.picking #world{cursor:crosshair}
 #flash .fs{margin-top:8px;font-weight:600;color:#fff}
 #flash.go .band{animation:flash 2.3s ease forwards}
 @keyframes flash{0%{opacity:0;transform:scaleY(.4)}12%{opacity:1;transform:scaleY(1)}78%{opacity:1}100%{opacity:0}}
-#toast{position:fixed;z-index:60;left:50%;bottom:calc(var(--sab) + 178px);transform:translate(-50%,10px);opacity:0;transition:.3s;background:rgba(12,12,18,.92);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;width:max-content;max-width:88vw;pointer-events:none}
+#toast{position:fixed;z-index:60;left:50%;bottom:calc(var(--bh,170px) + 20px);transform:translate(-50%,10px);opacity:0;transition:.3s;background:rgba(12,12,18,.92);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;width:max-content;max-width:88vw;pointer-events:none}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 
@@ -206,7 +218,7 @@ body.paused #vig{background:linear-gradient(180deg,rgba(76,16,92,.45),rgba(10,10
 #flash .fp{margin-top:6px;font-size:22px;color:#4ade80;text-shadow:0 0 10px rgba(74,222,128,.7)}
 #cnt .dt{color:#ffd27a}
 /* game bars under the radar */
-#bars{position:fixed;z-index:19;left:calc(var(--sal) + 12px);bottom:calc(var(--sab) + 162px);width:124px;display:flex;gap:3px;padding:2px;border-radius:4px;background:rgba(8,8,14,.85);box-shadow:0 2px 10px rgba(0,0,0,.5)}
+#bars{width:100px;display:flex;gap:3px;padding:2px;border-radius:4px;background:rgba(8,8,14,.85);box-shadow:0 2px 10px rgba(0,0,0,.5)}
 #bars .bar{height:7px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
 #bars .day{flex:3}#bars .sig{flex:2}
 #bars i{display:block;height:100%;width:0;transition:width .6s ease}
@@ -238,10 +250,11 @@ body.paused #bars,body.picking #bars,body.paused #menuBtn,body.picking #menuBtn{
 #dispatch.time{--c:#a78bfa;box-shadow:0 0 0 1px #a78bfa,0 0 30px -4px #a78bfa,0 12px 30px rgba(0,0,0,.6)}
 #dispatch.time .hd{color:#c4b5fd}
 /* menu button */
-#menuBtn{position:fixed;z-index:19;right:calc(var(--sar) + 12px);bottom:calc(var(--sab) + 240px);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font-size:20px;color:#16110a;background:linear-gradient(135deg,#F5B841,#ff7a59);box-shadow:0 0 14px rgba(255,122,89,.45);border:1px solid rgba(255,255,255,.3)}
+#menuBtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font-size:20px;color:#16110a;background:linear-gradient(135deg,#F5B841,#ff7a59);box-shadow:0 0 14px rgba(255,122,89,.45);border:1px solid rgba(255,255,255,.3)}
+@media (max-height:520px){#mini{display:none}}
 #menuBtn svg{width:20px;height:20px}
 /* mission passed */
-#passBtn{grid-column:1/-1;min-height:50px;border-radius:12px;font-size:23px;color:#062b12;background:linear-gradient(135deg,#4ade80,#22c55e);box-shadow:0 0 18px rgba(74,222,128,.45);display:flex;align-items:center;justify-content:center;gap:8px}
+#passBtn{grid-column:1/-1;grid-row:4;margin-top:6px;min-height:46px;border-radius:12px;font-size:21px;color:#062b12;background:linear-gradient(135deg,#4ade80,#22c55e);box-shadow:0 0 18px rgba(74,222,128,.45);display:flex;align-items:center;justify-content:center;gap:8px}
 #passBtn svg{width:22px;height:22px}
 #banner.arrived #passBtn{animation:arrive 1s ease-in-out infinite;--c:#4ade80}
 .ja button.pass{background:#4ade80;color:#062b12;border-color:transparent;font-weight:800}
@@ -278,7 +291,7 @@ body.paused #bars,body.picking #bars,body.paused #menuBtn,body.picking #menuBtn{
 @media (max-width:520px){#pTop .brand{font-size:24px}#pTop nav button{padding:0 8px;font-size:16px}}
 @media (max-width:400px){#pTop .brand{display:none}}
 
-#turn{position:fixed;z-index:21;top:calc(var(--sat) + 74px);left:50%;transform:translateX(-50%);width:min(calc(100vw - 20px),430px);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;box-shadow:0 0 0 1px rgba(56,189,248,.45),0 8px 24px rgba(0,0,0,.5)}
+#turn{border-radius:14px;padding:9px 14px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;box-shadow:0 0 0 1px rgba(56,189,248,.45),0 8px 24px rgba(0,0,0,.5)}
 #turn[hidden]{display:none}
 #tArrow{width:40px;height:40px;color:#38BDF8;filter:drop-shadow(0 0 6px rgba(56,189,248,.8));transition:transform .3s}
 #tText{font-weight:700;font-size:17px;line-height:1.2;color:#fff}
@@ -344,7 +357,7 @@ body.paused #turn,body.picking #turn{display:none}
 #whoami .box{width:min(100%,400px);border-radius:20px;padding:20px 16px;text-align:center}
 #whoami .hd{font-size:30px;color:#ffd27a}
 #whoami .big{font:italic 800 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--c);border:1.5px solid var(--c);min-height:70px}
-#doneBar{position:fixed;z-index:52;left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);bottom:calc(var(--sab) + 170px);border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 0 0 1px #4ade80,0 10px 26px rgba(0,0,0,.6)}
+#doneBar{position:fixed;z-index:52;left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);bottom:calc(var(--bh,170px) + 20px);border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 0 0 1px #4ade80,0 10px 26px rgba(0,0,0,.6)}
 #doneBar[hidden]{display:none}
 #doneBar>div{flex:1;min-width:0}
 #doneBar b{display:block;color:#4ade80;font-size:15px}
@@ -356,14 +369,22 @@ body.paused #doneBar{bottom:calc(var(--sab) + 20px)}
 .again button{min-height:36px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-weight:700;font-size:13px;color:#fff}
 .again button[data-a="again"]{border-color:var(--gold);color:var(--gold)}
 @media (min-width:760px){
- #banner{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:calc(var(--sab) + 18px)}
- #radarWrap{width:170px;height:170px;bottom:calc(var(--sab) + 34px);left:18px}
- #bars{width:170px;left:18px;bottom:calc(var(--sab) + 18px)}
- #banner{left:auto;right:18px;transform:none;width:min(560px,calc(100vw - 230px))}
- #recenter{bottom:calc(var(--sab) + 22px);right:18px}
- #menuBtn{bottom:auto;top:calc(var(--sat) + 140px);right:18px}
+ #hud{max-width:none;left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px)}
+ #turn{width:430px;align-self:center}
+ #dock{max-width:none;left:18px;right:18px;bottom:calc(var(--sab) + 18px);flex-direction:row;align-items:flex-end;gap:12px}
+ #tools{display:contents}
+ #mini{order:1}#side{order:2}#banner{order:3;width:560px;flex:0 1 560px}
+ #radarWrap,#bars{width:170px}#radarWrap{height:170px}
  .sheet{left:auto;width:480px}
- #toast{bottom:calc(var(--sab) + 190px)}
+}
+/* phone on its side: directions on the left, job card on the right */
+@media (max-height:520px) and (orientation:landscape){
+ #hud{right:auto;width:calc(50% - 14px);max-width:400px;margin:0}
+ #turn{width:auto;align-self:stretch}
+ #dock{left:auto;right:calc(var(--sar) + 8px);bottom:calc(var(--sab) + 8px);width:calc(50% - 14px);max-width:400px;margin:0;flex-direction:column;align-items:stretch;gap:20px}
+ #tools{display:flex}
+ #banner{width:auto;flex:none}
+ #clock{font-size:20px}#pmBtn{font-size:18px;padding:0 10px 0 8px}#stat{padding-left:8px;gap:6px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -373,28 +394,37 @@ body.paused #doneBar{bottom:calc(var(--sab) + 20px)}
 <div id="world" aria-label="Map"></div>
 <div id="vig"></div>
 
+<div id="hud">
 <header id="top">
-  <button id="pmBtn" class="hd" type="button">Partner Mode<small>Add a job</small></button>
+  <button id="pmBtn" class="hd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add job</button>
 
   <div id="stat" class="glass">
     <div id="clock" class="hd">--:--</div>
-    <div id="cnt"><b id="cntN">0 jobs</b><span class="dt" id="cntD">0 done today</span><span><i id="gps" class="wait"></i><span id="gpsT">GPS</span></span></div>
+    <div id="cnt"><b id="cntN">0 jobs</b><span><i id="gps" class="wait"></i><span id="gpsT">GPS</span><span class="dt" id="cntD">0 done today</span></span></div>
     <button id="mute" class="ib" type="button" aria-label="Sound on"></button>
-    <button id="quick" class="ib" type="button" aria-label="Quick add a job"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
 </header>
+<div id="turn" class="glass" hidden aria-live="polite"><svg id="tArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg><div><div id="tText" dir="auto"></div><div id="tSub"></div></div><div id="tDist" class="hd"></div></div>
+</div>
 
-<button id="menuBtn" class="hd" type="button" aria-label="Open the menu: map, jobs, places and team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
-<div id="bars" aria-hidden="true"><div class="bar day"><i id="barDay"></i></div><div class="bar sig"><i id="barSig"></i></div></div>
+<div id="dock">
+<div id="tools">
+<div id="mini">
 <div id="radarWrap" role="button" tabindex="0" aria-label="Open the full map"><div id="radar"></div><span id="north">N</span></div>
+<div id="bars" aria-hidden="true"><div class="bar day"><i id="barDay"></i></div><div class="bar sig"><i id="barSig"></i></div></div>
+</div>
+<div id="side">
 <button id="recenter" class="glass" type="button" aria-label="Back to my position"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button>
-
+<button id="menuBtn" class="hd" type="button" aria-label="Open the menu: map, jobs, places and team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+</div>
+</div>
 <div id="banner" class="glass main" role="button" tabindex="0">
   <button id="grab" type="button" aria-label="Switch job"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8l4-4 4 4"/></svg>Switch job</button>
   <div id="bWay"><svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z" fill="var(--c)" stroke="#fff" stroke-width="2.5"/><path d="M20 12v10M20 26v2" stroke="#111" stroke-width="3.2" stroke-linecap="round"/></svg></div>
-  <div><div id="bCat" class="hd">Main job</div><div id="bCue" dir="auto">Loading…</div><div id="bPlace" dir="auto"></div></div>
+  <div class="bt"><div id="bCat" class="hd">Main job</div><div id="bCue" dir="auto">Loading…</div><div id="bPlace" dir="auto"></div></div>
   <div id="bDist" class="hd"></div>
   <button id="passBtn" class="hd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Mission passed</button>
+</div>
 </div>
 
 <div id="pTop" class="glass">
@@ -460,7 +490,7 @@ body.paused #doneBar{bottom:calc(var(--sab) + 20px)}
 <div id="partner" hidden>
  <div class="pw">
   <div id="pForm">
-   <div class="ph"><div><div class="hd">Partner Mode</div><p>Add a job in three taps.</p></div><button id="pClose" class="btn" type="button">Close</button></div>
+   <div class="ph"><div><div class="hd">Add a job</div></div><button id="pClose" class="btn" type="button">Close</button></div>
    <h3><span>1.</span> What needs doing?</h3>
    <div class="chips" id="presets"></div>
    <input id="note" class="in" dir="auto" maxlength="120" placeholder="Add details, e.g. milk, bread and eggs" autocomplete="off">
@@ -536,7 +566,6 @@ body.paused #doneBar{bottom:calc(var(--sab) + 20px)}
  </div>
 </div>
 
-<div id="turn" class="glass" hidden aria-live="polite"><svg id="tArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg><div><div id="tText" dir="auto"></div><div id="tSub"></div></div><div id="tDist" class="hd"></div></div>
 <div id="chooser" hidden>
  <div class="cw glass">
   <div class="chh"><div class="hd">Choose your job</div><button id="chClose" class="btn" type="button">Close</button></div>
@@ -1007,6 +1036,13 @@ function showTurn(t, bi) {
 }
 
 /* ---------- HUD ---------- */
+function setCue(el, text, arrived) {
+  el.dir = /^[^A-Za-z]*[\u0590-\u05FF]/.test(text) ? 'rtl' : 'ltr';
+  el.textContent = '';
+  (arrived ? ['You\'re here!'] : []).concat(text.split(' · ')).forEach(part => {
+    const line = document.createElement('bdi'); line.textContent = part; el.appendChild(line);
+  });
+}
 let arrivedFor = null, lastJobsRender = 0;
 function update(first) {
   const t = activeMission();
@@ -1027,8 +1063,8 @@ function update(first) {
   if (!t) {
     b.classList.add('main'); b.classList.remove('arrived');
     $('#bCat').textContent = 'All clear';
-    $('#bCue').textContent = 'No jobs right now.';
-    $('#bPlace').textContent = 'Tap Partner Mode to add one.';
+    setCue($('#bCue'), 'No jobs right now.');
+    $('#bPlace').textContent = 'Tap Add job to add one.';
     $('#bDist').textContent = '';
     $('#passBtn').hidden = true;
     drawRoute(null); routeKey = null; $('#turn').hidden = true;
@@ -1040,7 +1076,7 @@ function update(first) {
   const arrived = me.real && d <= ARRIVE_M;
   b.classList.toggle('arrived', arrived);
   $('#bCat').textContent = CAT[t.pri].n + (t.who !== 'either' ? ' · for ' + WHO[t.who] : '') + (t.daily ? ' · ' + repText(t.rep).toLowerCase() : '');
-  $('#bCue').textContent = arrived ? 'You\'re here! ' + t.cue : t.cue;
+  setCue($('#bCue'), t.cue, arrived);
   $('#bPlace').textContent = t.due ? '⏰ ' + dueText(t) + ' · ' + t.place : t.place;
   $('#bDist').innerHTML = esc(fmtD(d)) + '<small>' + (me.real ? 'away' : 'from town centre') + '</small>';
   if (arrived && arrivedFor !== t.id) {
@@ -1468,7 +1504,7 @@ function renderJobs() {
   lastJobsRender = Date.now();
   const list = S.missions.slice().sort(jobOrder);
   const waitHtml = S.wait.length ? '<div class="wait"><div class="sub" style="margin:0">Repeating jobs, coming back</div>' + S.wait.map((w, k) => '<div class="wr"><span dir="auto">' + esc(w.m.cue) + ' · ' + esc(repText(w.m.rep)) + ' · next ' + esc(dayLabel(w.at)) + (w.m.who !== 'either' ? ' · ' + WHO[w.m.who] : '') + '</span><button type="button" data-a="unwait" data-k="' + k + '">Stop repeating</button></div>').join('') + '</div>' : '';
-  if (!list.length) { $('#jobList').innerHTML = '<div class="empty">No jobs yet. Add one with Partner Mode.</div>' + waitHtml; return; }
+  if (!list.length) { $('#jobList').innerHTML = '<div class="empty">No jobs yet. Add one with Add job.</div>' + waitHtml; return; }
   $('#jobList').innerHTML = list.map(m => {
     const act = m.id === S.activeId;
     return '<div class="job ' + m.pri + (act ? ' act' : '') + (mine(m) ? '' : ' other') + '">' +
@@ -1807,7 +1843,6 @@ function recenter() {
 
 /* ---------- events ---------- */
 $('#pmBtn').addEventListener('click', openPartner);
-$('#quick').addEventListener('click', openPartner);
 $('#mute').addEventListener('click', () => { S.muted = !S.muted; save(); drawMute(); if (!S.muted) chime('in'); });
 $('#recenter').addEventListener('click', () => { startCompass(); recenter(); });
 $('#radarWrap').addEventListener('click', () => openPause('map'));
@@ -2000,9 +2035,27 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- start ---------- */
+function watchSizes() {
+  if (!window.ResizeObserver) return;
+  const root = document.documentElement.style;
+  const measure = () => {
+    const hud = $('#hud').getBoundingClientRect(), ban = $('#banner').getBoundingClientRect();
+    if (hud.height) root.setProperty('--th', Math.round(hud.bottom + 4) + 'px');
+    root.setProperty('--bh', (ban.height ? Math.round(window.innerHeight - ban.top) : 10) + 'px');
+  };
+  const ro = new ResizeObserver(measure); ro.observe($('#hud')); ro.observe($('#banner'));
+  window.addEventListener('resize', measure);
+  // the mini map loses its size while hidden (menu open, keyboard up), so redraw it when it comes back
+  if (radar) new ResizeObserver(() => {
+    if (!$('#radarWrap').offsetWidth) return;
+    radar.invalidateSize({pan: false});
+    radar.setView([me.lat, me.lng], radar.getZoom(), {animate: false});
+  }).observe($('#radarWrap'));
+}
 load(); save();
 drawMute(); tick(); renderCount();
 initMaps(); renderPins(); update();
+watchSizes();
 startGPS(); renderSignal();
 setInterval(timeHeadsUp, 30000);
 setInterval(() => { if (!document.hidden) syncSoon(0); }, 20000);
