@@ -302,7 +302,7 @@ body.paused #bars,body.picking #bars{display:none}
 </section>
 <section id="pCal" class="glass sheet">
   <h2 class="hd">Calendar</h2>
-  <p class="sub" id="calSub">Your next 7 days. Events with a place go on the map as jobs, and you get a heads-up 30 minutes before each one.</p>
+  <p class="sub" id="calSub">Your next 7 days: events you made, and ones you're both on. Events with a place go on the map as jobs, and you get a heads-up 30 minutes before each one.</p>
   <div id="calList"></div>
   <div class="imp" id="calSetup">
     <div id="calOn" hidden>
@@ -312,8 +312,9 @@ body.paused #bars,body.picking #bars{display:none}
     <div id="calOffBox">
       <label for="calIn">Connect your Google Calendar</label>
       <ol class="steps">
-        <li>On a computer, open <b>script.google.com</b> and click <b>New project</b>.</li>
-        <li>Delete what is there and paste the script. <button type="button" id="calCopy" class="mini">Copy the script</button></li>
+        <li>On a computer, open this page and <b>script.google.com</b>. Click <b>New project</b>.</li>
+        <li>Type your partner's email here, so events you're both on come in too. Your own events always do.<input id="calMate" class="in" type="email" placeholder="Partner's email (optional)" autocomplete="off" style="margin-top:6px"></li>
+        <li>Click <button type="button" id="calCopy" class="mini">Copy the script</button>, then delete what is in the script page and paste.</li>
         <li>Click <b>Deploy</b>, then <b>New deployment</b>. Pick <b>Web app</b>, set <b>Who has access</b> to <b>Anyone</b>, and click <b>Deploy</b>.</li>
         <li>Allow access. If Google says the app isn't verified, click <b>Advanced</b>, then <b>Go to</b> your project. It's your own script.</li>
         <li>Copy the <b>Web app</b> link and paste it below.</li>
@@ -322,12 +323,21 @@ body.paused #bars,body.picking #bars{display:none}
       <p class="sub" style="margin-top:8px">Keep this link between the two of you. Anyone who has it can see your event titles, times and places.</p>
     </div>
     <textarea id="calCode" hidden readonly>// Sunset Run calendar feed. Sends only titles, times and places.
+// It keeps events you made, and events your partner is also on.
+var PARTNER = &#x27;__PARTNER__&#x27;;
 function doGet(e) {
   var days = Math.min(14, Math.max(1, Number(e &amp;&amp; e.parameter &amp;&amp; e.parameter.days) || 7));
   var now = new Date(), end = new Date(now.getTime() + days * 864e5);
-  var out = [];
+  var partner = PARTNER.toLowerCase(), out = [];
   CalendarApp.getDefaultCalendar().getEvents(now, end).forEach(function (ev) {
     if (ev.getMyStatus() === CalendarApp.GuestStatus.NO) return;
+    var mine = ev.isOwnedByMe(), shared = false;
+    if (partner) {
+      var who = ev.getCreators().map(function (x) { return String(x).toLowerCase(); });
+      ev.getGuestList(true).forEach(function (g) { who.push(String(g.getEmail()).toLowerCase()); });
+      shared = who.indexOf(partner) &gt; -1;
+    }
+    if (!mine &amp;&amp; !shared) return;
     out.push({
       id: ev.getId() + &#x27;_&#x27; + ev.getStartTime().getTime(),
       title: ev.getTitle(),
@@ -1077,14 +1087,17 @@ function checkHash() {
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   importToken(mt[1]);
 }
-function copyText(text, input) {
-  const ok = () => toast('Link copied. Paste it into WhatsApp or a text.');
+function copyText(text, input, msg) {
+  const ok = () => toast(msg || 'Link copied. Paste it into WhatsApp or a text.');
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(text).then(ok, () => fallback());
   } else fallback();
   function fallback() {
-    try { input.focus(); input.select(); document.execCommand('copy'); ok(); }
+    let t = input, tmp = null;
+    if (!t || t.hidden || t.value !== text) { tmp = t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(t); }
+    try { t.focus(); t.select(); document.execCommand('copy') ? ok() : toast(msg ? 'Copy did not work on this device.' : 'Press and hold the link below to copy it.'); }
     catch (e) { toast('Press and hold the link below to copy it.'); }
+    if (tmp) tmp.remove();
   }
 }
 let shareM = null;
@@ -1315,7 +1328,11 @@ $('#dispatch').addEventListener('click', () => {
 
 $('#calBtn').addEventListener('click', calConnect);
 $('#calIn').addEventListener('keydown', e => { if (e.key === 'Enter') calConnect(); });
-$('#calCopy').addEventListener('click', () => copyText($('#calCode').value, $('#calCode')));
+$('#calCopy').addEventListener('click', () => {
+  const mate = $('#calMate').value.trim().toLowerCase();
+  if (mate && !/^[^\s@'"\\]+@[^\s@'"\\]+\.[a-z]{2,}$/.test(mate)) { toast('That email does not look right.'); return; }
+  copyText($('#calCode').value.replace('__PARTNER__', mate), null, mate ? 'Script copied with ' + mate + '. Paste it into the script page.' : 'Script copied. Paste it into the script page.');
+});
 $('#calRefresh').addEventListener('click', () => calFetch(true));
 let sureOff = false;
 $('#calOff').addEventListener('click', () => {
