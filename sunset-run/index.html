@@ -292,9 +292,9 @@ body.paused #turn,body.picking #turn{display:none}
 #board{margin-bottom:8px}
 .team{padding:16px 14px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(96,165,250,.12),rgba(232,121,249,.12));border:1.5px solid rgba(245,184,65,.5);box-shadow:0 0 26px -10px var(--gold)}
 .team .tt{font:italic 800 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#ffd27a;letter-spacing:.5px}
-.team .big{display:flex;align-items:baseline;gap:8px;margin-top:6px}
-.team .big b{font:800 52px/1 "Barlow Condensed",sans-serif;color:#fff}
-.team .big span{color:var(--mute);font-size:15px}
+.team .tbig{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.team .tbig b{font:800 52px/1 "Barlow Condensed",sans-serif;color:#fff}
+.team .tbig span{color:var(--mute);font-size:15px}
 .gbar{position:relative;height:16px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px;display:flex}
 .gbar i{display:block;height:100%}
 .gbar i.pdan{background:#60a5fa}.gbar i.ptopaz{background:#e879f9}
@@ -1337,7 +1337,7 @@ function renderDone() {
   const tw = teamWeek(), cap = Math.max(GOAL, tw.total), left = GOAL - tw.total;
   const note = tw.total >= GOAL ? 'Goal reached. Great teamwork this week!' : tw.total === 0 ? 'A fresh week. Every job either of you does fills the bar.' : left + ' to go. You\'re in this together.';
   $('#board').innerHTML = '<div class="team"><div class="tt">Team Dan &amp; Topaz · this week</div>' +
-    '<div class="big"><b>' + tw.total + '</b><span>of ' + GOAL + ' points</span></div>' +
+    '<div class="tbig"><b>' + tw.total + '</b><span>of ' + GOAL + ' points</span></div>' +
     '<div class="gbar"><i class="pdan" style="width:' + (tw.dan / cap * 100) + '%"></i><i class="ptopaz" style="width:' + (tw.topaz / cap * 100) + '%"></i></div>' +
     '<div class="key"><span class="pdan">Dan</span><span class="ptopaz">Topaz</span></div>' +
     '<div class="note' + (tw.total >= GOAL ? ' win' : '') + '">' + note + '</div>' +
@@ -1345,7 +1345,7 @@ function renderDone() {
   $('#meLine').innerHTML = (S.me ? 'This phone is <b>' + PEOPLE[S.me].n + '</b>. ' : 'Nobody is set on this phone yet. ') + '<button type="button" class="meswap" id="meSwap">Change</button> · Main job 30, partner request 20, whenever 10. The week starts on Sunday.';
   if (!S.done.length) { $('#doneList').innerHTML = '<div class="empty">Nothing finished yet.</div>'; return; }
   $('#doneList').innerHTML = S.done.map((m, k) =>
-    '<div class="dn ' + m.pri + '"><div><div dir="auto">' + esc(m.cue) + '</div>' + (m.place ? '<div class="jp" dir="auto">' + esc(m.place) + '</div>' : '') + '<time>' + esc(m.doneAt ? new Date(m.doneAt).toLocaleString('en-GB', {weekday: 'short', hour: '2-digit', minute: '2-digit'}) : '') + '</time>' +
+    '<div class="dn ' + m.pri + '"><div><div dir="auto">' + esc(m.cue) + '</div>' + (m.place && (m.lat || m.lng) ? '<div class="jp" dir="auto">' + esc(m.place) + '</div>' : '') + '<time>' + esc(m.doneAt ? new Date(m.doneAt).toLocaleString('en-GB', {weekday: 'short', hour: '2-digit', minute: '2-digit'}) : '') + '</time>' +
     ((m.lat || m.lng) ? '<div class="again"><button type="button" data-a="again" data-k="' + k + '">↻ Do it again</button>' + (m.daily ? '' : '<button type="button" data-a="everyday" data-k="' + k + '">Every day</button>') + '</div>' : '') + '</div>' +
     (m.by ? '<div class="by p' + m.by + '">' + PEOPLE[m.by].n + '<br>+' + (m.pts || 0) + '</div>' : '') + '</div>'
   ).join('') + '<div class="ja" style="margin-top:14px"><button type="button" id="clearDone" class="' + (sureClear ? 'sure' : 'warn') + '">' + (sureClear ? 'Tap again to clear' : 'Clear the list') + '</button></div>';
