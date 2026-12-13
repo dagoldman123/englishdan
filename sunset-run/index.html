@@ -106,7 +106,7 @@ body.paused #top,body.paused #banner,body.paused #radarWrap,body.paused #recente
 #resume{min-height:44px;width:44px;border-radius:11px;background:rgba(255,255,255,.08);display:grid;place-items:center}
 #resume svg{width:20px;height:20px}
 .sheet{position:fixed;z-index:29;left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);top:calc(var(--sat) + 80px);bottom:calc(var(--sab) + 10px);border-radius:18px;overflow:auto;padding:14px;-webkit-overflow-scrolling:touch;display:none}
-body.tab-jobs #pJobs,body.tab-done #pDone{display:block}
+body.tab-jobs #pJobs,body.tab-done #pDone,body.tab-cal #pCal{display:block}
 .sheet h2{font-size:26px;margin:2px 2px 4px}
 .sub{color:var(--mute);font-size:13px;margin:0 2px 12px}
 .job{padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:10px}
@@ -228,6 +228,27 @@ body.paused #bars,body.picking #bars{display:none}
 #splash .title .hd{margin-top:10px;font-size:18px;color:#ffd9b0;letter-spacing:.06em;text-shadow:0 0 12px rgba(244,63,94,.8)}
 #splash .tap{position:absolute;left:0;right:0;bottom:calc(var(--sab) + 7vh);text-align:center;font:italic 800 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 0 10px #f43f5e;animation:tap 1.3s ease-in-out infinite}
 @keyframes tap{50%{opacity:.35}}
+
+.cday{font:italic 800 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#ffd27a;margin:14px 2px 8px}
+.cday:first-child{margin-top:2px}
+.cev{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:8px}
+.cev time{font:800 18px/1.1 "Barlow Condensed",sans-serif;color:#fff;min-width:46px}
+.cev .ct{font-weight:700}
+.cev .cp{color:var(--mute);font-size:13px;margin-top:2px}
+.cev .cmap{font-size:12px;font-weight:700;color:var(--gold);margin-top:4px}
+.cev .ja{margin-top:6px}
+.cev .ja button{min-height:36px;font-size:13px;padding:0 10px}
+.cev.past{opacity:.5}
+.calst{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:8px}
+.calst i{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}
+.calst.bad i{background:#f87171;box-shadow:0 0 8px #f87171}
+.steps{margin:6px 0 12px;padding-left:20px;color:#ddd;font-size:14px;line-height:1.45}
+.steps li{margin-bottom:6px}
+.mini{display:inline-block;margin-left:4px;padding:3px 8px;border-radius:7px;background:var(--gold);color:#16110a;font-weight:700;font-size:12px}
+#dispatch.cal{--c:#a78bfa;box-shadow:0 0 0 1px #a78bfa,0 0 30px -4px #a78bfa,0 12px 30px rgba(0,0,0,.6)}
+#dispatch.cal .hd{color:#c4b5fd}
+@media (max-width:520px){#pTop .brand{font-size:24px}#pTop nav button{padding:0 8px;font-size:16px}}
+@media (max-width:400px){#pTop .brand{display:none}}
 @media (min-width:760px){
  #banner{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:calc(var(--sab) + 18px)}
  #radarWrap{width:170px;height:170px;bottom:calc(var(--sab) + 34px);left:18px}
@@ -267,7 +288,7 @@ body.paused #bars,body.picking #bars{display:none}
 
 <div id="pTop" class="glass">
   <div class="brand neon">Sunset Run</div>
-  <nav><button data-tab="map" type="button">Map</button><button data-tab="jobs" type="button">Jobs</button><button data-tab="done" type="button">Done</button></nav>
+  <nav><button data-tab="map" type="button">Map</button><button data-tab="jobs" type="button">Jobs</button><button data-tab="cal" type="button">Calendar</button><button data-tab="done" type="button">Done</button></nav>
   <button id="resume" type="button" aria-label="Back to the game view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
 <section id="pJobs" class="glass sheet">
@@ -277,6 +298,48 @@ body.paused #bars,body.picking #bars{display:none}
   <div class="imp">
     <label for="impIn">Got a job link? Paste it here</label>
     <div class="irow"><input id="impIn" class="in" placeholder="Paste the link" autocomplete="off"><button id="impBtn" class="btn" type="button">Add</button></div>
+  </div>
+</section>
+<section id="pCal" class="glass sheet">
+  <h2 class="hd">Calendar</h2>
+  <p class="sub" id="calSub">Your next 7 days. Events with a place go on the map as jobs, and you get a heads-up 30 minutes before each one.</p>
+  <div id="calList"></div>
+  <div class="imp" id="calSetup">
+    <div id="calOn" hidden>
+      <div class="calst"><i></i><span id="calState">Connected</span></div>
+      <div class="ja"><button type="button" id="calRefresh">Check now</button><button type="button" id="calOff" class="warn">Disconnect</button></div>
+    </div>
+    <div id="calOffBox">
+      <label for="calIn">Connect your Google Calendar</label>
+      <ol class="steps">
+        <li>On a computer, open <b>script.google.com</b> and click <b>New project</b>.</li>
+        <li>Delete what is there and paste the script. <button type="button" id="calCopy" class="mini">Copy the script</button></li>
+        <li>Click <b>Deploy</b>, then <b>New deployment</b>. Pick <b>Web app</b>, set <b>Who has access</b> to <b>Anyone</b>, and click <b>Deploy</b>.</li>
+        <li>Allow access. If Google says the app isn't verified, click <b>Advanced</b>, then <b>Go to</b> your project. It's your own script.</li>
+        <li>Copy the <b>Web app</b> link and paste it below.</li>
+      </ol>
+      <div class="irow"><input id="calIn" class="in" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><button id="calBtn" class="btn" type="button">Connect</button></div>
+      <p class="sub" style="margin-top:8px">Keep this link between the two of you. Anyone who has it can see your event titles, times and places.</p>
+    </div>
+    <textarea id="calCode" hidden readonly>// Sunset Run calendar feed. Sends only titles, times and places.
+function doGet(e) {
+  var days = Math.min(14, Math.max(1, Number(e &amp;&amp; e.parameter &amp;&amp; e.parameter.days) || 7));
+  var now = new Date(), end = new Date(now.getTime() + days * 864e5);
+  var out = [];
+  CalendarApp.getDefaultCalendar().getEvents(now, end).forEach(function (ev) {
+    if (ev.getMyStatus() === CalendarApp.GuestStatus.NO) return;
+    out.push({
+      id: ev.getId() + &#x27;_&#x27; + ev.getStartTime().getTime(),
+      title: ev.getTitle(),
+      start: ev.getStartTime().getTime(),
+      end: ev.getEndTime().getTime(),
+      allDay: ev.isAllDayEvent(),
+      location: ev.getLocation()
+    });
+  });
+  return ContentService.createTextOutput(JSON.stringify({events: out}))
+    .setMimeType(ContentService.MimeType.JSON);
+}</textarea>
   </div>
 </section>
 <section id="pDone" class="glass sheet">
@@ -338,7 +401,7 @@ body.paused #bars,body.picking #bars{display:none}
 </div>
 
 <div id="pickBar" class="glass" hidden><div>Tap the map to drop the pin</div><button id="pickCancel" class="btn" type="button">Cancel</button></div>
-<div id="dispatch" class="glass partner" role="status"><div class="hd">Incoming job</div><div class="dc" id="dCue" dir="auto"></div><div class="dp" id="dPlace" dir="auto"></div></div>
+<div id="dispatch" class="glass partner" role="status"><div class="hd" id="dHead">Incoming job</div><div class="dc" id="dCue" dir="auto"></div><div class="dp" id="dPlace" dir="auto"></div></div>
 <div id="flash" aria-live="polite"><div class="band"><div class="ft hd">Job done</div><div class="fs" id="fSub" dir="auto"></div><div class="fp hd" id="fPlus"></div></div></div>
 <div id="toast" role="status"></div>
 
@@ -374,7 +437,7 @@ const SAMPLES = [
 ];
 
 /* ---------- state ---------- */
-let S = {missions: [], done: [], activeId: null, muted: false};
+let S = {missions: [], done: [], activeId: null, muted: false, cal: null};
 function clean(m) {
   if (!m || typeof m !== 'object') return null;
   const lat = +m.lat, lng = +m.lng;
@@ -384,12 +447,15 @@ function clean(m) {
     cue: str(m.cue, 140) || 'New job.',
     note: str(m.note, 200),
     place: str(m.place, 120) || 'Pinned spot',
-    cat: PRESETS[m.cat] ? m.cat : 'errand',
+    cat: PRESETS[m.cat] || m.cat === 'cal' ? m.cat : 'errand',
     pri: CAT[m.pri] ? m.pri : 'partner',
     lat, lng,
     from: str(m.from, 20),
     t: isFinite(+m.t) && +m.t > 0 ? +m.t : Date.now(),
-    doneAt: isFinite(+m.doneAt) ? +m.doneAt : undefined
+    doneAt: isFinite(+m.doneAt) ? +m.doneAt : undefined,
+    ev: m.cat === 'cal' ? str(m.ev, 200) : undefined,
+    at: m.cat === 'cal' && isFinite(+m.at) ? +m.at : undefined,
+    endAt: m.cat === 'cal' && isFinite(+m.endAt) ? +m.endAt : undefined
   };
 }
 function load() {
@@ -401,6 +467,7 @@ function load() {
     S.done = (Array.isArray(o.done) ? o.done : []).map(clean).filter(Boolean);
     S.activeId = typeof o.activeId === 'string' ? o.activeId : null;
     S.muted = !!o.muted;
+    S.cal = cleanCal(o.cal);
     return true;
   } catch (e) { return false; }
 }
@@ -580,6 +647,7 @@ function complete(id) {
   if (i < 0) return;
   const m = S.missions.splice(i, 1)[0];
   m.doneAt = Date.now();
+  if (m.cat === 'cal' && S.cal && m.ev && !S.cal.done.includes(m.ev)) S.cal.done.push(m.ev);
   S.done.unshift(m); S.done = S.done.slice(0, 60);
   if (S.activeId === id) S.activeId = null;
   arrivedFor = null;
@@ -589,6 +657,8 @@ function complete(id) {
   if (navigator.vibrate) try { navigator.vibrate([40, 60, 40]); } catch (e) {}
 }
 function removeMission(id) {
+  const rm = S.missions.find(x => x.id === id);
+  if (rm && rm.cat === 'cal' && S.cal && rm.ev && !S.cal.hide.includes(rm.ev)) S.cal.hide.push(rm.ev);
   S.missions = S.missions.filter(x => x.id !== id);
   if (S.activeId === id) S.activeId = null;
   save(); renderPins(); renderCount(); update(); renderJobs();
@@ -705,7 +775,8 @@ function tick() {
 function showDispatch(m) {
   const el = $('#dispatch');
   $('#dCue').textContent = m.cue; $('#dPlace').textContent = m.place;
-  el.classList.remove('main', 'partner', 'whenever'); el.classList.add(m.pri);
+  $('#dHead').textContent = m.head || 'Incoming job';
+  el.classList.remove('main', 'partner', 'whenever', 'cal'); el.classList.add(m.kind || m.pri);
   el.classList.add('show'); el.dataset.id = m.id;
   clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 5000);
 }
@@ -718,6 +789,205 @@ function flash(m) {
   clearTimeout(f._t); f._t = setTimeout(() => f.classList.remove('go'), 2400);
 }
 
+
+/* ---------- calendar ---------- */
+const CAL_OK = /^https:\/\/script\.google(usercontent)?\.com\/macros\/(s|echo)\b[^\s]*$/;
+function calUrlOk(u) {
+  u = String(u || '').trim();
+  if (CAL_OK.test(u)) return u;
+  try { const x = new URL(u, location.href); if (x.origin === location.origin && /\.json$/.test(x.pathname)) return x.href; } catch (e) {}
+  return '';
+}
+function cleanCal(c) {
+  if (!c || typeof c !== 'object') return null;
+  const url = calUrlOk(c.url); if (!url) return null;
+  const obj = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+  const ids = v => (Array.isArray(v) ? v : []).map(x => str(x, 200)).filter(Boolean).slice(-300);
+  const places = {};
+  Object.entries(obj(c.places)).slice(0, 200).forEach(([k, p]) => { if (p && isFinite(+p.lat) && isFinite(+p.lng)) places[str(k, 80)] = {lat: +p.lat, lng: +p.lng, name: str(p.name, 120) || 'Pinned spot'}; });
+  const geo = {};
+  Object.entries(obj(c.geo)).slice(-300).forEach(([k, p]) => { geo[str(k, 160)] = (p && isFinite(+p.lat) && isFinite(+p.lng)) ? {lat: +p.lat, lng: +p.lng, name: str(p.name, 120), t: +p.t || 0} : {miss: true, t: +(p && p.t) || 0}; });
+  return {url, events: cleanEvents(c.events), at: +c.at || 0, err: str(c.err, 120), places, geo, done: ids(c.done), hide: ids(c.hide), told: ids(c.told)};
+}
+function cleanEvents(a) {
+  return (Array.isArray(a) ? a : []).map(e => {
+    if (!e || typeof e !== 'object') return null;
+    const start = +e.start, end = +e.end;
+    if (!isFinite(start) || start <= 0) return null;
+    return {id: str(e.id, 200) || String(start), title: calTitle(e.title) || 'Event', start, end: isFinite(end) && end > start ? end : start + 3600000, allDay: !!e.allDay, location: str(e.location, 160)};
+  }).filter(Boolean).sort((a, b) => a.start - b.start).slice(0, 200);
+}
+function calTitle(t) {
+  return str(String(t == null ? '' : t).replace(/[\p{Extended_Pictographic}‍️]/gu, '').replace(/\s+/g, ' '), 100);
+}
+const calKey = t => calTitle(t).toLowerCase().slice(0, 80);
+function locText(l) {
+  l = String(l || '').split('\n')[0].trim();
+  if (!l || /^https?:|meet\.google|zoom\.us|teams\.microsoft/i.test(l)) return '';
+  return l.slice(0, 160);
+}
+function hm(t) { return new Date(t).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit', hour12: false}); }
+function dayLabel(t) {
+  const d = new Date(t); d.setHours(0, 0, 0, 0);
+  const n = new Date(); n.setHours(0, 0, 0, 0);
+  const diff = Math.round((d - n) / 864e5);
+  if (diff === 0) return 'Today';
+  if (diff === 1) return 'Tomorrow';
+  return d.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'short'});
+}
+function whenLabel(e) {
+  if (e.allDay) return dayLabel(e.start) + ', all day';
+  const dl = dayLabel(e.start);
+  return (dl === 'Today' || dl === 'Tomorrow' ? dl : new Date(e.start).toLocaleDateString('en-GB', {weekday: 'short'})) + ' ' + hm(e.start);
+}
+function evPlace(e) {
+  if (!S.cal) return null;
+  const k = calKey(e.title);
+  if (S.cal.places[k]) return Object.assign({by: 'you'}, S.cal.places[k]);
+  const lt = locText(e.location);
+  const g = lt && S.cal.geo[lt];
+  if (g && !g.miss) return {lat: g.lat, lng: g.lng, name: lt, by: 'cal'};
+  return null;
+}
+let calBusy = false, geoQ = [], geoBusy = false;
+async function calFetch(force) {
+  if (!S.cal || calBusy) return;
+  if (!force && Date.now() - S.cal.at < 5 * 60000) { calSync(); return; }
+  calBusy = true;
+  if (isPaused()) renderCalState('Checking…');
+  try {
+    const u = S.cal.url + (S.cal.url.includes('?') ? '&' : '?') + 'days=7';
+    const r = await fetch(u, {cache: 'no-store', redirect: 'follow'});
+    if (!r.ok) throw new Error('bad');
+    const j = await r.json();
+    if (!j || !Array.isArray(j.events)) throw new Error('shape');
+    S.cal.events = cleanEvents(j.events); S.cal.at = Date.now(); S.cal.err = '';
+    const live = new Set(S.cal.events.map(e => e.id));
+    S.cal.done = S.cal.done.filter(id => live.has(id)); S.cal.hide = S.cal.hide.filter(id => live.has(id)); S.cal.told = S.cal.told.filter(id => live.has(id));
+    save(); calGeo(); calSync();
+    if (force) toast('Calendar checked: ' + S.cal.events.length + (S.cal.events.length === 1 ? ' event' : ' events') + ' this week.');
+  } catch (e) {
+    S.cal.err = 'Could not reach your calendar. Check the link, or try again later.'; save();
+    if (force) toast(S.cal.err, 4500);
+  } finally {
+    calBusy = false;
+    if (isPaused() && document.body.classList.contains('tab-cal')) renderCal();
+  }
+}
+function calGeo() {
+  if (!S.cal) return;
+  S.cal.events.forEach(e => {
+    const lt = locText(e.location); if (!lt || S.cal.places[calKey(e.title)]) return;
+    const g = S.cal.geo[lt];
+    if (g && (!g.miss || Date.now() - g.t < 864e5)) return;
+    if (!geoQ.includes(lt)) geoQ.push(lt);
+  });
+  geoNext();
+}
+async function geoNext() {
+  if (geoBusy || !geoQ.length || !S.cal) return;
+  geoBusy = true;
+  const lt = geoQ.shift();
+  try {
+    const vb = [me.lng - 0.5, me.lat + 0.5, me.lng + 0.5, me.lat - 0.5].map(x => x.toFixed(4)).join(',');
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=il&accept-language=en,he&viewbox=' + vb + '&q=' + encodeURIComponent(lt));
+    const j = await r.json();
+    const x = Array.isArray(j) && j[0];
+    S.cal.geo[lt] = x && isFinite(+x.lat) ? {lat: +x.lat, lng: +x.lon, name: lt, t: Date.now()} : {miss: true, t: Date.now()};
+    save(); calSync();
+    if (isPaused() && document.body.classList.contains('tab-cal')) renderCal();
+  } catch (e) { /* try again next check */ }
+  setTimeout(() => { geoBusy = false; geoNext(); }, 1200);
+}
+function calSync() {
+  if (!S.cal) { const n = S.missions.length; S.missions = S.missions.filter(m => m.cat !== 'cal'); if (n !== S.missions.length) afterCal(); return; }
+  const now = Date.now(), byEv = new Map(S.cal.events.map(e => [e.id, e]));
+  let changed = false;
+  // drop jobs whose event ended, vanished or was hidden
+  S.missions = S.missions.filter(m => {
+    if (m.cat !== 'cal') return true;
+    const e = byEv.get(m.ev);
+    const keep = e && e.end > now && !S.cal.hide.includes(e.id) && !S.cal.done.includes(e.id) && evPlace(e);
+    if (!keep) changed = true;
+    return keep;
+  });
+  S.cal.events.forEach(e => {
+    if (e.end <= now || e.start - now > 48 * 3600000 || S.cal.hide.includes(e.id) || S.cal.done.includes(e.id)) return;
+    const pl = evPlace(e); if (!pl) return;
+    const id = 'cal_' + e.id.replace(/[^\w-]/g, '').slice(-34);
+    const soon = e.start - now < 3 * 3600000;
+    const want = {id, cue: e.title + ' · ' + whenLabel(e), note: '', place: pl.name, cat: 'cal', pri: soon ? 'main' : 'whenever', lat: pl.lat, lng: pl.lng, from: 'calendar', ev: e.id, at: e.start, endAt: e.end};
+    const old = S.missions.find(m => m.id === id);
+    if (!old) { const m = clean(Object.assign({t: now}, want)); if (m) { S.missions.push(m); changed = true; } }
+    else if (old.cue !== want.cue || old.pri !== want.pri || old.lat !== want.lat || old.lng !== want.lng || old.place !== want.place) { Object.assign(old, want); changed = true; }
+  });
+  if (changed) afterCal();
+}
+function afterCal() {
+  if (!S.missions.some(x => x.id === S.activeId)) S.activeId = null;
+  save(); renderPins(); renderCount(); update();
+  if (isPaused() && document.body.classList.contains('tab-jobs')) renderJobs();
+}
+function calHeadsUp() {
+  if (!S.cal) return;
+  const now = Date.now();
+  S.cal.events.forEach(e => {
+    if (e.allDay || S.cal.told.includes(e.id) || S.cal.hide.includes(e.id)) return;
+    const mins = (e.start - now) / 60000;
+    if (mins > 30 || mins < 0) return;
+    S.cal.told.push(e.id); save();
+    const pl = evPlace(e), mid = 'cal_' + e.id.replace(/[^\w-]/g, '').slice(-34);
+    chime('in');
+    showDispatch({id: S.missions.some(x => x.id === mid) ? mid : '', cue: e.title, place: 'Starts at ' + hm(e.start) + (pl ? ' · ' + pl.name : locText(e.location) ? ' · ' + locText(e.location) : ''), head: 'Coming up in ' + Math.max(1, Math.round(mins)) + ' min', kind: 'cal', pri: 'main'});
+    if (navigator.vibrate) try { navigator.vibrate([60, 80, 60]); } catch (x) {}
+  });
+}
+function renderCalState(msg) {
+  const st = $('#calOn .calst');
+  st.classList.toggle('bad', !!(S.cal && S.cal.err) && !msg);
+  $('#calState').textContent = msg || (S.cal.err ? S.cal.err : 'Connected' + (S.cal.at ? ' · checked ' + hm(S.cal.at) : ''));
+}
+function renderCal() {
+  const on = !!S.cal;
+  $('#calOn').hidden = !on; $('#calOffBox').hidden = on;
+  $('#calSub').hidden = !on;
+  if (!on) { $('#calList').innerHTML = '<div class="empty" style="padding:12px 4px 0">Connect your calendar once, and lessons and appointments show up here and on the map.</div>'; return; }
+  renderCalState();
+  const now = Date.now();
+  const ev = S.cal.events.filter(e => e.end > now);
+  if (!ev.length) { $('#calList').innerHTML = '<div class="empty">' + (S.cal.at ? 'Nothing on your calendar in the next 7 days.' : 'Checking your calendar…') + '</div>'; return; }
+  let day = '', out = '';
+  ev.forEach(e => {
+    const d = dayLabel(e.start);
+    if (d !== day) { day = d; out += '<div class="cday">' + esc(d) + '</div>'; }
+    const pl = evPlace(e), lt = locText(e.location), k = calKey(e.title);
+    const hidden = S.cal.hide.includes(e.id), done = S.cal.done.includes(e.id);
+    const geoMiss = lt && S.cal.geo[lt] && S.cal.geo[lt].miss;
+    let status = '';
+    if (done) status = '<div class="cmap">Done</div>';
+    else if (pl && hidden) status = '<div class="cp">Hidden from the map</div>';
+    else if (pl) status = '<div class="cmap">' + (e.start - now > 48 * 3600000 ? 'Goes on the map 2 days before' : 'On the map') + '</div>';
+    out += '<div class="cev' + (done ? ' past' : '') + '"><time>' + esc(e.allDay ? 'All day' : hm(e.start)) + '</time><div style="flex:1;min-width:0">' +
+      '<div class="ct" dir="auto">' + esc(e.title) + '</div>' +
+      (pl ? '<div class="cp" dir="auto">' + esc(pl.name) + '</div>' : lt ? '<div class="cp" dir="auto">' + esc(lt) + (geoMiss ? ' · not found on the map' : ' · finding it…') + '</div>' : '<div class="cp">No place</div>') +
+      status +
+      '<div class="ja">' +
+        (done ? '' : pl && !hidden ? '<button type="button" data-c="hide" data-id="' + esc(e.id) + '">Hide</button>' : '') +
+        (hidden ? '<button type="button" data-c="show" data-id="' + esc(e.id) + '">Show on map</button>' : '') +
+        (!done && (!pl || pl.by === 'you') ? '<button type="button" data-c="pin" data-k="' + esc(k) + '">' + (pl ? 'Move place' : 'Add a place') + '</button>' : '') +
+        (pl && pl.by === 'you' ? '<button type="button" class="warn" data-c="unpin" data-k="' + esc(k) + '">Remove place</button>' : '') +
+      '</div></div></div>';
+  });
+  $('#calList').innerHTML = out;
+}
+function calConnect() {
+  const u = calUrlOk($('#calIn').value);
+  if (!u) { toast('Paste the Web app link. It starts with https://script.google.com', 4500); return; }
+  const old = S.cal;
+  S.cal = cleanCal({url: u, places: old ? old.places : {}, geo: old ? old.geo : {}});
+  $('#calIn').value = ''; save(); renderCal(); calFetch(true);
+}
+
 /* ---------- pause menu ---------- */
 const isPaused = () => document.body.classList.contains('paused');
 function openPause(tab) {
@@ -725,16 +995,17 @@ function openPause(tab) {
   setTab(tab || 'map');
 }
 function closePause() {
-  document.body.classList.remove('paused', 'tab-map', 'tab-jobs', 'tab-done');
+  document.body.classList.remove('paused', 'tab-map', 'tab-jobs', 'tab-done', 'tab-cal');
   if (world) world.closePopup();
   recenter();
 }
 function setTab(tab) {
-  document.body.classList.remove('tab-map', 'tab-jobs', 'tab-done');
+  document.body.classList.remove('tab-map', 'tab-jobs', 'tab-done', 'tab-cal');
   document.body.classList.add('tab-' + tab);
   document.querySelectorAll('#pTop nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   if (tab === 'jobs') renderJobs();
   if (tab === 'done') renderDone();
+  if (tab === 'cal') { renderCal(); calFetch(false); }
   if (tab === 'map' && world) {
     follow = false;
     const pts = S.missions.map(m => [m.lat, m.lng]).concat([[me.lat, me.lng]]);
@@ -750,7 +1021,7 @@ function renderJobs() {
   $('#jobList').innerHTML = list.map(m => {
     const act = m.id === S.activeId;
     return '<div class="job ' + m.pri + (act ? ' act' : '') + '">' +
-      '<div class="jt"><span class="badge"><i></i>' + esc(CAT[m.pri].n) + ' · ' + esc(PRESETS[m.cat].n) + '</span><span class="jd">' + esc(fmtD(dist(me, m))) + '</span></div>' +
+      '<div class="jt"><span class="badge"><i></i>' + esc(CAT[m.pri].n) + ' · ' + esc(m.cat === 'cal' ? 'Calendar' : PRESETS[m.cat].n) + '</span><span class="jd">' + esc(fmtD(dist(me, m))) + '</span></div>' +
       '<div class="jc" dir="auto">' + esc(m.cue) + '</div>' +
       '<div class="jp" dir="auto">' + esc(m.place) + '</div>' +
       (m.note ? '<div class="jn" dir="auto">' + esc(m.note) + '</div>' : '') +
@@ -785,7 +1056,7 @@ function dec(t) {
   return JSON.parse(new TextDecoder().decode(b));
 }
 function linkFor(m) {
-  return location.href.split('#')[0] + '#add=' + enc({i: m.id, c: m.cue, n: m.note, p: m.place, k: m.cat, r: m.pri, a: +m.lat.toFixed(6), o: +m.lng.toFixed(6)});
+  return location.href.split('#')[0] + '#add=' + enc({i: m.id, c: m.cue, n: m.note, p: m.place, k: m.cat === 'cal' ? 'errand' : m.cat, r: m.pri, a: +m.lat.toFixed(6), o: +m.lng.toFixed(6)});
 }
 function waFor(m) {
   return 'https://wa.me/?text=' + encodeURIComponent('New job: ' + m.cue + '\n' + m.place + '\n\nTap to put it on your map:\n' + linkFor(m));
@@ -902,7 +1173,11 @@ async function search(v) {
     if (e.name !== 'AbortError') $('#results').innerHTML = '<div class="hint">Search is not working right now. Try “Pick on the map”.</div>';
   }
 }
-function startPick() {
+let calPickKey = null;
+function startPick(calKey) {
+  calPickKey = calKey || null;
+  if (calPickKey) { document.body.classList.remove('paused', 'tab-map', 'tab-jobs', 'tab-done', 'tab-cal'); $('#pickBar div').textContent = 'Tap the map where this happens'; }
+  else $('#pickBar div').textContent = 'Tap the map to drop the pin';
   picking = true; closePartner();
   document.body.classList.add('picking'); $('#pickBar').hidden = false;
   follow = false;
@@ -910,9 +1185,18 @@ function startPick() {
 }
 function endPick() {
   picking = false; document.body.classList.remove('picking'); $('#pickBar').hidden = true;
+  if (calPickKey) { calPickKey = null; openPause('cal'); return; }
   $('#partner').hidden = false;
 }
 function pickAt(ll) {
+  if (calPickKey) {
+    const key = calPickKey, lat = ll.lat, lng = ll.lng;
+    S.cal.places[key] = {lat, lng, name: 'Pinned spot'};
+    save(); calSync(); endPick();
+    toast('Place saved. It will be used every time this event comes up.');
+    placeName(lat, lng).then(n => { const p = S.cal && S.cal.places[key]; if (n && p && p.lat === lat) { p.name = n; save(); calSync(); if (isPaused()) renderCal(); } });
+    return;
+  }
   setLoc(ll.lat, ll.lng, 'Pinned spot', true);
   endPick();
 }
@@ -1028,6 +1312,27 @@ $('#dispatch').addEventListener('click', () => {
   const id = $('#dispatch').dataset.id; $('#dispatch').classList.remove('show');
   if (id && S.missions.some(x => x.id === id)) setActive(id);
 });
+
+$('#calBtn').addEventListener('click', calConnect);
+$('#calIn').addEventListener('keydown', e => { if (e.key === 'Enter') calConnect(); });
+$('#calCopy').addEventListener('click', () => copyText($('#calCode').value, $('#calCode')));
+$('#calRefresh').addEventListener('click', () => calFetch(true));
+let sureOff = false;
+$('#calOff').addEventListener('click', () => {
+  if (!sureOff) { sureOff = true; $('#calOff').textContent = 'Tap again to disconnect'; $('#calOff').className = 'sure'; return; }
+  sureOff = false; $('#calOff').textContent = 'Disconnect'; $('#calOff').className = 'warn';
+  S.cal = null; save(); calSync(); renderCal(); toast('Calendar disconnected.');
+});
+$('#calList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-c]'); if (!b || !S.cal) return;
+  const c = b.dataset.c, id = b.dataset.id, k = b.dataset.k;
+  if (c === 'hide' && !S.cal.hide.includes(id)) S.cal.hide.push(id);
+  if (c === 'show') S.cal.hide = S.cal.hide.filter(x => x !== id);
+  if (c === 'unpin') delete S.cal.places[k];
+  if (c === 'pin') { startPick(k); return; }
+  save(); calSync(); renderCal();
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) calFetch(false); });
 $('#pClose').addEventListener('click', closePartner);
 $('#presets').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
@@ -1081,6 +1386,10 @@ if (!load()) {
 drawMute(); tick(); renderCount();
 initMaps(); renderPins(); update();
 startGPS(); renderSignal();
+if (S.cal) { calSync(); calFetch(true); calGeo(); }
+setInterval(() => calFetch(true), 15 * 60000);
+setInterval(() => { calHeadsUp(); if (S.cal) calSync(); }, 30000);
+setTimeout(calHeadsUp, 4000);
 let splashGone = false;
 function hideSplash() {
   if (splashGone) return; splashGone = true;
