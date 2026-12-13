@@ -1194,6 +1194,13 @@ function importToken(tok, quiet) {
   return true;
 }
 function checkHash() {
+  const su = location.hash.match(/^#setup=([^&]{3,120})$/);
+  if (su) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    let em = ''; try { em = decodeURIComponent(su[1]).trim().toLowerCase(); } catch (e) {}
+    if (/^[^\s@'"\\]+@[^\s@'"\\]+\.[a-z]{2,}$/.test(em)) $('#calMate').value = em;
+    openPause('cal'); return;
+  }
   const mt = location.hash.match(/^#add=([A-Za-z0-9_-]+)/);
   if (!mt) return;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
