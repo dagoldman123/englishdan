@@ -273,6 +273,47 @@ body.paused #turn,body.picking #turn{display:none}
 .drive{display:flex;gap:8px;margin:6px 0 10px}
 .drive a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;color:#111}
 .drive .wz{background:#33ccff}.drive .gm{background:#e8eaed}
+
+.pdan{--c:#60a5fa}.ptopaz{--c:#e879f9}.peither{--c:#a3a3a3}
+.seg.who button.on{border-color:var(--c)}
+.dtog{width:100%;margin-top:10px;display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1.5px solid var(--line)}
+.dtog .box{width:24px;height:24px;border-radius:7px;border:2px solid #888;flex:none;display:grid;place-items:center}
+.dtog b{display:block}.dtog small{display:block;color:var(--mute);font-size:12px}
+.dtog[aria-pressed="true"]{border-color:#4ade80;background:rgba(74,222,128,.1)}
+.dtog[aria-pressed="true"] .box{border-color:#4ade80;background:#4ade80}
+.dtog[aria-pressed="true"] .box::after{content:"";width:6px;height:11px;border:solid #111;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.who-t{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:7px;font:800 12px/1.3 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#111;background:var(--c)}
+.rep{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:7px;font:800 12px/1.3 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#111;background:#4ade80}
+.job.other{opacity:.62}
+.pinw b{position:absolute;margin:-30px 0 0 26px;font:800 11px/1 "Barlow Condensed",sans-serif;background:var(--c);color:#111;border-radius:5px;padding:2px 4px}
+.pinw.pdan,.pinw.ptopaz{position:relative}
+.pinw .pi{position:absolute;right:-2px;top:-4px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font:800 10px/1 Inter,sans-serif;color:#111;border:1.5px solid #fff}
+.pinw .pi.pdan{background:#60a5fa}.pinw .pi.ptopaz{background:#e879f9}
+#board{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.sc{position:relative;padding:14px 12px 12px;border-radius:16px;background:rgba(255,255,255,.05);border:1.5px solid var(--line);text-align:center}
+.sc.lead{border-color:var(--c);box-shadow:0 0 22px -6px var(--c)}
+.sc .nm{font:italic 800 22px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--c)}
+.sc .wk{font:800 44px/1.05 "Barlow Condensed",sans-serif;color:#fff;margin-top:6px}
+.sc .lb{font-size:12px;color:var(--mute)}
+.sc .crown{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:20px}
+.meswap{color:var(--gold);font-weight:700;text-decoration:underline;background:none;padding:0}
+.dn .by{font:800 15px/1 "Barlow Condensed",sans-serif;color:var(--c);white-space:nowrap;text-align:right}
+.wait{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.wait .wr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px;color:var(--mute);font-size:14px}
+.wait .wr button{min-height:34px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:13px;color:#fca5a5}
+#whoami{position:fixed;inset:0;z-index:70;background:rgba(5,3,10,.7);display:grid;place-items:center;padding:16px}
+#whoami[hidden]{display:none}
+#whoami .box{width:min(100%,400px);border-radius:20px;padding:20px 16px;text-align:center}
+#whoami .hd{font-size:30px;color:#ffd27a}
+#whoami .big{font:italic 800 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--c);border:1.5px solid var(--c);min-height:70px}
+#doneBar{position:fixed;z-index:52;left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);bottom:calc(var(--sab) + 112px);border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 0 0 1px #4ade80,0 10px 26px rgba(0,0,0,.6)}
+#doneBar[hidden]{display:none}
+#doneBar>div{flex:1;min-width:0}
+#doneBar b{display:block;color:#4ade80;font-size:15px}
+#doneBar span{display:block;font-size:12px;color:var(--mute)}
+#doneBar .wa{min-height:42px;padding:0 16px;border-radius:11px;display:flex;align-items:center;font-weight:700;background:#25D366;color:#062;text-decoration:none}
+#doneBar button{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08)}
+body.paused #doneBar{display:none}
 @media (min-width:760px){
  #banner{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:calc(var(--sab) + 18px)}
  #radarWrap{width:170px;height:170px;bottom:calc(var(--sab) + 34px);left:18px}
@@ -312,7 +353,7 @@ body.paused #turn,body.picking #turn{display:none}
 
 <div id="pTop" class="glass">
   <div class="brand neon">Sunset Run</div>
-  <nav><button data-tab="map" type="button">Map</button><button data-tab="jobs" type="button">Jobs</button><button data-tab="cal" type="button">Calendar</button><button data-tab="done" type="button">Done</button></nav>
+  <nav><button data-tab="map" type="button">Map</button><button data-tab="jobs" type="button">Jobs</button><button data-tab="cal" type="button">Calendar</button><button data-tab="done" type="button">Scores</button></nav>
   <button id="resume" type="button" aria-label="Back to the game view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
 <section id="pJobs" class="glass sheet">
@@ -377,8 +418,11 @@ function doGet(e) {
   </div>
 </section>
 <section id="pDone" class="glass sheet">
-  <h2 class="hd">Done</h2>
-  <p class="sub">Jobs you finished, newest first.</p>
+  <h2 class="hd">Scores</h2>
+  <div id="board"></div>
+  <p class="sub" id="meLine"></p>
+  <h2 class="hd" style="margin-top:16px">Done</h2>
+  <p class="sub">Finished jobs, newest first.</p>
   <div id="doneList"></div>
 </section>
 
@@ -398,7 +442,14 @@ function doGet(e) {
    <input id="q" class="in" type="search" dir="auto" placeholder="Or search a shop, place or address" autocomplete="off">
    <div id="results"></div>
    <div id="where">No place set yet.</div>
-   <h3><span>3.</span> How urgent?</h3>
+   <h3><span>3.</span> Who does it?</h3>
+   <div class="seg who" id="who">
+     <button type="button" data-w="dan" class="pdan"><i></i>Dan</button>
+     <button type="button" data-w="topaz" class="ptopaz"><i></i>Topaz</button>
+     <button type="button" data-w="either" class="peither"><i></i>Either</button>
+   </div>
+   <button type="button" id="daily" class="dtog" aria-pressed="false"><span class="box"></span><span><b>Every day</b><small>It comes back each morning after it's done</small></span></button>
+   <h3><span>4.</span> How urgent?</h3>
    <div class="seg" id="pri">
      <button type="button" class="main" data-p="main"><i></i>Main job</button>
      <button type="button" class="partner" data-p="partner"><i></i>Partner request</button>
@@ -444,6 +495,14 @@ function doGet(e) {
   <button id="chAll" class="big" type="button">See all jobs</button>
  </div>
 </div>
+<div id="whoami" hidden>
+ <div class="box glass">
+  <div class="hd">Whose phone is this?</div>
+  <p class="sub">Points for jobs done on this phone go to this person.</p>
+  <div class="two"><button type="button" class="big pdan" data-me="dan">Dan</button><button type="button" class="big ptopaz" data-me="topaz">Topaz</button></div>
+ </div>
+</div>
+<div id="doneBar" class="glass" hidden><div><b id="dbT"></b><span>Send it so the score updates on the other phone too.</span></div><a id="dbWa" class="wa" href="#" target="_blank" rel="noopener">Send</a><button id="dbX" type="button" aria-label="Close">✕</button></div>
 <div id="pickBar" class="glass" hidden><div>Tap the map to drop the pin</div><button id="pickCancel" class="btn" type="button">Cancel</button></div>
 <div id="dispatch" class="glass partner" role="status"><div class="hd" id="dHead">Incoming job</div><div class="dc" id="dCue" dir="auto"></div><div class="dp" id="dPlace" dir="auto"></div></div>
 <div id="flash" aria-live="polite"><div class="band"><div class="ft hd">Job done</div><div class="fs" id="fSub" dir="auto"></div><div class="fp hd" id="fPlus"></div></div></div>
@@ -473,6 +532,11 @@ const PRESETS = {
   errand:{n:'Errand', cue:'Run the errand.', pre:'Sort out'},
   home:{n:'Home', cue:'Take care of it at home.', pre:'At home:'}
 };
+const PEOPLE = {dan: {n: 'Dan'}, topaz: {n: 'Topaz'}};
+const WHO = {dan: 'Dan', topaz: 'Topaz', either: 'Either'};
+const PTS = {main: 30, partner: 20, whenever: 10};
+const other = p => p === 'dan' ? 'topaz' : p === 'topaz' ? 'dan' : null;
+const dayKey = t => { const d = new Date(t || Date.now()); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); };
 const VERBS = 'buy get pick go drop collect call pay fix take bring return send clean book head grab post wash cook make meet fetch visit check order sort feed walk empty fill renew print change charge water hang tidy put'.split(' ');
 const SAMPLES = [
   {cue:'Go to the supermarket.', note:'Milk, bread, eggs and tomatoes.', place:'Supermarket near Sokolov St (sample)', cat:'groceries', pri:'main', lat:32.1631, lng:34.8402},
@@ -481,7 +545,7 @@ const SAMPLES = [
 ];
 
 /* ---------- state ---------- */
-let S = {missions: [], done: [], activeId: null, muted: false, cal: null};
+let S = {missions: [], done: [], activeId: null, muted: false, cal: null, me: null, pts: [], wait: []};
 function clean(m) {
   if (!m || typeof m !== 'object') return null;
   const lat = +m.lat, lng = +m.lng;
@@ -499,7 +563,12 @@ function clean(m) {
     doneAt: isFinite(+m.doneAt) ? +m.doneAt : undefined,
     ev: m.cat === 'cal' ? str(m.ev, 200) : undefined,
     at: m.cat === 'cal' && isFinite(+m.at) ? +m.at : undefined,
-    endAt: m.cat === 'cal' && isFinite(+m.endAt) ? +m.endAt : undefined
+    endAt: m.cat === 'cal' && isFinite(+m.endAt) ? +m.endAt : undefined,
+    who: WHO[m.who] ? m.who : 'either',
+    daily: !!m.daily,
+    base: m.daily ? (str(m.base, 40).replace(/[^\w-]/g, '') || undefined) : undefined,
+    by: PEOPLE[m.by] ? m.by : undefined,
+    pts: isFinite(+m.pts) ? Math.max(0, Math.min(50, +m.pts)) : undefined
   };
 }
 function load() {
@@ -512,6 +581,9 @@ function load() {
     S.activeId = typeof o.activeId === 'string' ? o.activeId : null;
     S.muted = !!o.muted;
     S.cal = cleanCal(o.cal);
+    S.me = PEOPLE[o.me] ? o.me : null;
+    S.pts = (Array.isArray(o.pts) ? o.pts : []).map(x => x && PEOPLE[x.by] && isFinite(+x.p) && isFinite(+x.t) ? {i: str(x.i, 60), by: x.by, p: Math.max(0, Math.min(50, +x.p)), t: +x.t} : null).filter(Boolean).slice(-800);
+    S.wait = (Array.isArray(o.wait) ? o.wait : []).map(x => { const m = x && clean(x.m); return m && isFinite(+x.at) ? {m, at: +x.at} : null; }).filter(Boolean).slice(0, 60);
     return true;
   } catch (e) { return false; }
 }
@@ -598,7 +670,7 @@ function meIcon() {
 function pinIcon(m, small) {
   const act = m.id === S.activeId ? ' act' : '';
   return L.divIcon({className: small ? 'rpin' : '', iconSize: [36, 36], iconAnchor: [18, 18],
-    html: '<div class="pinw ' + m.pri + '"><div class="pin' + act + '"></div></div>'});
+    html: '<div class="pinw ' + m.pri + '"><div class="pin' + act + '"></div>' + (!small && m.who !== 'either' ? '<span class="pi p' + m.who + '">' + (m.who === 'dan' ? 'D' : 'T') + '</span>' : '') + '</div>'});
 }
 function initMaps() {
   if (!window.L) {
@@ -670,7 +742,7 @@ function renderPins() {
 function activeMission() {
   let m = S.missions.find(x => x.id === S.activeId);
   if (!m && S.missions.length) {
-    m = S.missions.slice().sort((a, b) => CAT[a.pri].r - CAT[b.pri].r || dist(me, a) - dist(me, b))[0];
+    m = S.missions.slice().sort((a, b) => mine(b) - mine(a) || CAT[a.pri].r - CAT[b.pri].r || dist(me, a) - dist(me, b))[0];
     S.activeId = m.id; save(); renderPins();
   }
   return m || null;
@@ -689,18 +761,23 @@ function addMission(m, notify) {
 function complete(id) {
   const i = S.missions.findIndex(x => x.id === id);
   if (i < 0) return;
+  if (!S.me) { askWho(() => complete(id)); return; }
   const m = S.missions.splice(i, 1)[0];
-  m.doneAt = Date.now();
+  m.doneAt = Date.now(); m.by = S.me; m.pts = ptsFor(m);
+  addPts(m.id, m.by, m.pts, m.doneAt);
+  if (m.daily) parkDaily(m);
   if (m.cat === 'cal' && S.cal && m.ev && !S.cal.done.includes(m.ev)) S.cal.done.push(m.ev);
   S.done.unshift(m); S.done = S.done.slice(0, 60);
   if (S.activeId === id) S.activeId = null;
   arrivedFor = null;
   save(); renderPins(); renderCount(); update();
   if (isPaused()) { renderJobs(); renderDone(); }
-  chime('done'); flash(m);
+  chime('done'); flash(m); setTimeout(() => showDoneBar(m), 1400);
   if (navigator.vibrate) try { navigator.vibrate([40, 60, 40]); } catch (e) {}
 }
 function removeMission(id) {
+  const dm = S.missions.find(x => x.id === id);
+  if (dm && dm.daily) { const b = dm.base || id.replace(/_\d{8}$/, ''); S.wait = S.wait.filter(w => (w.m.base || w.m.id) !== b); }
   const rm = S.missions.find(x => x.id === id);
   if (rm && rm.cat === 'cal' && S.cal && rm.ev && !S.cal.hide.includes(rm.ev)) S.cal.hide.push(rm.ev);
   S.missions = S.missions.filter(x => x.id !== id);
@@ -714,7 +791,8 @@ function doneToday() {
 function renderCount() {
   const n = S.missions.length, dt = doneToday();
   $('#cntN').textContent = n + (n === 1 ? ' job' : ' jobs');
-  $('#cntD').textContent = dt + ' done today';
+  const sc = scores();
+  $('#cntD').textContent = 'Dan ' + sc.dan.wk + ' · Topaz ' + sc.topaz.wk;
   $('#barDay').style.width = (dt + n ? Math.round(dt / (dt + n) * 100) : 0) + '%';
 }
 function renderSignal() {
@@ -860,7 +938,7 @@ function update(first) {
   const d = dist(me, t);
   const arrived = me.real && d <= ARRIVE_M;
   b.classList.toggle('arrived', arrived);
-  $('#bCat').textContent = CAT[t.pri].n;
+  $('#bCat').textContent = CAT[t.pri].n + (t.who !== 'either' ? ' · for ' + WHO[t.who] : '') + (t.daily ? ' · daily' : '');
   $('#bCue').textContent = arrived ? 'Arrived. Tap to complete' : t.cue;
   $('#bPlace').textContent = t.place;
   $('#bDist').innerHTML = esc(fmtD(d)) + '<small>' + (me.real ? 'away' : 'from town centre') + '</small>';
@@ -886,11 +964,79 @@ function flash(m) {
   const f = $('#flash');
   f.className = m.pri;
   $('#fSub').textContent = m.cue;
-  $('#fPlus').textContent = '+1 today · ' + doneToday() + ' done';
+  $('#fPlus').textContent = '+' + m.pts + ' points for ' + PEOPLE[m.by].n;
   void f.offsetWidth; f.classList.add('go');
   clearTimeout(f._t); f._t = setTimeout(() => f.classList.remove('go'), 2400);
 }
 
+
+
+/* ---------- people, points, daily ---------- */
+const ptsFor = m => m.cat === 'cal' ? 10 : (PTS[m.pri] || 10);
+const mine = m => !S.me || m.who === 'either' || m.who === S.me;
+function weekStart() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - d.getDay()); return d.getTime(); }
+function scores() {
+  const w = weekStart(), r = {dan: {wk: 0, all: 0}, topaz: {wk: 0, all: 0}};
+  S.pts.forEach(x => { r[x.by].all += x.p; if (x.t >= w) r[x.by].wk += x.p; });
+  return r;
+}
+function addPts(i, by, p, t) {
+  if (!PEOPLE[by] || S.pts.some(x => x.i === i)) return false;
+  S.pts.push({i, by, p, t: t || Date.now()}); S.pts = S.pts.slice(-800); return true;
+}
+function tomorrow() { const d = new Date(); d.setHours(24, 0, 0, 0); return d.getTime(); }
+function dailyInstance(tpl, t) {
+  const base = tpl.base || tpl.id.replace(/_\d{8}$/, '');
+  return clean(Object.assign({}, tpl, {id: base + '_' + dayKey(t), base, daily: true, by: undefined, pts: undefined, doneAt: undefined, t: Date.now()}));
+}
+function parkDaily(m) {
+  const base = m.base || m.id.replace(/_\d{8}$/, '');
+  S.wait = S.wait.filter(w => (w.m.base || w.m.id) !== base);
+  S.wait.push({m: Object.assign({}, m, {base}), at: tomorrow()});
+}
+function wakeDaily() {
+  const now = Date.now(); let n = 0;
+  S.wait = S.wait.filter(w => {
+    if (w.at > now) return true;
+    const m = dailyInstance(w.m, now);
+    if (m && !S.missions.some(x => x.id === m.id) && !S.pts.some(x => x.i === m.id)) { S.missions.push(m); n++; }
+    return false;
+  });
+  if (n) { save(); renderPins(); renderCount(); update(); if (isPaused()) renderJobs(); }
+}
+function askWho(then) {
+  $('#whoami').hidden = false;
+  $('#whoami')._then = then || null;
+}
+function doneToken(m) { return enc({i: m.id, b: m.by, p: m.pts, c: m.cue, t: m.doneAt, y: m.daily ? 1 : 0}); }
+function doneLink(m) { return location.href.split('#')[0] + '#done=' + doneToken(m); }
+function showDoneBar(m) {
+  const o = other(m.by); if (!o) return;
+  $('#dbT').textContent = '+' + m.pts + ' for ' + PEOPLE[m.by].n + '. Tell ' + PEOPLE[o].n + '?';
+  $('#dbWa').href = 'https://wa.me/?text=' + encodeURIComponent('Done: ' + m.cue + ' (+' + m.pts + ' for ' + PEOPLE[m.by].n + ')\n\nTap to update the score:\n' + doneLink(m));
+  $('#doneBar').hidden = false;
+  clearTimeout($('#doneBar')._t); $('#doneBar')._t = setTimeout(() => { $('#doneBar').hidden = true; }, 15000);
+}
+function importDone(tok) {
+  let o; try { o = dec(tok); } catch (e) { toast('That link is broken.'); return; }
+  const i = str(o && o.i, 60).replace(/[^\w-]/g, ''), by = o && o.b, p = Math.max(0, Math.min(50, +o.p || 0));
+  if (!i || !PEOPLE[by]) { toast('That link is broken.'); return; }
+  if (!addPts(i, by, p, isFinite(+o.t) ? +o.t : Date.now())) { toast('That one is already counted.'); return; }
+  const k = S.missions.findIndex(x => x.id === i);
+  if (k >= 0) {
+    const m = S.missions.splice(k, 1)[0];
+    m.doneAt = +o.t || Date.now(); m.by = by; m.pts = p;
+    S.done.unshift(m); S.done = S.done.slice(0, 60);
+    if (m.daily) parkDaily(m);
+    if (S.activeId === i) S.activeId = null;
+  } else {
+    S.done.unshift(clean({id: i, cue: str(o.c, 140), place: '', cat: 'errand', pri: 'partner', lat: 0, lng: 0, doneAt: +o.t || Date.now(), by, pts: p}));
+    S.done = S.done.slice(0, 60);
+  }
+  save(); renderPins(); renderCount(); update();
+  chime('done'); toast(PEOPLE[by].n + ' did it: ' + str(o.c, 60) + ' · +' + p, 4500);
+  if (isPaused()) { renderJobs(); renderDone(); }
+}
 
 /* ---------- calendar ---------- */
 const CAL_OK = /^https:\/\/script\.google(usercontent)?\.com\/macros\/(s|echo)\b[^\s]*$/;
@@ -1018,7 +1164,7 @@ function calSync() {
     const pl = evPlace(e); if (!pl) return;
     const id = 'cal_' + e.id.replace(/[^\w-]/g, '').slice(-34);
     const soon = e.start - now < 3 * 3600000;
-    const want = {id, cue: e.title + ' · ' + whenLabel(e), note: '', place: pl.name, cat: 'cal', pri: soon ? 'main' : 'whenever', lat: pl.lat, lng: pl.lng, from: 'calendar', ev: e.id, at: e.start, endAt: e.end};
+    const want = {id, cue: e.title + ' · ' + whenLabel(e), note: '', place: pl.name, cat: 'cal', who: S.me || 'either', pri: soon ? 'main' : 'whenever', lat: pl.lat, lng: pl.lng, from: 'calendar', ev: e.id, at: e.start, endAt: e.end};
     const old = S.missions.find(m => m.id === id);
     if (!old) { const m = clean(Object.assign({t: now}, want)); if (m) { S.missions.push(m); changed = true; } }
     else if (old.cue !== want.cue || old.pri !== want.pri || old.lat !== want.lat || old.lng !== want.lng || old.place !== want.place) { Object.assign(old, want); changed = true; }
@@ -1101,9 +1247,9 @@ function driveLinks(m) {
 function openChooser() {
   if (!S.missions.length) { openPartner(); return; }
   const act = activeMission();
-  const list = S.missions.slice().sort((a, b) => (b.id === S.activeId) - (a.id === S.activeId) || dist(me, a) - dist(me, b));
+  const list = S.missions.slice().sort((a, b) => (b.id === S.activeId) - (a.id === S.activeId) || mine(b) - mine(a) || dist(me, a) - dist(me, b));
   $('#chList').innerHTML = list.map(m =>
-    '<button type="button" class="chr ' + m.pri + (m.id === S.activeId ? ' on' : '') + '" data-id="' + esc(m.id) + '"><i class="dia"></i><div><b dir="auto">' + esc(m.cue) + '</b><span dir="auto">' + esc(m.place) + '</span></div><em>' + esc(fmtD(dist(me, m))) + '</em></button>').join('');
+    '<button type="button" class="chr ' + m.pri + (m.id === S.activeId ? ' on' : '') + '" data-id="' + esc(m.id) + '"><i class="dia"></i><div><b dir="auto">' + esc(m.cue) + (m.who !== 'either' ? '<span class="who-t p' + m.who + '">' + WHO[m.who] + '</span>' : '') + (m.daily ? '<span class="rep">Daily</span>' : '') + '</b><span dir="auto">' + esc(m.place) + '</span></div><em>' + esc(fmtD(dist(me, m))) + '</em></button>').join('');
   $('#chDrive').innerHTML = driveLinks(act);
   $('#chooser').hidden = false;
   audio();
@@ -1138,12 +1284,13 @@ function setTab(tab) {
 let sureId = null;
 function renderJobs() {
   lastJobsRender = Date.now();
-  const list = S.missions.slice().sort((a, b) => dist(me, a) - dist(me, b));
-  if (!list.length) { $('#jobList').innerHTML = '<div class="empty">No jobs yet. Add one with Partner Mode.</div>'; return; }
+  const list = S.missions.slice().sort((a, b) => mine(b) - mine(a) || dist(me, a) - dist(me, b));
+  const waitHtml = S.wait.length ? '<div class="wait"><div class="sub" style="margin:0">Daily jobs, back tomorrow</div>' + S.wait.map((w, k) => '<div class="wr"><span dir="auto">' + esc(w.m.cue) + (w.m.who !== 'either' ? ' · ' + WHO[w.m.who] : '') + '</span><button type="button" data-a="unwait" data-k="' + k + '">Stop repeating</button></div>').join('') + '</div>' : '';
+  if (!list.length) { $('#jobList').innerHTML = '<div class="empty">No jobs yet. Add one with Partner Mode.</div>' + waitHtml; return; }
   $('#jobList').innerHTML = list.map(m => {
     const act = m.id === S.activeId;
-    return '<div class="job ' + m.pri + (act ? ' act' : '') + '">' +
-      '<div class="jt"><span class="badge"><i></i>' + esc(CAT[m.pri].n) + ' · ' + esc(m.cat === 'cal' ? 'Calendar' : PRESETS[m.cat].n) + '</span><span class="jd">' + esc(fmtD(dist(me, m))) + '</span></div>' +
+    return '<div class="job ' + m.pri + (act ? ' act' : '') + (mine(m) ? '' : ' other') + '">' +
+      '<div class="jt"><span class="badge"><i></i>' + esc(CAT[m.pri].n) + ' · ' + esc(m.cat === 'cal' ? 'Calendar' : PRESETS[m.cat].n) + (m.who !== 'either' ? '<span class="who-t p' + m.who + '">' + WHO[m.who] + '</span>' : '') + (m.daily ? '<span class="rep">Daily</span>' : '') + '</span><span class="jd">' + esc(fmtD(dist(me, m))) + '</span></div>' +
       '<div class="jc" dir="auto">' + esc(m.cue) + '</div>' +
       '<div class="jp" dir="auto">' + esc(m.place) + '</div>' +
       (m.note ? '<div class="jn" dir="auto">' + esc(m.note) + '</div>' : '') +
@@ -1154,14 +1301,18 @@ function renderJobs() {
         '<button type="button" data-a="share" data-id="' + esc(m.id) + '">Send</button>' +
         '<button type="button" class="' + (sureId === m.id ? 'sure' : 'warn') + '" data-a="del" data-id="' + esc(m.id) + '">' + (sureId === m.id ? 'Tap again to delete' : 'Delete') + '</button>' +
       '</div></div>';
-  }).join('');
+  }).join('') + waitHtml;
 }
 let sureClear = false;
 function renderDone() {
+  const sc = scores(), lead = sc.dan.wk === sc.topaz.wk ? null : sc.dan.wk > sc.topaz.wk ? 'dan' : 'topaz';
+  $('#board').innerHTML = ['dan', 'topaz'].map(p => '<div class="sc p' + p + (lead === p ? ' lead' : '') + '">' + (lead === p ? '<span class="crown">👑</span>' : '') +
+    '<div class="nm">' + PEOPLE[p].n + '</div><div class="wk">' + sc[p].wk + '</div><div class="lb">points this week</div><div class="lb">' + sc[p].all + ' all time</div></div>').join('');
+  $('#meLine').innerHTML = (S.me ? 'This phone is <b>' + PEOPLE[S.me].n + '</b>. ' : 'Nobody is set on this phone yet. ') + '<button type="button" class="meswap" id="meSwap">Change</button> · Main job 30, partner request 20, whenever 10. The week starts on Sunday.';
   if (!S.done.length) { $('#doneList').innerHTML = '<div class="empty">Nothing finished yet.</div>'; return; }
   $('#doneList').innerHTML = S.done.map(m =>
-    '<div class="dn ' + m.pri + '"><div><div class="badge"><i></i>' + esc(CAT[m.pri].n) + '</div><div dir="auto">' + esc(m.cue) + '</div><div class="jp" dir="auto">' + esc(m.place) + '</div></div>' +
-    '<time>' + esc(m.doneAt ? new Date(m.doneAt).toLocaleString('en-GB', {weekday: 'short', hour: '2-digit', minute: '2-digit'}) : '') + '</time></div>'
+    '<div class="dn ' + m.pri + '"><div><div dir="auto">' + esc(m.cue) + '</div>' + (m.place ? '<div class="jp" dir="auto">' + esc(m.place) + '</div>' : '') + '<time>' + esc(m.doneAt ? new Date(m.doneAt).toLocaleString('en-GB', {weekday: 'short', hour: '2-digit', minute: '2-digit'}) : '') + '</time></div>' +
+    (m.by ? '<div class="by p' + m.by + '">' + PEOPLE[m.by].n + '<br>+' + (m.pts || 0) + '</div>' : '') + '</div>'
   ).join('') + '<div class="ja" style="margin-top:14px"><button type="button" id="clearDone" class="' + (sureClear ? 'sure' : 'warn') + '">' + (sureClear ? 'Tap again to clear' : 'Clear the list') + '</button></div>';
 }
 
@@ -1178,7 +1329,7 @@ function dec(t) {
   return JSON.parse(new TextDecoder().decode(b));
 }
 function linkFor(m) {
-  return location.href.split('#')[0] + '#add=' + enc({i: m.id, c: m.cue, n: m.note, p: m.place, k: m.cat === 'cal' ? 'errand' : m.cat, r: m.pri, a: +m.lat.toFixed(6), o: +m.lng.toFixed(6)});
+  return location.href.split('#')[0] + '#add=' + enc({i: m.id, c: m.cue, n: m.note, p: m.place, k: m.cat === 'cal' ? 'errand' : m.cat, w: m.who, y: m.daily ? 1 : 0, b: m.base, r: m.pri, a: +m.lat.toFixed(6), o: +m.lng.toFixed(6)});
 }
 function waFor(m) {
   return 'https://wa.me/?text=' + encodeURIComponent('New job: ' + m.cue + '\n' + m.place + '\n\nTap to put it on your map:\n' + linkFor(m));
@@ -1186,8 +1337,9 @@ function waFor(m) {
 function importToken(tok, quiet) {
   if (!tok || tok.length > 3000) { if (!quiet) toast('That link does not look right.'); return false; }
   let o; try { o = dec(tok); } catch (e) { toast('That job link is broken. Ask for it again.'); return false; }
-  const m = clean({id: o.i, cue: o.c, note: o.n, place: o.p, cat: o.k, pri: o.r, lat: o.a, lng: o.o, from: 'link'});
+  const m = clean({id: o.i, cue: o.c, note: o.n, place: o.p, cat: o.k, pri: o.r, lat: o.a, lng: o.o, from: 'link', who: o.w, daily: !!o.y, base: o.b});
   if (!m) { toast('That job link is broken. Ask for it again.'); return false; }
+  if (m.daily) { const base = m.base || m.id; if (S.missions.some(x => x.daily && (x.base || x.id) === base) || S.wait.some(w => (w.m.base || w.m.id) === base)) { toast('You already have this daily job.'); return true; } const di = dailyInstance(Object.assign(m, {base}), Date.now()); if (di) Object.assign(m, di); }
   if (S.missions.some(x => x.id === m.id) || S.done.some(x => x.id === m.id)) { toast('You already have this job.'); return true; }
   m.t = Date.now();
   addMission(m, true);
@@ -1201,6 +1353,8 @@ function checkHash() {
     if (/^[^\s@'"\\]+@[^\s@'"\\]+\.[a-z]{2,}$/.test(em)) $('#calMate').value = em;
     openPause('cal'); return;
   }
+  const dn = location.hash.match(/^#done=([A-Za-z0-9_-]{4,3000})$/);
+  if (dn) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} importDone(dn[1]); return; }
   const mt = location.hash.match(/^#add=([A-Za-z0-9_-]+)/);
   if (!mt) return;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -1229,7 +1383,7 @@ function openShare(m) {
 }
 
 /* ---------- partner mode ---------- */
-let pf = {preset: null, loc: null, pri: 'partner'};
+let pf = {preset: null, loc: null, pri: 'partner', who: 'either', daily: false};
 function formatCue(note, preset) {
   let s = String(note || '').replace(/\s+/g, ' ').trim();
   const P = PRESETS[preset];
@@ -1252,6 +1406,10 @@ function renderPreview() {
   const c = formatCue($('#note').value, pf.preset);
   $('#cuePrev').textContent = c || 'Pick a button or type a note.';
 }
+function renderWho() {
+  document.querySelectorAll('#who button').forEach(b => b.classList.toggle('on', b.dataset.w === pf.who));
+  $('#daily').setAttribute('aria-pressed', pf.daily ? 'true' : 'false');
+}
 function renderPri() {
   document.querySelectorAll('#pri button').forEach(b => b.classList.toggle('on', b.dataset.p === pf.pri));
 }
@@ -1262,9 +1420,9 @@ function renderWhere(bad) {
 }
 function openPartner() {
   if (isPaused()) closePause();
-  pf = {preset: null, loc: null, pri: 'partner'};
+  pf = {preset: null, loc: null, pri: 'partner', who: other(S.me) || 'either', daily: false};
   $('#note').value = ''; $('#q').value = ''; $('#results').innerHTML = '';
-  renderPresets(); renderPreview(); renderPri(); renderWhere();
+  renderPresets(); renderPreview(); renderPri(); renderWhere(); renderWho();
   $('#pForm').hidden = false; $('#pSent').hidden = true;
   $('#partner').hidden = false; $('#partner').scrollTop = 0;
   audio();
@@ -1337,7 +1495,8 @@ function sendJob() {
   if (!cue) { toast('Tap a button in step 1 or type what needs doing.'); $('#note').focus(); return; }
   if (!pf.loc) { renderWhere(true); $('#where').scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
   const raw = $('#note').value.trim();
-  const m = clean({id: uid(), cue, note: '', place: pf.loc.place, cat: pf.preset || 'errand', pri: pf.pri, lat: pf.loc.lat, lng: pf.loc.lng, from: 'partner', t: Date.now()});
+  const m = clean({id: uid(), cue, note: '', place: pf.loc.place, cat: pf.preset || 'errand', pri: pf.pri, lat: pf.loc.lat, lng: pf.loc.lng, from: 'partner', t: Date.now(), who: pf.who, daily: pf.daily});
+  if (m && m.daily) { m.base = m.id; m.id = m.base + '_' + dayKey(); }
   if (!m) return;
   if (raw && !pf.preset && cue.length > 60) { m.note = str(raw, 200); }
   addMission(m, 'quiet');
@@ -1429,6 +1588,7 @@ $('#chooser').addEventListener('click', e => {
 document.querySelectorAll('#pTop nav button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 $('#jobList').addEventListener('click', e => {
   const b = e.target.closest('button[data-a]'); if (!b) return;
+  if (b.dataset.a === 'unwait') { S.wait.splice(+b.dataset.k, 1); save(); renderJobs(); toast('That daily job will not come back.'); return; }
   const id = b.dataset.id, m = S.missions.find(x => x.id === id); if (!m) return;
   const a = b.dataset.a;
   if (a !== 'del') sureId = null;
@@ -1443,10 +1603,13 @@ $('#jobList').addEventListener('click', e => {
 $('#doneList').addEventListener('click', e => {
   if (e.target.id !== 'clearDone') return;
   if (sureClear) { S.done = []; sureClear = false; save(); } else sureClear = true;
+  // scores are kept; only the list is cleared
   renderDone();
 });
 $('#impBtn').addEventListener('click', () => {
-  const v = $('#impIn').value, mt = v.match(/#add=([A-Za-z0-9_-]+)/);
+  const v = $('#impIn').value, dm = v.match(/#done=([A-Za-z0-9_-]+)/);
+  if (dm) { importDone(dm[1]); $('#impIn').value = ''; return; }
+  const mt = v.match(/#add=([A-Za-z0-9_-]+)/);
   if (!mt) { toast('Paste the whole link that was sent to you.'); return; }
   if (importToken(mt[1])) $('#impIn').value = '';
 });
@@ -1505,6 +1668,18 @@ $('#results').addEventListener('click', e => {
   setLoc(x.lat, x.lng, x.name + (x.sub ? ', ' + x.sub.split(',')[0] : ''), false);
   $('#results').innerHTML = ''; $('#q').value = ''; $('#q').blur();
 });
+$('#who').addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (!b) return; pf.who = b.dataset.w; renderWho(); });
+$('#daily').addEventListener('click', () => { pf.daily = !pf.daily; renderWho(); });
+$('#whoami').addEventListener('click', e => {
+  const b = e.target.closest('button[data-me]'); if (!b) return;
+  S.me = b.dataset.me; save(); $('#whoami').hidden = true;
+  renderPins(); renderCount(); update(); if (isPaused()) { renderDone(); renderJobs(); }
+  toast('This phone is ' + PEOPLE[S.me].n + '.');
+  const t = $('#whoami')._then; $('#whoami')._then = null; if (t) t();
+});
+$('#pDone').addEventListener('click', e => { if (e.target.id === 'meSwap') askWho(); });
+$('#dbX').addEventListener('click', () => { $('#doneBar').hidden = true; });
+$('#dbWa').addEventListener('click', () => { setTimeout(() => { $('#doneBar').hidden = true; }, 300); });
 $('#pri').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b) return; pf.pri = b.dataset.p; renderPri(); });
 $('#send').addEventListener('click', sendJob);
 $('#copyBtn').addEventListener('click', () => copyText($('#linkOut').value, $('#linkOut')));
@@ -1541,12 +1716,13 @@ let splashGone = false;
 function hideSplash() {
   if (splashGone) return; splashGone = true;
   $('#splash').classList.add('out');
-  setTimeout(() => { $('#splash').hidden = true; checkHash(); }, 700);
+  setTimeout(() => { $('#splash').hidden = true; if (!S.me) askWho(checkHash); else checkHash(); }, 700);
 }
 $('#splash').addEventListener('click', () => { audio(); hideSplash(); });
 $('#splash').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') hideSplash(); });
 setTimeout(hideSplash, 3200);
-setInterval(tick, 10000);
+wakeDaily();
+setInterval(() => { tick(); wakeDaily(); }, 10000);
 setInterval(() => update(), 15000);
 })();
 </script>
