@@ -314,6 +314,9 @@ body.paused #turn,body.picking #turn{display:none}
 #doneBar .wa{min-height:42px;padding:0 16px;border-radius:11px;display:flex;align-items:center;font-weight:700;background:#25D366;color:#062;text-decoration:none}
 #doneBar button{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08)}
 body.paused #doneBar{display:none}
+.again{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.again button{min-height:36px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-weight:700;font-size:13px;color:#fff}
+.again button[data-a="again"]{border-color:var(--gold);color:var(--gold)}
 @media (min-width:760px){
  #banner{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:calc(var(--sab) + 18px)}
  #radarWrap{width:170px;height:170px;bottom:calc(var(--sab) + 34px);left:18px}
@@ -1310,8 +1313,9 @@ function renderDone() {
     '<div class="nm">' + PEOPLE[p].n + '</div><div class="wk">' + sc[p].wk + '</div><div class="lb">points this week</div><div class="lb">' + sc[p].all + ' all time</div></div>').join('');
   $('#meLine').innerHTML = (S.me ? 'This phone is <b>' + PEOPLE[S.me].n + '</b>. ' : 'Nobody is set on this phone yet. ') + '<button type="button" class="meswap" id="meSwap">Change</button> · Main job 30, partner request 20, whenever 10. The week starts on Sunday.';
   if (!S.done.length) { $('#doneList').innerHTML = '<div class="empty">Nothing finished yet.</div>'; return; }
-  $('#doneList').innerHTML = S.done.map(m =>
-    '<div class="dn ' + m.pri + '"><div><div dir="auto">' + esc(m.cue) + '</div>' + (m.place ? '<div class="jp" dir="auto">' + esc(m.place) + '</div>' : '') + '<time>' + esc(m.doneAt ? new Date(m.doneAt).toLocaleString('en-GB', {weekday: 'short', hour: '2-digit', minute: '2-digit'}) : '') + '</time></div>' +
+  $('#doneList').innerHTML = S.done.map((m, k) =>
+    '<div class="dn ' + m.pri + '"><div><div dir="auto">' + esc(m.cue) + '</div>' + (m.place ? '<div class="jp" dir="auto">' + esc(m.place) + '</div>' : '') + '<time>' + esc(m.doneAt ? new Date(m.doneAt).toLocaleString('en-GB', {weekday: 'short', hour: '2-digit', minute: '2-digit'}) : '') + '</time>' +
+    ((m.lat || m.lng) ? '<div class="again"><button type="button" data-a="again" data-k="' + k + '">↻ Do it again</button>' + (m.daily ? '' : '<button type="button" data-a="everyday" data-k="' + k + '">Every day</button>') + '</div>' : '') + '</div>' +
     (m.by ? '<div class="by p' + m.by + '">' + PEOPLE[m.by].n + '<br>+' + (m.pts || 0) + '</div>' : '') + '</div>'
   ).join('') + '<div class="ja" style="margin-top:14px"><button type="button" id="clearDone" class="' + (sureClear ? 'sure' : 'warn') + '">' + (sureClear ? 'Tap again to clear' : 'Clear the list') + '</button></div>';
 }
@@ -1601,6 +1605,24 @@ $('#jobList').addEventListener('click', e => {
   }
 });
 $('#doneList').addEventListener('click', e => {
+  const ab = e.target.closest('button[data-a]');
+  if (ab) {
+    const s0 = S.done[+ab.dataset.k]; if (!s0) return;
+    const src = Object.assign({}, s0, s0.cat === 'cal' ? {cat: 'errand', ev: undefined, at: undefined, endAt: undefined, cue: s0.cue.split(' · ')[0]} : {});
+    const daily = ab.dataset.a === 'everyday';
+    if (src.daily || daily) {
+      const base = src.base || src.id.replace(/_\d{8}$/, '');
+      if (S.missions.some(x => (x.base || x.id) === base)) { toast('That job is already on your list.'); return; }
+      S.wait = S.wait.filter(w => (w.m.base || w.m.id) !== base);
+      const m = dailyInstance(Object.assign({}, src, {base: daily && !src.daily ? uid() : base, daily: true}), Date.now());
+      if (!m) return;
+      if (S.pts.some(x => x.i === m.id)) { m.id = m.base + '_' + dayKey() + 'b'; }
+      addMission(m, false); renderDone(); toast(daily ? 'Back on the list, and it will come back every day.' : 'Back on the list: ' + m.cue); return;
+    }
+    const m = clean(Object.assign({}, src, {id: uid(), doneAt: undefined, by: undefined, pts: undefined, t: Date.now(), from: 'again'}));
+    if (!m) return;
+    addMission(m, false); renderDone(); toast('Back on the list: ' + m.cue); return;
+  }
   if (e.target.id !== 'clearDone') return;
   if (sureClear) { S.done = []; sureClear = false; save(); } else sureClear = true;
   // scores are kept; only the list is cleared
