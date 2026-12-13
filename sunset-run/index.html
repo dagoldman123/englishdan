@@ -249,6 +249,30 @@ body.paused #bars,body.picking #bars{display:none}
 #dispatch.cal .hd{color:#c4b5fd}
 @media (max-width:520px){#pTop .brand{font-size:24px}#pTop nav button{padding:0 8px;font-size:16px}}
 @media (max-width:400px){#pTop .brand{display:none}}
+
+#turn{position:fixed;z-index:21;top:calc(var(--sat) + 74px);left:50%;transform:translateX(-50%);width:min(calc(100vw - 20px),430px);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;box-shadow:0 0 0 1px rgba(56,189,248,.45),0 8px 24px rgba(0,0,0,.5)}
+#turn[hidden]{display:none}
+#tArrow{width:40px;height:40px;color:#38BDF8;filter:drop-shadow(0 0 6px rgba(56,189,248,.8));transition:transform .3s}
+#tText{font-weight:700;font-size:17px;line-height:1.2;color:#fff}
+#tSub{font-size:12px;color:var(--mute);margin-top:2px}
+#tDist{font-size:24px;color:#38BDF8}
+body.paused #turn,body.picking #turn{display:none}
+#chooser{position:fixed;inset:0;z-index:45;background:rgba(5,3,10,.55);display:flex;align-items:flex-end;justify-content:center}
+#chooser[hidden]{display:none}
+#chooser .cw{width:min(100%,520px);max-height:82vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 14px calc(var(--sab) + 16px);background:linear-gradient(180deg,rgba(38,12,46,.96),rgba(12,12,18,.97) 45%);animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.chh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.chh .hd{font-size:26px;color:#ffd27a}
+.chr{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:13px 12px;margin-bottom:8px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);min-height:62px}
+.chr .dia{width:20px;height:20px;transform:rotate(45deg);border-radius:4px;background:var(--c);box-shadow:0 0 10px var(--c);margin-left:4px}
+.chr b{display:block;font-size:16px}
+.chr span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chr em{font:italic 800 20px/1 "Barlow Condensed",sans-serif;color:var(--c);font-style:italic}
+.chr.on{border-color:var(--c);box-shadow:0 0 18px -6px var(--c);background:rgba(255,255,255,.09)}
+.chr.on em::after{content:"On it";display:block;font-size:12px;margin-top:3px;text-align:right;color:#fff}
+.drive{display:flex;gap:8px;margin:6px 0 10px}
+.drive a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;color:#111}
+.drive .wz{background:#33ccff}.drive .gm{background:#e8eaed}
 @media (min-width:760px){
  #banner{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:calc(var(--sab) + 18px)}
  #radarWrap{width:170px;height:170px;bottom:calc(var(--sab) + 34px);left:18px}
@@ -280,7 +304,7 @@ body.paused #bars,body.picking #bars{display:none}
 <button id="recenter" class="glass" type="button" aria-label="Back to my position"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button>
 
 <div id="banner" class="glass main" role="button" tabindex="0">
-  <button id="grab" type="button" aria-label="Open job list"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8l4-4 4 4"/></svg>Jobs</button>
+  <button id="grab" type="button" aria-label="Switch job"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8l4-4 4 4"/></svg>Switch job</button>
   <div id="bWay"><svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z" fill="var(--c)" stroke="#fff" stroke-width="2.5"/><path d="M20 12v10M20 26v2" stroke="#111" stroke-width="3.2" stroke-linecap="round"/></svg></div>
   <div><div id="bCat" class="hd">Main job</div><div id="bCue" dir="auto">Loading…</div><div id="bPlace" dir="auto"></div></div>
   <div id="bDist" class="hd"></div>
@@ -293,7 +317,7 @@ body.paused #bars,body.picking #bars{display:none}
 </div>
 <section id="pJobs" class="glass sheet">
   <h2 class="hd">Jobs</h2>
-  <p class="sub">Nearest first. Tap <b>Set GPS</b> to route to one.</p>
+  <p class="sub">Nearest first. Tap <b>Go here</b> and the map guides you there.</p>
   <div id="jobList"></div>
   <div class="imp">
     <label for="impIn">Got a job link? Paste it here</label>
@@ -410,6 +434,16 @@ function doGet(e) {
  </div>
 </div>
 
+<div id="turn" class="glass" hidden aria-live="polite"><svg id="tArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg><div><div id="tText" dir="auto"></div><div id="tSub"></div></div><div id="tDist" class="hd"></div></div>
+<div id="chooser" hidden>
+ <div class="cw glass">
+  <div class="chh"><div class="hd">Choose your job</div><button id="chClose" class="btn" type="button">Close</button></div>
+  <p class="sub">Tap the one you're doing now. The map will guide you there.</p>
+  <div id="chList"></div>
+  <div id="chDrive" class="drive"></div>
+  <button id="chAll" class="big" type="button">See all jobs</button>
+ </div>
+</div>
 <div id="pickBar" class="glass" hidden><div>Tap the map to drop the pin</div><button id="pickCancel" class="btn" type="button">Cancel</button></div>
 <div id="dispatch" class="glass partner" role="status"><div class="hd" id="dHead">Incoming job</div><div class="dc" id="dCue" dir="auto"></div><div class="dp" id="dPlace" dir="auto"></div></div>
 <div id="flash" aria-live="polite"><div class="band"><div class="ft hd">Job done</div><div class="fs" id="fSub" dir="auto"></div><div class="fp hd" id="fPlus"></div></div></div>
@@ -605,7 +639,7 @@ function setLine(pts, color, dashed) {
 function popEl(m) {
   const d = document.createElement('div');
   d.className = 'pop ' + m.pri;
-  d.innerHTML = '<b class="hd"></b><div class="pc" dir="auto"></div><div class="pp" dir="auto"></div><div class="pb"><button type="button" data-a="gps">Set GPS</button><button type="button" data-a="done">Done</button></div>';
+  d.innerHTML = '<b class="hd"></b><div class="pc" dir="auto"></div><div class="pp" dir="auto"></div><div class="pb"><button type="button" data-a="gps">Go here</button><button type="button" data-a="done">Done</button></div>';
   d.querySelector('b').textContent = CAT[m.pri].n;
   d.querySelector('.pc').textContent = m.cue;
   d.querySelector('.pp').textContent = m.place + ' · ' + fmtD(dist(me, m));
@@ -613,7 +647,7 @@ function popEl(m) {
     const a = e.target.dataset && e.target.dataset.a;
     if (!a) return;
     world.closePopup();
-    if (a === 'gps') { setActive(m.id); toast('GPS set: ' + m.cue); }
+    if (a === 'gps') { setActive(m.id); if (isPaused()) closePause(); toast('On it: ' + m.cue); }
     if (a === 'done') complete(m.id);
   });
   return d;
@@ -689,7 +723,7 @@ function renderSignal() {
 }
 
 /* ---------- route (OSRM, polite) ---------- */
-let routeKey = null, routeAt = 0, routeFrom = null, routePts = null, routeReq = 0, routeFails = 0;
+let routeKey = null, routeAt = 0, routeFrom = null, routePts = null, routeReq = 0, routeFails = 0, routeSteps = [];
 function offRoute() {
   if (!routePts) return Infinity;
   let best = Infinity;
@@ -707,9 +741,9 @@ function wantRoute(t) {
 }
 async function fetchRoute(t) {
   routeKey = t.id + '@' + t.lat.toFixed(5) + ',' + t.lng.toFixed(5);
-  routeAt = Date.now(); routeFrom = {lat: me.lat, lng: me.lng}; routePts = null;
+  routeAt = Date.now(); routeFrom = {lat: me.lat, lng: me.lng}; routePts = null; routeSteps = [];
   const my = ++routeReq;
-  const url = 'https://router.project-osrm.org/route/v1/driving/' + me.lng.toFixed(6) + ',' + me.lat.toFixed(6) + ';' + t.lng.toFixed(6) + ',' + t.lat.toFixed(6) + '?overview=full&geometries=geojson';
+  const url = 'https://router.project-osrm.org/route/v1/driving/' + me.lng.toFixed(6) + ',' + me.lat.toFixed(6) + ';' + t.lng.toFixed(6) + ',' + t.lat.toFixed(6) + '?overview=full&geometries=geojson&steps=true';
   try {
     const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 9000);
     const r = await fetch(url, {signal: ctl.signal}); clearTimeout(to);
@@ -720,6 +754,16 @@ async function fetchRoute(t) {
     const pts = g.coordinates.map(c => [+c[1], +c[0]]).filter(p => isFinite(p[0]) && isFinite(p[1]));
     pts.push([t.lat, t.lng]);
     routePts = pts; routeFails = 0;
+    routeSteps = [];
+    (j.routes[0].legs || []).forEach(leg => (leg.steps || []).forEach(s => {
+      const mv = s.maneuver || {}, loc = mv.location;
+      if (!Array.isArray(loc) || mv.type === 'depart') return;
+      const p = {lat: +loc[1], lng: +loc[0]};
+      if (!isFinite(p.lat) || !isFinite(p.lng)) return;
+      let bi = 0, bd = Infinity;
+      for (let i = 0; i < pts.length; i++) { const d = dist(p, {lat: pts[i][0], lng: pts[i][1]}); if (d < bd) { bd = d; bi = i; } }
+      routeSteps.push({lat: p.lat, lng: p.lng, i: bi, type: str(mv.type, 20), mod: str(mv.modifier, 20), exit: +mv.exit || 0, name: str(s.name, 60)});
+    }));
   } catch (e) {
     if (my === routeReq) { routePts = null; routeFails++; }
   }
@@ -732,8 +776,56 @@ function drawRoute(t) {
     let bi = 0, bd = Infinity;
     for (let i = 0; i < routePts.length; i++) { const d = dist(me, {lat: routePts[i][0], lng: routePts[i][1]}); if (d < bd) { bd = d; bi = i; } }
     setLine([[me.lat, me.lng]].concat(routePts.slice(bi + 1)), color, false);
+    showTurn(t, bi);
   } else {
     setLine([[me.lat, me.lng], [t.lat, t.lng]], color, true);
+    showTurn(t, -1);
+  }
+}
+const TURN_DEG = {'straight': 0, 'slight right': 45, 'right': 90, 'sharp right': 135, 'uturn': 180, 'sharp left': -135, 'left': -90, 'slight left': -45};
+const ORD = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || 'th');
+function turnWords(s) {
+  const side = s.mod.includes('left') ? 'left' : s.mod.includes('right') ? 'right' : '';
+  const onto = s.name ? ' onto ' + s.name : '';
+  if (s.type === 'arrive') return 'You have arrived';
+  if (s.type === 'roundabout' || s.type === 'rotary') return 'At the roundabout, take the ' + (s.exit ? ORD(s.exit) + ' exit' : 'exit') + onto;
+  if (s.type === 'exit roundabout' || s.type === 'exit rotary') return 'Leave the roundabout' + onto;
+  if (s.mod === 'uturn') return 'Make a U-turn' + onto;
+  if (s.type === 'fork' || s.type === 'merge' || s.type === 'on ramp' || s.type === 'off ramp' || s.mod.startsWith('slight')) return (side ? 'Keep ' + side : 'Keep going') + onto;
+  if (s.type === 'continue' || s.type === 'new name' || s.mod === 'straight' || !side) return 'Keep going' + onto;
+  return 'Turn ' + (s.mod.startsWith('sharp') ? 'sharp ' : '') + side + onto;
+}
+let spokeFor = '';
+function speak(txt) {
+  if (S.muted || !('speechSynthesis' in window)) return;
+  try { const u = new SpeechSynthesisUtterance(txt); u.lang = 'en-GB'; u.rate = 1.02; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+}
+function showTurn(t, bi) {
+  const el = $('#turn');
+  if (!t || $('#banner').classList.contains('arrived')) { el.hidden = true; return; }
+  let s = null;
+  if (bi >= 0) s = routeSteps.find(x => x.i > bi);
+  if (!s) {
+    // no street directions: point the way
+    const deg = (bearing(me, t) - ((me.speed > 1.5 && me.gpsHead != null) ? me.gpsHead : (compass != null ? compass : 0)) + 360) % 360;
+    $('#tArrow').style.transform = 'rotate(' + Math.round(deg) + 'deg)';
+    $('#tText').textContent = 'Head this way';
+    $('#tSub').textContent = 'Straight line to the job';
+    $('#tDist').textContent = fmtD(dist(me, t));
+    el.hidden = false; return;
+  }
+  const d = dist(me, s);
+  $('#tArrow').style.transform = 'rotate(' + (s.type === 'arrive' ? 0 : (TURN_DEG[s.mod] || 0)) + 'deg)';
+  $('#tText').textContent = turnWords(s);
+  const nx = routeSteps[routeSteps.indexOf(s) + 1];
+  $('#tSub').textContent = nx && nx.type !== 'arrive' ? 'Then: ' + turnWords(nx).toLowerCase().replace(/ onto .*/, '') : s.type === 'arrive' ? '' : 'Then you are there';
+  $('#tDist').textContent = fmtD(d);
+  el.hidden = false;
+  const key = t.id + ':' + s.i;
+  if (me.real && d < 130 && spokeFor !== key) {
+    spokeFor = key;
+    const w = turnWords(Object.assign({}, s, {name: ''}));
+    speak(s.type === 'arrive' ? 'You are almost there.' : (d < 40 ? w + ' now.' : 'In ' + Math.round(d / 10) * 10 + ' metres, ' + w.charAt(0).toLowerCase() + w.slice(1) + '.'));
   }
 }
 
@@ -761,7 +853,7 @@ function update(first) {
     $('#bCue').textContent = 'No jobs right now.';
     $('#bPlace').textContent = 'Tap Partner Mode to add one.';
     $('#bDist').textContent = '';
-    drawRoute(null); routeKey = null;
+    drawRoute(null); routeKey = null; $('#turn').hidden = true;
     return;
   }
   b.classList.add(t.pri);
@@ -998,6 +1090,26 @@ function calConnect() {
   $('#calIn').value = ''; save(); renderCal(); calFetch(true);
 }
 
+
+/* ---------- job chooser ---------- */
+function driveLinks(m) {
+  if (!m) return '';
+  const ll = m.lat.toFixed(6) + ',' + m.lng.toFixed(6);
+  return '<a class="wz" href="https://waze.com/ul?ll=' + ll + '&navigate=yes" target="_blank" rel="noopener">Drive with Waze</a>' +
+    '<a class="gm" href="https://www.google.com/maps/dir/?api=1&destination=' + ll + '" target="_blank" rel="noopener">Google Maps</a>';
+}
+function openChooser() {
+  if (!S.missions.length) { openPartner(); return; }
+  const act = activeMission();
+  const list = S.missions.slice().sort((a, b) => (b.id === S.activeId) - (a.id === S.activeId) || dist(me, a) - dist(me, b));
+  $('#chList').innerHTML = list.map(m =>
+    '<button type="button" class="chr ' + m.pri + (m.id === S.activeId ? ' on' : '') + '" data-id="' + esc(m.id) + '"><i class="dia"></i><div><b dir="auto">' + esc(m.cue) + '</b><span dir="auto">' + esc(m.place) + '</span></div><em>' + esc(fmtD(dist(me, m))) + '</em></button>').join('');
+  $('#chDrive').innerHTML = driveLinks(act);
+  $('#chooser').hidden = false;
+  audio();
+}
+function closeChooser() { $('#chooser').hidden = true; }
+
 /* ---------- pause menu ---------- */
 const isPaused = () => document.body.classList.contains('paused');
 function openPause(tab) {
@@ -1035,9 +1147,9 @@ function renderJobs() {
       '<div class="jc" dir="auto">' + esc(m.cue) + '</div>' +
       '<div class="jp" dir="auto">' + esc(m.place) + '</div>' +
       (m.note ? '<div class="jn" dir="auto">' + esc(m.note) + '</div>' : '') +
-      (act ? '<div class="tag">GPS is set to this job</div>' : '') +
+      (act ? '<div class="tag">You are on this job</div><div class="drive">' + driveLinks(m) + '</div>' : '') +
       '<div class="ja">' +
-        (act ? '' : '<button type="button" class="pri" data-a="gps" data-id="' + esc(m.id) + '">Set GPS</button>') +
+        (act ? '' : '<button type="button" class="pri" data-a="gps" data-id="' + esc(m.id) + '">Go here</button>') +
         '<button type="button" data-a="done" data-id="' + esc(m.id) + '">Done</button>' +
         '<button type="button" data-a="share" data-id="' + esc(m.id) + '">Send</button>' +
         '<button type="button" class="' + (sureId === m.id ? 'sure' : 'warn') + '" data-a="del" data-id="' + esc(m.id) + '">' + (sureId === m.id ? 'Tap again to delete' : 'Delete') + '</button>' +
@@ -1290,20 +1402,30 @@ $('#banner').addEventListener('touchstart', e => { y0 = e.touches[0].clientY; sw
 $('#banner').addEventListener('touchmove', e => { if (y0 != null && y0 - e.touches[0].clientY > 45) { swiped = true; y0 = null; openPause('jobs'); } }, {passive: true});
 $('#banner').addEventListener('click', e => {
   if (swiped) { swiped = false; return; }
-  if (e.target.closest('#grab')) { openPause('jobs'); return; }
+  if (e.target.closest('#grab')) { openChooser(); return; }
   const t = activeMission();
   if (t && $('#banner').classList.contains('arrived')) complete(t.id);
-  else openPause('jobs');
+  else openChooser();
 });
 $('#banner').addEventListener('keydown', e => { if (e.key === 'Enter') $('#banner').click(); });
 $('#resume').addEventListener('click', closePause);
+$('#chClose').addEventListener('click', closeChooser);
+$('#chAll').addEventListener('click', () => { closeChooser(); openPause('jobs'); });
+$('#chooser').addEventListener('click', e => {
+  if (e.target.id === 'chooser') { closeChooser(); return; }
+  const b = e.target.closest('.chr'); if (!b) return;
+  const m = S.missions.find(x => x.id === b.dataset.id); if (!m) return;
+  closeChooser(); spokeFor = '';
+  setActive(m.id); follow = true; recenter();
+  toast('On it: ' + m.cue);
+});
 document.querySelectorAll('#pTop nav button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 $('#jobList').addEventListener('click', e => {
   const b = e.target.closest('button[data-a]'); if (!b) return;
   const id = b.dataset.id, m = S.missions.find(x => x.id === id); if (!m) return;
   const a = b.dataset.a;
   if (a !== 'del') sureId = null;
-  if (a === 'gps') { setActive(id); toast('GPS set: ' + m.cue); }
+  if (a === 'gps') { setActive(id); closePause(); toast('On it: ' + m.cue); }
   else if (a === 'done') complete(id);
   else if (a === 'share') openShare(m);
   else if (a === 'del') {
@@ -1388,7 +1510,8 @@ document.addEventListener('pointerdown', () => audio(), {once: true});
 window.addEventListener('hashchange', () => { if (splashGone) checkHash(); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (!$('#share').hidden) $('#share').hidden = true;
+  if (!$('#chooser').hidden) closeChooser();
+  else if (!$('#share').hidden) $('#share').hidden = true;
   else if (picking) endPick();
   else if (!$('#partner').hidden) closePartner();
   else if (isPaused()) closePause();
