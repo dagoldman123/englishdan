@@ -8,10 +8,13 @@ window.__mockServer=function(gsCode){
       clearContent(){for(let i=0;i<nr;i++)for(let j=0;j<nc;j++)if(sh.d[r-1+i])sh.d[r-1+i][c-1+j]="";},setNumberFormat(){}};}};
   window.SpreadsheetApp={getActiveSpreadsheet(){return {getSheetByName:n=>sheets[n]||null,insertSheet:n=>(sheets[n]=new Sheet(n))};}};
   window.LockService={getScriptLock(){return {waitLock(){},releaseLock(){}};}};
-  const STUD=[{email:"maya@example.com",name:"Maya"},{email:"tal@example.com",name:"Tal"}];
+  const STUD=window.__STUD=[{email:"maya@example.com",name:"Maya"},{email:"tal@example.com",name:"Tal",phone:"050-0000002"},{email:"",name:"Noa",phone:"500000003"}];
+  window.normPhone_=p=>{let d=String(p==null?"":p).replace(/\D/g,"");if(d.indexOf("972")===0)d=d.slice(3);if(d&&d[0]!=="0")d="0"+d;return d;};
+  window.learnKey_=w=>{let h="";for(let n=0;n<4;n++){let x=2166136261+n;for(const c of w)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;h+="K"+x.toString(36);}return h.slice(0,24);};
   window.normEmail_=s=>{s=String(s||"").trim().toLowerCase();return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)?s:"";};
-  window.studentTabs_=()=>STUD.map(s=>({email:s.email,f:{name:{value:s.name}},sheet:{getName:()=>s.name}}));
+  window.studentTabs_=()=>STUD.map(s=>({email:s.email,f:{name:{value:s.name},phone:{value:s.phone||""}},sheet:{getName:()=>s.name}}));
   window.findTab_=m=>studentTabs_().find(m)||null;
+  window.tabById_=id=>studentTabs_()[id]||null;
   window.val_=(t,k)=>t.f[k]?t.f[k].value:"";
   window.teacherEmail_=()=>"dan@example.com";window.TEACHER_NAME="Daniel Goldman";
   window.requireTeacher_=tok=>{if(tok!=="TOK")throw new Error("SESSION_EXPIRED");};
