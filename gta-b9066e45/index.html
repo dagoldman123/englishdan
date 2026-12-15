@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leonida Logbook</title>
+<meta name="claude:search" content="An unofficial helper for GTA 6 players: a sketch map of Leonida with tappable areas listing collectible cards, luxury watches, safes and rare cars with hints on where to look. It also has a missables list by chapter and the 100% completion checklist, with ticks that save. Like a game companion app or collectibles tracker.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e2326">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6ecd8,#0e2326);--ink:light-dark(#0e2326,#f3e9d2);--soft:light-dark(#5b6b62,#a9b8ad);--card:light-dark(#fff8ea,#15323a);--line:light-dark(#e0d2b6,#24484f);--acc:#ff6a4d;--sea:light-dark(#bfe3df,#0a1b1e);--land:light-dark(#e7d3a6,#1f4a4f);--land2:light-dark(#d9c08a,#2a5c58);--ok:light-dark(#1d7a5a,#5fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2{font-family:Bungee,Inter,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:30px;color:var(--acc)}h2{font-size:22px;margin:22px 0 10px}
+header{padding:16px 16px 10px;display:flex;align-items:end;justify-content:space-between;gap:12px;max-width:760px;margin:auto}
+header p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.big{font-family:Bungee,sans-serif;font-size:26px;text-align:end}.big small{display:block;font:13px Inter,sans-serif;color:var(--soft)}
+main{max-width:760px;margin:auto;padding:0 16px}
+section[hidden]{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:9px 14px;font:600 14px Inter,sans-serif;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1a0d08}
+#map{width:100%;height:auto;display:block;border-radius:18px;background:var(--sea)}
+.area{cursor:pointer}.area circle{fill:var(--acc);stroke:var(--bg);stroke-width:3}.area.done circle{fill:var(--ok)}
+.area text{font:700 13px Inter,sans-serif;fill:#1a0d08;text-anchor:middle}
+.lbl{font:600 11px Inter,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--land);stroke-width:3px}
+.note{font-size:13px;color:var(--soft);margin:8px 0}
+.row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.row input{width:26px;height:26px;flex:none;accent-color:var(--acc);margin:2px 0 0}
+.row b{display:block;font-weight:600}.row span{color:var(--soft);font-size:14px;display:block}
+.row.on b{text-decoration:line-through;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);margin-bottom:2px}
+.btn{border:0;background:var(--acc);color:#1a0d08;font:700 15px Inter,sans-serif;border-radius:12px;padding:12px 16px;min-height:44px;width:100%;margin-top:12px}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+input[type=search]{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:6px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--acc);width:0}
+.pct{font-family:Bungee,sans-serif;font-size:44px;color:var(--acc);line-height:1}
+.gone{font-size:13px;color:var(--acc);font-weight:600}
+nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:none;color:var(--soft);font:600 13px Inter,sans-serif;padding:10px 4px 12px;min-height:60px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button[aria-current=true]{color:var(--acc)}nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:5}
+#sheet.open{display:block}
+#sheet .in{position:absolute;inset:auto 0 0 0;max-height:82vh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:16px 16px 40px;max-width:760px;margin:auto}
+#sheet .top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-16px;background:var(--bg);padding:6px 0 8px}
+#sheet .x{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:50%;width:44px;height:44px;font-size:20px;flex:none}
+a{color:var(--acc)}ul.src{padding-left:18px;font-size:14px;color:var(--soft)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#sync{font-size:12px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>Leonida Logbook</h1><p>Your GTA 6 checklist. Unofficial, free, no ads. <span id="sync"></span></p></div>
+ <div class="big"><span id="tot">0</span><small>found so far</small></div>
+</header>
+<main>
+<section id="t-map">
+ <div class="chips" id="mapchips"></div>
+ <svg id="map" viewBox="0 0 400 560" role="img" aria-label="Sketch map of Leonida with tappable areas"></svg>
+ <p class="note">A rough sketch, not the real game map. Each bubble is an area: tap it to see every spot there, with a hint on where to look. Bubbles show how many you've found out of the total.</p>
+ <button class="btn ghost" id="other">Other places not on the sketch yet</button>
+ <h2>Where this comes from</h2>
+ <p class="note">Built only from player guides published since the game came out (December 2026). Nothing is made up. Where guides disagree, it says so. If you spot a mistake, tell Claude and it gets fixed.</p>
+ <ul class="src">
+  <li><a href="https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/">The Big Lead: collectibles guide</a></li>
+  <li><a href="https://www.keengamer.com/articles/guides/gta-6-all-34-luxury-watches-locations/">KeenGamer: all 34 watches</a></li>
+  <li><a href="https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/">KeenGamer: safe codes</a></li>
+  <li><a href="https://www.keengamer.com/articles/guides/gta-6-all-golden-car-locations-and-how-to-get-them/">KeenGamer: golden cars</a></li>
+  <li><a href="https://gamertagmythras.com/blog/gta-6/gta-6-points-of-no-return-missables">Gamertag Mythras: missables</a>, <a href="https://gameriv.com/gta-6-all-points-of-no-return/">GameRiv</a>, <a href="https://gta6briefing.com/guides/gta-6-missables">GTA6 Briefing</a></li>
+  <li><a href="https://www.gtabites.com/guides/gta-6-100-percent-completion">GTA Bites: 100% list</a>, <a href="https://games.gg/grand-theft-auto-vi/guides/gta-6-complete-checklist/">games.gg</a>, <a href="https://www.pushsquare.com/guides/gta-6-100percent-completion-checklist">Push Square</a></li>
+  <li><a href="https://gamertagmythras.com/blog/gta-6/gta-6-map-leonida-regions-guide">Where each region sits</a></li>
+ </ul>
+ <p class="note">Not made by or linked to Rockstar Games or Take-Two.</p>
+</section>
+<section id="t-list" hidden>
+ <input type="search" id="q" placeholder="Search a name or place, like Capri or watch">
+ <div class="chips" id="listchips"></div>
+ <label class="note"><input type="checkbox" id="hide"> Hide what I've found</label>
+ <div id="list"></div>
+</section>
+<section id="t-miss" hidden>
+ <h2>Don't miss</h2>
+ <p class="note">Things the game takes away for good, chapter by chapter, and the mission that locks each one. The game has no mission replay, so save in a spare slot before each chapter's last mission.</p>
+ <div id="miss"></div>
+</section>
+<section id="t-100" hidden>
+ <h2>100% checklist</h2>
+ <div class="pct" id="pct">0%</div>
+ <div class="bar"><i id="pbar"></i></div>
+ <p class="note">All 35 lines the game counts. Tick a line once the game shows it done. In the game, the list shows up after the story ends, under Touch Pad, Progress, Stats, 100% Completion. The % here uses the weights from GTA Bites' guide.</p>
+ <div id="hund"></div>
+</section>
+</main>
+<div id="sheet"><div class="in"><div class="top"><h2 id="stitle" style="margin:0"></h2><button class="x" id="sx" aria-label="Close">✕</button></div><div class="chips" id="sheetchips"></div><div id="slist"></div></div></div>
+<nav>
+ <button data-t="map" aria-current="true"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Map</button>
+ <button data-t="list"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>All spots</button>
+ <button data-t="miss"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Don't miss</button>
+ <button data-t="100"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>100%</button>
+</nav>
+<script>
+const AREAS={
+N:{n:"Mount Kalaga & the north",x:215,y:78},
+W:{n:"Port Gellhorn",x:92,y:150},
+C:{n:"Capri",x:112,y:262},
+M:{n:"Ambrosia & Lake Leonida",x:205,y:192},
+L:{n:"Leonard County (Belville, Waning Sands)",x:300,y:180},
+G:{n:"Grassrivers & Watson Bay",x:200,y:345},
+V:{n:"Vice City",x:283,y:362},
+B:{n:"Vice Beach & the bay islands",x:352,y:402},
+K:{n:"Leonida Keys",x:150,y:492},
+O:{n:"Other places (not on the sketch yet)"}
+};
+const CATS={
+c:"Collectible cards",t:"Luxury watches",x:"Safes",v:"Rare & golden cars",
+h:"Basketball hoops",f:"Cocaine flamingos",m:"Meteorites",w:"WAiNK scans",
+b:"Magazines & books",s:"Styles & tattoos",j:"Stunt jumps",g:"Hidden weapons",
+d:"Meditation spots",o:"Other finds"
+};
+// [category, area, name, where to look]
+const PINS=[
+// ---- Key Lento & the Keys
+["c","K","Liberty City Swingers card, Juan Carlos Garcia","Box in a garage in the middle of Key Lento"],
+["b","K","Trigger Happy issue 99","House in north-middle Key Lento (break in)"],
+["c","K","Liberty City Wrath card, Dartanyon Pearson","Fireplace, same house as Trigger Happy 99"],
+["o","K","Festive Poodle (dog to scan)","Christmas house garden, north seafront row of Key Lento"],
+["s","K","Sunset Blush makeup","Magazine in a bedroom of a north coast house (break in)"],
+["c","K","Delight Dancers card, Thelma","Control room one floor below the top of the tower, middle of Key Lento"],
+["o","K","Cartoon Labrador (dog to scan)","Party house, southeast corner of Key Lento"],
+["b","K","Peche issue 69","Inside the southeast party house"],
+["c","K","Los Santos Pounders card, Lionel Taber","Southeast party house. Garage keypad 092319 has an Invetero Spiderweb Coquette"],
+["c","K","Los Santos Panic card, Santiago Lopez","Trailer west of the first safehouse"],
+["c","K","Vice City Club de Futbol card, Lupin de Juarez","Trailer east of The Rusty Anchor"],
+["c","K","Liberty City Penetrators card, D'Angelou Miles","Box in the rectangular building south of The Rusty Anchor"],
+["c","K","Los Santos Panic card, Marquise Bernard","Barrel behind Kenton's shop"],
+["h","K","Hoop: northeast garden","Garden in northeast Key Lento"],
+["v","K","Wyman's classic junker (Raita)","North-middle Key Lento"],
+["c","K","America's Next Top Hooker card, Drake Silver","Island east of Pay 'N' Spray, by a tent and deck chair"],
+["j","K","Stunt jump: lower bridge","Lower bridge between Abismo Key and Key Lento"],
+["w","K","Fatal Incursion Plaque","Southwest point of Key Lento by the sea"],
+["h","K","Hoop: opposite La Medusa","Backyard of the house opposite La Medusa"],
+["f","K","Flamingo: eccentric house","Garden of the eccentric house in the middle of Key Lento"],
+["g","K","Gun Nut SMS 1 Sniper","House south of Key Lento (break in)"],
+["h","K","Hoop: Red Lotus store","Back garden of the Red Lotus store, west"],
+["w","K","The Wonder Whale","Whale sculpture in front of the clothes shop"],
+["w","K","Plunge Masters Deep Sea Chalet","Mural on the back of a house northeast of the Wonder Whale"],
+["h","K","Hoop: south of Shrimp & Save","Basketball court south of Shrimp & Save"],
+["c","K","Liberty City Penetrators card, Remy Herbert Bright Orange","Same court south of Shrimp & Save, near a rucksack"],
+["j","K","Stunt jump: construction site","Behind a dumpster at the construction site by the police lockup"],
+["w","K","Badger R&D Tower","Concrete tower in the middle, west of Pay 'N' Spray"],
+["h","K","Hoop: above the R&D tower","Corner garden just above the R&D tower"],
+["c","K","Delight Dancers card, Daisy","Roof of the smaller building beside the R&D Tower"],
+["c","K","Nine1Nine Dancers card, Georgia Purple","Back room of the building next to Pay 'N' Spray"],
+["h","K","Hoop: near Billie's gift shop","South coast court near Billie's gift shop"],
+["c","K","Vice City Narcos card, Carl Kasey","Courtyard above Billie's court, near a rucksack and bench"],
+["h","K","Hoop: above Scuttlebutt Drive Garage","Top-left garden above Scuttlebutt Drive Garage"],
+["h","K","Hoop: south of 247","Garden with several cars, south coast, south of the 247"],
+["h","K","Hoop: 400m further northeast","Front garden about 400m northeast of the previous hoop"],
+["h","K","Hoop: condo court","Condo court before the Corsair Key bridge"],
+["v","K","Pizza-topped delivery car","Outside Cousin Carlo's"],
+["v","K","Nagasaki Rudolph Tao","Outside the Christmas house, west of Fleeca Bank"],
+["v","K","Bravado Tropic Dawn Youga","Fish-decorated dark blue building, south of Ammu-Nation"],
+["w","K","Thicc Herbie (blimp)","Scan from the viewpoint car park west of Abismo Key (Maroon Key)"],
+["w","K","Abismo Key Carcass","Bottom of Abismo Key by the sea, south of the blimp spot"],
+["m","K","Meteorite by the Abismo Key Carcass","Right next to the carcass"],
+["m","K","Meteorite: crashed plane","Underwater, inside the plane east of the small island off Corsair Key"],
+["m","K","Meteorite: crashed yacht","Underwater, under the yacht east of Kenton's, past the island"],
+["m","K","Meteorite: crashed helicopter","Underwater, under the wreck south of the crashed yacht"],
+["m","K","Meteorite: sunken cargo ship","Underwater, go in by the small side hole, southeast of the helicopter"],
+["c","K","Jack of Hearts card, Monali$a Gold","Beside an abandoned boat on a small island southeast of Abismo Key"],
+["c","K","Legends of Ratface card, Captain Kreuks","Public toilet, north point of Corsair Key"],
+["w","K","Triangular Sculpture","Dolphin statue in the water, road west out of Corsair Key"],
+["c","K","Staks card, Immigrantasma","Women's public toilet under the bridge, west Abismo Key"],
+["f","K","Flamingo: Abismo Key","Southeast coast of Abismo Key"],
+["b","K","Remote Strike (book)","Behind a closed bar, east of Southwind"],
+["b","K","Orca (book)","Table in the tiki bar south of Southwind"],
+["v","K","Wyman junker '70s Raita","Garden of a middle-street house in Southwind (it rolls into the water)"],
+["h","K","Hoop: yellow beach house","Garden of the yellow beach house north of Southwind"],
+["j","K","Stunt jump: Mile Zero sand ramp","South edge of Mile Zero Air Station"],
+["j","K","Stunt jump: Mile Zero southeast","Southeast corner of Mile Zero Air Station"],
+["t","K","Novak Laurent Alcázar (Steel & Opaline Salmon)","Yellow house with lizard decor on Dolphin Drive, north Key Lento: bedroom table"],
+["t","K","B&G Ark Royal Quantum (Titanium & Gray)","VR gamer house near Key Lento Marina: small safe near the bathroom"],
+// ---- Port Gellhorn
+["c","W","Bryson Powers Rookie card","Laundry room of the Chapter 2 motel (gone after Chapter 2)"],
+["c","W","Delight Dancers card, Harley","Booth in the strip club (Chapter 2, follow Vicki)"],
+["c","W","Delight Dancers card, Vicki","Motel reception bathroom (gone after Chapter 2)"],
+["c","W","Backyard Wrestling card, Shovel","Trailer at the tip of Wild Hog Point"],
+["c","W","ED Comics card, General Surgeon Pink","Trailer behind the Dirt Merchants mod shop"],
+["w","W","Gellhorn Funfair","The Ferris wheel"],
+["c","W","Right Wing card, Red","Bumper car at the abandoned funfair"],
+["c","W","Vice City Flamingos card, Sammy Wordsworth","Garage behind Sarena's Bargain Store"],
+["c","W","ED Comics card, Side Effect Blue","Trailer bedroom southeast of Pay 'N' Spray"],
+["c","W","Nine1Nine Dancers card, Chrissie Pink","Abandoned trailer east of Pay 'N' Spray"],
+["c","W","Liberty City Swingers card, Seo-Jun Kim","Phone case on top of the tower east of Pay 'N' Spray"],
+["b","W","Dicked Down in Deep Space (book)","Trailer southeast of La Cascara Motel"],
+["c","W","Los Santos Pounders card, Bingo Johnson","Same trailer southeast of La Cascara Motel"],
+["c","W","Vice City Manatees card, Reggie Pierce","Roof of the drive-in theatre, north of Pay 'N' Spray"],
+["c","W","Jack of Hearts card, Lexi Campbell Gold","Storage room of the drive-in theatre"],
+["b","W","Off the Hook issue 54","Trailer south of the Stash House"],
+["c","W","Right Wing card, Great Uncle Sam and President Blunt White","Same trailer as Off the Hook 54"],
+["c","W","Jack of Hearts card, Kelly Deep Red","Coastal trailer south of the Kolt & Associates Stash House"],
+["v","W","Car for Wyman","Open garage south of the Kolt & Associates Stash House"],
+["c","W","ED Comics card, Funny Bones Orange","Top of the water tower, north"],
+["v","W","Wyman wreck","End of the southbound road, left of the Dirt Merchants bike shop"],
+["c","W","Vice City Flamingos card, Charlie Spears","Locked box upstairs in the restricted building near the Gellhorn Speedway helipad"],
+["c","W","Backyard Wrestling card, Blood Smith","Top of the treehouse, southern Manifest Canyon"],
+["t","W","Crowex Octane 'Orca' (Steel & Black)","Kingpin Bowling, south Port Gellhorn: small round brown table near the door"],
+["x","W","Brooks Boatworks safe","Code 6823 (on the wall map in the upstairs office)"],
+["x","W","Kingpin Bowling safe","Northeast office. Code 0300 (on the Brooks Boatworks wall map)"],
+["x","W","La Cascara Motel safe","Gated lieutenant's room, top floor. Code 6969"],
+["x","W","Delights Cabaret safe (mission Afternoon Delight)","Frankie's office in Chapter 2. Vicki gives code 2008"],
+["x","W","Avery Pawn safe (mission Hit Avery Pawn)","Code changes: green sticky note near the office, or ask a worker"],
+// ---- Capri
+["c","C","Brianna Blue Purple card","Back room of the gas station in south Capri"],
+["c","C","Vice City Club de Futbol card, Leon Correo Gold","Upstairs in the southeast mansion near the helipad"],
+["c","C","Liberty City Swingers card, Lalo Velasco Gold","Garage of the mansion south of the Leon Correo one"],
+["w","C","Halloween House","Middle of the street grid south of Tortoise Lake"],
+["s","C","Halloween House vehicle livery","Scan the car at the Halloween House"],
+["f","C","Flamingo: Halloween House","Garden of the Halloween House"],
+["c","C","Liberty City Penetrators card, Remy Herbert Navy Blue","Gym room of the house west of Volcano Coffee Co"],
+["f","C","Flamingo: west of Volcano Coffee","Front garden of the closed house west of Volcano Coffee Co"],
+["v","C","Wyman kit car (Reynolds)","Garage in the northwest finger"],
+["c","C","Nine1Nine Dancers card, Clarissa Silver","Garage of the northwest finger house"],
+["c","C","Los Santos Corkers card, Franklin Turner Gold","Upstairs landing at the start of the southeast finger"],
+["s","C","Hugh Bun and Mymy Clip hairstyle","Magazine upstairs in the Franklin Turner card house"],
+["f","C","Flamingo: outside La Costa","Two blocks from Hair By Clair"],
+["t","C","B&G Ark Royal Ashore Chrono (Platinum & Blue)","Modern white villa on Ravella Drive, south Capri: round table by the window"],
+["t","C","Novak Laurent Argonaut (Steel & Gray)","Pale yellow house on Clovis Way, northwest Capri: on the main bedroom bed"],
+["t","C","Crowex Ambassador (Platinum & Diamond)","Big white mansion on Coconut Cove Court, west Capri: TV stand opposite the bed"],
+["t","C","B&G Ark Royal Ashore (White Gold & Emerald Pavé)","White-and-green villa on Coconut Cove Court: bedside table"],
+["t","C","B&G Ark Royal Ashore (Steel Blue)","Overturned Belpoint Yacht, south Belpoint Island (west of Capri): safe by the painting, code 731997"],
+["x","C","Belpoint shipwreck safe","Behind the painting in the wrecked yacht. Code 731997"],
+["m","C","Meteorite shard: Belpoint Island","Under the pier, north Belpoint Island"],
+// ---- Vice City
+["c","V","Kyle Lewicky card, Love Dunks","Back of Dynamic Fitness, opposite Perkins Deli"],
+["c","V","ED Comics card, Femi-Nemesis","Trailer near the kitty litter lab, northeast"],
+["c","V","Liberty City Penetrators card, Alexander Avain","Second-floor flat near the kitty litter lab, west of Jack of Hearts"],
+["c","V","Liberty City Penetrators card, Remy Herbert","Upstairs flat behind Fast Cash pawn shop, Little Cuba"],
+["c","V","Staks card, Right Wing","Communal room, bottom floor of the Chapter 3 apartment"],
+["c","V","Delight Dancers card, Tracy","Top floor of the water and sewage plant, East Salton (roof access)"],
+["c","V","Liberty City Swingers card, Ichiro Yamada Silver","Table in the Port VC Terminal warehouses (Doggie Bag mission)"],
+["w","V","Large Lure","Beside the Meet the Stuntman stranger job, south of Lucciano's"],
+["w","V","Gimme All Your Oil","Pistol sculpture, northeast Vice City"],
+["v","V","Buckingham Bourbon Windsor (golden)","Sound4Sound Studio under the highway, east of La Perle (Stockyard). Gang there is hostile"],
+["t","V","Crowex Submerge 'Ratface' (Steel & Black)","Luxx Artemis Heights penthouse terrace: white couch by the shopping bags"],
+["t","V","Crowex Ambassador (Rose Gold & Turquoise Stone)","Terminal E, northwest Port Vice City: baggage storage room"],
+["t","V","Crowex Ambassador 'Breakfast' (Platinum & Icy Blue)","Haunted Marbelle Hotel, south Crosstown: ground-floor safe, code 955214"],
+["t","V","Novak Laurent Argonaut (Rose Gold & Blue)","Augie's Accounting Solutions, east Rockridge: safe in the back office"],
+["t","V","Crowex Ambassador (Gold & White)","Casa Guardia, Little Cuba: workbench by the box of white gloves"],
+["t","V","Novak Laurent Haute Grandeur (Yellow Gold & Opaline White)","Flat beside Farmacia Tu Salud, Little Cuba: small safe on the bedside table"],
+["t","V","B&G Ark Royal Ashore (White Gold & Sapphire Pavé)","Saber Shipping Facility, Balsero: upstairs office sideboard"],
+["t","V","Crowex Submerge (Yellow Gold & Green)","Cleaning robot at Level-Headed Machining, near the Salton/Balsero overpass: use the middle-finger gesture"],
+["t","V","Crowex Octane 'Midas' (Gold & Diamond)","Leonida Carrier Warehouse, Balsero: garage office table (safe code 9256)"],
+["t","V","Crowex Octane 'Plutus' (Platinum & Icy Blue)","Park Apartments east of the airport: top floor, second flat from the right, bedroom vanity"],
+["t","V","B&G Ark Royal Ashore (Black Ceramic)","Lost & Found baggage room, Vice City International Airport"],
+["t","V","Novak Laurent Argonaut (Platinum & Sapphire)","Kamar Devon Community Center, Southside: TV and gaming table, south room"],
+["t","V","B&G Ark Royal Ashore (Rose Gold & Blue)","Southside Trap House near Xero Car Wash: kitchen counter"],
+["x","V","Janjak's Garage safe (La Perle)","Room beside the garage office. Code 4444 (sticky note on the fridge)"],
+["x","V","Illegal sneaker trade safe (La Perle)","Upstairs flat across the alley from Drip Drops. Code 4124"],
+["x","V","Casa Guardia safe (Little Cuba)","Code 1965 (map at the Saber Shipping Facility)"],
+["x","V","Saber Shipping Facility safe (Balsero)","Warehouse office. Code 1122"],
+["x","V","Saber Shipping Yard safe (Little Cuba)","Shipping office. Code 8046"],
+["x","V","Leonida Carrier Warehouse safe (Balsero)","Back office through the roof hatch. Code 9256"],
+["x","V","Black Eagle Warehouse safe (Balsero)","Door code 789987, safe code 031462"],
+["x","V","Marbelle Hotel safe (Crosstown)","Left of the ground-floor stairs. Code 955214"],
+["x","V","Stormy's safe","Code 7869 (message from Tyson Kowalski)"],
+["x","V","Slum House safe","Note by the back door. Code 9790 or 6291"],
+["x","V","Richardson Jewelry & Diamonds safe (Downtown)","Central back room. Code 6815 (in Yasmani's job)"],
+["x","V","ICEGEM Diamonds & Watches safe (Downtown)","Holds the Fuego Necklace. Code 2532 (in Yasmani's job)"],
+["x","V","Donovan Banks & Co. safe (Peacock Bay)","Long back room. Code 0104 (in Yasmani's job)"],
+["x","V","Blanc & Giroux safe (Decor District)","Code 1632 (in Yasmani's job)"],
+["x","V","Covgari safe (Decor District)","Code 0502 (in Yasmani's job)"],
+["x","V","Roval Jewelry safe (Decor District)","Code 7256 (in Yasmani's job)"],
+["x","V","Fleeca Bank safe, Thompson Avenue (Credit Check)","Code changes: ask the staff"],
+// ---- Vice Beach & the bay islands
+["v","B","Pegassi Gold Rush Tempesta (golden)","Upper car park behind Crimson Palms Condominiums, north Washington Beach. Or outside Cirque de Cuisine, Ocean Beach. Needs a Key Cloner"],
+["v","B","Pegassi Lustrous Toros (golden)","Garage of the pale yellow mansion on the south road of Casanova Island, plate CASHTLKS. Needs a Key Cloner"],
+["v","B","Benefactor Gilded Dubsta (golden)","Mansion garage on the west side of Starfish Island, next to a boat. Guards"],
+["v","B","Maibatsu Nugget Boomazoom (golden scooter)","Outside a light red mansion with a black-and-gold gate, Catalan Island (daytime)"],
+["c","B","Vice City Manatees card, Makeek River Gold","Safe in a garage, south tip of Vice Beach (push the pallets with a car, blow the safe)"],
+["s","B","Spiky Bun and Framing hairstyle","Roof of the big southern Vice Beach skyscraper above the clothes shops"],
+["w","B","Utility Markings","Manhole cover outside the second building north of the helipad, Washington Beach"],
+["s","B","Humanatee & Seductive Mermaid tattoos","Magazine in a small warehouse room, northeast Catalan Key"],
+["c","B","Liberty City Wrath card, Robbie Stine Bronze","Garage of a posh house in the gated community south of Catalan Key"],
+["s","B","Light Blond Wavy Spikes (Jason)","Sunbed in a back garden, middle houses of the gated community"],
+["c","B","Vice City Manatees card, Dominic Brizzolato Gold","Beside the turtle by the shark mouth display, Vice City Oceanarium"],
+["h","B","Hoop: Starfish Island","Front garden of the north-middle mansion on Starfish Island"],
+["w","B","Blanco Memorial","Salton Memorial Island, above Starfish Island"],
+["c","B","Vice City Manatees card, John Morgan Green","Garage on the south edge of Casanova Island"],
+["c","B","Los Santos Pounders card, Laki Maiva Gold","Upstairs gym room, house north of Casanova Island"],
+["c","B","Nine1Nine Dancers card, Jesina Gold","Upstairs room with a dog, mansion southwest of Vespucci Island"],
+["c","B","Vice City Manatees card, Anthony Ross Dusty Pink","Garage of the house south of the Vespucci Mansion robbery"],
+["c","B","Liberty City Swingers card, Ichiro Yamada Bronze","Clothes-filled garage south of the Anthony Ross house"],
+["c","B","Liberty City Penetrators card, Noah Marcus Bronze","Pool table in a garage, east Vespucci Island, south of the bridge"],
+["h","B","Hoops x2: Leaf Links","Garden of the house on the left after the bridge from Washington Island"],
+["v","B","Vapid Brimstone Golfer","Garage of the same Leaf Links house as the two hoops"],
+["c","B","Vice City Club de Futbol card, Ian Harris Gold","Garage, west Leaf Links"],
+["h","B","Hoop: northwest Leaf Links","Front garden of the northwest house in Leaf Links"],
+["t","B","B&G Ark Royal Quantum (Titanium & Blue)","Gated mansion near the bridge on Delamore Drive, Leaf Links: garage cabinet"],
+["t","B","Crowex Octane 'Kaleidoscope' (Gold & Sapphire)","Mansion on north Casanova Island: round table by the red chair"],
+["t","B","B&G Ark Royal Ashore Chrono (Rose Gold & Blue)","White villa on Neptune Circle, south Vespucci Island: upstairs bedroom"],
+["t","B","Crowex Ambassador (Gold & Diamond)","White-and-teal mansion, northwest Neptune Circle: TV stand opposite the bed"],
+["t","B","Novak Laurent Argonaut (Platinum & Sapphire)","Mansion at the end of Ocean Sound Road, south Catalan Key: blue couch on the upper balcony"],
+["t","B","B&G Ark Royal Ashore Chrono (Platinum & White)","Barking-dog event, southeast Dalton Island beach: bushes by the loungers (mornings)"],
+["t","B","Novak Laurent Haute Grandeur (Platinum & Lacquered Green)","Condatis building rooftop on Koko Boulevard: grey couch"],
+["t","B","Novak Laurent Haute Grandeur (Platinum & Lacquered Red)","Naked Gene event in Ocean Beach, evening: pick 'Cover for Gene'"],
+["x","B","Casa de Empeño safe (Ocean Beach)","Small back office. Code 1680 (in Yasmani's job)"],
+["x","B","Rococo Rich safe (Ocean Beach)","Staff-only area. Code 5853 (in Yasmani's job)"],
+["x","B","Fleeca Bank safe, Ocean Beach","Back room. Code 9283 (Yasmani's tip)"],
+["x","B","Legendary Custom Jewelry safe (mission Mall Rats)","Ocean Beach mall. Code 4207 (may change)"],
+["x","B","Fleeca Bank safe, Washington Beach (Credit Check)","Code changes: ask the bank staff"],
+["x","B","Fleeca Bank safe, Huevo Street (Credit Check)","Code changes: ask a teller"],
+// ---- Leonard County
+["h","L","Hoop: southeast Waning Sands","Garden in southeast Waning Sands"],
+["c","L","Vice City Flamingos card, Harold Toye Pink","Pink-filled garage, southeast Waning Sands"],
+["m","L","Meteorite: Sands of Time care home","Office desk downstairs past the pool table, Waning Sands"],
+["c","L","Los Santos Panic card, Chibuike Bello Gold","Garage on the northwest Vinewood Beach strip, Waning Sands"],
+["d","L","Vinewood Beach meditation","About two-thirds of the way north along Vinewood Beach"],
+["t","L","B&G Ark Royal Ashore (Rose Gold & Black)","White villa halfway along Mamey Circle, south Waning Sands: furniture opposite the bed"],
+["c","L","Vice City Manatees card, Delord Nathan Alford","Abandoned laundry, northwest Belville: in through the roof, safe code 62412"],
+["x","L","Abandoned laundromat safe (Belville)","In through the roof. Code 62412 (under the card)"],
+["c","L","Los Santos Corkers card, Franklin Turner Bronze","Garage of the westernmost house on Belville's north edge"],
+["c","L","Jack of Hearts card, Malena Deep Red","Bedroom, rightmost house of the leftmost northern row, Belville"],
+["s","L","Diamond Adorned Pink Cat Eye makeup","Magazine on the living room table, same house as Malena"],
+["m","L","Meteorite: Belville garage","Under the bed in a garage, second house from the left, middle north Belville"],
+["c","L","Legends of Ratface card, Illuminaughty Purple","Same garage as the Belville meteorite"],
+["c","L","Vice City Flamingos card, Angel Cienfuegos Silver","Garage below the O-shaped lake, north of Belville centre"],
+["c","L","Backyard Wrestling card, Chico Bonez (Belville)","Garage northwest of Xero Food Mart"],
+["c","L","Vice City Narcos card, Leroy Rook Gold","Safe in a bedroom southeast of the Celerica campus"],
+["w","L","Belville Topiary","Hedge in a back garden southeast of the Celerica campus"],
+["x","L","Farm Fix meth lab safe (north of Belville)","Upstairs office. Code 2121"],
+["x","L","The Thirsty Wolf biker hideout safe","East of Ambrosia near Belville, by the black gang flag. Code 1982"],
+["v","L","Maibatsu Glamor Caddy (golden golf cart)","By the small green building at Mount Haites Club golf course, north of Waning Sands"],
+// ---- Ambrosia & Lake Leonida
+["v","M","Pegassi Gold Rope Infernus (golden)","Garage area of a foreclosed house southeast of Ambrosia Speedway, west side of Lake Leonida. Needs a Key Cloner"],
+["c","M","Backyard Wrestling card, Chico Bonez (pier)","Box on the right of the T-shaped pier, south of Lake Leonida"],
+["x","M","Mount Hailes Country Club safe","Small building right of the clubhouse. Code 1818"],
+["x","M","Big Day Motel room 115 safe (north Ambrosia)","Near Jackson's Tire Co. Code 4242"],
+// ---- North
+["s","N","Graffiti Point tattoo","Magazine at the top of the fire watch tower, Mount Kalaga"],
+["c","N","America's Next Top Hooker card, Drake Gold","Burnt-out hut east of MacAlister Gold Mine (Moreau)"],
+["w","N","Imperial Spanish Ruins","Top of the southwest peak, Mount Kalaga National Park"],
+["w","N","Hoffman Observatory","Peak at the west end of North Kelly County"],
+["c","N","Nine1Nine Dancers card, Braelynn Deep Red","Inside Hoffman Observatory (climb the wreck and scaffold)"],
+["s","N","Tower Tarot and High Priestess tattoos","Magazine on a mattress, ground floor of Hoffman Observatory"],
+["w","N","Kalaga Lookout","Under 'Mount' on the sign at Mount Kalaga peak (follow the graffiti)"],
+["c","N","Liberty City Wrath card, Robbie Stine Silver","Office building with a big chimney, south of 247 Gas West Kalaga"],
+["w","N","Lawton Co. Paper Mill","Ruin north of 247 Gas West Kalaga (Moreau)"],
+["w","N","Fossilized Prints","River southeast of Moreau, northwest of Taco Bomb"],
+["o","N","Headless body","North of the fossilized prints, under the train bridge"],
+["c","N","Jack of Hearts card, Malena Pink","Top of the tower southeast of Killtelligence Provisions"],
+["m","N","Meteorite: Killtelligence tower","Rocks below the tower southeast of Killtelligence Provisions"],
+["d","N","Killtelligence tower meditation","The tower southeast of Killtelligence Provisions, Mount Kalaga"],
+["c","N","Delight Dancers card, Cleo","Building south of Kalaga Reservoir"],
+["g","N","The Patriarch DRX pistol","Underwater south of Kalaga Reservoir, near a car wreck"],
+["d","N","Jutting Cliff meditation","North of Kalaga Reservoir, near Animal Crackers"],
+["h","N","Hoop: East Lummox County","Buildings on the west side of the sandblasted land, northeast East Lummox County"],
+["c","N","Vice City Manatees card, Tusi Taurua Silver","Large warehouse, northeast East Lummox County"],
+["m","N","Meteorite on a log","Tiny island north of the M, East Lummox County"],
+["t","N","Crowex Ambassador 'Sprunk' (White Gold & Green)","Brown wooden cabin west of Lake Tallaloko: upstairs bedside table"],
+["t","N","Novak Laurent Haute Grandeur (Platinum & Lacquered Blue)","Raised yellow SCOOP container at the Millport container yard: needs the Cut-Off Tool"],
+["x","N","Carter Mining Boathouse safe (north of Bonanza)","Code changes: yellow sticky note on the packing table"],
+// ---- Grassrivers & Watson Bay
+["c","G","Vice City Narcos card, Nicky Mcvee Silver","Fridge in a small house southwest of Top Fun Drones, Watson Bay"],
+["c","G","Legends of Ratface card, Silver Age Betrayal Purple","Garage of a rectangular house west of Top Fun Drones"],
+["c","G","Los Santos Corkers card, Jonah Clemmons Silver","Back bedroom of a small house southwest of the safehouse"],
+["c","G","Delight Dancers card, Chip","Bedroom of a house west of the north end of Watson Bay"],
+["f","G","Flamingo: behind Chip's house","Behind the house next to Chip's, Watson Bay"],
+["c","G","Los Santos Pounders card, Granian Beach","Bedroom of a house west of Chip's, below the northbound bridge"],
+["c","G","Vice City Flamingos card, Elias Delgado Silver","Garage over the river next to Soaring Phoenix"],
+["t","G","B&G Ark Royal Quantum (Titanium & Black)","Watson Bay Safehouse: upstairs desk with the security screens (safe code 1819)"],
+["t","G","Crowex Octane 'Elite' (Gold & Black)","Palmer Fishing Warehouse, south Bobcat Key: small table in the upstairs office"],
+["x","G","Watson Bay Safehouse safe","Under the microwave in the upstairs kitchen. Code 1819"],
+["x","G","Palmer Fishing Warehouse safe (Bobcat Key)","Upstairs lounge. Code 1886 or 1887"],
+["x","G","Royal Bay Marina safe (Watson Bay)","Second-floor warehouse office. Code 0135 (last four digits on the front sign)"],
+["w","G","Bobcat Key Experimental Dome","In the water on the curve of land south of Bobcat Key"],
+["m","G","Two meteorites: lonely island","Island west of Leonida Bay, south of Bobcat Key (glow at night)"],
+["m","G","Meteorite shard: Leonida Bay lighthouse","Under the lighthouse on a small island in Leonida Bay"],
+["x","G","Sunrise RV Park safe (Pelican Valley)","Kingfishers' dock warehouse. Code 6769 (notepad in a nearby shack)"],
+["x","G","Pelican Valley Research Outpost safe","Beside the research computer (password CLEAVES). Code 0072"],
+["x","G","Cottonmouth Lake trailer safe","Abandoned trailer southwest of the lake, under the microwave. Code 44017"],
+["c","G","Los Santos Pounders card, Laki Maivia Bronze","Same Cottonmouth Lake trailer safe (code 44017)"],
+["f","G","Flamingo: big sandbar island","West side of the island with the biggest sandbar, south of Cottonmouth Lake"],
+["j","G","Stunt jump: river crossing","River crossing east of Cottonmouth Lake"],
+["w","G","Vibrant Pond","Road sign, southwest corner of the land southeast of Cottonmouth Lake"],
+["b","G","Foiled issue 329","Stilt building on the west edge of Gullet Marsh (Pelican River)"],
+["w","G","Grassrivers Visitor Center Statue","Outside Grassrivers Cafe & Deli"],
+["v","G","'70 Riata (Vapid) for Wyman","Behind the abandoned fuel station north of Grassrivers, Shoeless Keys"],
+// ---- Other places
+["c","O","Delight Dancers card, Nicole","Hamlet: top-right flat, middle row south of the prison"],
+["c","O","Legends of Ratface card, Illuminaughty Blue","Hamlet: fridge in the top flat, leftmost row south of the prison"],
+["b","O","Bombazo issue 2342","Hamlet: toilet, bottom floor, leftmost row of flats"],
+["s","O","Ear Web Buzz Cut hairstyle","Hamlet: magazine in a trailer park house west of Righto Cash & Carry"],
+["c","O","Los Santos Corkers card, Xavier Gomez","Hamlet: car wash office northeast of Boone Speedway"],
+["s","O","Goth Garnet makeup","Hamlet: magazine in the warehouse back office above Hamlet PD"],
+["c","O","Backyard Wrestling card, Chico Bonez (arena)","Hamlet: bleachers at the backyard wrestling arena, east of the cul-de-sac"],
+["x","O","Nova Auto Junkyard safe (Hamlet)","M7 garage office near the yellow school bus. Code 7777"],
+["c","O","America's Next Top Hooker card, Drake Bronze","Men's toilet stall, northeast Manifest Canyon"],
+["w","O","Monument of Leonidan Supremacy","Sculpture on the southwest bend of the road, Manifest Canyon"],
+["c","O","America's Next Top Hooker card, Crystal","Toilet stall in the buildings southeast of Bunch Farms County Store"],
+["j","O","Stunt jump: Richard Barebone State Park","Freeway in the middle of the park"],
+["w","O","Sky Ride","Look south from the Black Bear Cafe, Emerald Springs"],
+["w","O","Selkie Hole","Stairs at the diving spot, west edge of Emerald Springs"],
+["m","O","Five meteorites: Selkie Hole","Underwater tunnels in the Selkie Hole (use the scanner)"],
+["x","O","Deserted home safe (Emerald Springs)","In through the roof. Code 23554"],
+["w","O","Dead Sharks","Beached bull sharks on the long sand island in Wetman Bay"],
+["w","O","Noflusher Homestead","Middle island in Wetman Bay, east of Fishing Stacks"],
+["c","O","America's Next Top Hooker card, Dominant","Southwest island: by a deck chair and radio near an abandoned jet ski"],
+["f","O","Flamingo: southwest island","Inside a building on the big southwest island"],
+["w","O","Riquezas Keys Radome","Big dome on the same southwest island"],
+["c","O","Liberty City Penetrators card, Noah Marcus Gold","North watchtower on the same island"],
+["w","O","Derelict Spy Vessel","South tip of the southeast Permit Keys island"],
+["g","O","Assassin Nipper Pistol","Inside the derelict spy vessel, Permit Keys"],
+["g","O","Smuggler Gorse 425 Shotgun","By the abandoned smuggler boat, northernmost Permit Keys island"],
+["w","O","Fingerpost","Signpost to Liberty City, sandy north of the middle Permit Keys island"],
+["w","O","Beach Party Site","Northeast of the Fingerpost, same island"],
+["c","O","Jack of Hearts card, Pricilla Pace Silver","Beach Party Site, middle Permit Keys island"],
+["m","O","Meteorite shard: southern Sandbars","North beach of the southernmost Sandbars island"],
+["w","O","Hovercraft Crash","North part of the southernmost Sandbars island"],
+["s","O","Glide or Die Hovercraft tattoo","Magazine by the deck chairs near the Hovercraft Crash"],
+["m","O","Meteorite: biggest north Sandbars island","Under the pier"],
+["c","O","America's Next Top Hooker card, Angel Bronze","Top of the pier, biggest north Sandbars island"],
+["m","O","Meteorite: eastern Sandbars","North point of the most eastern Sandbars island"],
+["m","O","Meteorite: eastern Sandbars cluster","South tip of a small island in the eastern Sandbars"],
+["c","O","Nine1Nine Dancers card, Lavinia Deep Red","Office in the warehouse on restricted Draper Island"],
+["m","O","Meteorite: Zephyr Islands","Northeast coast of the biggest Zephyr island, by the grounded boat"],
+["f","O","Flamingos x3: north Featherstone island","North tip, southeast coast and south coast"],
+["w","O","Wreck of the Meerwunder","North side of the southeast Featherstone island"],
+["f","O","Flamingos x3: Meerwunder beach","Beach near the Meerwunder wreck"],
+["m","O","Meteorite: Meerwunder","Against the wreck, under the fallen mast"],
+["c","O","Jack of Hearts card, Monali$a Silver","Top of the Meerwunder's control room"],
+["m","O","Meteorite: west of Saint Attaway","Small island west of the Saint Attaway Islands"],
+["m","O","Meteorite: Saint Attaway cliff","Near the trees on the biggest southeast Saint Attaway cliff"],
+["m","O","Meteorite: Hyde Island","Under the bridge north of the small dock, west inlet of Hyde Island"],
+["m","O","Meteorites: west Frampton island","West coast of the big Frampton island (another just north by the cliff)"],
+["m","O","Meteorites: southeast Frampton","Southeast point of the southeast Frampton island (another on the island to the south)"],
+["w","O","St Lucia Lighthouse","North of Little Hardin Island"],
+["c","O","Liberty City Swingers card, Garth Buxton","Southwest dock, Little Hardin Island"],
+["c","O","Jack of Hearts card, Zaria Luckett Gold","South beach of Little Hardin Island, by a chair and jet ski"],
+["w","O","Unidentified Building","Fenced bunker door on the small sandy island south of Little Hardin"],
+["c","O","Backyard Wrestling card, Judas Sterling","Roof of the abandoned stadium south of Gloriana Key"],
+["w","O","Aqua Stadium","Biggest building in south Gloriana Keys, near the races"],
+["c","O","America's Next Top Hooker card, Beverly Silver","Small garage, northwest South Vice-Dale County"],
+["x","O","President Russo's bunker safe (Sharktooth Island)","Bunker door 010317, safe in the president's room: 2975"],
+["x","O","BURG Industries Facility #1 safe","Underwater west of Mile Zero Air Station. Code 80085"],
+["x","O","Gabriella cargo ship safe","Back room of the sunken ship's bridge (Kenton's job). Code 0521"],
+["x","O","Chatfield Storage & Logistics safe (Waxman Island)","Upstairs site office. Code 5800 (may change)"],
+["x","O","Pete's hangar safe (The Last Mile)","Back room of Pete's hangar, Sundown Private Airfield. Code 3718"]
+];
+const MISS=[
+// [chapter, item, gone after, note]
+[1,"Get Shirley's Rum (side job)","Tourist Trap","Do it before starting Tourist Trap"],
+[1,"Steal the Scooter (side job)","Tourist Trap","Opens after Shirley's Rum"],
+[1,"Clock Out: pick Lucia up from work","Day Release","Time-limited: before 4pm"],
+[1,"Coming Home errands and house fixes","Coming Home / Tourist Trap","Helps Lucia's starting relationship"],
+[1,"Cash in the Kingfishers camp trailer","Gone Fishing","Grab it during the mission, before the seaplane"],
+[1,"Macizo cigar box in Mandy's yard","Pipework",""],
+[1,"Ring the Bell! (Rusty Anchor merch)","Swamped",""],
+[1,"Find the Lost Drugs","End of Chapter 1",""],
+[1,"Lucia's sunglasses on the yacht","Day Release","Middle deck of the yacht"],
+[1,"Donnie's H&L .38 revolver","Don Gone","In the trunk of Donnie's car. Take it before the car is destroyed"],
+[1,"Donnie's Aviator sunglasses","Don Gone","In the trailer"],
+[1,"Andy's jacket for Lucia","Home Sweet Home","Call Andy and reach her car unseen"],
+[1,"Balcony meditation","End of Chapter 1","After Down to Earth. Guides disagree on whether it matters"],
+[1,"Magazines in Jason's house","Tourist Trap",""],
+[1,"Jason's house, car and cash outside Family Savings","Tourist Trap","Put cash in Family Savings first. Some guides disagree on this cut-off"],
+[2,"Victor Maravilla card","Checking Out","Motel kitchen fridge"],
+[2,"Vicki card","Checking Out","Motel reception bathroom"],
+[2,"Bryson Powers card","Checking Out","Motel laundry room washer"],
+[2,"Motel magazines","Checking Out","Reception desk and cafeteria"],
+[2,"Lucia's necklace","Checking Out","Only if handed over. Pay the motel bill early, it costs more later"],
+[2,"Dr. Bill's cash (about $1,000)","Slam Dunk","Last chance is leaving the airstrip"],
+[2,"Shotgun on the bed","Checking Out","Before the fight starts"],
+[2,"Kyle's McKittrick Farm jobs","Check Out McKittrick Farm",""],
+[2,"Cars you want to keep","Checking Out","Register them through Moses"],
+[2,"Starlet Motel as your home","Checking Out","Only one guide says this"],
+[3,"Race Against Yago","Its timer runs out","Race it the day the hourglass marker shows"],
+[3,"Vanessa's laptop, free garage and pink Growler","The Cartel Heist","Laptop code leads to a La Perle garage. Guides disagree on the reward"],
+[3,"Monty's 1992 pistol","The Cartel Heist","Photo room. One guide says The Missing Link"],
+[3,"Gil's Kalinga .50 and $1,500","The Cartel Heist","Optional safe-cracking practice. One guide says Safe Word"],
+[3,"Boobie's red bag ($3,500)","The Cartel Heist","First room. One guide says Bricked Up"],
+[3,"Dubious Provenance parts 2 and 3 (Halifax)","The Cartel Heist","Don't turn Halifax down, or the call-back runs out"],
+[3,"Bayside apartment magazines","The Cartel Heist",""],
+[3,"Cars in the Y Hotel driveway","End of Chapter 3",""],
+[3,"Cheetah and free garage offer","End of Chapter 3","The offer runs out"],
+[4,"Bad Driver! (Find Felipe)","Power Play","May only show if The Cartel Heist isn't perfect"],
+[4,"Pick Up Shayna (as Lucia)","Sunset","Time-limited call. It can vanish"],
+[4,"This Is a Free Call From... (as Lucia)","Not stated","Time-limited"],
+[4,"Francisco's LMG-6","VCIA Takedown","Take it before getting in the getaway van"],
+[4,"Pete's KZ-59 rifle","Not confirmed","Hangar back room, Pilot Pete's first job"],
+[4,"Couple activities in public","VCIA Takedown",""],
+[4,"Free roam","Sunset","Free roam stops until Operation Savage Glory in Chapter 5"],
+[5,"$2,000,000 in Family Savings (best ending)","Before the finale","Pay Abe and move money into Family Savings"],
+[5,"Money left in Checking","The finale starts","Family Savings is kept"]
+];
+const HUNDRED=[
+// [group, line, target, weight %]
+["Story and tasks","Story completion","All 91 main missions, to the credits",50],
+["Story and tasks","Optional Tasks","100",6],
+["Story and tasks","Gang Operations","39 of 39",3],
+["Story and tasks","Bank Jobs","22 of 22",2],
+["Story and tasks","Payday Loan Jobs","7 of 7",2],
+["Story and tasks","Smash 'N' Grabs","34 of 35",2],
+["Story and tasks","Stick Ups","50 of 91",2],
+["Story and tasks","Narcotics fenced","$100,000",2],
+["Story and tasks","Jewelry fenced","$100,000",2],
+["Story and tasks","Marked Bills fenced","$250,000",2],
+["Story and tasks","Vaults hit","8 of 8",2],
+["Story and tasks","Vehicles fenced","$200,000",2],
+["Exploring and activities","Kenton Sets","5 of 7",1],
+["Exploring and activities","Collectible Card Sets","15 of 18",1],
+["Exploring and activities","WAiNK Locations","100 scanned",1],
+["Exploring and activities","Underwater Discoveries","33 of 33",1],
+["Exploring and activities","Magazines, Books & Comics (incl. Book Swaps)","30 of 34",1],
+["Exploring and activities","Meditation Spots","15 of 18",1],
+["Exploring and activities","Cocaine Flamingos","100 of 125",1],
+["Exploring and activities","Unique Playlists","2 of 2",1],
+["Exploring and activities","Discovered Styles","70 of 79",1],
+["Exploring and activities","Unique Races won","30 of 40",1],
+["Exploring and activities","Race Challenge gold medals","10 of 13",1],
+["Exploring and activities","Shooting Range gold medals","42 of 42",1],
+["Exploring and activities","Video Games played","4 of 4",1],
+["Exploring and activities","Pool opponents beaten","5 of 7",1],
+["Exploring and activities","Mini Golf locations","2 of 3",1],
+["Exploring and activities","Basketball Hoops scored","90 of 100",1],
+["Exploring and activities","Drone Time Trials","42 of 42",1],
+["Exploring and activities","Stunts","300 of 397",1],
+["Exploring and activities","Challenges","70 of 80",1],
+["Exploring and activities","Bret's Target Decks","15 of 15",1],
+["Discovery","Base Model Vehicles scanned","200 of 277",1],
+["Discovery","Standard Issue Weapons found","50 of 66",1],
+["Discovery","Animals studied","100 of 255",1]
+];
+
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash=s=>{let h=5381;for(const ch of s)h=((h*33)^ch.codePointAt(0))>>>0;return h.toString(36)};
+PINS.forEach(p=>p.id='p'+hash(p[0]+'|'+p[2]+'|'+p[1]));
+MISS.forEach(m=>m.id='m'+hash(m[0]+'|'+m[1]));
+HUNDRED.forEach(h=>h.id='h'+hash(h[1]));
+const KEY='leonida-logbook-ticks';
+let ticks={};try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+let db=null,col=null,ready=false;const pending={};
+function setTick(id,on){if(on)ticks[id]=1;else delete ticks[id];saveLocal();
+ if(ready&&col){(on?col.doc(id).set({on:true}):col.doc(id).delete()).catch(()=>{})}else pending[id]=on;
+ renderAll()}
+let mapCat='all',listCat='all',sheetCat='all',sheetArea=null;
+const catChips=(el,cur)=>{el.innerHTML=['all',...Object.keys(CATS)].map(k=>`<button data-c="${k}" aria-pressed="${k===cur}">${k==='all'?'Everything':CATS[k]}</button>`).join('')};
+const inCat=(p,c)=>c==='all'||p[0]===c;
+function rowHTML(p,showArea){const on=!!ticks[p.id];return `<label class="row${on?' on':''}"><input type="checkbox" data-id="${p.id}"${on?' checked':''}><div><span class="tag">${esc(CATS[p[0]])}${showArea?' · '+esc(AREAS[p[1]].n):''}</span><b>${esc(p[2])}</b><span>${esc(p[3])}</span></div></label>`}
+function drawMap(){
+ const land=`<path d="M40 40 L372 34 L368 120 L346 214 L336 300 L330 380 L314 430 L276 452 L238 446 L204 424 L168 372 L128 322 L86 268 L52 196 L34 120 Z" fill="var(--land)"/>
+ <ellipse cx="222" cy="186" rx="34" ry="24" fill="var(--sea)"/><text class="lbl" x="222" y="190">Lake Leonida</text>
+ <path d="M362 330 Q372 390 360 450" stroke="var(--land2)" stroke-width="9" fill="none" stroke-linecap="round"/>
+ ${[[236,462,14],[212,472,12],[186,482,13],[158,494,12],[130,506,12],[102,518,11],[74,528,10],[48,536,9]].map(a=>`<ellipse cx="${a[0]}" cy="${a[1]}" rx="${a[2]}" ry="5" fill="var(--land2)"/>`).join('')}
+ <text class="lbl" x="60" y="300" transform="rotate(-62 60 300)">Gulf of Leonida</text><text class="lbl" x="388" y="260" transform="rotate(90 388 260)">Atlantic</text>`;
+ const bubbles=Object.entries(AREAS).filter(([k,a])=>a.x).map(([k,a])=>{const ps=PINS.filter(p=>p[1]===k&&inCat(p,mapCat));if(!ps.length)return '';const f=ps.filter(p=>ticks[p.id]).length;const r=Math.max(20,Math.min(34,12+Math.sqrt(ps.length)*2.6));
+  return `<g class="area${f===ps.length?' done':''}" data-a="${k}" tabindex="0" role="button" aria-label="${esc(a.n)}: ${f} of ${ps.length} found"><circle cx="${a.x}" cy="${a.y}" r="${r}"/><text x="${a.x}" y="${a.y+5}">${f}/${ps.length}</text><text class="lbl" x="${a.x}" y="${a.y+r+13}">${esc(a.n.split(' (')[0])}</text></g>`}).join('');
+ $('#map').innerHTML=land+bubbles;
+ const o=PINS.filter(p=>p[1]==='O'&&inCat(p,mapCat));$('#other').textContent=`Other places not on the sketch yet (${o.filter(p=>ticks[p.id]).length}/${o.length})`;
+}
+function openSheet(a){sheetArea=a;sheetCat=mapCat;$('#sheet').classList.add('open');renderSheet()}
+function renderSheet(){if(!sheetArea)return;$('#stitle').textContent=AREAS[sheetArea].n;
+ const all=PINS.filter(p=>p[1]===sheetArea);const cats=[...new Set(all.map(p=>p[0]))];
+ $('#sheetchips').innerHTML=['all',...cats].map(k=>`<button data-c="${k}" aria-pressed="${k===sheetCat}">${k==='all'?'Everything':CATS[k]}</button>`).join('');
+ const ps=all.filter(p=>inCat(p,sheetCat));$('#slist').innerHTML=ps.map(p=>rowHTML(p,false)).join('')||'<p class="note">Nothing of this kind here.</p>'}
+function renderList(){const q=$('#q').value.trim().toLowerCase(),hide=$('#hide').checked;
+ const ps=PINS.filter(p=>inCat(p,listCat)&&(!hide||!ticks[p.id])&&(!q||(p[2]+' '+p[3]+' '+AREAS[p[1]].n+' '+CATS[p[0]]).toLowerCase().includes(q)));
+ $('#list').innerHTML=`<p class="note">${ps.length} spots</p>`+Object.keys(AREAS).map(k=>{const g=ps.filter(p=>p[1]===k);return g.length?`<h2>${esc(AREAS[k].n)}</h2>`+g.map(p=>rowHTML(p,false)).join(''):''}).join('')}
+function renderMiss(){$('#miss').innerHTML=[1,2,3,4,5].map(c=>{const g=MISS.filter(m=>m[0]===c);const f=g.filter(m=>ticks[m.id]).length;
+ return `<h2>Chapter ${c} <small class="note">${f}/${g.length}</small></h2>`+g.map(m=>{const on=!!ticks[m.id];return `<label class="row${on?' on':''}"><input type="checkbox" data-id="${m.id}"${on?' checked':''}><div><b>${esc(m[1])}</b><span class="gone">Gone after: ${esc(m[2])}</span>${m[3]?`<span>${esc(m[3])}</span>`:''}</div></label>`}).join('')}).join('')}
+function renderHund(){let pct=0;HUNDRED.forEach(h=>{if(ticks[h.id])pct+=h[3]});$('#pct').textContent=pct+'%';$('#pbar').style.width=pct+'%';
+ const groups=[...new Set(HUNDRED.map(h=>h[0]))];
+ $('#hund').innerHTML=groups.map(g=>`<h2>${esc(g)}</h2>`+HUNDRED.filter(h=>h[0]===g).map(h=>{const on=!!ticks[h.id];return `<label class="row${on?' on':''}"><input type="checkbox" data-id="${h.id}"${on?' checked':''}><div><b>${esc(h[1])}</b><span>Target: ${esc(h[2])} · worth ${h[3]}%</span></div></label>`}).join('')).join('')}
+function renderAll(){$('#tot').textContent=PINS.filter(p=>ticks[p.id]).length+'/'+PINS.length;drawMap();renderList();renderMiss();renderHund();renderSheet()}
+catChips($('#mapchips'),mapCat);catChips($('#listchips'),listCat);
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.id;if(id){const y=$('#sheet .in').scrollTop;setTick(id,e.target.checked);$('#sheet .in').scrollTop=y}});
+$('#mapchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mapCat=b.dataset.c;catChips($('#mapchips'),mapCat);drawMap()});
+$('#listchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;listCat=b.dataset.c;catChips($('#listchips'),listCat);renderList()});
+$('#sheetchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sheetCat=b.dataset.c;renderSheet()});
+$('#map').addEventListener('click',e=>{const g=e.target.closest('.area');if(g)openSheet(g.dataset.a)});
+$('#map').addEventListener('keydown',e=>{const g=e.target.closest('.area');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSheet(g.dataset.a)}});
+$('#other').addEventListener('click',()=>openSheet('O'));
+const closeSheet=()=>{$('#sheet').classList.remove('open');sheetArea=null};
+$('#sx').addEventListener('click',closeSheet);$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('#q').addEventListener('input',renderList);$('#hide').addEventListener('change',renderList);
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-current',x===b));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=='t-'+b.dataset.t);scrollTo(0,0)}));
+renderAll();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+(async()=>{try{if(!window.claude)return;const user=await claude.use('user');db=await claude.use('db');if(!user||!db)return;const uid=await user.id();if(!uid)return;
+ col=db.collection('data/users/'+uid);const snap=await col.get();if(snap.metadata&&snap.metadata.fromCache)return;
+ const remote={};snap.docs.forEach(d=>remote[d.id]=1);
+ const hadRemote=snap.docs.length>0;
+ if(hadRemote){ticks=remote}else{Object.keys(ticks).forEach(id=>{col.doc(id).set({on:true}).catch(()=>{})})}
+ Object.entries(pending).forEach(([id,on])=>{if(on)ticks[id]=1;else delete ticks[id];(on?col.doc(id).set({on:true}):col.doc(id).delete()).catch(()=>{})});
+ ready=true;saveLocal();renderAll();$('#sync').textContent='Ticks saved to your account.'}catch(e){}})();
+}
+</script>
+</body>
+</html>
