@@ -31,6 +31,21 @@ function mwHello(email) {
   return { v: 1, ok: true, email: email, name: who.name, teacher: email === teacherEmail_() };
 }
 
+// Opened from the dashboard: the personal link already says who this is, so nothing is typed.
+function mwLink(s, k) {
+  s = String(s || ''); k = String(k || '');
+  var email = '';
+  if (s === 't') {
+    if (k === learnKey_('teacher|' + teacherEmail_())) email = teacherEmail_();
+  } else {
+    var t = s && tabById_(s);
+    if (t && k === learnKey_(s + '|' + t.email)) email = normEmail_(t.email);
+  }
+  var r = mwHello(email);
+  if (!r.ok) r.email = '';
+  return r;
+}
+
 function mwLoad(email) {
   email = normEmail_(email);
   var who = email && mwWho_(email);
@@ -237,6 +252,12 @@ function testMyWords() {
   var before = mwRead_(me);
   mwSave(me, JSON.stringify({ words: { test: { w: 'test', u: Date.now(), d: 0, m: { b: 0 } } } }));
   mwSave(me, JSON.stringify({ words: { test: { w: 'test', u: Date.now() + 1, d: 1 } } }));
+  var seen = {}, shared = [], noEmail = [];
+  studentTabs_().forEach(function (t) {
+    var n = t.sheet.getName().trim(), e = normEmail_(t.email);
+    if (!e) noEmail.push(n); else if (seen[e]) shared.push(seen[e] + ' + ' + n); else seen[e] = n;
+  });
   Logger.log('My Words OK. Students found: ' + studentTabs_().length + '. Your test word was saved and removed.');
+  Logger.log('Sharing an email: ' + (shared.join(', ') || 'none') + '. No email: ' + (noEmail.join(', ') || 'none') + '.');
   return before;
 }

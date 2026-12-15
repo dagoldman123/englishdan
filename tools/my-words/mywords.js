@@ -87,6 +87,7 @@ let ST={words:{}};try{const s=JSON.parse(localStorage.getItem(SKEY)||"null");if(
 let EMAIL="";try{EMAIL=localStorage.getItem(EKEY)||"";}catch(e){}
 let SRV=null; /* null = unknown, true = account sync works, false = this browser only */
 let NAME="",SYNC="",IS_T=false;
+let LINKED=false; /* true when the dashboard already told us who this is */
 const live=()=>Object.keys(ST.words).filter(k=>!ST.words[k].d);
 const isSaved=k=>!!(ST.words[k]&&!ST.words[k].d);
 function merge(a,b){const out={words:{}};[a,b].forEach(s=>s&&s.words&&Object.keys(s.words).forEach(k=>{const x=s.words[k],y=out.words[k];if(!y||(x.u||0)>(y.u||0))out.words[k]=x;}));return out;}
@@ -101,7 +102,13 @@ function pull(){if(!(SRV&&EMAIL))return Promise.resolve();
     NAME=r.name||"";IS_T=!!r.teacher;const server=r.state?JSON.parse(r.state):{words:{}};const before=JSON.stringify(ST);ST=merge(ST,server);store();
     if(JSON.stringify(merge(server,ST))!==JSON.stringify(server))push();else SYNC="ok";if(before!==JSON.stringify(ST)){paintStars();if(ACTIVE)render();}});}
 function hello(){
-  RUN("mwHello",EMAIL||"").then(r=>{SRV=!!(r&&r.v);if(SRV&&EMAIL)return pull();}).catch(()=>{SRV=false;}).then(()=>{if(ACTIVE)render();});
+  const L=window.LL_LINK; /* the student's personal link, set by the dashboard script */
+  (L?RUN("mwLink",L.s,L.k):RUN("mwHello",EMAIL||"")).then(r=>{SRV=!!(r&&r.v);
+    if(L&&SRV){LINKED=true;const em=r.ok?r.email:"";
+      let own="";try{own=localStorage.getItem("mw_owner")||"";localStorage.setItem("mw_owner",String(L.s));}catch(e){}
+      if((own&&own!==String(L.s))||(EMAIL&&EMAIL!==em)){ST={words:{}};store();paintStars();} /* someone else used this device before */
+      EMAIL=em;NAME=r.ok?r.name:"";IS_T=!!r.teacher;try{localStorage.setItem(EKEY,EMAIL);}catch(e){}}
+    if(SRV&&EMAIL)return pull();}).catch(()=>{SRV=false;}).then(()=>{if(ACTIVE)render();});
 }
 function addWord(k,w,from,extra){const old=ST.words[k],keep=old&&!old.d;
   ST.words[k]=Object.assign({},keep?old:{m:{b:0,ok:0,no:0},at:NOW()},extra||{},{w,u:NOW(),d:0,f:from||(keep&&old.f)||""});changed();}
@@ -190,15 +197,15 @@ let ACTIVE=false,VIEW="games",SORT="az",Q="",GAME=null,TEACH=null;
 try{SORT=localStorage.getItem("mw_sort")||"az";}catch(e){}
 function syncLine(){
   if(SRV===null)return `<span class="mwsync">${T("Connecting…","מתחבר…")}</span>`;
-  if(SRV&&EMAIL)return `<span class="mwsync ok">${SYNC==="err"?T("⚠ Couldn't save to your account. We'll try again.","⚠ השמירה בחשבון לא הצליחה. ננסה שוב."):T("☁ Saved to your account","☁ נשמר בחשבון שלך")}${NAME?` · ${E(NAME)}`:""} · <a href="#" id="mwout">${T("not you?","לא את/ה?")}</a></span>`;
-  if(SRV)return "";
+  if(SRV&&EMAIL)return `<span class="mwsync ok">${SYNC==="err"?T("⚠ Couldn't save to your account. We'll try again.","⚠ השמירה בחשבון לא הצליחה. ננסה שוב."):T("☁ Saved to your account","☁ נשמר בחשבון שלך")}${NAME?` · ${E(NAME)}`:""}${LINKED?"":` · <a href="#" id="mwout">${T("not you?","לא את/ה?")}</a>`}</span>`;
+  if(SRV&&!LINKED)return "";
   return `<span class="mwsync">${T("Saved on this device","נשמר במכשיר הזה")}</span>`;
 }
 function paintSync(){const s=$("#mwsyncw");if(s)s.innerHTML=syncLine();}
 function render(){
   ACTIVE=true;const n=live().length;
   const lv={new:0,learn:0,known:0};live().forEach(k=>lv[LEVEL(box(k))[0]]++);
-  const sign=SRV&&!EMAIL?`<section class="card mwsign" dir="rtl" lang="he"><h3>שומרים את המילים שלכם בחשבון</h3>
+  const sign=SRV&&!EMAIL&&!LINKED?`<section class="card mwsign" dir="rtl" lang="he"><h3>שומרים את המילים שלכם בחשבון</h3>
     <p>כדי שהמילים יופיעו בכל מכשיר (טלפון, מחשב), הקלידו את המייל שאיתו אתם נכנסים לאזור התלמידים.</p>
     <div class="mwrow"><input id="mwem" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email"><button class="btn" id="mwemb" type="button">שמירה</button></div><div id="mwemr" class="mwsub"></div></section>`:"";
   $("#app").innerHTML=`<div id="mw"><div class="hero mwhero"><div class="kick">${T("Your words","המילים שלך")}</div><h1>${T("My Words","המילים שלי")} ⭐</h1>
