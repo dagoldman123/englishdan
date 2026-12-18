@@ -1,3 +1,15 @@
+/* Signed: Merlin (Muse, Dan's agent) — 2026-12-18.
+   Fix: My Words showed a false "No saved words yet" before the server pull finished.
+   How: added a LOADING flag that stays true until the account check/pull settles;
+   while loading with no local words, the list/games views show a bilingual
+   "Loading your words… / טוען את המילים שלך…" card and the counts show "…" instead of 0.
+   A true-empty account still shows "No saved words yet" after loading finishes.
+   Note: this live block was ahead of the repo (LINKED / mwLink personal-link logic);
+   that logic is preserved, and tools/my-words/mywords.js in dagoldman123/englishdan
+   was synced to this exact code as the source of truth. See tools/my-words/CHANGELOG.md.
+   Before/after screenshots were shown to Dan and approved before this went live.
+   Dan's instructions, do not undo: sign-in stays as is; /preview/ (locked trial),
+   /shawn/, homework, and the manually-placed Join button are left alone. */
 /* ===== My Words: save words from any card, play games with them, glossary of saved words =====
    Words are kept in this browser and, when the dashboard script has MyWords.gs, in the student's
    account (so they follow the student to any device). Mastery is tracked per word, so words the
@@ -86,7 +98,9 @@ const SKEY="mw_state_v1",EKEY="mw_email";
 let ST={words:{}};try{const s=JSON.parse(localStorage.getItem(SKEY)||"null");if(s&&s.words)ST=s;}catch(e){}
 let EMAIL="";try{EMAIL=localStorage.getItem(EKEY)||"";}catch(e){}
 let SRV=null; /* null = unknown, true = account sync works, false = this browser only */
+let LOADING=true; /* until the first account check/pull settles, don't claim there are no words */
 let NAME="",SYNC="",IS_T=false;
+let LINKED=false; /* true when the dashboard already told us who this is */
 const live=()=>Object.keys(ST.words).filter(k=>!ST.words[k].d);
 const isSaved=k=>!!(ST.words[k]&&!ST.words[k].d);
 function merge(a,b){const out={words:{}};[a,b].forEach(s=>s&&s.words&&Object.keys(s.words).forEach(k=>{const x=s.words[k],y=out.words[k];if(!y||(x.u||0)>(y.u||0))out.words[k]=x;}));return out;}
@@ -96,12 +110,20 @@ let saveT=null;
 function changed(){store();paintStars();if(SRV&&EMAIL){clearTimeout(saveT);SYNC="wait";saveT=setTimeout(push,1200);}}
 function push(){if(!(SRV&&EMAIL))return;SYNC="busy";
   RUN("mwSave",EMAIL,JSON.stringify(ST)).then(r=>{if(r&&r.state){ST=merge(ST,JSON.parse(r.state));store();}SYNC="ok";paintSync();}).catch(()=>{SYNC="err";paintSync();clearTimeout(saveT);saveT=setTimeout(push,20000);});}
-function pull(){if(!(SRV&&EMAIL))return Promise.resolve();
+function pull(){if(!(SRV&&EMAIL)){LOADING=false;return Promise.resolve();}
+  LOADING=true;
   return RUN("mwLoad",EMAIL).then(r=>{if(!r||!r.ok){if(r&&r.error==="unknown"){EMAIL="";try{localStorage.removeItem(EKEY);}catch(e){}}return;}
     NAME=r.name||"";IS_T=!!r.teacher;const server=r.state?JSON.parse(r.state):{words:{}};const before=JSON.stringify(ST);ST=merge(ST,server);store();
-    if(JSON.stringify(merge(server,ST))!==JSON.stringify(server))push();else SYNC="ok";if(before!==JSON.stringify(ST)){paintStars();if(ACTIVE)render();}});}
+    if(JSON.stringify(merge(server,ST))!==JSON.stringify(server))push();else SYNC="ok";if(before!==JSON.stringify(ST)){paintStars();if(ACTIVE)render();}})
+    .then(()=>{LOADING=false;if(ACTIVE&&!GAME)render();},e=>{LOADING=false;if(ACTIVE&&!GAME)render();throw e;});}
 function hello(){
-  RUN("mwHello",EMAIL||"").then(r=>{SRV=!!(r&&r.v);if(SRV&&EMAIL)return pull();}).catch(()=>{SRV=false;}).then(()=>{if(ACTIVE)render();});
+  const L=window.LL_LINK; /* the student's personal link, set by the dashboard script */
+  (L?RUN("mwLink",L.s,L.k):RUN("mwHello",EMAIL||"")).then(r=>{SRV=!!(r&&r.v);
+    if(L&&SRV){LINKED=true;const em=r.ok?r.email:"";
+      let own="";try{own=localStorage.getItem("mw_owner")||"";localStorage.setItem("mw_owner",String(L.s));}catch(e){}
+      if((own&&own!==String(L.s))||(EMAIL&&EMAIL!==em)){ST={words:{}};store();paintStars();} /* someone else used this device before */
+      EMAIL=em;NAME=r.ok?r.name:"";IS_T=!!r.teacher;try{localStorage.setItem(EKEY,EMAIL);}catch(e){}}
+    if(SRV&&EMAIL)return pull();}).catch(()=>{SRV=false;}).then(()=>{LOADING=false;if(ACTIVE)render();});
 }
 function addWord(k,w,from,extra){const old=ST.words[k],keep=old&&!old.d;
   ST.words[k]=Object.assign({},keep?old:{m:{b:0,ok:0,no:0},at:NOW()},extra||{},{w,u:NOW(),d:0,f:from||(keep&&old.f)||""});changed();}
@@ -190,22 +212,22 @@ let ACTIVE=false,VIEW="games",SORT="az",Q="",GAME=null,TEACH=null;
 try{SORT=localStorage.getItem("mw_sort")||"az";}catch(e){}
 function syncLine(){
   if(SRV===null)return `<span class="mwsync">${T("Connecting…","מתחבר…")}</span>`;
-  if(SRV&&EMAIL)return `<span class="mwsync ok">${SYNC==="err"?T("⚠ Couldn't save to your account. We'll try again.","⚠ השמירה בחשבון לא הצליחה. ננסה שוב."):T("☁ Saved to your account","☁ נשמר בחשבון שלך")}${NAME?` · ${E(NAME)}`:""} · <a href="#" id="mwout">${T("not you?","לא את/ה?")}</a></span>`;
-  if(SRV)return "";
+  if(SRV&&EMAIL)return `<span class="mwsync ok">${SYNC==="err"?T("⚠ Couldn't save to your account. We'll try again.","⚠ השמירה בחשבון לא הצליחה. ננסה שוב."):T("☁ Saved to your account","☁ נשמר בחשבון שלך")}${NAME?` · ${E(NAME)}`:""}${LINKED?"":` · <a href="#" id="mwout">${T("not you?","לא את/ה?")}</a>`}</span>`;
+  if(SRV&&!LINKED)return "";
   return `<span class="mwsync">${T("Saved on this device","נשמר במכשיר הזה")}</span>`;
 }
 function paintSync(){const s=$("#mwsyncw");if(s)s.innerHTML=syncLine();}
 function render(){
-  ACTIVE=true;const n=live().length;
+  ACTIVE=true;const n=live().length;const dn=x=>LOADING&&!n?"…":x;
   const lv={new:0,learn:0,known:0};live().forEach(k=>lv[LEVEL(box(k))[0]]++);
-  const sign=SRV&&!EMAIL?`<section class="card mwsign" dir="rtl" lang="he"><h3>שומרים את המילים שלכם בחשבון</h3>
+  const sign=SRV&&!EMAIL&&!LINKED?`<section class="card mwsign" dir="rtl" lang="he"><h3>שומרים את המילים שלכם בחשבון</h3>
     <p>כדי שהמילים יופיעו בכל מכשיר (טלפון, מחשב), הקלידו את המייל שאיתו אתם נכנסים לאזור התלמידים.</p>
     <div class="mwrow"><input id="mwem" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email"><button class="btn" id="mwemb" type="button">שמירה</button></div><div id="mwemr" class="mwsub"></div></section>`:"";
   $("#app").innerHTML=`<div id="mw"><div class="hero mwhero"><div class="kick">${T("Your words","המילים שלך")}</div><h1>${T("My Words","המילים שלי")} ⭐</h1>
     <p>${T("Every word card in Let's Learn has a ☆ <b>Add to My Words</b> button. Save the words you want to remember, then play games with them. Words you know well come up less.","בכל כרטיס מילה ב-Let's Learn יש כפתור ☆ <b>הוספה למילים שלי</b>. שמרו את המילים שאתם רוצים לזכור ושחקו איתן. מילים שאתם כבר יודעים יופיעו פחות.")}</p>
-    <div class="mwstats"><span><b>${n}</b> ${T("words","מילים")}</span><span class="new"><b>${lv.new}</b> ${T("new","חדשות")}</span><span class="learn"><b>${lv.learn}</b> ${T("learning","בלמידה")}</span><span class="known"><b>${lv.known}</b> ${T("known","ידועות")}</span><span id="mwsyncw">${syncLine()}</span></div></div>
+    <div class="mwstats"><span><b>${dn(n)}</b> ${T("words","מילים")}</span><span class="new"><b>${dn(lv.new)}</b> ${T("new","חדשות")}</span><span class="learn"><b>${dn(lv.learn)}</b> ${T("learning","בלמידה")}</span><span class="known"><b>${dn(lv.known)}</b> ${T("known","ידועות")}</span><span id="mwsyncw">${syncLine()}</span></div></div>
     ${sign}
-    <div class="pltabs mwtabs"><button type="button" class="${VIEW==="games"?"on":""}" data-v="games">🎮 ${T("Games","משחקים")}</button><button type="button" class="${VIEW==="list"?"on":""}" data-v="list">📖 ${T("My word list","רשימת המילים שלי")} (${n})</button>${SRV&&(IS_T||hasTok())?`<button type="button" class="${VIEW==="teach"?"on":""} mwteachb" data-v="teach">👩‍🏫 ${T("Teacher","מורה")}</button>`:""}</div>
+    <div class="pltabs mwtabs"><button type="button" class="${VIEW==="games"?"on":""}" data-v="games">🎮 ${T("Games","משחקים")}</button><button type="button" class="${VIEW==="list"?"on":""}" data-v="list">📖 ${T("My word list","רשימת המילים שלי")} (${dn(n)})</button>${SRV&&(IS_T||hasTok())?`<button type="button" class="${VIEW==="teach"?"on":""} mwteachb" data-v="teach">👩‍🏫 ${T("Teacher","מורה")}</button>`:""}</div>
     <div id="mwpane"></div></div>`;
   $("#app").querySelectorAll(".mwtabs [data-v]").forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;GAME=null;render();});
   const eb=$("#mwemb");if(eb){const go_=()=>{const v=$("#mwem").value.trim();if(!v)return;$("#mwemr").textContent="בודקים…";
@@ -220,7 +242,7 @@ const hasTok=()=>{try{return !!sessionStorage.getItem("mw_tt");}catch(e){return 
 /* ----- glossary of saved words ----- */
 function renderList(){
   const keys=live();
-  if(!keys.length){pane().innerHTML=emptyHtml();wireEmpty();return;}
+  if(!keys.length){pane().innerHTML=LOADING?loadingHtml():emptyHtml();wireEmpty();return;}
   const rows=keys.map(W).filter(x=>!Q||KEY(x.w).includes(KEY(Q))||String(x.he).includes(Q.trim()));
   const byAZ=(a,b)=>a.w.localeCompare(b.w,"en",{sensitivity:"base"});
   let groups;
@@ -246,6 +268,8 @@ function rowHtml(x){const b=box(x.k),n=x.locs.length;
   return `<div class="mwr" data-k="${E(x.k)}"><button type="button" class="mwgo" title="${E(Tt("Go to this word in Let's Learn","מעבר למילה ב-Let's Learn"))}"><b dir="ltr">${E(x.w)}</b><span class="he" dir="rtl" lang="he">${E(x.he)}</span>
    ${x.o.a?`<em class="mwdan">${T("from Dan","מדן")}</em>`:""}<small class="mwpl">📍 ${n>1?T(n+" places",n+" מקומות"):n?E((HEB()?x.locs[0].secHe:x.locs[0].sec)):"–"}</small></button>
    ${dots(b)}<button type="button" class="mwsay" title="Listen">🔊</button><button type="button" class="mwdel" title="${E(Tt("Remove from My Words","הסרה מהמילים שלי"))}">✕</button></div>`;}
+function loadingHtml(){return `<section class="card mwempty" role="status" aria-busy="true"><div class="big">⏳</div><h2>${T("Loading your words…","טוען את המילים שלך…")}</h2>
+  <p>${T("One moment — checking your account.","רגע אחד — בודקים את החשבון שלך.")}</p></section>`;}
 function emptyHtml(){return `<section class="card mwempty"><div class="big">⭐</div><h2>${T("No saved words yet","עוד לא שמרתם מילים")}</h2>
   <p>${T("Open any lesson. On every word card there is a ☆ <b>Add to My Words</b> button. Tap it to save the word here.","פתחו שיעור כלשהו. בכל כרטיס מילה יש כפתור ☆ <b>הוספה למילים שלי</b>. הקישו עליו כדי לשמור את המילה כאן.")}</p>
   <div class="mwrow"><button type="button" class="btn" data-home>${T("Go to the lessons →","לשיעורים ←")}</button></div></section>`;}
@@ -262,7 +286,7 @@ const GAMES=[
 ];
 function renderGames(){
   const keys=live();
-  pane().innerHTML=(keys.length?"":emptyHtml())+`<section class="card"><h2>${T("Play with your words","משחקים עם המילים שלכם")}</h2>
+  pane().innerHTML=(keys.length?"":LOADING?loadingHtml():emptyHtml())+`<section class="card"><h2>${T("Play with your words","משחקים עם המילים שלכם")}</h2>
    <p class="mwsub">${T("Each game picks the words you know least first.","כל משחק בוחר קודם את המילים שאתם הכי פחות יודעים.")}</p>
    <div class="mwgames">${GAMES.map(g=>`<button type="button" class="mwgame" data-g="${g.id}"><span class="ic">${g.ic}</span><b>${T(g.en,g.he)}</b><small>${T(g.den,g.dhe)}</small></button>`).join("")}</div></section>`;
   wireEmpty();
