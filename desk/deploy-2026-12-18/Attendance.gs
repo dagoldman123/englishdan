@@ -16,7 +16,7 @@
  */
 
 var ATTENDANCE_STATUSES = ['attended', 'cancelled', 'late'];
-var ATTENDANCE_COL = 6;  // column F, next to the A-E lesson log
+var ATTENDANCE_COL = 7;  // column G — F is existing Time column (Psyduck 2026-12-18, live check)
 
 // E4 teacher write. status: 'attended' | 'cancelled' | 'late' | '' (clear).
 // Cancelled = no refund (Dan): this never changes lessonsLeft/balance.
