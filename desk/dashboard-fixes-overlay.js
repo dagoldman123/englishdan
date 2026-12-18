@@ -1,0 +1,462 @@
+/*
+ * englishdan.com student dashboard — UI fixes overlay.
+ * Live 2026-12-18: Dan approved "Make it all live" (route/homework excluded).
+ *
+ * Signed: Psyduck (Muse, Dan's agent) — 2026-12-18
+ * Who: Psyduck (Muse, Dan's agent). When: 2026-12-18.
+ * What: A. List view readable (white titles, orange accents) + name /
+ *       Profile & help / Sign out bar + labelled Desk/List toggle.
+ *       B. 3D header: Sign out / Tour / date no longer overlap on mobile;
+ *       Hebrew strap line gets a dark backing panel.
+ *       C. HE/EN text labels on the flag toggle; remaining visible strings
+ *       translated overlay-side in Hebrew mode; tour bilingual (EN added,
+ *       Hebrew kept) with "tap" wording instead of mouse/hover.
+ *       F. 12-13px text bumped, darker greys, prefers-reduced-motion,
+ *       plain labels ("Start your engine" -> "Start practising",
+ *       "Teachers" -> "Your teacher") where DOM-reachable.
+ *       E. Profile/settings/help panel (name/email from __STUDENT_DATA__ /
+ *       bridge when present; level/goal shown only if backend fields exist,
+ *       else an honest "not set yet" placeholder — nothing is saved),
+ *       clearer empty/error states where CSS-reachable.
+ * Why overlay: desk/desk.js is a minified bundle with no source in the repo
+ *       (same reason as desk/word-he.js). The host page loads one extra
+ *       script; the bundle is not patched.
+ * How: one injected <style id="dfx-style"> + a debounced MutationObserver
+ *       that re-applies small DOM decorations after the bundle re-renders
+ *       (list view innerHTML is rebuilt on every render, so decorations
+ *       must be re-added). Every step is guarded: if an element is absent
+ *       it is skipped, and all errors are swallowed — this file must never
+ *       break the host page. No network calls. No data is written anywhere.
+ * NOT touched: sign-in, /preview/, /shawn/, Join, homework, balance
+ *       wording, reminders, Daily Challenge skip, email remembering,
+ *       next lesson, sound, Let's Learn tab behaviour. (Sign out in list
+ *       view only forwards to the host's existing sign-out, if present.)
+ * Install (only after Dan approves screenshots): in the Apps Script host
+ *       HTML, before </body> after the desk mount and word-he.js, add:
+ *       <script src="https://englishdan.com/desk/dashboard-fixes-overlay.js"></script>
+ * Rollback: remove that one script tag and redeploy. Nothing else changes.
+ */
+(function () {
+  "use strict";
+  try {
+    if (window.__dfxInstalled) return;
+    window.__dfxInstalled = true;
+  } catch (e) { return; }
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function lang() {
+    try {
+      var el = document.querySelector("[data-dglang]");
+      if (el && el.getAttribute("data-dglang")) return el.getAttribute("data-dglang") === "he" ? "he" : "en";
+      if (window.localStorage && localStorage.getItem("dgLang") === "he") return "he";
+      var lv = document.querySelector(".lv");
+      if (lv && lv.getAttribute("dir") === "rtl") return "he";
+    } catch (e) {}
+    return "en";
+  }
+  function student() {
+    var d = {};
+    try { d = window.__STUDENT_DATA__ || {}; } catch (e) {}
+    var email = String(d.email || "");
+    if (!email) {
+      try {
+        var b = window.__desk && window.__desk.bridge;
+        if (b && typeof b.email === "function") email = String(b.email() || "");
+      } catch (e) {}
+    }
+    var goal = d.goal || d.goals || "";
+    if (Array.isArray(goal)) goal = goal.join(", ");
+    return {
+      name: String(d.name || "").trim(),
+      email: email.trim(),
+      level: String(d.level || d.cefr || d.levelHe || "").trim(),
+      goal: String(goal || "").trim()
+    };
+  }
+  function hostSignOutButton() {
+    var btns = document.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      var t = (btns[i].textContent || "").trim();
+      if ((t === "Sign out" || t === "יציאה") && !btns[i].closest(".dfx-listbar")) return btns[i];
+    }
+    return document.getElementById("signOut");
+  }
+  function canSignOut() {
+    try {
+      var b = window.__desk && window.__desk.bridge;
+      if (b && typeof b.signOut === "function") return true;
+    } catch (e) {}
+    return !!hostSignOutButton();
+  }
+  function doSignOut() {
+    try {
+      var b = window.__desk && window.__desk.bridge;
+      if (b && typeof b.signOut === "function") { b.signOut(); return; }
+    } catch (e) {}
+    try { var btn = hostSignOutButton(); if (btn) btn.click(); } catch (e) {}
+  }
+
+  /* ---------- C/F: string maps (exact visible text only) ---------- */
+  /* English strings the bundle dictionary does not translate in HE mode
+     (checked against repo desk.js, 2026-12-18), plus plain-label fixes. */
+  var TO_HE = {
+    "Let's Learn": "בואו נלמד",
+    "Let’s Learn": "בואו נלמד",
+    "WhatsApp": "וואטסאפ",
+    "☆ Add to My Words": "☆ הוספה למילים שלי",
+    "Add to My Words": "הוספה למילים שלי",
+    "✓ Added to My Words": "✓ נוסף למילים שלי",
+    "⭐ Practise in Let's Learn": "⭐ תרגול בבואו נלמד",
+    "⭐ Practise in Let’s Learn": "⭐ תרגול בבואו נלמד",
+    "📖 My word list": "📖 רשימת המילים שלי",
+    "My word list": "רשימת המילים שלי",
+    "My Words": "המילים שלי",
+    "Join lesson, Let's Learn, WhatsApp, Email": "כניסה לשיעור, בואו נלמד, וואטסאפ, מייל",
+    "Join lesson, Let’s Learn, WhatsApp, Email": "כניסה לשיעור, בואו נלמד, וואטסאפ, מייל",
+    "Your screen · Join lesson, Let's Learn, WhatsApp, Email": "המסך שלכם · כניסה לשיעור, בואו נלמד, וואטסאפ, מייל",
+    "Your lesson topics will show up here.": "נושאי השיעורים שלכם יופיעו כאן.",
+    "Start your engine": "התחילו לתרגל",
+    "Teachers": "המורה שלכם",
+    "Tour": "סיור"
+  };
+  var TO_HE_PATTERNS = [
+    [/^(\d+) of 100 stickers$/, function (m) { return m[1] + " מתוך 100 מדבקות"; }],
+    [/^Last lesson: (.+)$/, function (m) { return "השיעור האחרון: " + m[1]; }],
+    [/^(Good morning|Good afternoon|Good evening)(, .+)?$/, function (m) {
+      var g = { "Good morning": "בוקר טוב", "Good afternoon": "צהריים טובים", "Good evening": "ערב טוב" }[m[1]];
+      return g + (m[2] || "");
+    }],
+    [/^Daily challenge · (\d+) (day|days) in a row · done today ✓$/, function (m) {
+      return "האתגר היומי · " + m[1] + " ימים ברצף · הושלם היום ✓";
+    }],
+    [/^Daily challenge · (\d+) (day|days) in a row · fix the mistakes$/, function (m) {
+      return "האתגר היומי · " + m[1] + " ימים ברצף · מתקנים טעויות";
+    }]
+  ];
+  /* Plain labels in English mode too (F). Tour Hebrew -> English (C):
+     the bundle tour (wh array) is Hebrew-only; these are the same steps,
+     with tap wording. Keys must match bundle text exactly. */
+  var TO_EN = {
+    "Start your engine": "Start practising",
+    "Teachers": "Your teacher",
+    "סיור": "Tour",
+    "הבא": "Next",
+    "הקודם": "Back",
+    "סיום": "Finish",
+    "דלגו על הסיור": "Skip the tour",
+    "כן, בואו נתחיל": "Yes, let's start",
+    "לא עכשיו": "Not now",
+    "ברוכים הבאים לשולחן החדש!": "Welcome to your new desk!",
+    "רוצים סיור קצר (פחות מדקה) שיראה איך הכול עובד?": "Want a short tour (under a minute) to see how everything works?",
+    "אפשר לפתוח את הסיור שוב בכל רגע מהכפתור ״סיור״ למעלה.": "You can open the tour again any time from the \"Tour\" button at the top.",
+    "השולחן שלכם 👋": "Your desk 👋",
+    "כאן נמצא כל מה שצריך לשיעורי האנגלית שלכם. כל חפץ על השולחן הוא כפתור: מקישים עליו כדי לפתוח אותו. בטלפון אפשר גם להחליק את השולחן לצדדים.": "Everything for your English lessons is here. Every object on the desk is a button: tap it to open it. On a phone you can also swipe the desk sideways.",
+    "המסך": "The screen",
+    "הכפתורים הראשיים: Join lesson – כניסה לשיעור ב־Google Meet. Let’s Learn – תרגול באתר הלמידה. WhatsApp ו־Email Daniel – שליחת הודעה לדניאל.": "The main buttons: Join lesson — enter your Google Meet lesson. Let's Learn — practice on the learning site. WhatsApp and Email Daniel — send Daniel a message.",
+    "כמה שיעורים נשארו": "Lessons left",
+    "המסך מראה גם כמה שיעורים נשארו לכם בחבילה. כשנשארים מעט, תופיע אזהרה וכפתור לחידוש החבילה בוואטסאפ. שיעורי מתנה מופיעים כאן בכתום.": "The screen also shows how many lessons are left in your package. When few remain, a warning and a WhatsApp renewal button appear. Free lessons show here in orange.",
+    "השיעור הבא": "Next lesson",
+    "לוח השנה על הקיר מראה מתי השיעור הבא וכמה זמן נשאר עד אליו. לחיצה עליו מאפשרת להוסיף את השיעור ליומן שלכם.": "The wall calendar shows when your next lesson is and how long is left until it. Tap it to add the lesson to your calendar.",
+    "המחברת": "The notebook",
+    "נושא השיעור האחרון ושיעורי הבית. לחיצה פותחת את ״המסלול שלכם״: חמשת השיעורים האחרונים, כל אחד עם שיעורי הבית שלו.": "Your last lesson topic and homework. Tap to open \"Your route\": your last five lessons, each with its homework.",
+    "מילת היום": "Word of the day",
+    "מילה חדשה באנגלית כל יום ב־11:30, עם הסבר ומשפט לדוגמה. אפשר לשמור אותה ברשימה האישית שלכם – על זה בשלב הבא.": "A new English word every day at 11:30, with an explanation and an example sentence. You can save it to your personal list — more on that in the next step.",
+    "הכפתורים של מילת היום": "Word-of-the-day buttons",
+    "האתגר היומי": "Daily challenge",
+    "כל יום ב־11:30 מחכה לכם טקסט קצר עם עד 6 טעויות ב־present simple וב־present progressive. לוחצים על מילה שגויה, כותבים את התיקון ובודקים. יש ניסיון אחד ביום, ו־15 ימים ברצף שווים מדבקה חדשה!": "Every day at 11:30 a short text waits for you with up to 6 mistakes in present simple and present progressive. Tap a wrong word, type the correction and check. One try a day, and 15 days in a row earns a new sticker!",
+    "אלבום המדבקות": "Sticker book",
+    "מקבלים מדבקה על כל חבילה ועל כל 15 אתגרים יומיים ברצף. כל 5 מדבקות = שיעור חינם! לחיצה על מדבקה מראה מה היא אומרת.": "You get a sticker for each package and for every 15 daily challenges in a row. Every 5 stickers = a free lesson! Tap a sticker to see what it means.",
+    "קיצור דרך": "Shortcut",
+    "הכפתור הזה בפינה פותח רשימה פשוטה של כל הפונקציות, בלי השולחן התלת־ממדי. נוח במיוחד בטלפון.": "This corner button opens a simple list of everything, without the 3D desk. Especially handy on a phone.",
+    "זהו, אתם מוכנים! 🎉": "That's it, you're ready! 🎉",
+    "רוצים לראות את הסיור שוב? לחצו על ״סיור״ בפינה למעלה. ועוד דבר קטן: דניאל אוהב לקפוץ לביקור על השולחן ולפעמים עושה שם קצת בלגן 😄 אם משהו נראה מוזר – זה כנראה הוא 😄": "Want to see the tour again? Tap \"Tour\" in the top corner. One more thing: Daniel likes to pop in for a visit on the desk and sometimes makes a bit of a mess 😄 If something looks odd — it's probably him 😄"
+  };
+  /* Hebrew tour step 1 in the bundle says "hover the mouse"; fix to tap.
+     Substring replace, idempotent. Also the long word-buttons body is
+     matched by prefix in translateText (it contains quotes/emoji). */
+  var TAP_FIXES = [
+    ["מעבירים עליו את העכבר כדי לראות מה הוא, ולוחצים כדי לפתוח", "מקישים עליו כדי לפתוח אותו"],
+    ["hover your mouse over it", "tap it"],
+    ["Hover your mouse", "Tap"],
+    ["hover the mouse", "tap"]
+  ];
+  var WORD_BUTTONS_HE_PREFIX = "מתחת למילה יש 3 כפתורים";
+  var WORD_BUTTONS_EN = "Under the word there are 3 buttons: \"☆ Add to My Words\" saves it to your personal list, \"📖 My word list\" opens all your saved words, and \"⭐ Practise in Let's Learn\" leads to games that practise them. At first the list is empty. This is how it will look after a few days:";
+
+  function translateText(raw, he) {
+    var t = raw.trim();
+    if (!t) return null;
+    var out = null;
+    if (he) {
+      if (TO_HE[t]) out = TO_HE[t];
+      else {
+        for (var i = 0; i < TO_HE_PATTERNS.length; i++) {
+          var m = t.match(TO_HE_PATTERNS[i][0]);
+          if (m) { out = TO_HE_PATTERNS[i][1](m); break; }
+        }
+      }
+    } else {
+      if (TO_EN[t]) out = TO_EN[t];
+      else if (t.indexOf(WORD_BUTTONS_HE_PREFIX) === 0) out = WORD_BUTTONS_EN;
+    }
+    if (out == null) {
+      var fixed = t;
+      fixed = fixed.split("Start your engine").join(he ? "התחילו לתרגל" : "Start practising");
+      TAP_FIXES.forEach(function (pair) { fixed = fixed.split(pair[0]).join(pair[1]); });
+      if (fixed !== t) out = fixed;
+    }
+    if (out == null || out === t) return null;
+    return raw.replace(t, out);
+  }
+
+  /* ---------- CSS (A, B, C labels, E states, F) ---------- */
+  var CSS = [
+    /* A: list view readable — force light titles even if an older bundle /
+       host style paints them dark teal on navy. Orange accents kept. */
+    ".lv{color:#fff!important}",
+    ".lv h1,.lv .tt,.lv .left .t,.lv .left b{color:#fff!important}",
+    ".lv .tt{font-size:17px}",
+    ".lv .date,.lv .left .s,.lv li .ss{color:#d7e4ff!important;font-size:14.5px!important}",
+    ".lv li button{background:rgba(255,255,255,.09)!important;border:1px solid rgba(232,127,37,.45)!important;color:#fff!important}",
+    ".lv li button:hover,.lv li button:focus-visible{background:rgba(255,255,255,.15)!important;border-color:#e87f25!important}",
+    ".lv li .ic{background:rgba(232,127,37,.28)!important}",
+    ".lv li .ch{color:#f6a85a!important}",
+    ".lv li .more{color:#eef3ff!important;font-size:15px!important}",
+    ".lv .keep{color:#eef3ff!important;font-size:15px!important}",
+    /* A/C: labelled language toggle (flag + EN / עברית text) */
+    ".lv .lang{gap:8px!important;z-index:5}",
+    ".lv .lang button{width:auto!important;height:38px!important;display:flex!important;align-items:center;gap:7px;padding:5px 12px!important;background:rgba(10,24,56,.65)!important;color:#fff!important;font:700 14px 'Segoe UI',Roboto,Arial,sans-serif;border-radius:999px!important}",
+    ".lv .lang button svg{width:26px!important;height:16px!important;border-radius:3px;flex:none}",
+    ".lv[dir=rtl] .lang{right:186px!important}",
+    "@media (max-width:520px){.lv[dir=rtl] .lang{right:auto!important;left:18px!important}}",
+    /* A: labelled Desk/List toggle (was icon only) */
+    /* display:flex without !important so bundle inline display:none still wins */
+    ".dtog{display:flex;align-items:center;justify-content:center;width:auto!important;min-width:46px;height:46px;padding:0 16px!important;border-radius:999px!important;color:#fff!important;font:700 14px 'Segoe UI',Roboto,Arial,sans-serif;gap:7px}",
+    ".dtog .dfx-dtog-label{white-space:nowrap}",
+    /* A/E: name + Profile & help + Sign out bar at top of list column */
+    ".dfx-listbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.09);border:1px solid rgba(232,127,37,.45);color:#fff;font:600 15px 'Segoe UI',Roboto,Arial,sans-serif}",
+    ".dfx-listbar .dfx-name{font-weight:800;margin-inline-end:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46%}",
+    ".dfx-listbar button{border:1px solid rgba(255,255,255,.35);background:rgba(10,24,56,.65);color:#fff;border-radius:999px;padding:8px 14px;font:700 14px inherit;cursor:pointer;min-height:40px}",
+    ".dfx-listbar button:focus-visible,.lv .lang button:focus-visible,.dtog:focus-visible{outline:3px solid #f6b73c;outline-offset:2px}",
+    /* B: strap backing panel (white Hebrew on pale wall was unreadable) */
+    ".strap{background:rgba(10,24,56,.82)!important;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 16px!important;backdrop-filter:blur(8px);text-shadow:none!important}",
+    ".strap b{font-size:17px!important;color:#fff!important}",
+    ".strap span{font-size:14.5px!important;color:#e6eeff!important}",
+    ".strap .en{color:#f6a85a!important}",
+    ".ntag{max-width:54vw}",
+    ".ntag span{font-size:13.5px!important;color:rgba(215,228,255,.92)!important}",
+    /* B: mobile header stack — row 1: date pill + Desk/List;
+       row 2: Tour + Sign out; strap below both. No overlaps. */
+    "@media (max-width:899px){",
+    "  .strap{top:132px!important;left:12px!important;right:12px!important;max-width:none!important}",
+    "  .tbtn{top:72px!important;right:128px!important;height:42px!important}",
+    "  .dfx-signout{top:72px!important;right:18px!important}",
+    "}",
+    "@media (max-width:420px){.ntag{max-width:48vw}.ntag b{font-size:13px!important}}",
+    /* F: bump 12-13px text, darken small greys on light panels */
+    ".dc .kick{font-size:14px!important;color:#3f4a5a!important}",
+    ".dc .streak span{font-size:14px!important}",
+    ".dc .legend{font-size:14px!important}",
+    ".dc li .tag{font-size:13.5px!important}",
+    ".dc .hint{font-size:15px!important;color:#3f4a5a!important}",
+    ".wp .pill{font-size:13.5px!important}",
+    ".wp .hd{font-size:13.5px!important;color:#3f4a5a!important}",
+    ".wp .ty{font-size:15px!important;color:#3f4a5a!important}",
+    ".wp .ex{color:#33414e!important;font-size:16px}",
+    ".tw small{font-size:14px!important;color:#4a5568!important}",
+    ".tc .n{font-size:14px!important;color:#4a5568!important}",
+    ".tc p,.tw p{font-size:16.5px}",
+    /* E: empty/error states, CSS-reachable panels only */
+    ".dc .err{background:#fdecea;border:1px solid #f3b8b3;border-radius:12px;padding:10px 12px;font-size:15px!important;color:#8a1d14!important}",
+    ".dc .sub{color:#3f4a5a!important;font-size:15.5px}",
+    /* F: reduced motion (DOM/CSS animation only; 3D camera is bundle-side) */
+    "@media (prefers-reduced-motion: reduce){",
+    "  .lv,.tc,.tw,.strap,.ntag,.dtog,.tbtn,.pbar,.dfx-panel{transition:none!important;animation:none!important}",
+    "  .tring{animation:none!important}",
+    "  .wp .bars i{animation:none!important}",
+    "}",
+    /* E: profile/settings/help panel */
+    ".dfx-backdrop{position:fixed;inset:0;background:rgba(5,12,30,.55);z-index:90;display:grid;place-items:center;padding:16px}",
+    ".dfx-panel{width:100%;max-width:440px;max-height:88vh;overflow:auto;background:#fffdf7;color:#14202c;border-radius:22px;padding:22px;font:16px/1.55 'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 24px 70px rgba(0,0,0,.45)}",
+    ".dfx-panel h2{margin:0 36px 4px 0;font-size:23px;color:#0b1f4d}",
+    ".dfx-panel[dir=rtl] h2{margin:0 0 4px 36px}",
+    ".dfx-panel h3{margin:18px 0 6px;font-size:16px;color:#0b1f4d}",
+    ".dfx-panel p{margin:6px 0;color:#33414e}",
+    ".dfx-panel .dfx-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #ece3cf}",
+    ".dfx-panel .dfx-row b{color:#0b1f4d}",
+    ".dfx-panel .dfx-muted{color:#5b6675}",
+    ".dfx-panel .dfx-close{position:absolute;top:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;border:0;background:#eef1f6;color:#0b1f4d;font-size:18px;cursor:pointer}",
+    ".dfx-panel-wrap{position:relative;width:100%;max-width:440px}"
+  ].join("\n");
+
+  function ensureStyle() {
+    if (document.getElementById("dfx-style")) return;
+    var st = document.createElement("style");
+    st.id = "dfx-style";
+    st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  /* ---------- E: profile / settings / help panel ---------- */
+  var panelEl = null;
+  function closePanel() { if (panelEl) { panelEl.remove(); panelEl = null; } }
+  function openPanel() {
+    closePanel();
+    var he = lang() === "he";
+    var s = student();
+    var notSet = he ? "עוד לא הוגדר — אפשר לשאול את דניאל" : "Not set yet — ask Daniel";
+    var rows = [
+      [he ? "שם" : "Name", s.name || notSet],
+      [he ? "מייל" : "Email", s.email || notSet],
+      [he ? "רמה" : "Level", s.level || notSet],
+      [he ? "מטרה" : "Goal", s.goal || notSet]
+    ].map(function (r) {
+      return '<div class="dfx-row"><span class="dfx-muted">' + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>";
+    }).join("");
+    var faq = he ? [
+      ["איך נכנסים לשיעור?", "מקישים על Join lesson במסך או ברשימה, בזמן השיעור."],
+      ["מהי מילת היום?", "מילה חדשה באנגלית כל יום ב־11:30. אפשר להציג תרגום לעברית ולשמור אותה למילים שלי."],
+      ["רשימה או שולחן?", "הכפתור למעלה מחליף בין רשימה פשוטה לשולחן התלת־ממדי. אפשר לסמן ״לפתוח תמיד ברשימה הזאת״."],
+      ["איך מחליפים שפה?", "הכפתורים EN / עברית למעלה ברשימה."],
+      ["צריכים עזרה?", "שולחים לדניאל הודעה בוואטסאפ או במייל מהמסך, או נכנסים ל־englishdan.com."]
+    ] : [
+      ["How do I join my lesson?", "Tap Join lesson on the screen or in the list, at lesson time."],
+      ["What is the word of the day?", "A new English word every day at 11:30. You can show the Hebrew translation and save it to My Words."],
+      ["List or desk?", "The button at the top switches between the simple list and the 3D desk. You can tick \"Always open in this list\"."],
+      ["How do I change language?", "Use the EN / עברית buttons at the top of the list."],
+      ["Need help?", "Message Daniel on WhatsApp or by email from the screen, or visit englishdan.com."]
+    ];
+    var faqHtml = faq.map(function (f) {
+      return "<h3>" + esc(f[0]) + "</h3><p>" + esc(f[1]) + "</p>";
+    }).join("");
+
+    panelEl = document.createElement("div");
+    panelEl.className = "dfx-backdrop";
+    panelEl.innerHTML =
+      '<div class="dfx-panel-wrap"><section class="dfx-panel" role="dialog" aria-modal="true" dir="' + (he ? "rtl" : "ltr") +
+      '" aria-label="' + (he ? "פרופיל ועזרה" : "Profile and help") + '">' +
+      '<button type="button" class="dfx-close" aria-label="' + (he ? "סגירה" : "Close") + '">✕</button>' +
+      "<h2>" + (he ? "הפרופיל שלי ועזרה" : "My profile & help") + "</h2>" +
+      "<p>" + (he ? "הפרטים האלה מגיעים מהחשבון שלכם. לשינוי, דברו עם דניאל." :
+                    "These details come from your account. To change them, talk to Daniel.") + "</p>" +
+      rows + faqHtml + "</section></div>";
+    panelEl.addEventListener("click", function (e) { if (e.target === panelEl) closePanel(); });
+    panelEl.querySelector(".dfx-close").addEventListener("click", closePanel);
+    ["pointerdown", "pointermove", "wheel"].forEach(function (t) {
+      panelEl.addEventListener(t, function (e) { e.stopPropagation(); });
+    });
+    document.body.appendChild(panelEl);
+    try { panelEl.querySelector(".dfx-close").focus(); } catch (e) {}
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePanel(); });
+  try { window.__dfxOpenHelp = openPanel; } catch (e) {}
+
+  /* ---------- decorations (re-applied after bundle re-renders) ---------- */
+  function decorateLangToggle() {
+    document.querySelectorAll(".lv .lang button[data-l]").forEach(function (btn) {
+      if (btn.querySelector(".dfx-lang-label")) return;
+      var isHe = btn.getAttribute("data-l") === "he";
+      var span = document.createElement("span");
+      span.className = "dfx-lang-label";
+      span.textContent = isHe ? "עברית" : "EN";
+      if (isHe) span.setAttribute("lang", "he");
+      btn.appendChild(span);
+      btn.setAttribute("aria-label", isHe ? "עברית" : "English");
+    });
+  }
+  function decorateDtog() {
+    document.querySelectorAll(".dtog").forEach(function (btn) {
+      var label = btn.getAttribute("aria-label") || btn.title || "";
+      var existing = btn.querySelector(".dfx-dtog-label");
+      if (!label) return;
+      if (existing) { if (existing.textContent !== label) existing.textContent = label; return; }
+      var span = document.createElement("span");
+      span.className = "dfx-dtog-label";
+      span.textContent = label;
+      btn.appendChild(span);
+      btn.style.display = btn.style.display; /* keep bundle show/hide as-is */
+    });
+  }
+  function decorateSignOut() {
+    var btn = hostSignOutButton();
+    if (btn && btn.tagName === "BUTTON" && !btn.closest(".lv")) btn.classList.add("dfx-signout");
+  }
+  function decorateListBar() {
+    var col = document.querySelector(".lv .col");
+    if (!col || col.querySelector(".dfx-listbar")) return;
+    var he = lang() === "he";
+    var s = student();
+    var bar = document.createElement("div");
+    bar.className = "dfx-listbar";
+    bar.innerHTML =
+      '<span class="dfx-name">' + esc(s.name || (he ? "הדשבורד שלי" : "My dashboard")) + "</span>" +
+      '<button type="button" class="dfx-help-btn">' + (he ? "פרופיל ועזרה" : "Profile & help") + "</button>" +
+      (canSignOut() ? '<button type="button" class="dfx-signout-btn">' + (he ? "יציאה" : "Sign out") + "</button>" : "");
+    bar.querySelector(".dfx-help-btn").addEventListener("click", function (e) { e.stopPropagation(); openPanel(); });
+    var so = bar.querySelector(".dfx-signout-btn");
+    if (so) so.addEventListener("click", function (e) { e.stopPropagation(); doSignOut(); });
+    ["pointerdown", "pointermove", "wheel"].forEach(function (t) {
+      bar.addEventListener(t, function (e) { e.stopPropagation(); });
+    });
+    col.insertBefore(bar, col.firstChild);
+  }
+  function translateDom() {
+    var he = lang() === "he";
+    var roots = document.querySelectorAll(".lv, .dc, .pbar, .tc, .tw, .tbtn, .ntag, .strap");
+    roots.forEach(function (root) {
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (node) {
+          var p = node.parentElement;
+          if (!p) return NodeFilter.FILTER_REJECT;
+          /* Never touch learning content or our own bilingual UI. */
+          if (p.closest(".wd, .mn, .ex, .dfx-listbar, .dfx-panel, .dfx-lang-label, .dfx-dtog-label, script, style"))
+            return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (node) {
+        var out = translateText(node.nodeValue, he);
+        if (out != null && out !== node.nodeValue) node.nodeValue = out;
+      });
+      /* Tour card direction follows language. */
+      if (root.classList.contains("tc") || root.classList.contains("tw")) {
+        var card = root.classList.contains("tw") ? root.querySelector(".card") : root;
+        if (card) card.setAttribute("dir", he ? "rtl" : "ltr");
+      }
+    });
+  }
+
+  var scanning = false, timer = null;
+  function scan() {
+    if (scanning) return;
+    scanning = true;
+    try {
+      ensureStyle();
+      decorateLangToggle();
+      decorateDtog();
+      decorateSignOut();
+      decorateListBar();
+      translateDom();
+    } catch (e) { /* never break the host */ }
+    scanning = false;
+  }
+  function schedule() {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; scan(); }, 60);
+  }
+  try {
+    new MutationObserver(schedule).observe(document.documentElement, {
+      childList: true, subtree: true, attributes: true,
+      attributeFilter: ["style", "dir", "class", "data-dglang"]
+    });
+  } catch (e) {}
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan);
+  scan();
+})();
