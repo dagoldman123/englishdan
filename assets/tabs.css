@@ -350,3 +350,15 @@ main > section:last-child { padding-bottom: 48px; }
   .brand-name { font-size: 17px; }
   .tabs a { padding: 7px 8px; font-size: 14px; }
 }
+
+/* Footer: Facebook + Instagram buttons (18 Dec 2026) */
+div.footer-social:hover { transform: none; box-shadow: 0 8px 22px -12px rgba(24, 119, 242, .7); }
+.footer-social .fb-dot, .footer-social .ig-dot { transition: transform .2s ease; }
+.footer-social .fb-dot:hover, .footer-social .ig-dot:hover { transform: translateY(-2px); }
+.ig-dot {
+  width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; color: #fff;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.ig-dot .icon { width: 22px; height: 22px; }
+.footer-social .fb-dot { margin-inline-end: -4px; }
