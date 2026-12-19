@@ -3,11 +3,18 @@
  * Live 2026-12-18: Dan approved "Make it all live" (route/homework excluded).
  * Update signed: Psyduck (Muse, Dan's agent) — 2026-12-19 (TEST ONLY copy,
  * not live until Dan approves screenshots and says go).
- * Who: Psyduck. When: 2026-12-19. What: tour step 1 now explains the flags
- *       in both languages (Israeli flag = Hebrew, UK flag = English).
- * Why: Dan: "The site has 2 flags... This isn't mentioned in the tour. Fix this."
- * How: exact-text append to the first tour step body via the existing
- *       TO_EN / TO_HE maps; no bundle patch, no extra tour step.
+ * Who: Psyduck. When: 2026-12-19. What: Facebook + Instagram links as a
+ *       natural desk object — a small tilted sticky-note/photo frame pinned
+ *       at the desk corner (alt: phone on desk, window.__dfxSocialVariant
+ *       ="phone"), and a matching card at the end of list view.
+ *       Bilingual "Follow Daniel / עקבו אחרי דניאל", opens new tab.
+ * Why: Dan: "On my Students desk I want to integrate links to my Facebook
+ *       and Instagram pages. Make it a natural add to the desk.. get creative."
+ * How: overlay-only DOM decoration (decorateSocial), re-applied after
+ *       bundle re-renders; inline SVG icons, no network, no bundle patch.
+ *       Route/homework untouched.
+ * Prior update (tour flags, Psyduck 2026-12-19): tour step 1 explains
+ *       Israeli flag = Hebrew, UK flag = English, both languages.
  *
  * Signed: Psyduck (Muse, Dan's agent) — 2026-12-18
  * Who: Psyduck (Muse, Dan's agent). When: 2026-12-18.
@@ -302,7 +309,33 @@
     ".dfx-panel .dfx-row b{color:#0b1f4d}",
     ".dfx-panel .dfx-muted{color:#5b6675}",
     ".dfx-panel .dfx-close{position:absolute;top:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;border:0;background:#eef1f6;color:#0b1f4d;font-size:18px;cursor:pointer}",
-    ".dfx-panel-wrap{position:relative;width:100%;max-width:440px}"
+    ".dfx-panel-wrap{position:relative;width:100%;max-width:440px}",
+    /* Social desk object (Psyduck 2026-12-19, test only): sticky-note frame
+       pinned at desk corner; matching card in list view. Blue/orange theme,
+       52px tap targets, never covers header/desk controls (bottom corner,
+       above nothing interactive in bundle layout). */
+    ".dfx-social{font:700 15px 'Segoe UI',Roboto,Arial,sans-serif;color:#0b1f4d}",
+    ".dfx-social .dfx-soc-title{display:block;text-align:center;margin:0 0 8px;font-size:15px;font-weight:800}",
+    ".dfx-social .dfx-soc-row{display:flex;gap:12px;justify-content:center}",
+    ".dfx-social a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .15s}",
+    ".dfx-social a:hover,.dfx-social a:focus-visible{transform:translateY(-2px) scale(1.06);outline:3px solid #f6b73c;outline-offset:2px}",
+    ".dfx-social a svg{width:30px;height:30px;display:block}",
+    ".dfx-soc-fb{background:#1877f2}",
+    ".dfx-soc-ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7)}",
+    /* Desk: tilted sticky note with pin + tape shadow, bottom-left corner */
+    ".dfx-social-desk{position:fixed;left:16px;bottom:18px;z-index:25;width:148px;padding:20px 12px 14px;background:linear-gradient(160deg,#fff7d6,#ffe9a8);border-radius:4px 4px 18px 4px;transform:rotate(-4deg);box-shadow:0 14px 34px rgba(0,0,0,.45)}",
+    ".dfx-social-desk::before{content:'';position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb37a,#e87f25 70%);box-shadow:0 3px 6px rgba(0,0,0,.4)}",
+    ".dfx-social-desk:hover{transform:rotate(-1deg)}",
+    /* Alt variant: phone lying on desk corner */
+    ".dfx-social-phone{position:fixed;right:16px;bottom:18px;z-index:25;width:132px;padding:16px 10px 12px;background:linear-gradient(165deg,#10285e,#0a1838);border:3px solid #233a6b;border-radius:24px;transform:rotate(5deg);box-shadow:0 16px 36px rgba(0,0,0,.5);color:#fff}",
+    ".dfx-social-phone::before{content:'';position:absolute;top:6px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,.35)}",
+    ".dfx-social-phone .dfx-soc-title{color:#fff;margin-top:8px}",
+    ".dfx-social-phone:hover{transform:rotate(2deg)}",
+    /* List view: in-flow card, same sticky-note feel, end of column */
+    ".dfx-social-list{margin:22px 0 4px;padding:18px 14px 16px;background:linear-gradient(160deg,#fff7d6,#ffe9a8);border-radius:4px 4px 18px 4px;transform:rotate(-1deg);box-shadow:0 10px 26px rgba(0,0,0,.35);position:relative}",
+    ".dfx-social-list::before{content:'';position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb37a,#e87f25 70%);box-shadow:0 3px 6px rgba(0,0,0,.4)}",
+    "@media (max-width:420px){.dfx-social-desk{left:10px;bottom:12px;width:136px}.dfx-social-phone{right:10px;bottom:12px}}",
+    "@media (prefers-reduced-motion: reduce){.dfx-social,.dfx-social a{transition:none!important}.dfx-social-desk,.dfx-social-phone,.dfx-social-list{transform:none}}"
   ].join("\n");
 
   function ensureStyle() {
@@ -416,6 +449,46 @@
     });
     col.insertBefore(bar, col.firstChild);
   }
+  /* ---------- Social links desk object (Psyduck 2026-12-19) ---------- */
+  var SOCIAL_FB = "https://www.facebook.com/100095093593953/";
+  var SOCIAL_IG = "https://www.instagram.com/goldmansenglish.school/";
+  var ICON_FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg>';
+  var ICON_IG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.15" fill="#fff" stroke="none"/></svg>';
+  function socialHtml(he) {
+    return '<span class="dfx-soc-title">' + (he ? "עקבו אחרי דניאל" : "Follow Daniel") + "</span>" +
+      '<span class="dfx-soc-row">' +
+      '<a class="dfx-soc-fb" href="' + SOCIAL_FB + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+        (he ? "דף הפייסבוק של בית הספר לאנגלית של גולדמן (נפתח בלשונית חדשה)" : "Goldman's English School on Facebook (opens in a new tab)") + '">' + ICON_FB + "</a>" +
+      '<a class="dfx-soc-ig" href="' + SOCIAL_IG + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+        (he ? "אינסטגרם של בית הספר לאנגלית של גולדמן (נפתח בלשונית חדשה)" : "Goldman's English School on Instagram (opens in a new tab)") + '">' + ICON_IG + "</a>" +
+      "</span>";
+  }
+  function decorateSocial() {
+    var he = lang() === "he";
+    var langKey = he ? "he" : "en";
+    var col = document.querySelector(".lv .col");
+    var onDesk = !col && document.querySelector(".ntag, .strap, .tbtn");
+    /* Remove stale object when view/language/variant changed. */
+    var variant = "sticky";
+    try { if (window.__dfxSocialVariant === "phone") variant = "phone"; } catch (e) {}
+    var wantClass = col ? "dfx-social-list" : (variant === "phone" ? "dfx-social-phone" : "dfx-social-desk");
+    document.querySelectorAll(".dfx-social").forEach(function (el) {
+      if (!el.classList.contains(wantClass) || el.getAttribute("data-dfx-lang") !== langKey ||
+          (col && !col.contains(el)) || (!col && !onDesk)) el.remove();
+    });
+    if (document.querySelector(".dfx-social")) return;
+    if (!col && !onDesk) return; /* sign-in etc: no desk, no object */
+    var box = document.createElement("nav");
+    box.className = "dfx-social " + wantClass;
+    box.setAttribute("data-dfx-lang", langKey);
+    box.setAttribute("dir", he ? "rtl" : "ltr");
+    box.setAttribute("aria-label", he ? "עקבו אחרי דניאל ברשתות החברתיות" : "Follow Daniel on social media");
+    box.innerHTML = socialHtml(he);
+    ["pointerdown", "pointermove", "wheel"].forEach(function (t) {
+      box.addEventListener(t, function (e) { e.stopPropagation(); });
+    });
+    if (col) col.appendChild(box); else document.body.appendChild(box);
+  }
   function translateDom() {
     var he = lang() === "he";
     var roots = document.querySelectorAll(".lv, .dc, .pbar, .tc, .tw, .tbtn, .ntag, .strap");
@@ -425,7 +498,7 @@
           var p = node.parentElement;
           if (!p) return NodeFilter.FILTER_REJECT;
           /* Never touch learning content or our own bilingual UI. */
-          if (p.closest(".wd, .mn, .ex, .dfx-listbar, .dfx-panel, .dfx-lang-label, .dfx-dtog-label, script, style"))
+          if (p.closest(".wd, .mn, .ex, .dfx-listbar, .dfx-panel, .dfx-social, .dfx-lang-label, .dfx-dtog-label, script, style"))
             return NodeFilter.FILTER_REJECT;
           return NodeFilter.FILTER_ACCEPT;
         }
@@ -454,6 +527,7 @@
       decorateDtog();
       decorateSignOut();
       decorateListBar();
+      decorateSocial();
       translateDom();
     } catch (e) { /* never break the host */ }
     scanning = false;
