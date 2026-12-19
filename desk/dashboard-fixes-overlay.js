@@ -1,6 +1,13 @@
 /*
  * englishdan.com student dashboard — UI fixes overlay.
  * Live 2026-12-18: Dan approved "Make it all live" (route/homework excluded).
+ * Update signed: Psyduck (Muse, Dan's agent) — 2026-12-19 (TEST ONLY copy,
+ * not live until Dan approves screenshots and says go).
+ * Who: Psyduck. When: 2026-12-19. What: tour step 1 now explains the flags
+ *       in both languages (Israeli flag = Hebrew, UK flag = English).
+ * Why: Dan: "The site has 2 flags... This isn't mentioned in the tour. Fix this."
+ * How: exact-text append to the first tour step body via the existing
+ *       TO_EN / TO_HE maps; no bundle patch, no extra tour step.
  *
  * Signed: Psyduck (Muse, Dan's agent) — 2026-12-18
  * Who: Psyduck (Muse, Dan's agent). When: 2026-12-18.
@@ -122,7 +129,11 @@
     "Your lesson topics will show up here.": "נושאי השיעורים שלכם יופיעו כאן.",
     "Start your engine": "התחילו לתרגל",
     "Teachers": "המורה שלכם",
-    "Tour": "סיור"
+    "Tour": "סיור",
+    /* Psyduck 2026-12-19: tour step 1 flag explanation (HE). Both the
+       bundle mouse wording and the tap-fixed wording map to tap + flags. */
+    "כאן נמצא כל מה שצריך לשיעורי האנגלית שלכם. כל חפץ על השולחן הוא כפתור: מעבירים עליו את העכבר כדי לראות מה הוא, ולוחצים כדי לפתוח. בטלפון אפשר גם להחליק את השולחן לצדדים.": "כאן נמצא כל מה שצריך לשיעורי האנגלית שלכם. כל חפץ על השולחן הוא כפתור: מקישים עליו כדי לפתוח אותו. בטלפון אפשר גם להחליק את השולחן לצדדים. 🇮🇱 מקישים על דגל ישראל לעברית. 🇬🇧 מקישים על דגל בריטניה לאנגלית.",
+    "כאן נמצא כל מה שצריך לשיעורי האנגלית שלכם. כל חפץ על השולחן הוא כפתור: מקישים עליו כדי לפתוח אותו. בטלפון אפשר גם להחליק את השולחן לצדדים.": "כאן נמצא כל מה שצריך לשיעורי האנגלית שלכם. כל חפץ על השולחן הוא כפתור: מקישים עליו כדי לפתוח אותו. בטלפון אפשר גם להחליק את השולחן לצדדים. 🇮🇱 מקישים על דגל ישראל לעברית. 🇬🇧 מקישים על דגל בריטניה לאנגלית."
   };
   var TO_HE_PATTERNS = [
     [/^(\d+) of 100 stickers$/, function (m) { return m[1] + " מתוך 100 מדבקות"; }],
@@ -155,7 +166,7 @@
     "רוצים סיור קצר (פחות מדקה) שיראה איך הכול עובד?": "Want a short tour (under a minute) to see how everything works?",
     "אפשר לפתוח את הסיור שוב בכל רגע מהכפתור ״סיור״ למעלה.": "You can open the tour again any time from the \"Tour\" button at the top.",
     "השולחן שלכם 👋": "Your desk 👋",
-    "כאן נמצא כל מה שצריך לשיעורי האנגלית שלכם. כל חפץ על השולחן הוא כפתור: מקישים עליו כדי לפתוח אותו. בטלפון אפשר גם להחליק את השולחן לצדדים.": "Everything for your English lessons is here. Every object on the desk is a button: tap it to open it. On a phone you can also swipe the desk sideways.",
+    "כאן נמצא כל מה שצריך לשיעורי האנגלית שלכם. כל חפץ על השולחן הוא כפתור: מקישים עליו כדי לפתוח אותו. בטלפון אפשר גם להחליק את השולחן לצדדים.": "Everything for your English lessons is here. Every object on the desk is a button: tap it to open it. On a phone you can also swipe the desk sideways. 🇮🇱 Tap the Israeli flag for Hebrew. 🇬🇧 Tap the UK flag for English.",
     "המסך": "The screen",
     "הכפתורים הראשיים: Join lesson – כניסה לשיעור ב־Google Meet. Let’s Learn – תרגול באתר הלמידה. WhatsApp ו־Email Daniel – שליחת הודעה לדניאל.": "The main buttons: Join lesson — enter your Google Meet lesson. Let's Learn — practice on the learning site. WhatsApp and Email Daniel — send Daniel a message.",
     "כמה שיעורים נשארו": "Lessons left",
