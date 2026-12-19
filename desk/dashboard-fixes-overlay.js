@@ -3,6 +3,23 @@
  * Live 2026-12-18: Dan approved "Make it all live" (route/homework excluded).
  * Update signed: Psyduck (Muse, Dan's agent) — 2026-12-19 (TEST ONLY copy,
  * not live until Dan approves screenshots and says go).
+ * Sticky-visible fix, Psyduck 2026-12-19: Dan asked to see Follow Daniel
+ *       sticky on guest desk; live portrait check showed it ONLY in List.
+ *       Root cause: bundle keeps .lv in DOM always (display:none, opacity:0,
+ *       .lv.on when list open) and renders .lv .col even in desk mode, so
+ *       decorateSocial's `col` test was always true and sticky was appended
+ *       inside hidden list. Fix: list counts only when .lv.on + visible;
+ *       desk sticky pinned fixed bottom-right (safe-area), z-index 35,
+ *       compact on mobile, hidden while tour/panel bar open so it never
+ *       covers controls; list card unchanged. Route/homework untouched.
+ * Strap/logo fix, Psyduck 2026-12-19: Dan: "the rectangle with the strap
+ *       line is over my logo.... Fix that". Logo is the 3D wall plaque
+ *       top-left (bundle pos x=-2.12,y=1.98); strap was DOM left:20px/
+ *       top:82px (mobile full-width top:132px) over it. How: strap moved
+ *       clear — centred top on wide screens, offset right of logo on
+ *       medium, lowered below header rows on mobile; dark backing and
+ *       readable sizes kept; Tour/Sign out/date/flags untouched.
+ *       Route/homework untouched.
  * Icon update, Psyduck 2026-12-19: hand-drawn FB/IG approximations replaced
  *       with actual brand glyphs (Simple Icons official paths, CC0):
  *       Facebook white "f" cut out of #1877F2 circle; Instagram white
@@ -276,10 +293,24 @@
     ".strap .en{color:#f6a85a!important}",
     ".ntag{max-width:54vw}",
     ".ntag span{font-size:13.5px!important;color:rgba(215,228,255,.92)!important}",
+    /* B2 (Psyduck 2026-12-19): strap clear of the 3D wall logo (top-left).
+       Wide: centred at top, between date pill (left) and Tour/Sign out/
+       Desk-List (right). Medium: right of logo, capped width so it stops
+       before the right-hand controls. */
+    "@media (min-width:1200px){",
+    "  .strap{left:50%!important;right:auto!important;top:16px!important;transform:translateX(-50%);width:max-content;max-width:460px!important;text-align:center!important}",
+    "}",
+    "@media (min-width:900px) and (max-width:1199px){",
+    "  .strap{left:252px!important;right:auto!important;top:82px!important;max-width:min(380px,calc(100vw - 640px))!important}",
+    "}",
     /* B: mobile header stack — row 1: date pill + Desk/List;
-       row 2: Tour + Sign out; strap below both. No overlaps. */
+       row 2: Tour + Sign out; strap below both AND below the wall logo
+       (was top:132px, over the logo). Compact so it stays readable
+       without covering more desk than needed. */
     "@media (max-width:899px){",
-    "  .strap{top:132px!important;left:12px!important;right:12px!important;max-width:none!important}",
+    "  .strap{top:208px!important;left:12px!important;right:12px!important;max-width:none!important;padding:10px 14px!important}",
+    "  .strap b{font-size:15.5px!important}",
+    "  .strap span{font-size:13.5px!important}",
     "  .tbtn{top:72px!important;right:128px!important;height:42px!important}",
     "  .dfx-signout{top:72px!important;right:18px!important}",
     "}",
@@ -331,18 +362,18 @@
     ".dfx-soc-fb{border-radius:50%}",
     ".dfx-soc-ig{border-radius:14px}",
     /* Desk: tilted sticky note with pin + tape shadow, bottom-left corner */
-    ".dfx-social-desk{position:fixed;left:16px;bottom:18px;z-index:25;width:148px;padding:20px 12px 14px;background:linear-gradient(160deg,#fff7d6,#ffe9a8);border-radius:4px 4px 18px 4px;transform:rotate(-4deg);box-shadow:0 14px 34px rgba(0,0,0,.45)}",
+    ".dfx-social-desk{position:fixed!important;left:auto!important;right:max(14px,env(safe-area-inset-right))!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;z-index:35!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:148px;padding:20px 12px 14px;background:linear-gradient(160deg,#fff7d6,#ffe9a8);border-radius:4px 4px 18px 4px;transform:rotate(-3deg);box-shadow:0 14px 34px rgba(0,0,0,.45)}",
     ".dfx-social-desk::before{content:'';position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb37a,#e87f25 70%);box-shadow:0 3px 6px rgba(0,0,0,.4)}",
     ".dfx-social-desk:hover{transform:rotate(-1deg)}",
     /* Alt variant: phone lying on desk corner */
-    ".dfx-social-phone{position:fixed;right:16px;bottom:18px;z-index:25;width:132px;padding:16px 10px 12px;background:linear-gradient(165deg,#10285e,#0a1838);border:3px solid #233a6b;border-radius:24px;transform:rotate(5deg);box-shadow:0 16px 36px rgba(0,0,0,.5);color:#fff}",
+    ".dfx-social-phone{position:fixed!important;right:max(14px,env(safe-area-inset-right))!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;z-index:35!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:132px;padding:16px 10px 12px;background:linear-gradient(165deg,#10285e,#0a1838);border:3px solid #233a6b;border-radius:24px;transform:rotate(5deg);box-shadow:0 16px 36px rgba(0,0,0,.5);color:#fff}",
     ".dfx-social-phone::before{content:'';position:absolute;top:6px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,.35)}",
     ".dfx-social-phone .dfx-soc-title{color:#fff;margin-top:8px}",
     ".dfx-social-phone:hover{transform:rotate(2deg)}",
     /* List view: in-flow card, same sticky-note feel, end of column */
     ".dfx-social-list{margin:22px 0 4px;padding:18px 14px 16px;background:linear-gradient(160deg,#fff7d6,#ffe9a8);border-radius:4px 4px 18px 4px;transform:rotate(-1deg);box-shadow:0 10px 26px rgba(0,0,0,.35);position:relative}",
     ".dfx-social-list::before{content:'';position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb37a,#e87f25 70%);box-shadow:0 3px 6px rgba(0,0,0,.4)}",
-    "@media (max-width:420px){.dfx-social-desk{left:10px;bottom:12px;width:136px}.dfx-social-phone{right:10px;bottom:12px}}",
+    "@media (max-width:640px){.dfx-social-desk{width:124px;padding:16px 8px 10px}.dfx-social-desk .dfx-soc-title{font-size:13.5px;margin-bottom:6px}.dfx-social-desk a,.dfx-social-desk a svg{width:46px;height:46px}.dfx-social-desk .dfx-soc-row{gap:10px}}",
     "@media (prefers-reduced-motion: reduce){.dfx-social,.dfx-social a{transition:none!important}.dfx-social-desk,.dfx-social-phone,.dfx-social-list{transform:none}}"
   ].join("\n");
 
@@ -473,11 +504,26 @@
         (he ? "אינסטגרם של בית הספר לאנגלית של גולדמן (נפתח בלשונית חדשה)" : "Goldman's English School on Instagram (opens in a new tab)") + '">' + ICON_IG + "</a>" +
       "</span>";
   }
+  function isShown(el) {
+    if (!el) return false;
+    try {
+      var cs = getComputedStyle(el);
+      return cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity || "1") > 0.05;
+    } catch (e) { return true; }
+  }
   function decorateSocial() {
     var he = lang() === "he";
     var langKey = he ? "he" : "en";
-    var col = document.querySelector(".lv .col");
-    var onDesk = !col && document.querySelector(".ntag, .strap, .tbtn");
+    /* Bundle keeps .lv in DOM in desk mode (display:none/opacity:0, .on only
+       when list open) — presence of .col does NOT mean list is showing. */
+    var lv = document.querySelector(".lv");
+    var listOpen = !!(lv && lv.classList.contains("on") && getComputedStyle(lv).display !== "none"); /* no opacity test: .on fades in */
+    var col = listOpen ? lv.querySelector(".col") : null;
+    var deskEls = document.querySelector(".ntag, .strap, .tbtn");
+    /* Hide desk sticky while tour/panel controls occupy bottom, so it never
+       covers Next/panel buttons; it returns on plain desk. */
+    var busy = isShown(document.querySelector(".tc, .tw")) || isShown(document.querySelector(".pbar"));
+    var onDesk = !col && deskEls && !busy;
     /* Remove stale object when view/language/variant changed. */
     var variant = "sticky";
     try { if (window.__dfxSocialVariant === "phone") variant = "phone"; } catch (e) {}
