@@ -3,6 +3,17 @@
  * Live 2026-12-18: Dan approved "Make it all live" (route/homework excluded).
  * Update signed: Psyduck (Muse, Dan's agent) — 2026-12-19 (TEST ONLY copy,
  * not live until Dan approves screenshots and says go).
+ * Sticky-visible2 fix, Psyduck (Muse, Dan's agent) — 2026-12-19.
+ * Who: Psyduck. When: 2026-12-19. What: desk sticky still hidden live
+ *       after sticky-visible fix (strap fix confirmed live, cache fine).
+ * Why: busy check used isShown(.tc,.tw)||isShown(.pbar) — display/
+ *       visibility/opacity only. Bundle keeps .pbar (and tour nodes)
+ *       display:block offscreen/transformed, so busy was true forever,
+ *       onDesk false, sticky never appended on desk (List still worked).
+ * How: .pbar dropped from busy (sticky z35 sits below panels, panel
+ *       covers it naturally); tour counts busy only when its rect has
+ *       size>0 and intersects viewport + display/visibility/opacity.
+ *       Route/homework untouched.
  * Sticky-visible fix, Psyduck 2026-12-19: Dan asked to see Follow Daniel
  *       sticky on guest desk; live portrait check showed it ONLY in List.
  *       Root cause: bundle keeps .lv in DOM always (display:none, opacity:0,
@@ -504,12 +515,21 @@
         (he ? "אינסטגרם של בית הספר לאנגלית של גולדמן (נפתח בלשונית חדשה)" : "Goldman's English School on Instagram (opens in a new tab)") + '">' + ICON_IG + "</a>" +
       "</span>";
   }
-  function isShown(el) {
+  /* Psyduck 2026-12-19 sticky-visible2: truly on screen = display/
+     visibility/opacity AND rect size>0 intersecting viewport. Bundle
+     keeps .pbar/.tc/.tw display:block offscreen, so style-only checks
+     lie. On error return false: never let a check hide the sticky. */
+  function isOnScreen(el) {
     if (!el) return false;
     try {
       var cs = getComputedStyle(el);
-      return cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity || "1") > 0.05;
-    } catch (e) { return true; }
+      if (cs.display === "none" || cs.visibility === "hidden" ||
+          parseFloat(cs.opacity || "1") <= 0.05) return false;
+      var r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 &&
+        r.right > 0 && r.bottom > 0 &&
+        r.left < window.innerWidth && r.top < window.innerHeight;
+    } catch (e) { return false; }
   }
   function decorateSocial() {
     var he = lang() === "he";
@@ -520,9 +540,11 @@
     var listOpen = !!(lv && lv.classList.contains("on") && getComputedStyle(lv).display !== "none"); /* no opacity test: .on fades in */
     var col = listOpen ? lv.querySelector(".col") : null;
     var deskEls = document.querySelector(".ntag, .strap, .tbtn");
-    /* Hide desk sticky while tour/panel controls occupy bottom, so it never
-       covers Next/panel buttons; it returns on plain desk. */
-    var busy = isShown(document.querySelector(".tc, .tw")) || isShown(document.querySelector(".pbar"));
+    /* Hide desk sticky only while tour card is actually on screen, so it
+       never covers Next/Skip. .pbar excluded (Psyduck 2026-12-19): bundle
+       keeps it display:block offscreen; sticky z35 is below panels. */
+    var busy = isOnScreen(document.querySelector(".tc")) ||
+               isOnScreen(document.querySelector(".tw"));
     var onDesk = !col && deskEls && !busy;
     /* Remove stale object when view/language/variant changed. */
     var variant = "sticky";
