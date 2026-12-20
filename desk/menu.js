@@ -248,12 +248,12 @@ pages:function(a,b,x,y){return "עמודים "+a+" מתוך "+b+" · מדבקו�
 prev:"‹ הקודם",nextPg:"הבא ›",stickLoading:"פותחים את אלבום המדבקות…",
 follow:"עקבו אחרי דניאל",followSub:"Goldman's English School בפייסבוק ובאינסטגרם",
 tour:"סיור",help:"פרופיל ועזרה",out:"יציאה",back:"‹ חזרה לתפריט",
-low0:"החבילה נגמרה",lowN:function(n){return "נשארו רק "+n+" שיעורים"},
+low0:"החבילה נגמרה",lowN:function(n){return n===1?"נשאר רק שיעור אחד":"נשארו רק "+n+" שיעורים"},
 lowSub:"זמן לחדש — שלחו לדניאל הודעה לחידוש החבילה ולשמירת המקום.",refuel:"חידוש בוואטסאפ",
 learnHint:"Let's Learn ווואטסאפ נפתחים בלשונית חדשה — סוגרים אותה כדי לחזור לכאן.",
 joinNotReady:"קישור השיעור עוד לא מוכן. דניאל שם אותו כאן לפני השיעור. מקישים שוב בזמן השיעור, או שולחים לדניאל וואטסאפ.",
 joinOpened:"השיעור נפתח בלשונית חדשה. לא נפתח? מקישים שוב על כניסה לשיעור, או שולחים לדניאל וואטסאפ.",
-freeExplain:function(n){return "יש לכם "+n+" שיעור חינם שמור. דניאל מוסיף אותו לחבילה — שלחו לו וואטסאפ כדי להשתמש."},
+freeExplain:function(n){return n===1?"יש לכם שיעור חינם אחד שמור. דניאל מוסיף אותו לחבילה — שלחו לו וואטסאפ כדי להשתמש.":"יש לכם "+n+" שיעורי חינם שמורים. דניאל מוסיף אותם לחבילה — שלחו לו וואטסאפ כדי להשתמש."},
 freeWa:"וואטסאפ לדניאל על שיעור החינם",
 israelTime:"שעון ישראל",herzliya:"הרצליה",
 nextStick:function(n){return "המדבקה הבאה: מס׳ "+n+" — עם החבילה הבאה, או אחרי 15 אתגרים יומיים ברצף."},
@@ -864,7 +864,9 @@ var tourStep=-1;
 function render(nextView){if(!root)return;view=nextView||null;
   root.setAttribute("dir",lang==="he"?"rtl":"ltr");
   root.setAttribute("lang",lang);
-  var h=isTeacher()?teacherHomeHtml():homeHtml();
+  /* Claude 2026-12-20: teacher home only for the teacher's own data; a
+     student's page opened by the teacher shows that student's page. */
+  var h=data.teacherHome?teacherHomeHtml():homeHtml();
   if(view==="calendar")h+=calendarPanel();
   else if(view==="route")h+=routePanel();
   else if(view==="stickers")h+=stickersPanel();
@@ -960,7 +962,16 @@ function mergeData(prev,next){
   var d=next||{};
   if(d.data&&(d.data.roster||d.data.teacherHome))d=d.data;
   if(d.result&&(d.result.roster||d.result.teacherHome))d=d.result;
-  var out={},k;for(k in (prev||{}))out[k]=prev[k];
+  var out={},k;
+  /* Claude 2026-12-20 (Dan: "make sure my teacher dashboard and student
+     dashboard are bug free"). PRIVACY FIX: sign-out does not reload the
+     page, so a student who signed in after the teacher (same tab) got the
+     teacher's whole student list carried over here, and a second student
+     could get the first one's details. Only a teacher update (teacherHome)
+     may keep earlier data; any other update starts clean. */
+  if(!d.teacherHome){for(k in d)out[k]=d[k];return out;}
+  if(!(prev&&prev.teacherHome)){prev={};}
+  for(k in (prev||{}))out[k]=prev[k];
   for(k in d)out[k]=d[k];
   /* never let a later update without roster wipe teacher students */
   if(!Array.isArray(out.roster)&&prev&&Array.isArray(prev.roster)&&prev.roster.length)
@@ -968,8 +979,6 @@ function mergeData(prev,next){
   /* v6: later update without word/daily must not wipe teacher Today */
   if(prev&&prev.word&&!out.word)out.word=prev.word;
   if(prev&&prev.daily&&!out.daily)out.daily=prev.daily;
-  if(prev&&prev.teacherHome&&!d.teacherHome&&
-     (bridge.teacher&&bridge.teacher()))out.teacherHome=true;
   if(prev&&num(prev.students)>num(out.students)&&Array.isArray(out.roster)&&
      out.roster.length)out.students=Math.max(num(prev.students),out.roster.length);
   return out;}
