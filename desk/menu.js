@@ -29,6 +29,12 @@
    data.word/data.daily same fields student menu reads; host must
    pass them into teacher data if backend omits them (see
    EDITOR-STEPS-V6.md). Signed: Psyduck 2026-12-20.
+   v8.4 (2026-12-20 Psyduck: v74 teacher Meet save works but
+   student view-as Join not ready + access-ended banner, 9 left.
+   Live menu was v8.2, v8.3 never pushed. publicView_ copy sends
+   NO meet/access; adminGetStudent sends {view,fields.meet.value}.
+   Menu now unwraps view/fields + meet aliases, banner guard v8.3.
+   Backend must still add meet to publicView_ — EDITOR-STEPS-V84.)
    v8.2 (2026-12-20 Dan: Meet save failed 4x, Edit panel behind,
    Join dead — bare Meet code accepted/normalised, sheet z lowered
    under host panels. Signed Psyduck.)
@@ -437,7 +443,10 @@ function meetUrl(v){v=String(v||"").trim();
   var m=v.match(/(?:https?:\/\/)?meet\.google\.com\/([a-z]{3}-[a-z]{4}-[a-z]{3})/i)||
         v.match(/^([a-z]{3}-[a-z]{4}-[a-z]{3})$/i);
   return m?"https://meet.google.com/"+m[1].toLowerCase():"";}
-function joinShown(){return !data.frozen&&!data.softwareOnly&&joinVis&&!!meetUrl(data.meet);}
+function meetRaw(){var f=data.fields&&data.fields.meet;
+  return data.meet||data.meetLink||data.googleMeet||data.meetUrl||
+    (f&&(f.value||f))||"";}
+function joinShown(){return !data.frozen&&!data.softwareOnly&&joinVis&&!!meetUrl(meetRaw());}
 
 function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(data.tankSize)||10),
   free=num(data.freeLessons),low=left<=3&&!data.frozen&&!data.softwareOnly,dt=nextLesson(),
@@ -468,7 +477,7 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
     (locked("calendar")?"":'<button class="lm-card" data-lm-open="calendar"><div class="lm-row">'+
       '<span class="lm-chip">'+I.cal+'</span><span><span class="lm-eyebrow">'+esc(L.next)+
       "</span><h3>"+esc(nextLabel(dt))+'</h3></span><span class="lm-chev">›</span></div></button>')+
-    (joinShown()?'<a class="lm-cta" data-lm-join href="'+esc(meetUrl(data.meet))+
+    (joinShown()?'<a class="lm-cta" data-lm-join href="'+esc(meetUrl(meetRaw()))+
       '" target="_blank" rel="noopener">'+esc(L.join)+"</a>"
      :(!data.frozen&&!data.softwareOnly
        ?'<button class="lm-cta" data-lm-joinmsg>'+esc(L.join)+"</button>":""))+
@@ -531,7 +540,7 @@ function calendarPanel(){var dt=nextLesson(),L=t(),body="<p class='lm-sub'>"+esc
     body+='<a class="lm-cta" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text='+
       encodeURIComponent("English lesson with Daniel")+"&dates="+fmt(dt)+"/"+fmt(end)+'">'+
       esc(L.addCal)+"</a>";}
-  if(joinShown())body+='<a class="lm-cta" data-lm-join href="'+esc(meetUrl(data.meet))+
+  if(joinShown())body+='<a class="lm-cta" data-lm-join href="'+esc(meetUrl(meetRaw()))+
     '" target="_blank" rel="noopener">'+esc(L.join)+"</a>";
   else if(!data.frozen&&!data.softwareOnly)body+='<button class="lm-cta" data-lm-joinmsg>'+
     esc(L.join)+'</button>'+(joinMsg?'<div class="lm-joinmsg" role="status" style="background:#fff3d6;color:#4c3a10">'+
@@ -1018,6 +1027,13 @@ function mergeData(prev,next){
   var d=next||{};
   if(d.data&&(d.data.roster||d.data.teacherHome))d=d.data;
   if(d.result&&(d.result.roster||d.result.teacherHome))d=d.result;
+  /* v8.4: adminGetStudent payload {view:{...},fields:{meet:{value}}}
+     — student fields live in view, meet may only be in fields. */
+  if(d.view&&(d.view.lessonsLeft!=null||d.view.name)){
+    var vw={},vk;for(vk in d.view)vw[vk]=d.view[vk];
+    if(d.fields)vw.fields=d.fields;
+    if(!vw.meet&&d.fields&&d.fields.meet)vw.meet=d.fields.meet.value||d.fields.meet;
+    d=vw;}
   var out={},k;for(k in (prev||{}))out[k]=prev[k];
   for(k in d)out[k]=d[k];
   /* never let a later update without roster wipe teacher students */
