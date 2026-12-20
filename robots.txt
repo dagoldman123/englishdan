@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /extra/
+Disallow: /preview/
+Disallow: /shawn/
+Disallow: /desk/
+
+Sitemap: https://englishdan.com/sitemap.xml

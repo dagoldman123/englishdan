@@ -3,7 +3,8 @@ html {
   background: #0b1f4d radial-gradient(ellipse at 50% 30%, #2a4f9a 0%, #163577 40%, #0b1f4d 85%) fixed !important;
 }
 body { background: transparent !important; color: #eef2fa; }
-.site-header { background: rgba(11, 31, 77, .85) !important; }
+/* Signed: Psyduck 2026-12-20: solid header bg, sticky mobile header was see-through and page text showed through tabs. */
+.site-header { background: #0b1f4d !important; }
 .hero, .voice, .custom-app, .pricing { background: transparent !important; }
 
 /* Floating Union Jack and Israeli flags */
