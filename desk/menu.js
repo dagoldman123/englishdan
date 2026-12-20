@@ -29,6 +29,9 @@
    data.word/data.daily same fields student menu reads; host must
    pass them into teacher data if backend omits them (see
    EDITOR-STEPS-V6.md). Signed: Psyduck 2026-12-20.
+   v8.2 (2026-12-20 Dan: Meet save failed 4x, Edit panel behind,
+   Join dead — bare Meet code accepted/normalised, sheet z lowered
+   under host panels. Signed Psyduck.)
    v8.1 (2026-12-20 URGENT Dan screenshot Viewing as Eden:
    teacher list leaked under student greeting — student/view-as
    payload now hides teacher home/roster completely; only an
@@ -121,7 +124,7 @@ var CSS = [
 "background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:11px 17px;font-weight:700}",
 ".lm-foot svg{width:19px;height:19px}",
 ".lm-banner{margin-top:14px;border-radius:16px;padding:13px 15px;background:rgba(232,163,58,.18);border:1px solid rgba(232,163,58,.55)}",
-".lm-sheet{position:fixed;inset:0;z-index:80;background:rgba(4,12,28,.62);overflow:auto;padding:16px}",
+".lm-sheet{position:fixed;inset:0;z-index:40;background:rgba(4,12,28,.62);overflow:auto;padding:16px}",
 ".lm-panel{max-width:560px;margin:26px auto;background:linear-gradient(170deg,#fdf6e3,#fffdf7);color:var(--ink);",
 "border-radius:26px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.5)}",
 ".lm-panel h2{margin:4px 0 10px;font-size:26px}.lm-back{border:0;border-radius:999px;padding:10px 16px;",
@@ -167,7 +170,7 @@ var CSS = [
 ".lm-joinmsg a{color:#ffd9a0;font-weight:800}",
 ".lm-calmenu a{display:inline-block;margin:6px 6px 0 0;padding:11px 15px;border-radius:13px;background:#155bb5;color:#fff!important;font-weight:800;text-decoration:none}",
 ".lm-nextstick{color:#7a3c08;font-weight:700;font-size:13.5px;margin-top:6px}",
-".lm-tour{position:fixed;inset:0;z-index:90;background:rgba(4,12,28,.66);display:grid;place-items:end center;padding:16px}",
+".lm-tour{position:fixed;inset:0;z-index:45;background:rgba(4,12,28,.66);display:grid;place-items:end center;padding:16px}",
 ".lm-tour-card{max-width:520px;width:100%;background:linear-gradient(170deg,#fdf6e3,#fffdf7);color:var(--ink);",
 "border-radius:26px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.55)}.lm-tour-card h2{margin:0 0 8px;font-size:25px}",
 ".lm-tour-card p{font-size:17px;line-height:1.55}.lm-dots{display:flex;gap:6px;margin:14px 0}",
@@ -427,8 +430,11 @@ function banner(){if(data.frozen)return '<div class="lm-banner">'+esc(t().frozen
   if(data.access==="trial")return '<div class="lm-banner">'+esc(t().trial(data.freeUntil))+"</div>";
   if(data.access&&data.access!=="")return '<div class="lm-banner">'+esc(t().ended)+"</div>";
   return "";}
-function joinShown(){return !data.frozen&&!data.softwareOnly&&joinVis&&
-  /^https:\/\/meet\.google\.com\/\S+$/i.test(String(data.meet||"").trim());}
+function meetUrl(v){v=String(v||"").trim();
+  var m=v.match(/(?:https?:\/\/)?meet\.google\.com\/([a-z]{3}-[a-z]{4}-[a-z]{3})/i)||
+        v.match(/^([a-z]{3}-[a-z]{4}-[a-z]{3})$/i);
+  return m?"https://meet.google.com/"+m[1].toLowerCase():"";}
+function joinShown(){return !data.frozen&&!data.softwareOnly&&joinVis&&!!meetUrl(data.meet);}
 
 function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(data.tankSize)||10),
   free=num(data.freeLessons),low=left<=3&&!data.frozen&&!data.softwareOnly,dt=nextLesson(),
@@ -459,7 +465,7 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
     (locked("calendar")?"":'<button class="lm-card" data-lm-open="calendar"><div class="lm-row">'+
       '<span class="lm-chip">'+I.cal+'</span><span><span class="lm-eyebrow">'+esc(L.next)+
       "</span><h3>"+esc(nextLabel(dt))+'</h3></span><span class="lm-chev">›</span></div></button>')+
-    (joinShown()?'<a class="lm-cta" data-lm-join href="'+esc(data.meet.trim())+
+    (joinShown()?'<a class="lm-cta" data-lm-join href="'+esc(meetUrl(data.meet))+
       '" target="_blank" rel="noopener">'+esc(L.join)+"</a>"
      :(!data.frozen&&!data.softwareOnly
        ?'<button class="lm-cta" data-lm-joinmsg>'+esc(L.join)+"</button>":""))+
@@ -522,7 +528,7 @@ function calendarPanel(){var dt=nextLesson(),L=t(),body="<p class='lm-sub'>"+esc
     body+='<a class="lm-cta" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text='+
       encodeURIComponent("English lesson with Daniel")+"&dates="+fmt(dt)+"/"+fmt(end)+'">'+
       esc(L.addCal)+"</a>";}
-  if(joinShown())body+='<a class="lm-cta" data-lm-join href="'+esc(data.meet.trim())+
+  if(joinShown())body+='<a class="lm-cta" data-lm-join href="'+esc(meetUrl(data.meet))+
     '" target="_blank" rel="noopener">'+esc(L.join)+"</a>";
   else if(!data.frozen&&!data.softwareOnly)body+='<button class="lm-cta" data-lm-joinmsg>'+
     esc(L.join)+'</button>'+(joinMsg?'<div class="lm-joinmsg" role="status" style="background:#fff3d6;color:#4c3a10">'+
@@ -872,8 +878,8 @@ function tStudentPanel(){var L=t(),r=roster().filter(function(x){
     Array.isArray(r.homework)?r.homework.filter(Boolean).join(" · "):r.homework)+"</p>";
   if(r.email)body+="<p><b>"+esc(L.email)+":</b> "+esc(r.email)+"</p>";
   body+='<button class="act" data-lm-openstudent="'+esc(r.id)+'">'+esc(L.tOpenPage)+"</button>";
-  if(r.meet)body+=' <a class="act" style="display:inline-block;text-decoration:none" href="'+
-    esc(r.meet)+'" target="_blank" rel="noopener">'+esc(L.join)+"</a>";
+  if(meetUrl(r.meet))body+=' <a class="act" style="display:inline-block;text-decoration:none" href="'+
+    esc(meetUrl(r.meet))+'" target="_blank" rel="noopener">'+esc(L.join)+"</a>";
   else body+='<p class="lm-sub" role="status">'+esc(L.tNoMeet)+"</p>";
   body+="<h3 style='margin:18px 0 4px'>"+esc(L.tSetMeet)+"</h3>"+
     '<input class="lm-input" data-lm-meetinput dir="ltr" placeholder="'+esc(L.tMeetPh)+
@@ -883,14 +889,18 @@ function tStudentPanel(){var L=t(),r=roster().filter(function(x){
     (tMeetMsg?'<p class="lm-sub" role="status">'+esc(tMeetMsg)+"</p>":"");
   return sheet(r.name||L.tStudents,body);}
 function saveMeet(id,url){var L=t();url=String(url||"").trim();
-  if(url&&!/^https:\/\/meet\.google\.com\/\S+$/i.test(url)){tMeetMsg=L.tBadMeet;render("tstudent");return;}
-  if(!bridge.setMeet){tMeetMsg=L.tSaveErr;render("tstudent");return;}
+  if(url){url=meetUrl(url);if(!url){tMeetMsg=L.tBadMeet;render("tstudent");return;}}
   if(!id){tMeetMsg=L.tSaveErr;render("tstudent");return;}
-  Promise.resolve(bridge.setMeet(id,url)).then(function(res){
-    if(res&&(res.ok===false||res.error))throw new Error("setMeet failed");
+  var call=bridge.setMeet?bridge.setMeet(id,url):
+    (bridge.api?bridge.api("setMeet",id,url):null);
+  if(!call){tMeetMsg=L.tSaveErr+" (no setMeet)";render("tstudent");return;}
+  Promise.resolve(call).then(function(res){
+    if(res&&(res.ok===false||res.error))throw new Error(res.error||"setMeet failed");
     var r=roster().filter(function(x){return String(x.id)===String(id);})[0];
-    if(r)r.meet=url;tMeetMsg=url?L.tSaved:L.tRemoved;render("tstudent");
-  }).catch(function(){tMeetMsg=L.tSaveErr;render("tstudent");});}
+    if(r)r.meet=url;if(data.name&&r&&data.name===r.name)data.meet=url;
+    tMeetMsg=url?L.tSaved:L.tRemoved;render("tstudent");
+  }).catch(function(e){tMeetMsg=L.tSaveErr+(e&&e.message?" ("+e.message+")":"");
+    render("tstudent");});}
 
 function tourHtml(step){var steps=TOUR[lang],nav=TOUR_NAV[lang],s=steps[step],dots="";
   steps.forEach(function(_,i){dots+='<i class="'+(i===step?"on":"")+'"></i>';});
