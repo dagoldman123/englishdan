@@ -207,7 +207,7 @@ name:"Name",email:"Email",level:"Level",goal:"Goal",notSet:"Not set yet — ask 
 tStudents:"Your students",tWeek:"Your week",tRank:"Most active students",tNotes:"Teacher notes",
 tSearch:"Search students…",tLow:function(n){return n?n+" running low on lessons":"Nobody is running low on lessons"},
 tNews:function(n){return n+" with daily challenge news"},tTapStudent:"Tap a name to open their page.",
-tNoStudents:"No students yet",tNoWeek:"No lessons in the next 7 days.",tLeft:function(n){return n+" left"},
+tNoStudents:"No students yet",tLoading:"Loading your students…",tNoWeek:"No lessons in the next 7 days.",tLeft:function(n){return n+" left"},
 tOpenPage:"Open student page",tSetMeet:"Set Meet link",tMeetPh:"https://meet.google.com/…",
 tSave:"Save",tRemove:"Remove",tSaved:"Saved to their tab.",tRemoved:"Removed from their tab.",
 tBadMeet:"That isn't a Google Meet link. It should start with https://meet.google.com/",
@@ -264,7 +264,7 @@ name:"שם",email:"מייל",level:"רמה",goal:"מטרה",notSet:"עוד לא 
 tStudents:"התלמידים שלך",tWeek:"השבוע שלך",tRank:"התלמידים הכי פעילים",tNotes:"הערות מורה",
 tSearch:"חיפוש תלמידים…",tLow:function(n){return n?n+" עם מעט שיעורים":"אף אחד לא עם מעט שיעורים"},
 tNews:function(n){return n+" עם חדשות מהאתגר היומי"},tTapStudent:"מקישים על שם כדי לפתוח את הדף.",
-tNoStudents:"עוד אין תלמידים",tNoWeek:"אין שיעורים ב־7 הימים הקרובים.",tLeft:function(n){return "נותרו "+n},
+tNoStudents:"עוד אין תלמידים",tLoading:"טוענים את התלמידים…",tNoWeek:"אין שיעורים ב־7 הימים הקרובים.",tLeft:function(n){return "נותרו "+n},
 tOpenPage:"פתיחת דף התלמיד",tSetMeet:"קישור Meet",tMeetPh:"https://meet.google.com/…",
 tSave:"שמירה",tRemove:"הסרה",tSaved:"נשמר בלשונית שלהם.",tRemoved:"הוסר מהלשונית שלהם.",
 tBadMeet:"זה לא קישור Google Meet. צריך להתחיל ב־https://meet.google.com/",
@@ -667,18 +667,55 @@ function submitChallenge(){var d=data.daily||{},answers=[];
     chal.confirm=false;render("challenge");});}
 
 
-/* ===== v4 teacher mode — Dan: desk gone for everyone =====
+/* ===== v5 teacher mode — FIX 2026-12-20 Dan screenshot empty teacher data: real roster shape lessons[{day,time}], computed next/week/score, merge updates so roster never wiped, Loading not empty — Dan: desk gone for everyone =====
    Data: data.teacherHome/roster/rosterAt/students/low/news/learnUrl
    (same shape desk.js used). Actions via same bridge:
    openRoster/openStudent/setMeet/teacherNotes/signOut. */
 var tQuery="",tSel=null,tMeetMsg="";
-function roster(){return Array.isArray(data.roster)?data.roster:[];}
-function rLeft(r){return num(r.left!=null?r.left:r.lessonsLeft);}
-function rNext(r){var n=r.next||{};return [n.day||r.day||"",n.time||r.time||""].filter(Boolean).join(" ");}
-function rDays(r){var n=r.next||{};return n.daysAhead!=null?+n.daysAhead:(r.daysAhead!=null?+r.daysAhead:999);}
-function tJoinMeet(){var r=roster().filter(function(x){
-  return /^https:\/\/meet\.google\.com\/\S+$/i.test(String(x.meet||""));})
-  .sort(function(a,b){return rDays(a)-rDays(b);})[0];return r?r.meet:"";}
+function rosterRaw(){if(Array.isArray(data.roster))return data.roster;
+  if(data.teacher&&Array.isArray(data.teacher.roster))return data.teacher.roster;
+  return null;}
+function roster(){return rosterRaw()||[];}
+function rLeft(r){return num(r.lessonsLeft!=null?r.lessonsLeft:r.left);}
+var DOW={sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6};
+var DAYN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function ilNow(){try{var f=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jerusalem",
+  weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+  var o={};f.formatToParts(new Date()).forEach(function(x){o[x.type]=x.value;});
+  return{dow:DOW[String(o.weekday).toLowerCase().slice(0,3)],min:(+o.hour)*60+(+o.minute)};}
+  catch(e){var d=new Date();return{dow:d.getDay(),min:d.getHours()*60+d.getMinutes()};}}
+function parseLesson(l){if(!l||!l.day||!l.time)return null;
+  var dm=String(l.day).toLowerCase().match(/(sun|mon|tue|wed|thu|fri|sat)/);
+  var tm=String(l.time).trim().toLowerCase().match(/(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/);
+  if(!dm||!tm)return null;var h=+tm[1],mi=+(tm[2]||0);
+  if(tm[3]==="pm"&&h<12)h+=12;if(tm[3]==="am"&&h===12)h=0;
+  return{dow:DOW[dm[1]],h:h,min:mi,day:DAYN[DOW[dm[1]]],
+    time:String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0")};}
+function occurrences(r){var now=ilNow(),t=now.dow*1440+now.min,out=[];
+  if(r.next&&(r.next.day||r.next.time)){var nd=r.next.daysAhead!=null?+r.next.daysAhead:0;
+    out.push({id:r.id,name:r.name,left:rLeft(r),meet:r.meet||"",
+      day:r.next.day||"",time:r.next.time||"",diff:nd*1440,off:nd,now:nd===0});}
+  (r.lessons||[]).forEach(function(l){var o=parseLesson(l);if(!o)return;
+    var diff=o.dow*1440+o.h*60+o.min-t;
+    if(diff<=-60)diff+=7*1440;if(diff>=7*1440-60)return;
+    var off=Math.floor((now.min+diff)/1440);
+    out.push({id:r.id,name:r.name,left:rLeft(r),meet:r.meet||"",
+      day:off===0?"Today":off===1?"Tomorrow":o.day,time:o.time,
+      diff:diff,off:off,now:diff<=0});});
+  return out.sort(function(a,b){return a.diff-b.diff;});}
+function rNextObj(r){return occurrences(r)[0]||null;}
+function rNext(r){var n=rNextObj(r);return n?[n.day,n.time].filter(Boolean).join(" "):"";}
+function rDays(r){var n=rNextObj(r);return n?n.off:999;}
+function rScore(r){if(r.score!=null&&!r.activeDays&&!r.challenges)return num(r.score);
+  return num(r.activeDays)*3+num(r.challenges)*2+num(r.learn)+
+    Math.floor(num(r.words)/5);}
+function tJoinMeet(){var occ=[];
+  roster().forEach(function(r){if(r.frozen||r.softwareOnly)return;
+    occurrences(r).forEach(function(o){
+      if(/^https:\/\/meet\.google\.com\/\S+$/i.test(String(o.meet||"")))
+        occ.push(o);});});
+  occ.sort(function(a,b){return a.diff-b.diff;});
+  return occ.length?occ[0].meet:"";}
 function tRow(r,sub,badge,low){return '<button class="lm-trow" data-lm-student="'+esc(r.id)+'">'+
   '<span><h3>'+esc(r.name||r.id)+'</h3>'+(sub?'<span class="lm-sub">'+esc(sub)+"</span>":"")+
   '</span>'+(badge?'<span class="lm-tbadge'+(low?" low":"")+'">'+esc(badge)+"</span>":"")+"</button>";}
@@ -694,7 +731,7 @@ function teacherHomeHtml(){var L=t(),rs=roster(),meet=tJoinMeet(),notes="";
     (notes?'<div class="lm-banner" dir="auto" style="white-space:pre-line"><b>'+esc(L.tNotes)+
       "</b><br>"+esc(notes)+"</div>":"")+
     '<section class="lm-card"><div class="lm-eyebrow">'+esc(L.tStudents)+'</div>'+
-    '<div class="lm-gauge-num">'+num(data.students||rs.length)+"</div>"+
+    '<div class="lm-gauge-num">'+Math.max(num(data.students),rs.length)+"</div>"+
     '<div class="lm-sub">'+esc(L.tLow(num(data.low)))+
     (num(data.news)?" · "+esc(L.tNews(num(data.news))):"")+"</div>"+
     '<div class="lm-sub">'+esc(L.tTapStudent)+"</div>"+
@@ -716,26 +753,29 @@ function teacherHomeHtml(){var L=t(),rs=roster(),meet=tJoinMeet(),notes="";
   return h;}
 function tListHtml(){var L=t(),q=tQuery.trim().toLowerCase();
   var rs=roster().filter(function(r){return !q||String(r.name||"").toLowerCase().indexOf(q)>-1;});
-  if(!rs.length)return '<div class="lm-sub" style="margin-top:12px">'+esc(L.tNoStudents)+"</div>";
+  if(!rs.length)return '<div class="lm-sub" style="margin-top:12px">'+
+    esc(rosterRaw()===null?L.tLoading:L.tNoStudents)+"</div>";
   return rs.map(function(r){var left=rLeft(r);
     return tRow(r,rNext(r)||L.tNoLesson,L.tLeft(left),left<=3);}).join("");}
-function tWeekPanel(){var L=t();
-  var rs=roster().filter(function(r){return rDays(r)<7;})
-    .sort(function(a,b){return rDays(a)-rDays(b);});
-  var body=rs.length?rs.map(function(r){
-    return tRow(r,rNext(r),L.tLeft(rLeft(r)),rLeft(r)<=3);}).join("")
-    :"<p class='lm-sub'>"+esc(L.tNoWeek)+"</p>";
+function tWeekPanel(){var L=t(),occ=[];
+  roster().forEach(function(r){if(r.frozen||r.softwareOnly)return;
+    occurrences(r).forEach(function(o){occ.push(o);});});
+  occ.sort(function(a,b){return a.diff-b.diff;});
+  var body=occ.length?occ.map(function(o){
+    return tRow({id:o.id,name:o.name},(o.now?"Now":o.day+" "+o.time),
+      L.tLeft(o.left),o.left<=3);}).join("")
+    :"<p class='lm-sub'>"+esc(rosterRaw()===null?L.tLoading:L.tNoWeek)+"</p>";
   if(data.rosterAt)body+="<p class='lm-sub'>"+esc(L.tUpdated)+": "+esc(data.rosterAt)+"</p>";
   return sheet(L.tWeek,body);}
 function tRankPanel(){var L=t();
-  var rs=roster().slice().sort(function(a,b){return num(b.score)-num(a.score);});
+  var rs=roster().slice().sort(function(a,b){return rScore(b)-rScore(a);});
   var body="<p class='lm-sub'>"+esc(L.tLast30)+"</p>"+(rs.length?rs.map(function(r){
     var bits=[];if(r.activeDays!=null)bits.push(r.activeDays+"d");
     if(r.challenges!=null)bits.push(r.challenges+" chal");
     if(r.words!=null)bits.push(r.words+" words");
     if(r.minutes!=null)bits.push(r.minutes+" min");
-    return tRow(r,bits.join(" · "),num(r.score)+" "+L.tPoints,false);}).join("")
-    :"<p class='lm-sub'>"+esc(L.tNoStudents)+"</p>");
+    return tRow(r,bits.join(" · "),rScore(r)+" "+L.tPoints,false);}).join("")
+    :"<p class='lm-sub'>"+esc(rosterRaw()===null?L.tLoading:L.tNoStudents)+"</p>");
   return sheet(L.tRank,body);}
 function tStudentPanel(){var L=t(),r=roster().filter(function(x){
     return String(x.id)===String(tSel);})[0]||{name:tSel};
@@ -861,9 +901,24 @@ function bind(){root.querySelectorAll("[data-lm-lang]").forEach(function(b){
     b.onclick=function(){api("skipDay",email(),b.getAttribute("data-lm-skip"))
       .then(function(r){if(bridge.render)bridge.render(r);});};});}
 
+function mergeData(prev,next){
+  var d=next||{};
+  if(d.data&&(d.data.roster||d.data.teacherHome))d=d.data;
+  if(d.result&&(d.result.roster||d.result.teacherHome))d=d.result;
+  var out={},k;for(k in (prev||{}))out[k]=prev[k];
+  for(k in d)out[k]=d[k];
+  /* never let a later update without roster wipe teacher students */
+  if(!Array.isArray(out.roster)&&prev&&Array.isArray(prev.roster)&&prev.roster.length)
+    out.roster=prev.roster;
+  if(prev&&prev.teacherHome&&!d.teacherHome&&
+     (bridge.teacher&&bridge.teacher()))out.teacherHome=true;
+  if(prev&&num(prev.students)>num(out.students)&&Array.isArray(out.roster)&&
+     out.roster.length)out.students=Math.max(num(prev.students),out.roster.length);
+  return out;}
 function isTeacher(){return !!(data.teacherHome||(bridge.teacher&&bridge.teacher()));}
 window.LightMenu={
-  mount:function(el,b){bridge=b||{};data=window.__STUDENT_DATA__||data;
+  mount:function(el,b){bridge=b||{};
+    data=mergeData(data,window.__STUDENT_DATA__||{});
     try{lang=localStorage.getItem("dgLang")==="he"?"he":"en";}catch(e){}
     if(!document.getElementById("lm-style")){var st=document.createElement("style");
       st.id="lm-style";st.textContent=CSS;document.head.appendChild(st);}
@@ -872,14 +927,17 @@ window.LightMenu={
     var checkJoin=function(){var v=true;
       try{v=bridge.joinVisible?!!bridge.joinVisible():true;}catch(e){}
       if(v!==joinVis){joinVis=v;if(!view&&tourStep<0)render(null);}};
-    checkJoin();poll=setInterval(checkJoin,5000);
+    checkJoin();poll=setInterval(function(){checkJoin();
+      var sd=window.__STUDENT_DATA__;
+      if(sd&&sd!==data&&Array.isArray(sd.roster)&&sd.roster.length&&
+         !roster().length){data=mergeData(data,sd);render(view);}},5000);
     setInterval(function(){var e=document.getElementById("lm-clock");
       if(e)e.textContent=t().israelTime+" "+clockText()+weatherText();},30000);
     setTimeout(lazyWeather,600); /* after home paints */
     render(null);
     return{update:window.LightMenu.update,teacher:isTeacher()};},
-  update:function(d){data=d||{};window.__STUDENT_DATA__=data;
-    if(root)render(view);},
+  update:function(d){data=mergeData(data,d||{});
+    window.__STUDENT_DATA__=data;if(root)render(view);},
   _test:{render:render,setTour:function(n){tourStep=n;render(view);},
     setLang:function(l){lang=l;render(view);}}
 };
