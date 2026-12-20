@@ -218,7 +218,7 @@ startsIn:function(h){return h<1?"starting soon":"starts in "+Math.round(h)+"h"},
 addCal:"Add to calendar",noNext:"No lesson booked yet — message Daniel.",
 frozen:"Your lessons are paused. Message Daniel on WhatsApp.",
 trial:function(d){return "Free trial access"+(d?" until "+d:"")+"."},
-ended:"Your access has ended. Message Daniel to continue.",
+ended:"Your free Let's Learn access has ended. Message Daniel to continue.",
 wordNew:"A new word every day at 11:30.",addWords:"☆ Add to My Words",myList:"📖 My word list",
 practise:"⭐ Practise in Let's Learn",saved:"Saved to My Words ✓",saving:"Saving…",saveErr:"Could not save — try again",
 chalHow:"Tap a wrong word, type the fix. One try a day.",check:"Check my answers",check2:"Tap again to confirm",
@@ -276,7 +276,7 @@ startsIn:function(h){return h<1?"מתחיל בקרוב":"מתחיל בעוד "+M
 addCal:"הוספה ליומן",noNext:"עוד לא נקבע שיעור — שלחו הודעה לדניאל.",
 frozen:"השיעורים מוקפאים. שלחו לדניאל הודעה בוואטסאפ.",
 trial:function(d){return "גישת ניסיון חינם"+(d?" עד "+d:"")+"."},
-ended:"הגישה הסתיימה. שלחו לדניאל הודעה כדי להמשיך.",
+ended:"הגישה החינמית ל-Let's Learn הסתיימה. שלחו לדניאל הודעה כדי להמשיך.",
 wordNew:"מילה חדשה כל יום ב־11:30.",addWords:"☆ הוספה למילים שלי",myList:"📖 רשימת המילים שלי",
 practise:"⭐ לתרגל ב־Let's Learn",saved:"נשמר במילים שלי ✓",saving:"שומר…",saveErr:"לא נשמר — נסו שוב",
 chalHow:"מקישים על מילה שגויה ומקלידים תיקון. ניסיון אחד ביום.",check:"בדיקת התשובות",check2:"מקישים שוב לאישור",
@@ -428,7 +428,10 @@ function gaugeSvg(left){var v=Math.max(0,Math.min(10,left));
 
 function banner(){if(data.frozen)return '<div class="lm-banner">'+esc(t().frozen)+"</div>";
   if(data.access==="trial")return '<div class="lm-banner">'+esc(t().trial(data.freeUntil))+"</div>";
-  if(data.access&&data.access!=="")return '<div class="lm-banner">'+esc(t().ended)+"</div>";
+  /* v8.3 Psyduck 2026-12-20: access=ended is Let's Learn free access, NOT lessons.
+     Eden: 9 lessons left but banner said access ended. Paid lessons left = no banner. */
+  if((data.access==="ended"||data.access==="closed"||data.access==="blocked")&&num(data.lessonsLeft)<=0&&!data.softwareOnly)
+    return '<div class="lm-banner">'+esc(t().ended)+"</div>";
   return "";}
 function meetUrl(v){v=String(v||"").trim();
   var m=v.match(/(?:https?:\/\/)?meet\.google\.com\/([a-z]{3}-[a-z]{4}-[a-z]{3})/i)||
