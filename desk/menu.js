@@ -821,7 +821,8 @@ function tJoinMeet(){var occ=[];
         occ.push(o);});});
   occ.sort(function(a,b){return a.diff-b.diff;});
   return occ.length?occ[0].meet:"";}
-function tRow(r,sub,badge,low,overdue){return '<button class="lm-trow'+(overdue?" overdue":"")+
+function noLink(r){return !r.frozen&&!r.softwareOnly&&!meetUrl(r.meet)&&(r.lessons||[]).length>0;}
+function tRow(r,sub,badge,low,overdue){if(noLink(r))sub=(sub?sub+" · ":"")+"\u26A0 "+(lang==="he"?"אין קישור Meet":"No Meet link");return '<button class="lm-trow'+(overdue?" overdue":"")+
   '" data-lm-student="'+esc(r.id)+'">'+
   '<span><h3>'+esc(r.name||r.id)+'</h3>'+(sub?'<span class="lm-sub">'+esc(sub)+"</span>":"")+
   '</span>'+(badge?'<span class="lm-tbadge'+(overdue?" overdue":low?" low":"")+'">'+esc(badge)+"</span>":"")+"</button>";}
@@ -840,6 +841,8 @@ function teacherHomeHtml(){var L=t(),rs=roster(),meet=tJoinMeet(),notes="";
     '<button data-lm-lang="he" class="'+(lang==="he"?"on":"")+'">'+FLAG_HE+"עברית</button></div></div>"+
     (notes?'<div class="lm-banner" dir="auto" style="white-space:pre-line"><b>'+esc(L.tNotes)+
       "</b><br>"+esc(notes)+"</div>":"")+
+    (function(){var n=rs.filter(noLink).length;return n?'<div class="lm-banner" role="alert" style="background:#dc2626;color:#fff;border:2px solid #fca5a5"><b>'+
+      esc(lang==="he"?"דחוף: "+n+" תלמידים בלי קישור Meet":"URGENT: "+n+" student"+(n>1?"s":"")+" without a Meet link")+"</b></div>":"";})()+
     '<section class="lm-card"><div class="lm-eyebrow">'+esc(L.tStudents)+'</div>'+
     '<div class="lm-gauge-num">'+Math.max(num(data.students),rs.length)+"</div>"+
     '<div class="lm-sub">'+esc(L.tLow(num(data.low)))+
@@ -920,15 +923,22 @@ function tStudentPanel(){var L=t(),r=roster().filter(function(x){
   var rn=notesText(r.notes||r.note||"");
   if(rn)body+="<p style='white-space:pre-line'><b>"+esc(L.tNotes)+":</b><br>"+esc(rn)+"</p>";
   body+='<button class="act" data-lm-openstudent="'+esc(r.id)+'">'+esc(L.tOpenPage)+"</button>";
-  if(meetUrl(r.meet))body+=' <a class="act" style="display:inline-block;text-decoration:none" href="'+
-    esc(meetUrl(r.meet))+'" target="_blank" rel="noopener">'+esc(L.join)+"</a>";
-  else body+='<p class="lm-sub" role="status">'+esc(L.tNoMeet)+"</p>";
-  body+="<h3 style='margin:18px 0 4px'>"+esc(L.tSetMeet)+"</h3>"+
-    '<input class="lm-input" data-lm-meetinput dir="ltr" placeholder="'+esc(L.tMeetPh)+
-    '" value="'+esc(r.meet||"")+'">'+
-    '<button class="act" data-lm-savemeet="'+esc(r.id)+'">'+esc(L.tSave)+"</button>"+
-    (r.meet?'<button class="act alt" data-lm-removemeet="'+esc(r.id)+'">'+esc(L.tRemove)+"</button>":"")+
-    (tMeetMsg?'<p class="lm-sub" role="status">'+esc(tMeetMsg)+"</p>":"");
+  var mu=meetUrl(r.meet);
+  /* Dan 21 Dec: Join is a big button when a link exists; no link = red urgent box with the link field */
+  if(mu){
+    body+='<a class="lm-cta" style="margin:12px 0" href="'+esc(mu)+'" target="_blank" rel="noopener">'+esc(L.join)+"</a>"+
+      '<details style="margin-top:10px"><summary class="lm-sub">'+esc(L.tSetMeet)+"</summary>"+
+      '<input class="lm-input" data-lm-meetinput dir="ltr" placeholder="'+esc(L.tMeetPh)+'" value="'+esc(r.meet||"")+'">'+
+      '<button class="act" data-lm-savemeet="'+esc(r.id)+'">'+esc(L.tSave)+"</button>"+
+      '<button class="act alt" data-lm-removemeet="'+esc(r.id)+'">'+esc(L.tRemove)+"</button></details>";
+  }else{
+    body+='<div role="alert" style="margin:14px 0;padding:14px;border-radius:14px;background:#dc2626;color:#fff;border:2px solid #fca5a5">'+
+      '<b style="font-size:17px">'+esc(lang==="he"?"דחוף: אין קישור Meet לתלמיד הזה":"URGENT: no Meet link for this student")+"</b>"+
+      '<div style="margin:6px 0 8px">'+esc(lang==="he"?"מדביקים כאן את הקישור. אחרי השמירה יופיע כפתור כניסה לשיעור.":"Paste the link here. After you save, a Join lesson button appears.")+"</div>"+
+      '<input class="lm-input" data-lm-meetinput dir="ltr" placeholder="'+esc(L.tMeetPh)+'" value="">'+
+      '<button class="act" style="background:#fff;color:#b91c1c" data-lm-savemeet="'+esc(r.id)+'">'+esc(L.tSave)+"</button></div>";
+  }
+  body+=(tMeetMsg?'<p class="lm-sub" role="status">'+esc(tMeetMsg)+"</p>":"");
   return sheet(r.name||L.tStudents,body);}
 function saveMeet(id,url){var L=t();url=String(url||"").trim();
   if(url){url=meetUrl(url);if(!url){tMeetMsg=L.tBadMeet;render("tstudent");return;}}
