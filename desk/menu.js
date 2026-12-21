@@ -148,6 +148,8 @@ var CSS = [
 "background:var(--orange);color:#fff;font-weight:800}.lm-panel .lm-sub{color:#4c5f7a}",
 ".lm-panel button.act,.lm-tour-card button.act{border:0;border-radius:14px;padding:13px 16px;font-weight:800;background:#155bb5;color:#fff;margin:6px 6px 0 0}",
 ".lm-panel button.act.alt,.lm-tour-card button.act.alt{background:#e8eef7;color:var(--ink)}",
+".lm-chat{background:#efeae2;border-radius:14px;padding:10px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.lm-chat-h{background:#075e54;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px}.lm-bub{background:#fff;border-radius:4px 12px 12px 12px;padding:6px 10px 8px;max-width:92%;align-self:flex-start;box-shadow:0 1px 1px rgba(0,0,0,.15);font-size:18px;line-height:1.7}.lm-bub.me{background:#d9fdd3;border-radius:12px 4px 12px 12px;align-self:flex-end}.lm-bub .nm{display:block;font-size:13px;font-weight:700;line-height:1.4}.lm-bub button{border:0;background:transparent;font:inherit;padding:1px 3px;border-radius:6px;color:var(--ink)}.lm-bub button.sel{background:#ffe3a1;outline:2px solid var(--gold)}.lm-bub button.fixed{background:#d9f2e2}",
+".lm-voc{margin:10px 0;border:1px solid #ddd;border-radius:12px;padding:8px 12px}.lm-voc summary{font-weight:700;cursor:pointer}.lm-voc .r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #eee}.lm-voc .r:last-child{border:0}.lm-voc button{border:1px solid #ccc;background:#fff;border-radius:8px;padding:3px 9px}",
 ".lm-pieces{font-size:21px;line-height:2}.lm-pieces button{border:0;background:transparent;font:inherit;padding:2px 5px;border-radius:8px;color:var(--ink)}",
 ".lm-pieces button.sel{background:#ffe3a1;outline:2px solid var(--gold)}.lm-pieces button.fixed{background:#d9f2e2}",
 ".lm-input{width:100%;padding:13px;border-radius:14px;border:2px solid #cfdbee;font-size:17px;margin-top:8px}",
@@ -685,13 +687,38 @@ function addWord(btn){var w=data.word||{},L=t();btn.disabled=true;btn.textConten
 /* Daily challenge: same data + bridge calls desk.js used
    (submitChallenge / skipDay / getStudent), one try, confirm tap. */
 var chal={sel:-1,fixes:{},confirm:false};
+var CHAT_COL={Shawn:"#1f7aec",Tamir:"#d9480f",Topaz:"#7b2cbf"};
+function chatHtml(pieces,inter){var bubs=[],cur=null;
+  (pieces||[]).forEach(function(p,i){if(p.br||!cur){cur={nm:"",html:""};bubs.push(cur);}
+    if(p.hdr){cur.nm=String(p.t).replace(/:$/,"");return;}
+    var w=inter?'<button data-lm-piece="'+i+'" class="'+(chal.fixes[i]!=null?"fixed":chal.sel===i?"sel":"")+'">'+
+      esc(chal.fixes[i]!=null?chal.fixes[i]:p.t)+"</button>":esc(p.t);
+    cur.html+=w+esc(p.tail||" ")+(inter?"":" ");});
+  return '<div class="lm-chat" dir="ltr"><div class="lm-chat-h">👨‍👩‍👦‍👦 Goldman family</div>'+
+    bubs.map(function(b){return '<div class="lm-bub'+(b.nm==="Topaz"?" me":"")+'">'+(b.nm?
+      '<span class="nm" style="color:'+(CHAT_COL[b.nm]||"#555")+'">'+esc(b.nm)+"</span>":"")+b.html+"</div>";}).join("")+"</div>";}
+function vocabHtml(d,L){var v=d.vocab||[];if(!v.length)return "";
+  return '<details class="lm-voc"><summary>📖 Tricky words (optional) · מילים קשות</summary>'+
+    v.map(function(x,i){return '<div class="r" dir="ltr"><span><b>'+esc(x.w)+"</b> — <span dir='rtl'>"+esc(x.he)+"</span></span>"+
+      (isTeacher()?"":'<button data-lm-vocab="'+i+'">☆</button>')+"</div>";}).join("")+
+    (isTeacher()?"":'<div class="r"><span></span><button data-lm-vocab="all">☆ '+esc(L.addWords)+"</button></div>")+"</details>";}
+function addVocab(btn,which){var v=(data.daily||{}).vocab||[],list=which==="all"?v:[v[+which]],L=t();
+  if(!list.length||!list[0])return;btn.disabled=true;btn.textContent="…";
+  api("mwLoad",email()).then(function(r){var state={words:{}};
+    try{var p=typeof r==="string"?JSON.parse(r):r;
+      state=typeof p.state==="string"?JSON.parse(p.state):(p.state||state);}catch(e){}
+    state.words=state.words||{};
+    list.forEach(function(x){state.words[x.w]={w:x.w,u:Date.now(),d:0,f:"daily",
+      df:String(x.he).slice(0,200),m:{b:0,ok:0,no:0},at:Date.now()};});
+    return api("mwSave",email(),JSON.stringify(state));})
+  .then(function(){btn.textContent="✓";})
+  .catch(function(){btn.disabled=false;btn.textContent=L.saveErr;});}
 function challengePanel(){var d=data.daily||{},L=t(),body="";
   if(isTeacher()){ /* v6 display-only: no submit/skip record writes */
     if(!(d.pieces&&d.pieces.length)&&!d.result)
       return sheet(L.chal,"<p class='lm-sub'>"+esc(L.tTodayMissing)+"</p>");
     body+="<p class='lm-sub'>"+esc(d.label||"")+" · "+esc(L.tChalHow)+"</p>";
-    if(d.pieces&&d.pieces.length)body+='<div class="lm-pieces" dir="ltr">'+
-      d.pieces.map(function(p){return esc(p.t)+esc(p.tail||" ");}).join("")+"</div>";
+    if(d.pieces&&d.pieces.length)body+=chatHtml(d.pieces,false)+vocabHtml(d,L);
     if(d.done&&d.result){var rr=d.result;
       body+="<h3>"+esc(L.score(rr.fixed,rr.total))+"</h3>";
       (rr.items||[]).forEach(function(it){body+="<p>"+esc(it.shown)+" → <b>"+
@@ -704,19 +731,16 @@ function challengePanel(){var d=data.daily||{},L=t(),body="";
     (r.items||[]).forEach(function(it){body+="<p>"+esc(it.shown)+" → <b>"+esc(it.right)+
       "</b>"+(it.why?"<br><span class='lm-sub'>"+esc(it.why)+"</span>":"")+"</p>";});
     (r.extra||[]).forEach(function(x){body+="<p class='lm-sub'>"+esc(L.notMistake)+esc(x.shown)+"</p>";});
+    body+=vocabHtml(d,L);
     return sheet(L.chal,body);}
   if(d.skip){body+="<p>"+esc(L.skipping(d.skip.label||d.skip.day||""))+"</p>";
     return sheet(L.chal,body);}
-  body+='<div class="lm-pieces" dir="ltr">';
-  (d.pieces||[]).forEach(function(p,i){
-    body+='<button data-lm-piece="'+i+'" class="'+
-      (chal.fixes[i]!=null?"fixed":chal.sel===i?"sel":"")+'">'+
-      esc(chal.fixes[i]!=null?chal.fixes[i]:p.t)+"</button>"+esc(p.tail||" ");});
-  body+="</div>";
+  body+=chatHtml(d.pieces,true);
   if(chal.sel>-1){body+='<input class="lm-input" id="lm-fix" maxlength="80" dir="ltr" placeholder="'+
       esc(L.fixPh)+'" value="'+esc(chal.fixes[chal.sel]||"")+'">'+
     '<button class="act" data-lm-savefix>'+esc(L.saveFix)+"</button>"+
     (chal.fixes[chal.sel]!=null?'<button class="act alt" data-lm-unmark>'+esc(L.unmark)+"</button>":"");}
+  body+=vocabHtml(d,L);
   body+='<div><button class="act" data-lm-check>'+
     esc(chal.confirm?L.check2:L.check)+"</button></div>";
   if(d.skipOptions&&d.skipOptions.length){body+="<h3>"+esc(L.skip)+"</h3>";
@@ -1026,6 +1050,8 @@ function bind(){root.querySelectorAll("[data-lm-lang]").forEach(function(b){
   root.querySelectorAll("[data-lm-stickpage]").forEach(function(b){
     b.onclick=function(){stickPage+=+b.getAttribute("data-lm-stickpage");
       render("stickers");};});
+  root.querySelectorAll("[data-lm-vocab]").forEach(function(b){
+    b.onclick=function(){addVocab(b,b.getAttribute("data-lm-vocab"));};});
   var aw=root.querySelector("[data-lm-addword]");
   if(aw)aw.onclick=function(){addWord(aw);};
   root.querySelectorAll("[data-lm-piece]").forEach(function(b){
