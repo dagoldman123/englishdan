@@ -900,7 +900,7 @@ function tJoinMeet(){var occ=[];
         occ.push(o);});});
   occ.sort(function(a,b){return a.diff-b.diff;});
   return occ.length?occ[0].meet:"";}
-function noLink(r){return !r.frozen&&!r.softwareOnly&&!meetUrl(r.meet)&&(r.lessons||[]).length>0;}
+function noLink(r){return isActiveSt(r)&&!r.frozen&&!r.softwareOnly&&!meetUrl(r.meet)&&(r.lessons||[]).length>0;}
 var STATUS_TAGS={"active student":{c:"#25A69A",en:"Active",he:"פעיל",o:0},"frozen student":{c:"#1A73E8",en:"Frozen",he:"מוקפא",o:1},"potential student":{c:"#8E44AD",en:"Potential",he:"פוטנציאלי",o:2},"warm lead":{c:"#E37400",en:"Warm lead",he:"ליד חם",o:3},"cold lead":{c:"#617D8C",en:"Cold lead",he:"ליד קר",o:4},"non classified":{c:"#9E9E9E",en:"Non classified",he:"לא מסווג",o:5}};
 function stInfo(r){return STATUS_TAGS[String((r&&r.status)||"").toLowerCase()]||null;}
 function stRank(r){var i=stInfo(r);return i?i.o:99;}
@@ -1009,7 +1009,9 @@ function tStudentPanel(){var L=t(),r=roster().filter(function(x){
   body+='<button class="act" data-lm-openstudent="'+esc(r.id)+'">'+esc(L.tOpenPage)+"</button>";
   var mu=meetUrl(r.meet);
   /* Dan 21 Dec: Join is a big button when a link exists; no link = red urgent box with the link field */
-  if(mu){
+  /* Dan 21 Dec: only active students get a Meet link, so others get no button, box or warning */
+  if(!isActiveSt(r)){}
+  else if(mu){
     body+='<a class="lm-cta" style="margin:12px 0" href="'+esc(mu)+'" target="_blank" rel="noopener">'+esc(L.join)+"</a>"+
       '<details style="margin-top:10px"><summary class="lm-sub">'+esc(L.tSetMeet)+"</summary>"+
       '<input class="lm-input" data-lm-meetinput dir="ltr" placeholder="'+esc(L.tMeetPh)+'" value="'+esc(r.meet||"")+'">'+
