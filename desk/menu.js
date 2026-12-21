@@ -805,8 +805,13 @@ function challengePanel(){var d=data.daily||{},L=t(),body="";
 function submitChallenge(){var d=data.daily||{},answers=[];
   if(chal.busy)return;chal.busy=true;render("challenge");
   Object.keys(chal.fixes).forEach(function(i){answers.push({i:+i,fix:chal.fixes[i]});});
-  api("submitChallenge",email(),d.day,answers).then(function(r){
+  api("submitChallengeFast",email(),d.day,answers).then(function(r){
     chal={sel:-1,fixes:{},confirm:false,busy:false};
+    if(r&&r.fast&&r.daily){ /* fast path: merge just the daily state, log activity in the background */
+      data=mergeData(data,{daily:r.daily,stickers:r.stickers});window.__STUDENT_DATA__=data;
+      var rs=r.daily.result||{};
+      try{api("logChallengeActivity",email(),num(rs.fixed),num(rs.total)).catch(function(){});}catch(x){}
+      render("challenge");return;}
     if(bridge.render)bridge.render(r);else{data=r&&r.daily?r:data;render("challenge");}
   }).catch(function(e){var code="";try{code=bridge.errCode?bridge.errCode(e):"";}catch(x){}
     if(code==="NEW_DAY"||code==="ALREADY"){
