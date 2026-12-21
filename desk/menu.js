@@ -686,7 +686,7 @@ function addWord(btn){var w=data.word||{},L=t();btn.disabled=true;btn.textConten
 
 /* Daily challenge: same data + bridge calls desk.js used
    (submitChallenge / skipDay / getStudent), one try, confirm tap. */
-var chal={sel:-1,fixes:{},confirm:false};
+var chal={sel:-1,fixes:{},confirm:false,busy:false};
 var CHAT_COL={Shawn:"#1f7aec",Tamir:"#d9480f",Topaz:"#7b2cbf"};
 function chatHtml(pieces,inter){var bubs=[],cur=null;
   (pieces||[]).forEach(function(p,i){if(p.br||!cur){cur={nm:"",html:""};bubs.push(cur);}
@@ -774,7 +774,7 @@ function challengePanel(){var d=data.daily||{},L=t(),body="";
     if(d.pieces&&d.pieces.length)body+=chatHtml(d.pieces,false)+vocabHtml(d,L);
     if(d.done&&d.result)body+=reviewBody(d.result,d);
     return sheet(L.chal,body);}
-  body+="<p class='lm-sub'>"+esc(d.label||"")+" · 🔥 "+num(d.streak)+" · "+esc(L.chalHow)+"</p>";
+  body+="<p class='lm-sub'>"+esc(d.label||"")+" · 🔥 "+num(d.streak)+(d.done?"":" · "+esc(L.chalHow))+"</p>";
   if(d.done&&d.result){var r=d.result;
     body+=reviewBody(r,d);
     body+=vocabHtml(d,L);
@@ -791,7 +791,9 @@ function challengePanel(){var d=data.daily||{},L=t(),body="";
   body+='<h3>'+(he?"התיקונים שלך":"Your corrections")+" ("+ks.length+")</h3>";
   body+=ks.length?ks.map(function(k){return "<p dir='ltr'><s>"+esc((pcs[k]||{}).t||"")+"</s> → <b>"+esc(chal.fixes[k])+"</b></p>";}).join(""):
     "<p class='lm-sub'>"+(he?"עוד לא תיקנת כלום. מקישים על מילה שגויה בצ'אט.":"No corrections yet. Tap a wrong word in the chat.")+"</p>";
-  if(chal.confirm){body+='<div style="background:#fff7e0;border:2px solid #f0b429;border-radius:14px;padding:12px;margin:10px 0"><b>'+
+  if(chal.busy){body+='<div role="status" style="background:#e8f1ff;border:2px solid #155bb5;border-radius:14px;padding:14px;margin:10px 0;font-weight:800;color:#0b3a7a">⏳ '+
+    (he?"בודקים את התשובות שלך… זה לוקח כמה שניות, לא לסגור.":"Checking your answers… this takes a few seconds, please wait.")+"</div>";}
+  else if(chal.confirm){body+='<div style="background:#fff7e0;border:2px solid #f0b429;border-radius:14px;padding:12px;margin:10px 0"><b>'+
     (he?"בטוחים שרוצים לשלוח? אי אפשר לשנות אחרי השליחה.":"Are you sure you want to submit? You can't change your answers afterwards.")+
     '</b><div><button class="act" data-lm-check>'+(he?"כן, שולחים":"Yes, submit")+'</button><button class="act alt" data-lm-cancelconfirm>'+
     (he?"חזרה לתיקון":"Go back")+"</button></div></div>";}
@@ -801,15 +803,16 @@ function challengePanel(){var d=data.daily||{},L=t(),body="";
       esc(o.day)+'">'+esc(o.label||o.day)+"</button>";});}
   return sheet(L.chal,body);}
 function submitChallenge(){var d=data.daily||{},answers=[];
+  if(chal.busy)return;chal.busy=true;render("challenge");
   Object.keys(chal.fixes).forEach(function(i){answers.push({i:+i,fix:chal.fixes[i]});});
   api("submitChallenge",email(),d.day,answers).then(function(r){
-    chal={sel:-1,fixes:{},confirm:false};
+    chal={sel:-1,fixes:{},confirm:false,busy:false};
     if(bridge.render)bridge.render(r);else{data=r&&r.daily?r:data;render("challenge");}
   }).catch(function(e){var code="";try{code=bridge.errCode?bridge.errCode(e):"";}catch(x){}
     if(code==="NEW_DAY"||code==="ALREADY"){
       api("getStudent",email()).then(function(r){
         if(bridge.render)bridge.render(r);});}
-    chal.confirm=false;render("challenge");});}
+    chal.confirm=false;chal.busy=false;render("challenge");});}
 
 
 /* ===== v7 teacher buttons (Dan 2026-12-20 all buttons work) on v5/v6 teacher mode — FIX 2026-12-20 Dan screenshot empty teacher data: real roster shape lessons[{day,time}], computed next/week/score, merge updates so roster never wiped, Loading not empty — Dan: desk gone for everyone =====
