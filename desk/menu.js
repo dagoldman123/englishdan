@@ -195,6 +195,7 @@ var CSS = [
 ".lm button:focus-visible,.lm a:focus-visible{outline:3px solid #f6b73c;outline-offset:2px}",
 ".lm-trow{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:13px 15px;margin-top:9px;color:#fff}",
 ".lm-trow h3{margin:0;font-size:17px}.lm-tbadge{margin-inline-start:auto;background:rgba(232,163,58,.25);border:1px solid rgba(232,163,58,.6);color:#ffd9a0;border-radius:999px;padding:4px 11px;font-weight:800;font-size:13px;white-space:nowrap}",
+".lm-ttag{display:inline-block;margin-inline-start:8px;border-radius:999px;padding:2px 9px;font-weight:800;font-size:11px;color:#fff;vertical-align:middle;white-space:nowrap}.lm-trow[data-st]{border-inline-start:6px solid var(--st,#9e9e9e)}",
 ".lm-tbadge.low{background:#dc2626;color:#fff;border-color:#fca5a5}.lm-trow.overdue{background:rgba(220,38,38,.28)!important;border:2px solid #ef4444!important;color:#fff!important}.lm-trow.overdue .lm-sub{color:#fecaca!important}.lm-tbadge.overdue{background:#dc2626;color:#fff;border-color:#fca5a5}.lm-search{width:100%;padding:14px;border-radius:16px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:17px;margin-top:12px}",
 ".lm-search::placeholder{color:#bcd2f2}.lm-panel .lm-trow{background:#fff;color:var(--ink);border-color:#e3d9bd}.lm-panel .lm-sub{color:#4c5f7a}",
 "@media(prefers-reduced-motion:reduce){.lm *{transition:none!important}}"
@@ -822,9 +823,12 @@ function tJoinMeet(){var occ=[];
   occ.sort(function(a,b){return a.diff-b.diff;});
   return occ.length?occ[0].meet:"";}
 function noLink(r){return !r.frozen&&!r.softwareOnly&&!meetUrl(r.meet)&&(r.lessons||[]).length>0;}
-function tRow(r,sub,badge,low,overdue){if(noLink(r))sub=(sub?sub+" · ":"")+"\u26A0 "+(lang==="he"?"אין קישור Meet":"No Meet link");return '<button class="lm-trow'+(overdue?" overdue":"")+
-  '" data-lm-student="'+esc(r.id)+'">'+
-  '<span><h3>'+esc(r.name||r.id)+'</h3>'+(sub?'<span class="lm-sub">'+esc(sub)+"</span>":"")+
+var STATUS_TAGS={"active student":{c:"#25A69A",en:"Active",he:"פעיל",o:0},"frozen student":{c:"#1A73E8",en:"Frozen",he:"מוקפא",o:1},"potential student":{c:"#8E44AD",en:"Potential",he:"פוטנציאלי",o:2},"warm lead":{c:"#E37400",en:"Warm lead",he:"ליד חם",o:3},"cold lead":{c:"#617D8C",en:"Cold lead",he:"ליד קר",o:4},"non classified":{c:"#9E9E9E",en:"Non classified",he:"לא מסווג",o:5}};
+function stInfo(r){return STATUS_TAGS[String((r&&r.status)||"").toLowerCase()]||null;}
+function stRank(r){var i=stInfo(r);return i?i.o:99;}
+function tRow(r,sub,badge,low,overdue){var si=stInfo(r);if(noLink(r))sub=(sub?sub+" · ":"")+"\u26A0 "+(lang==="he"?"אין קישור Meet":"No Meet link");return '<button class="lm-trow'+(overdue?" overdue":"")+
+  '"'+(si?' data-st="'+esc(r.status)+'" style="--st:'+si.c+'"':"")+' data-lm-student="'+esc(r.id)+'">'+
+  '<span><h3>'+esc(r.name||r.id)+(si?'<span class="lm-ttag" style="background:'+si.c+'">'+esc(lang==="he"?si.he:si.en)+"</span>":"")+'</h3>'+(sub?'<span class="lm-sub">'+esc(sub)+"</span>":"")+
   '</span>'+(badge?'<span class="lm-tbadge'+(overdue?" overdue":low?" low":"")+'">'+esc(badge)+"</span>":"")+"</button>";}
 function notesText(v){if(Array.isArray(v))return v.map(notesText).filter(Boolean).join("\n");
   if(v&&typeof v==="object")return Object.keys(v).map(function(k){
@@ -852,12 +856,9 @@ function teacherHomeHtml(){var L=t(),rs=roster(),meet=tJoinMeet(),notes="";
     '" value="'+esc(tQuery)+'" aria-label="'+esc(L.tSearch)+'">'+
     '<div data-lm-tlist>'+tListHtml()+"</div></section>"+
     (tHomeMsg?'<div class="lm-joinmsg" role="status">'+esc(tHomeMsg)+"</div>":"")+
-    (meet?'<a class="lm-cta" href="'+esc(meet)+'" target="_blank" rel="noopener">'+esc(L.join)+"</a>"
-      :'<button class="lm-cta" data-lm-tjoinnone>'+esc(L.join)+"</button>")+
     '<div class="lm-btns"><a class="lm-btn lm-b-learn" href="'+esc(learnUrl())+
     '" target="_blank" rel="noopener">'+I.book+"Let's Learn</a>"+
-    '<a class="lm-btn lm-b-wa" href="'+esc(waLink(""))+'" target="_blank" rel="noopener">'+
-    I.wa+esc(L.wa)+"</a></div>"+
+    "</div>"+
     '<div class="lm-grid2">'+
     '<button class="lm-card" data-lm-open="tweek"><div class="lm-row"><span class="lm-chip">'+I.cal+
     '</span><span><h3>'+esc(L.tWeek)+'</h3></span><span class="lm-chev">›</span></div></button>'+
@@ -886,7 +887,7 @@ function tListHtml(){var L=t(),q=tQuery.trim().toLowerCase();
   var rs=roster().filter(function(r){return !q||(String(r.name||"")+" "+String(r.email||"")+" "+String(r.id||"")).toLowerCase().indexOf(q)>-1;});
   if(!rs.length)return '<div class="lm-sub" style="margin-top:12px">'+
     esc(rosterRaw()===null?L.tLoading:L.tNoStudents)+"</div>";
-  rs=rs.slice().sort(function(a,b){return rSortKey(a)-rSortKey(b)||
+  rs=rs.slice().sort(function(a,b){return stRank(a)-stRank(b)||rSortKey(a)-rSortKey(b)||
     String(a.name||"").localeCompare(String(b.name||""));});
   return rs.map(function(r){var left=rLeft(r),od=overdueObj(r);
     if(od)return tRow(r,L.tLessonNotLogged+" · "+od.day+" "+od.time,
