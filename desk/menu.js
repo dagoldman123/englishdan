@@ -791,7 +791,8 @@ function lastLoggedKey(r){var v=String(r.lastLesson||r.lastLogged||r.last||"").t
    grace), and no lesson logged on/after that slot's date. Needs
    roster lastLesson from backend; missing field = never red
    (cannot know), sorting still works. */
-function overdueObj(r){if(r.frozen||r.softwareOnly)return null;
+function isActiveSt(r){return !r.status||r.status==="active student";}
+function overdueObj(r){if(r.frozen||r.softwareOnly||!isActiveSt(r))return null;
   var logged=lastLoggedKey(r);if(!logged&&!(r.lastLesson===""||r.lastLogged===""))return null;
   var now=ilNow(),t=now.dow*1440+now.min,best=null;
   var mv=(r.moved||[]).filter(function(m){return m&&m.date&&m.time;});
@@ -873,7 +874,7 @@ function teacherHomeHtml(){var L=t(),rs=roster(),meet=tJoinMeet(),notes="";
       esc(lang==="he"?"דחוף: "+n+" תלמידים בלי קישור Meet":"URGENT: "+n+" student"+(n>1?"s":"")+" without a Meet link")+"</b></div>":"";})()+
     '<section class="lm-card"><div class="lm-eyebrow">'+esc(L.tStudents)+'</div>'+
     '<div class="lm-gauge-num">'+Math.max(num(data.students),rs.length)+"</div>"+
-    '<div class="lm-sub">'+esc(L.tLow(num(data.low)))+
+    '<div class="lm-sub">'+esc(L.tLow(rs.filter(function(r){return isActiveSt(r)&&rLeft(r)<=3&&!r.frozen&&!r.softwareOnly;}).length))+
     (num(data.news)?" · "+esc(L.tNews(num(data.news))):"")+"</div>"+
     '<div class="lm-sub">'+esc(L.tTapStudent)+"</div>"+
     '<input class="lm-search" data-lm-tsearch type="search" placeholder="'+esc(L.tSearch)+
@@ -916,14 +917,16 @@ function tListHtml(){var L=t(),q=tQuery.trim().toLowerCase();
   return rs.map(function(r){var left=rLeft(r),od=overdueObj(r);
     if(od)return tRow(r,L.tLessonNotLogged+" · "+od.day+" "+od.time,
       L.tNotLogged,false,true);
+    if(!isActiveSt(r))return tRow(r,rNext(r)||L.tNoLesson,"",false);
     return tRow(r,rNext(r)||L.tNoLesson,L.tLeft(left),left<=3);}).join("");}
 function tWeekPanel(){var L=t(),occ=[];
   roster().forEach(function(r){if(r.frozen||r.softwareOnly)return;
     occurrences(r).forEach(function(o){occ.push(o);});});
   occ.sort(function(a,b){return a.diff-b.diff;});
   var body=occ.length?occ.map(function(o){
+    var rr=roster().filter(function(x){return x.id===o.id;})[0]||{},act=isActiveSt(rr);
     return tRow({id:o.id,name:o.name},(o.now?"Now":o.day+" "+o.time),
-      L.tLeft(o.left),o.left<=3);}).join("")
+      act?L.tLeft(o.left):"",act&&o.left<=3);}).join("")
     :"<p class='lm-sub'>"+esc(rosterRaw()===null?L.tLoading:L.tNoWeek)+"</p>";
   if(data.rosterAt)body+="<p class='lm-sub'>"+esc(L.tUpdated)+": "+esc(data.rosterAt)+"</p>";
   return sheet(L.tWeek,body);}
