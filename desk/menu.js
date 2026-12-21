@@ -769,6 +769,7 @@ function lastLoggedKey(r){var v=String(r.lastLesson||r.lastLogged||r.last||"").t
 function overdueObj(r){if(r.frozen||r.softwareOnly)return null;
   var logged=lastLoggedKey(r);if(!logged&&!(r.lastLesson===""||r.lastLogged===""))return null;
   var now=ilNow(),t=now.dow*1440+now.min,best=null;
+  var mv=(r.moved||[]).filter(function(m){return m&&m.date&&m.time;});
   (r.lessons||[]).forEach(function(l){var o=parseLesson(l);if(!o)return;
     var diff=o.dow*1440+o.h*60+o.min-t; /* minutes until slot this week */
     var ago=-diff;if(ago<60)ago+=7*1440; /* last occurrence, >=60m ago */
@@ -776,8 +777,16 @@ function overdueObj(r){if(r.frozen||r.softwareOnly)return null;
     var daysAgo=Math.floor((ago+now.min)/1440);
     var key=dateKeyOffset(daysAgo);
     if(logged&&logged>=key)return; /* logged that lesson (or later) */
+    if(mv.some(function(m){return Math.abs(dayNum(m.date)-dayNum(key))<=3;}))return; /* one-time "Lesson moved" covers this slot */
     if(!best||ago<best.ago)best={ago:ago,day:o.day,time:o.time,key:key};});
+  /* one-time moved lessons: red only once the NEW time has passed and nothing was logged on/after it */
+  mv.forEach(function(m){var hm=String(m.time).split(":"),
+    ago=(dayNum(now.y+"-"+("0"+now.m).slice(-2)+"-"+("0"+now.d).slice(-2))-dayNum(m.date))*1440+now.min-((+hm[0])*60+(+hm[1]));
+    if(ago<60)return;
+    if(logged&&logged>=m.date)return;
+    if(!best||ago<best.ago)best={ago:ago,day:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date(dayNum(m.date)*864e5).getUTCDay()],time:m.time,key:m.date};});
   return best;}
+function dayNum(k){var p=String(k).split("-");return Date.UTC(+p[0],+p[1]-1,+p[2])/864e5;}
 function rSortKey(r){var od=overdueObj(r);if(od)return -100000-od.ago;
   var n=rNextObj(r);return n?n.diff:999999;}
 function parseLesson(l){if(!l||!l.day||!l.time)return null;
