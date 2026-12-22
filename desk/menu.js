@@ -563,7 +563,7 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
   daily=data.daily||{},streak=num(daily.streak),word=data.word||{},
   stickers=Math.min(100,num(data.stickers!=null?data.stickers:data.packagesBought));
   var h=(low?'<a class="lm-warnbar '+fs+'" target="_blank" rel="noopener" href="'+fuelHref+'"><span>⛽ '+esc(L.fuelBar(left))+"</span><u>"+esc(L.fuelBarGo)+"</u></a>":"")+
-    '<div class="lm-hero"><img class="lm-logo" src="'+esc(window.__LM_LOGO||LOGO)+
+    holidayHtml()+'<div class="lm-hero"><img class="lm-logo" src="'+esc(window.__LM_LOGO||LOGO)+
     '" alt="Goldman\'s English School" width="190" height="190">'+
     "<h1>"+esc(greeting())+'</h1><div class="lm-date">'+esc(dateLine())+"</div>"+
     '<div class="lm-clock" id="lm-clock">'+esc(L.israelTime+" "+clockText()+weatherText())+"</div>"+
@@ -668,8 +668,14 @@ function loadStickers(){if(window.__LM_STICKERS||stickLoading)return;
     mountBook();};
   sc.onerror=function(){stickLoading=false;bookErr=true;mountBook();};
   document.head.appendChild(sc);}
+/* Holiday banner (Dan 22 Dec 2026): Israeli calendar, English card on tap. holidays.js loads after the page. */
+var HOL_URL="https://englishdan.com/desk/holidays.js?v=1",holLoading=false;
+function holidayHtml(){if(window.Holidays){try{return window.Holidays.html(lang);}catch(e){return "";}}
+  if(!holLoading){holLoading=true;var sc=document.createElement("script");sc.src=HOL_URL;
+    sc.onload=function(){try{if(root&&window.Holidays.html(lang)&&tourStep<0&&!view)render(view);}catch(e){}};document.head.appendChild(sc);}
+  return "";}
 /* The album itself is sticker-book.js. */
-var BOOK_URL="https://englishdan.com/desk/sticker-book.js?v=1",bookLoading=false,bookErr=false;
+var BOOK_URL="https://englishdan.com/desk/sticker-book.js?v=2",bookLoading=false,bookErr=false;
 function loadBook(){if(window.StickerBook||bookLoading)return;bookLoading=true;bookErr=false;
   var sc=document.createElement("script");sc.src=window.__LM_BOOK_URL||BOOK_URL;
   sc.onload=function(){bookLoading=false;mountBook();};
@@ -840,9 +846,20 @@ function reviewChatHtml(review){return phoneHtml(review,function(p){var w=esc(p.
   barHtml(lang==="he"?"סיימתם להיום ✓":"Done for Today ✓"));}
 function reviewLegend(){var he=lang==="he",x=function(k,l){return '<span style="background:'+RV_COL[k][0]+';color:'+RV_COL[k][1]+';border-radius:6px;padding:1px 8px;margin:0 6px 4px 0;display:inline-block;font-size:13px;font-weight:700">'+l+"</span>";};
   return '<div>'+x("fixed",he?"תוקן":"Fixed")+x("wrongfix",he?"מצאת, אבל התיקון שגוי":"Found It, Wrong Fix")+x("missed",he?"פספוס":"Missed")+"</div>";}
+/* One Hebrew line on the rule behind most of today's misses (Dan 22 Dec 2026). Fixed text, no AI. */
+var TIPS=[[/happening now/i,"משהו שקורה עכשיו, ממש ברגע זה, מקבל <bdi>am / is / are + ing</bdi>.","I am answering emails right now."],
+ [/temporary/i,"מצב זמני, כמו השבוע או בימים אלה, מקבל <bdi>am / is / are + ing</bdi>.","I am finishing a big project this week."],
+ [/routine|habit/i,"הרגל או משהו שחוזר על עצמו מקבל צורה פשוטה, בלי <bdi>ing</bdi>.","I fly to London once a month."],
+ [/fact|permanent/i,"עובדה או מצב קבוע מקבלים צורה פשוטה, בלי <bdi>ing</bdi>.","She speaks three languages."],
+ [/state verb/i,"פעלי מצב כמו <bdi>want, know, like, need</bdi> לא מקבלים <bdi>ing</bdi>.","I want a quiet weekend."]];
+function tipHtml(r){var c=TIPS.map(function(){return 0;});
+  (r.items||[]).forEach(function(it){if(it.status==="fixed")return;TIPS.forEach(function(tp,i){if(tp[0].test(it.why||""))c[i]++;});});
+  var best=-1;c.forEach(function(n,i){if(n&&(best<0||n>c[best]))best=i;});if(best<0)return "";
+  return '<div dir="rtl" style="text-align:right;margin:10px 0 6px;padding:11px 14px;border-radius:14px;background:#fff3c4;border:2px solid #f0b23c;color:#5a3a00;font-size:16px;line-height:1.6;font-weight:600">💡 הכלל: '+
+    TIPS[best][1]+'<br>למשל: <bdi dir="ltr" style="font-weight:800">'+esc(TIPS[best][2])+"</bdi></div>";}
 function reviewBody(r,d){var he=lang==="he",body="";
   if(r.review&&r.review.length)body+=reviewLegend();
-  body+="<h3>"+esc(t().score(r.fixed,r.total))+"</h3>";
+  body+="<h3>"+esc(t().score(r.fixed,r.total))+"</h3>"+tipHtml(r);
   (r.items||[]).forEach(function(it){var c=RV_COL[it.status]||RV_COL.missed,
     lab=it.status==="fixed"?(he?"תוקן":"Fixed"):it.status==="wrongfix"?(he?"מצאת, אבל לא מדויק":"Found It, Not Quite"):(he?"פספוס":"Missed");
     body+="<p><span style='background:"+c[0]+";color:"+c[1]+";border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700'>"+lab+"</span> "+
@@ -1213,6 +1230,7 @@ function render(nextView){if(!root)return;view=nextView||null;
   if(tourStep>-1)h+=tourHtml(tourStep);
   var ae=document.activeElement,typing=!!(ae&&ae.id==="lm-fix"&&root.contains(ae)),at=typing?ae.selectionStart:0;
   root.innerHTML='<div class="lm-wrap">'+h+"</div>";
+  try{if(window.Holidays)window.Holidays.bind(root);}catch(e){}
   bind();
   if(typing){var fx=root.querySelector("#lm-fix");if(fx){fx.focus({preventScroll:true});try{fx.setSelectionRange(at,at);}catch(e){}}}}
 function bindStudents(){root.querySelectorAll("[data-lm-student]").forEach(function(b){
