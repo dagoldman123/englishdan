@@ -33,14 +33,10 @@ function ymd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+
 function today(t){try{return t||new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jerusalem",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}catch(e){return ymd(new Date());}}
 function find(t){var d=today(t);for(var i=0;i<D.length;i++)if(d>=D[i][1]&&d<=D[i][2])return D[i][0];return null;}
 /* Birthdays (Dan 22 Dec 2026): month-day only, every year. No years or ages anywhere.
-   On a memorial day the birthday banner waits and shows the next day instead ("belated"). */
+   Dan's rule: if a birthday falls on a holiday, only the holiday banner shows (no moving it). */
 var B=[["04-20","Daniel","דניאל"],["05-11","Topaz","טופז"],["07-14","Shawn","שון"],["03-14","Tamir","תמיר"]];
-function addDay(d,n){var x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10);}
-function sadOn(d){for(var i=0;i<D.length;i++)if(d>=D[i][1]&&d<=D[i][2]&&H[D[i][0]].sad)return true;return false;}
-function bdays(t){var d=today(t),y=addDay(d,-1),out=[];
- B.forEach(function(b,i){
-  if(d.slice(5)===b[0]&&!sadOn(d))out.push({i:i,late:0});
-  else if(y.slice(5)===b[0]&&sadOn(y)&&!sadOn(d))out.push({i:i,late:1});});
+function bdays(t){var d=today(t),out=[];if(find(t))return out;
+ B.forEach(function(b,i){if(d.slice(5)===b[0])out.push({i:i,late:0});});
  return out;}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";";});}
 function style(){if(!document.getElementById("hb-style")){var s=document.createElement("style");s.id="hb-style";s.textContent=CSS;document.head.appendChild(s);}}
