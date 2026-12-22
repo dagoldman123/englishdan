@@ -199,6 +199,8 @@ var CSS = [
 ".lm-trow h3{margin:0;font-size:17px}.lm-tbadge{margin-inline-start:auto;background:rgba(232,163,58,.25);border:1px solid rgba(232,163,58,.6);color:#ffd9a0;border-radius:999px;padding:4px 11px;font-weight:800;font-size:13px;white-space:nowrap}",
 ".lm-ttag{display:inline-block;margin-inline-start:8px;border-radius:999px;padding:2px 9px;font-weight:800;font-size:11px;color:#fff;vertical-align:middle;white-space:nowrap}.lm-trow[data-st]{border-inline-start:6px solid var(--st,#9e9e9e)}",
 ".lm-tbadge.low{background:#dc2626;color:#fff;border-color:#fca5a5}.lm-trow.overdue{background:rgba(220,38,38,.28)!important;border:2px solid #ef4444!important;color:#fff!important}.lm-trow.overdue .lm-sub{color:#fecaca!important}.lm-tbadge.overdue{background:#dc2626;color:#fff;border-color:#fca5a5}.lm-search{width:100%;padding:14px;border-radius:16px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:17px;margin-top:12px}",
+".lm-titem{display:flex;flex-wrap:wrap;align-items:stretch;gap:0 8px}.lm-titem .lm-trow{flex:1 1 300px;width:auto}.lm-tctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px}.lm-tjoin{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:14px;background:#e8a33a;color:#0b2347;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}",
+".lm-tsw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer;flex:1 1 172px;text-align:start}.lm-tsw span{font-size:13px;line-height:1.25}.lm-tsw i{position:relative;flex:none;width:42px;height:24px;border-radius:99px;background:#64748b;transition:background .15s}.lm-tsw i:after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}.lm-tsw[aria-checked=true] i{background:#22a06b}.lm-tsw[aria-checked=true] i:after{inset-inline-start:21px}.lm-tsw[aria-busy]{opacity:.65}.lm-tjoin:focus-visible,.lm-tsw:focus-visible{outline:3px solid #fff;outline-offset:2px}.lm-terr{color:#fecaca;font-weight:700;font-size:13px}",
 ".lm-search::placeholder{color:#bcd2f2}.lm-panel .lm-trow{background:#fff;color:var(--ink);border-color:#e3d9bd}.lm-panel .lm-sub{color:#4c5f7a}",
 "@media(prefers-reduced-motion:reduce){.lm *{transition:none!important}}"
 ].join("");
@@ -257,7 +259,7 @@ tBadMeet:"That isn't a Google Meet link. It should start with https://meet.googl
 tSaveErr:"That didn't save. Please try again.",tPoints:"points",tLast30:"Last 30 days",
 tUpdated:"Updated",tNotLogged:"⚠ Not logged",tLessonNotLogged:"Lesson not logged",tHomework:"Homework",tNextLesson:"Next lesson",tNoLesson:"No lesson booked",
 tWordTap:"Tap for Hebrew and phonetics",tChalSub:"Fix the mistakes — tap to view",tChalHow:"Today's challenge, as students see it. View only.",tTodayMissing:"Not loaded yet — a new one every day at 11:30.",tOpenErr:"That page did not open. Please try again.",tNoMeet:"No Meet link yet — set one below.",tJoinNone:"No lesson link ready yet. Set a Meet link on a student page first.",tBtnErr:"That did not work. Please try again.",
-faq:[["How do I join my lesson?","Tap Join lesson at your lesson time."],
+faq:[["How do I join my lesson?","The Join lesson button appears here at lesson time. Tap it."],
 ["Word of the day","A new word every day at 11:30. Tap it for the Hebrew translation and save it to My Words."],
 ["Let's Learn","Tap Let's Learn to practise speaking, grammar and your saved words."],
 ["Change language","Tap English or עברית at the top."],
@@ -315,7 +317,7 @@ tBadMeet:"זה לא קישור Google Meet. צריך להתחיל ב־https://me
 tSaveErr:"לא נשמר. נסו שוב.",tPoints:"נקודות",tLast30:"30 הימים האחרונים",
 tUpdated:"עודכן",tNotLogged:"⚠ לא נרשם",tLessonNotLogged:"השיעור לא נרשם",tHomework:"שיעורי בית",tNextLesson:"השיעור הבא",tNoLesson:"אין שיעור קבוע",
 tWordTap:"מקישים לתרגום לעברית ולהגייה",tChalSub:"מתקנים טעויות — מקישים לצפייה",tChalHow:"האתגר של היום, כפי שהתלמידים רואים אותו. לצפייה בלבד.",tTodayMissing:"עוד לא נטען — חדש כל יום ב־11:30.",tOpenErr:"הדף לא נפתח. נסו שוב.",tNoMeet:"עוד אין קישור Meet — מוסיפים למטה.",tJoinNone:"עוד אין קישור שיעור מוכן. קודם מוסיפים קישור Meet בדף תלמיד.",tBtnErr:"זה לא עבד. נסו שוב.",
-faq:[["איך נכנסים לשיעור?","מקישים על כניסה לשיעור בזמן השיעור."],
+faq:[["איך נכנסים לשיעור?","הכפתור כניסה לשיעור מופיע כאן בזמן השיעור. פשוט מקישים עליו."],
 ["מילת היום","מילה חדשה כל יום ב־11:30. מקישים לתרגום לעברית ושומרים למילים שלי."],
 ["Let's Learn","מקישים על Let's Learn לתרגול דיבור, דקדוק והמילים ששמרתם."],
 ["שינוי שפה","מקישים על English או עברית למעלה."],
@@ -458,13 +460,9 @@ function meetUrl(v){v=String(v||"").trim();
   var m=v.match(/(?:https?:\/\/)?meet\.google\.com\/([a-z]{3}-[a-z]{4}-[a-z]{3})/i)||
         v.match(/^([a-z]{3}-[a-z]{4}-[a-z]{3})$/i);
   return m?"https://meet.google.com/"+m[1].toLowerCase():"";}
-function meetRaw(){var f=data.fields||{};
-  var cand=[data.meet,data.meetLink,data.googleMeet,data.googleMeetLink,data.meetUrl,
-    f.meet,f.meetLink,f.googleMeet,f.googleMeetLink];
-  for(var i=0;i<cand.length;i++){var v=cand[i]&&(cand[i].value||cand[i]);
-    if(meetUrl(v))return v;}
-  return "";}
-function joinShown(){return !data.frozen&&!data.softwareOnly&&!!meetUrl(meetRaw());} /* v8.5 saved link = ready */
+/* Dan 22 Dec: the student's Join button shows only while his switch is on. The server sends
+   data.meet only then, so nothing else (e.g. the teacher's own link in fields) may count. */
+function joinShown(){return !data.frozen&&!data.softwareOnly&&!!meetUrl(data.meet);}
 
 function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(data.tankSize)||10),
   free=num(data.freeLessons),low=left<=3&&!data.frozen&&!data.softwareOnly,dt=nextLesson(),
@@ -495,12 +493,10 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
     (locked("calendar")?"":'<button class="lm-card" data-lm-open="calendar"><div class="lm-row">'+
       '<span class="lm-chip">'+I.cal+'</span><span><span class="lm-eyebrow">'+esc(L.next)+
       "</span><h3>"+esc(nextLabel(dt))+'</h3></span><span class="lm-chev">›</span></div></button>')+
-    (joinShown()?'<a class="lm-cta" data-lm-join href="'+esc(meetUrl(meetRaw()))+
-      '" target="_blank" rel="noopener">'+esc(L.join)+"</a>"
-     :(!data.frozen&&!data.softwareOnly
-       ?'<button class="lm-cta" data-lm-joinmsg>'+esc(L.join)+"</button>":""))+
-    (joinMsg?'<div class="lm-joinmsg" role="status">'+
-      esc(joinShown()?L.joinOpened:L.joinNotReady)+
+    (joinShown()?'<a class="lm-cta" data-lm-join href="'+esc(meetUrl(data.meet))+
+      '" target="_blank" rel="noopener">'+esc(L.join)+"</a>":"")+
+    (joinMsg&&joinShown()?'<div class="lm-joinmsg" role="status">'+
+      esc(L.joinOpened)+
       ' <a target="_blank" rel="noopener" href="'+esc(waLink("Hi Daniel, I can't join my lesson. "))+
       '">WhatsApp</a></div>':"")+
     '<div class="lm-btns">'+
@@ -558,11 +554,8 @@ function calendarPanel(){var dt=nextLesson(),L=t(),body="<p class='lm-sub'>"+esc
     body+='<a class="lm-cta" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text='+
       encodeURIComponent("English lesson with Daniel")+"&dates="+fmt(dt)+"/"+fmt(end)+'">'+
       esc(L.addCal)+"</a>";}
-  if(joinShown())body+='<a class="lm-cta" data-lm-join href="'+esc(meetUrl(meetRaw()))+
+  if(joinShown())body+='<a class="lm-cta" data-lm-join href="'+esc(meetUrl(data.meet))+
     '" target="_blank" rel="noopener">'+esc(L.join)+"</a>";
-  else if(!data.frozen&&!data.softwareOnly)body+='<button class="lm-cta" data-lm-joinmsg>'+
-    esc(L.join)+'</button>'+(joinMsg?'<div class="lm-joinmsg" role="status" style="background:#fff3d6;color:#4c3a10">'+
-    esc(L.joinNotReady)+"</div>":"");
   return sheet(L.next,body);}
 
 /* Route/homework: display existing topics/homework exactly. Untouched. */
@@ -916,6 +909,28 @@ function tRow(r,sub,badge,low,overdue){var si=stInfo(r);if(noLink(r))sub=(sub?su
   '"'+(si?' data-st="'+esc(r.status)+'" style="--st:'+si.c+'"':"")+' data-lm-student="'+esc(r.id)+'">'+
   '<span><h3>'+esc(r.name||r.id)+(si?'<span class="lm-ttag" style="background:'+si.c+'">'+esc(lang==="he"?si.he:si.en)+"</span>":"")+'</h3>'+(sub?'<span class="lm-sub">'+esc(sub)+"</span>":"")+
   '</span>'+(badge?'<span class="lm-tbadge'+(overdue?" overdue":low?" low":"")+'">'+esc(badge)+"</span>":"")+"</button>";}
+/* Dan 22 Dec: beside each student with a Meet link, his own Join button (always there) and
+   a switch that shows or hides the student's Join button. */
+var joinBusy={},joinErr={};
+function tMeetCtl(r){var mu=meetUrl(r.meet),on=!!r.joinOn,he=lang==="he";
+  if(!mu||r.frozen||r.softwareOnly||!(isActiveSt(r)||on))return "";
+  var nm=r.name||r.id;
+  return '<div class="lm-tctl"><a class="lm-tjoin" href="'+esc(mu)+'" target="_blank" rel="noopener" aria-label="'+
+    esc(t().join+": "+nm)+'">'+esc(t().join)+"</a>"+
+    (bridge.setJoinOn&&r.joinOn!=null?'<button class="lm-tsw" role="switch" aria-checked="'+on+'" data-lm-joinsw="'+esc(r.id)+'"'+
+      (joinBusy[r.id]?' aria-busy="true"':"")+' aria-label="'+esc((he?"כפתור השיעור אצל ":"Join button for ")+nm)+'"><i></i><span>'+
+      esc(on?(he?"התלמיד רואה כפתור":"Student sees button"):(he?"מוסתר מהתלמיד":"Hidden from student"))+"</span></button>":"")+
+    (joinErr[r.id]?'<span class="lm-terr" role="alert">'+esc(he?"לא נשמר. נסו שוב.":"Not saved. Try again.")+"</span>":"")+"</div>";}
+function tItem(r,row){var c=tMeetCtl(r);return c?'<div class="lm-titem">'+row+c+"</div>":row;}
+function drawList(){var l=root&&root.querySelector("[data-lm-tlist]");if(l){l.innerHTML=tListHtml();bindStudents();}}
+function flipJoin(id){var find=function(){return roster().filter(function(x){return String(x.id)===String(id);})[0];},
+    r=find();if(!r||joinBusy[id])return;
+  var want=!r.joinOn;joinBusy[id]=true;joinErr[id]=false;r.joinOn=want;drawList();
+  var end=function(v,bad){joinBusy[id]=false;joinErr[id]=bad;var q=find();if(q)q.joinOn=v;drawList();
+    var b=root&&root.querySelector('[data-lm-joinsw="'+id+'"]');if(b)b.focus({preventScroll:true});};
+  Promise.resolve(bridge.setJoinOn(id,want)).then(function(res){
+    if(!res||res.ok!==true)throw new Error("save");end(!!res.joinOn,false);
+  }).catch(function(){end(!want,true);});}
 function notesText(v){if(Array.isArray(v))return v.map(notesText).filter(Boolean).join("\n");
   if(v&&typeof v==="object")return Object.keys(v).map(function(k){
     return k+": "+notesText(v[k]);}).join("\n");
@@ -978,11 +993,12 @@ function tListHtml(){var L=t(),q=tQuery.trim().toLowerCase();
     esc(rosterRaw()===null?L.tLoading:L.tNoStudents)+"</div>";
   rs=rs.slice().sort(function(a,b){return stRank(a)-stRank(b)||rSortKey(a)-rSortKey(b)||
     String(a.name||"").localeCompare(String(b.name||""));});
-  return rs.map(function(r){var left=rLeft(r),od=overdueObj(r);
+  return rs.map(function(r){return tItem(r,tListRow(r));}).join("");}
+function tListRow(r){var L=t(),left=rLeft(r),od=overdueObj(r);
     if(od)return tRow(r,L.tLessonNotLogged+" · "+od.day+" "+od.time,
       L.tNotLogged,false,true);
     if(!isActiveSt(r))return tRow(r,rNext(r)||L.tNoLesson,"",false);
-    return tRow(r,rNext(r)||L.tNoLesson,L.tLeft(left),left<=3);}).join("");}
+    return tRow(r,rNext(r)||L.tNoLesson,L.tLeft(left),left<=3);}
 function tWeekPanel(){var L=t(),occ=[];
   roster().forEach(function(r){if(r.frozen||r.softwareOnly)return;
     occurrences(r).forEach(function(o){occ.push(o);});});
@@ -1083,7 +1099,9 @@ function render(nextView){if(!root)return;view=nextView||null;
   root.innerHTML='<div class="lm-wrap">'+h+"</div>";
   bind();}
 function bindStudents(){root.querySelectorAll("[data-lm-student]").forEach(function(b){
-  b.onclick=function(){tSel=b.getAttribute("data-lm-student");tMeetMsg="";render("tstudent");};});}
+  b.onclick=function(){tSel=b.getAttribute("data-lm-student");tMeetMsg="";render("tstudent");};});
+  root.querySelectorAll("[data-lm-joinsw]").forEach(function(b){
+    b.onclick=function(){flipJoin(b.getAttribute("data-lm-joinsw"));};});}
 function bind(){root.querySelectorAll("[data-lm-lang]").forEach(function(b){
     b.onclick=function(){lang=b.getAttribute("data-lm-lang");
       joinMsg=false;tHomeMsg="";tMeetMsg="";
@@ -1193,7 +1211,6 @@ function mergeData(prev,next){
   if(d.view&&(d.view.lessonsLeft!=null||d.view.name)){
     var vw={},vk;for(vk in d.view)vw[vk]=d.view[vk];
     if(d.fields)vw.fields=d.fields;
-    if(!vw.meet&&d.fields&&d.fields.meet)vw.meet=d.fields.meet.value||d.fields.meet;
     d=vw;}
   var out={},k;for(k in (prev||{}))out[k]=prev[k];
   for(k in d)out[k]=d[k];
@@ -1201,8 +1218,7 @@ function mergeData(prev,next){
   if(freshStudent&&!d.teacherHome){
     ["meet","meetLink","googleMeet","googleMeetLink","meetUrl","fields",
      "lessons","nextDates","topics","homework","access","freeUntil",
-     "_loadingStudent"].forEach(function(f){if(!(f in d))delete out[f];});
-    if(d.fields&&d.fields.meet&&!out.meet)out.meet=d.fields.meet.value||d.fields.meet;}
+     "_loadingStudent"].forEach(function(f){if(!(f in d))delete out[f];});}
   /* never let a later update without roster wipe teacher students */
   if(!Array.isArray(out.roster)&&prev&&Array.isArray(prev.roster)&&prev.roster.length)
     out.roster=prev.roster;
@@ -1258,6 +1274,10 @@ window.LightMenu={
   update:function(d){joinMsg=false;tHomeMsg="";tMeetMsg="";
     data=mergeData(data,d||{});if(root)root.style.display="";
     window.__STUDENT_DATA__=data;if(root)render(view);},
+  /* the dashboard checks the switch every 5 seconds and tells the menu here */
+  setMeet:function(url){url=meetUrl(url);if(data.teacherHome&&!data._studentView)return;
+    if(meetUrl(data.meet)===url)return;data.meet=url;if(!url)joinMsg=false;
+    if(root&&tourStep<0&&(!view||view==="calendar"))render(view);},
   _test:{render:render,setTour:function(n){tourStep=n;render(view);},
     setLang:function(l){lang=l;render(view);}}
 };
