@@ -10891,7 +10891,7 @@ document.head.appendChild(css);
 function lock(){
   if(document.querySelector(".pvm"))return;
   var m=document.createElement("div");m.className="pvm";m.dir="rtl";
-  m.innerHTML='<div><h2>🔒 החלק הזה פתוח בגרסה המלאה</h2><p>בגרסת הטעימה פתוח שיעור אחד מכל אזור. בגרסה המלאה מקבלים:</p><ul><li>70 נושאים לשיחה, כל אחד עם 7 שלבים</li><li>כל 12 הזמנים ותרגול בלי הגבלה</li><li>כל היחידות של Grammar Foundations</li><li>כל הפרקים של Shark Tank ו-English+</li><li>חדשות חדשות עם שאלות הבנה</li></ul><a href="'+PRICING+'" target="_top">לגישה המלאה – 6 ₪ ליום</a><button type="button">להמשיך לנסות</button></div>';
+  m.innerHTML='<div><h2>🔒 החלק הזה פתוח בגרסה המלאה</h2><p>בגרסת הטעימה פתוח שיעור אחד מכל אזור. בגרסה המלאה מקבלים:</p><ul><li>80 נושאים לשיחה, כל אחד עם 7 שלבים</li><li>כל 12 הזמנים ותרגול בלי הגבלה</li><li>כל היחידות של Grammar Foundations</li><li>כל הפרקים של Shark Tank ו-English+</li><li>חדשות חדשות עם שאלות הבנה</li></ul><a href="'+PRICING+'" target="_top">לגישה המלאה – 6 ₪ ליום</a><button type="button">להמשיך לנסות</button></div>';
   m.querySelector("button").onclick=function(){m.remove();};
   m.onclick=function(e){if(e.target===m)m.remove();};
   document.body.appendChild(m);
