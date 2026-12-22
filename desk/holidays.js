@@ -23,6 +23,7 @@ var CSS=".hb{display:flex;align-items:center;gap:12px;width:100%;max-width:820px
 ".hb.sad{background:linear-gradient(110deg,#1b2433,#2c3646);border:1px solid rgba(255,255,255,.18);box-shadow:none}.hb.sad b{font-weight:700}"+
 ".hb-pop{position:fixed;inset:0;z-index:65;display:grid;place-items:center;padding:16px;background:rgba(5,12,30,.7)}"+
 ".hb-card{width:min(420px,100%);max-height:90vh;overflow:auto;border-radius:24px;padding:22px 22px 20px;background:#fffaf0;color:#0b2347;text-align:left;direction:ltr;box-shadow:0 26px 60px rgba(0,0,0,.5)}"+
+".hb.bd{background:linear-gradient(110deg,#e8467c,#f59f2a 60%,#ffd23f);color:#3a1030;text-shadow:none}.hb.bd small{opacity:.85}"+
 ".hb-card.sad{background:#f2f3f5}.hb-card .em{font-size:44px;text-align:center}.hb-card h3{margin:4px 0 10px;font-size:25px;text-align:center}"+
 ".hb-card ul{margin:0 0 12px;padding-left:20px}.hb-card li{margin:7px 0;font-size:16px;line-height:1.45}"+
 ".hb-card h4{margin:10px 0 6px;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#5c6675}"+
@@ -31,15 +32,30 @@ var CSS=".hb{display:flex;align-items:center;gap:12px;width:100%;max-width:820px
 function ymd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
 function today(t){try{return t||new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jerusalem",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}catch(e){return ymd(new Date());}}
 function find(t){var d=today(t);for(var i=0;i<D.length;i++)if(d>=D[i][1]&&d<=D[i][2])return D[i][0];return null;}
+/* Birthdays (Dan 22 Dec 2026): month-day only, every year. No years or ages anywhere.
+   On a memorial day the birthday banner waits and shows the next day instead ("belated"). */
+var B=[["04-20","Daniel","דניאל"],["05-11","Topaz","טופז"],["07-14","Shawn","שון"],["03-14","Tamir","תמיר"]];
+function addDay(d,n){var x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10);}
+function sadOn(d){for(var i=0;i<D.length;i++)if(d>=D[i][1]&&d<=D[i][2]&&H[D[i][0]].sad)return true;return false;}
+function bdays(t){var d=today(t),y=addDay(d,-1),out=[];
+ B.forEach(function(b,i){
+  if(d.slice(5)===b[0]&&!sadOn(d))out.push({i:i,late:0});
+  else if(y.slice(5)===b[0]&&sadOn(y)&&!sadOn(d))out.push({i:i,late:1});});
+ return out;}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";";});}
 function style(){if(!document.getElementById("hb-style")){var s=document.createElement("style");s.id="hb-style";s.textContent=CSS;document.head.appendChild(s);}}
-function card(k){var h=H[k],p=document.createElement("div");p.className="hb-pop";
+function bcard(i){var b=B[i];return {e:"🎂",t:"Happy Birthday, "+b[1]+"!",f:["Today is "+b[1]+"'s birthday. Can you write a birthday message in English?","People sing \"Happy Birthday to You\" and blow out the candles on the cake.","It is a custom to make a wish before you blow out the candles."],w:[["birthday cake","עוגת יום הולדת"],["to make a wish","להביע משאלה"],["present","מתנה"]]};}
+function card(k){var h=/^bd/.test(k)?bcard(+k.slice(2)):H[k],p=document.createElement("div");p.className="hb-pop";
  p.innerHTML='<div class="hb-card'+(h.sad?" sad":"")+'" role="dialog" aria-modal="true"><div class="em">'+h.e+"</div><h3>"+esc(h.t)+"</h3><ul>"+h.f.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+
   "</ul><h4>Words to Know</h4>"+h.w.map(function(w){return '<div class="hb-w"><span>'+esc(w[0])+"</span><span>"+esc(w[1])+"</span></div>";}).join("")+"<button>Close</button></div>";
  p.onclick=function(e){if(e.target===p||e.target.tagName==="BUTTON")p.remove();};document.body.appendChild(p);p.querySelector("button").focus();}
 window.Holidays={
- html:function(lang,t){var k=find(t);if(!k)return "";style();var h=H[k];
-  return '<button class="hb'+(h.sad?" sad":"")+'" data-hb="'+k+'"><i>'+h.e+'</i><span><b dir="auto">'+esc(lang==="he"?h.he:h.en)+"</b><small>"+(lang==="he"?"מקישים לכרטיס באנגלית על היום":"Tap for a short card about the day, in English")+"</small></span></button>";},
- bind:function(root){var b=root&&root.querySelector("[data-hb]");if(b)b.onclick=function(){card(b.getAttribute("data-hb"));};},
+ html:function(lang,t){var k=find(t),bs=bdays(t),out="",tap=lang==="he"?"מקישים לכרטיס באנגלית על היום":"Tap for a short card about the day, in English";
+  if(!k&&!bs.length)return "";style();
+  if(k){var h=H[k];out+='<button class="hb'+(h.sad?" sad":"")+'" data-hb="'+k+'"><i>'+h.e+'</i><span><b dir="auto">'+esc(lang==="he"?h.he:h.en)+"</b><small>"+tap+"</small></span></button>";}
+  bs.forEach(function(x){var b=B[x.i],txt=lang==="he"?(x.late?"יום הולדת שמח באיחור ל"+b[2]+"!":"יום הולדת שמח ל"+b[2]+"!"):(x.late?"Happy Belated Birthday, "+b[1]+"!":"Happy Birthday, "+b[1]+"!");
+   out+='<button class="hb bd" data-hb="bd'+x.i+'"><i>🎂</i><span><b dir="auto">'+esc(txt)+"</b><small>"+tap+"</small></span></button>";});
+  return out;},
+ bind:function(root){if(!root)return;[].forEach.call(root.querySelectorAll("[data-hb]"),function(b){b.onclick=function(){card(b.getAttribute("data-hb"));};});},
  _keys:H};
 })();

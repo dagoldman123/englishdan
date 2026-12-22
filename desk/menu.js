@@ -669,7 +669,7 @@ function loadStickers(){if(window.__LM_STICKERS||stickLoading)return;
   sc.onerror=function(){stickLoading=false;bookErr=true;mountBook();};
   document.head.appendChild(sc);}
 /* Holiday banner (Dan 22 Dec 2026): Israeli calendar, English card on tap. holidays.js loads after the page. */
-var HOL_URL="https://englishdan.com/desk/holidays.js?v=1",holLoading=false;
+var HOL_URL="https://englishdan.com/desk/holidays.js?v=2",holLoading=false;
 function holidayHtml(){if(window.Holidays){try{return window.Holidays.html(lang);}catch(e){return "";}}
   if(!holLoading){holLoading=true;var sc=document.createElement("script");sc.src=HOL_URL;
     sc.onload=function(){try{if(root&&window.Holidays.html(lang)&&tourStep<0&&!view)render(view);}catch(e){}};document.head.appendChild(sc);}
