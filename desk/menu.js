@@ -204,7 +204,33 @@ var CSS = [
 ".lm-titem{display:flex;flex-wrap:wrap;align-items:stretch;gap:0 8px}.lm-titem .lm-trow{flex:1 1 300px;width:auto}.lm-tctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px}.lm-tjoin{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:14px;background:#e8a33a;color:#0b2347;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}",
 ".lm-tsw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer;flex:1 1 172px;text-align:start}.lm-tsw span{font-size:13px;line-height:1.25}.lm-tsw i{position:relative;flex:none;width:42px;height:24px;border-radius:99px;background:#64748b;transition:background .15s}.lm-tsw i:after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}.lm-tsw[aria-checked=true] i{background:#22a06b}.lm-tsw[aria-checked=true] i:after{inset-inline-start:21px}.lm-tsw[aria-busy]{opacity:.65}.lm-tjoin:focus-visible,.lm-tsw:focus-visible{outline:3px solid #fff;outline-offset:2px}.lm-terr{color:#fecaca;font-weight:700;font-size:13px}",
 ".lm-search::placeholder{color:#bcd2f2}.lm-panel .lm-trow{background:#fff;color:var(--ink);border-color:#e3d9bd}.lm-panel .lm-sub{color:#4c5f7a}",
-"@media(prefers-reduced-motion:reduce){.lm *{transition:none!important}}"
+/* Fuel gauge v2 (Dan 22 Dec 2026: eye-catching, funny but urgent; refuel at a quarter tank) */
+".lm-fuel{position:relative;overflow:hidden;text-align:center}.lm-fuel .lm-eyebrow{text-align:start}",
+".lm-dial{display:block;width:min(330px,100%);height:auto;margin:2px auto 0}",
+".lm-needle{transform-box:view-box;transform-origin:120px 120px;transform:rotate(var(--to));animation:lmSweep 2.2s cubic-bezier(.35,.05,.25,1) both}",
+"@keyframes lmSweep{0%{transform:rotate(-115deg)}42%{transform:rotate(115deg)}80%{transform:rotate(calc(var(--to) - 7deg))}90%{transform:rotate(calc(var(--to) + 3deg))}100%{transform:rotate(var(--to))}}",
+".lm-shake{transform-box:view-box;transform-origin:120px 120px}.lm-fuel.low .lm-shake{animation:lmShake 1.1s 2.3s ease-in-out infinite}",
+"@keyframes lmShake{0%,60%,100%{transform:rotate(0)}15%{transform:rotate(-2.5deg)}30%{transform:rotate(2deg)}45%{transform:rotate(-1.2deg)}}",
+".lm-fuel.low .lm-lamp{animation:lmBlink 1.1s ease-in-out infinite}@keyframes lmBlink{0%,100%{opacity:1}50%{opacity:.25}}",
+".lm-fuel.half{border-color:rgba(232,163,58,.6)}",
+".lm-fuel.low{border:2px solid #ff9f43;background:radial-gradient(420px 260px at 50% 24%,rgba(255,140,40,.34),transparent 72%),linear-gradient(160deg,#4a2410,#23140f)}",
+".lm-fuel.last,.lm-fuel.empty{border-color:#ff5a45;background:radial-gradient(420px 260px at 50% 24%,rgba(255,60,40,.42),transparent 72%),linear-gradient(160deg,#5a1414,#260b10)}",
+".lm-fuel.low:after{content:'';position:absolute;inset:0;border-radius:22px;pointer-events:none;box-shadow:inset 0 0 34px 6px rgba(255,140,40,.75);animation:lmBlink 1.8s ease-in-out infinite}",
+".lm-fuel.last:after,.lm-fuel.empty:after{box-shadow:inset 0 0 40px 8px rgba(255,60,40,.85);animation-duration:1.2s}",
+".lm-hazard{height:12px;margin:-18px -18px 14px;background:repeating-linear-gradient(-45deg,#ffc22e 0 14px,#1b1206 14px 28px)}",
+".lm-fuel-h{font-size:25px;font-weight:900;line-height:1.15;margin:8px 0 0}.lm-fuel.low .lm-fuel-h{font-size:31px;color:#ffd08a}.lm-fuel.last .lm-fuel-h,.lm-fuel.empty .lm-fuel-h{color:#ffb3a6}",
+".lm-fuel-p{max-width:430px;margin:7px auto 0;font-size:16px;line-height:1.5;color:#e6effc}.lm-fuel.low .lm-fuel-p{color:#fff}",
+".lm-road{display:block;width:100%;max-width:470px;height:auto;margin:12px auto 0}",
+".lm-car{animation:lmDrive .5s ease-in-out infinite alternate}@keyframes lmDrive{to{transform:translateY(-1.5px)}}",
+".lm-fuel.low .lm-car{animation:lmSputter 1.6s ease-in-out infinite}@keyframes lmSputter{0%,50%,100%{transform:translateX(0)}10%{transform:translateX(3px)}20%{transform:translateX(-2px)}30%{transform:translateX(3px)}40%{transform:translateX(-1px)}}",
+".lm-fuel.empty .lm-car{animation:none}.lm-puff{opacity:0}.lm-fuel.low .lm-puff{animation:lmPuff 1.8s ease-out infinite}.lm-puff.b{animation-delay:.6s!important}.lm-puff.c{animation-delay:1.2s!important}",
+"@keyframes lmPuff{0%{opacity:.85;transform:translate(0,0)}100%{opacity:0;transform:translate(-20px,-20px)}}",
+".lm-fuel .lm-cta{position:relative;z-index:1;max-width:470px;margin-inline:auto;font-size:21px;padding:18px 14px;background:linear-gradient(90deg,#ffc22e,#ff8a1e);color:#241300;animation:lmPump 1.5s ease-in-out infinite}",
+"@keyframes lmPump{0%,100%{transform:scale(1);box-shadow:0 8px 22px rgba(255,150,30,.35)}50%{transform:scale(1.025);box-shadow:0 10px 38px rgba(255,170,40,.75)}}",
+".lm-fuel .lm-pill,.lm-fuel .lm-freebox{position:relative;z-index:1}.lm-fuel-n{font-size:13.5px;color:#ffe3bd;margin-top:9px}",
+".lm-warnbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#ffc22e;color:#241300!important;font-weight:900;font-size:16px;text-decoration:none;box-shadow:0 8px 24px rgba(255,170,40,.4)}",
+".lm-warnbar.last,.lm-warnbar.empty{background:#d92d20;color:#fff!important;box-shadow:0 8px 24px rgba(217,45,32,.5)}.lm-warnbar u{text-underline-offset:3px}",
+"@media(prefers-reduced-motion:reduce){.lm *{transition:none!important}.lm-fuel,.lm-fuel *,.lm-fuel:after{animation:none!important}}"
 ].join("");
 
 var S = {
@@ -228,8 +254,15 @@ pages:function(a,b,x,y){return "Pages "+a+" of "+b+" · Stickers "+x+"–"+y},
 prev:"‹ Prev",nextPg:"Next ›",stickLoading:"Opening your sticker book…",
 follow:"Follow Daniel",followSub:"Goldman's English School on Facebook and Instagram",
 tour:"Tour",help:"Profile & Help",out:"Sign Out",back:"‹ Back to Menu",
-low0:"Your package has run out",lowN:function(n){return "Only "+n+" lesson"+(n===1?"":"s")+" left"},
-lowSub:"Time to refuel — message Daniel to book your next package and keep your spot.",refuel:"Renew on WhatsApp",
+fuel:{
+full:["Tank Looking Good","Foot down. Your English is purring like a brand new engine."],
+half:["Cruising Nicely","Plenty of road ahead. Just keep one eye on that needle."],
+quarter:["Quarter Tank. Time to Refuel!","Every driver knows the rule: at a quarter tank, you fill up. Nobody wants their English to break down in the middle of a sentence."],
+last:["Running on Fumes!","This is your last lesson. After that, your English is at the side of the road with its hazard lights on, waving at strangers."],
+empty:["Out of Fuel!","Your English has stopped in the middle of the Ayalon and everyone is honking. One message to Daniel gets you moving again."]},
+fuelBar:function(n){return n===0?"Your Tank Is Empty":n===1?"Last Lesson in the Tank":"Fuel Warning: "+n+" Lessons Left"},fuelBarGo:"Refuel Now",
+refuel:"⛽ Fill Up My Tank",fuelNote:"Opens WhatsApp with the message already written. You just press send.",nextPkg:"NEXT PACKAGE",
+fuelMsg:function(n){return n===0?"Hi Daniel! ⛽ My English tank is empty. I'd like to book my next package, please.":"Hi Daniel! ⛽ My English tank is running low: "+n+" lesson"+(n===1?"":"s")+" left. I'd like to book my next package, please."},
 learnHint:"Let's Learn and WhatsApp open in a new tab — close it to come back here.",
 joinNotReady:"Your lesson link isn't ready yet. Daniel puts it here before the lesson. Tap again at lesson time, or WhatsApp Daniel.",
 joinOpened:"Lesson opened in a new tab. Didn't open? Tap Join again, or WhatsApp Daniel.",
@@ -286,8 +319,15 @@ pages:function(a,b,x,y){return "עמודים "+a+" מתוך "+b+" · מדבקו�
 prev:"‹ הקודם",nextPg:"הבא ›",stickLoading:"פותחים את אלבום המדבקות…",
 follow:"עקבו אחרי דניאל",followSub:"Goldman's English School בפייסבוק ובאינסטגרם",
 tour:"סיור",help:"פרופיל ועזרה",out:"יציאה",back:"‹ חזרה לתפריט",
-low0:"החבילה נגמרה",lowN:function(n){return n===1?"נשאר רק שיעור אחד":"נשארו רק "+n+" שיעורים"},
-lowSub:"זמן לחדש — שלחו לדניאל הודעה לחידוש החבילה ולשמירת המקום.",refuel:"חידוש בוואטסאפ",
+fuel:{
+full:["המיכל במצב מצוין","אפשר ללחוץ על הגז. האנגלית שלכם מגרגרת כמו מנוע חדש."],
+half:["נוסעים בכיף","יש עוד דרך לפניכם. רק תציצו במחט מדי פעם."],
+quarter:["רבע מיכל. הגיע הזמן לתדלק!","כל נהג מכיר את הכלל: ברבע מיכל עוצרים לתדלק. אף אחד לא רוצה שהאנגלית תיתקע לו באמצע משפט."],
+last:["נוסעים על אדים!","זה השיעור האחרון במיכל. אחריו האנגלית שלכם בשולי הכביש, עם ארבעה מהבהבים, מנופפת לזרים."],
+empty:["נגמר הדלק!","האנגלית שלכם נתקעה באמצע איילון וכולם צופרים. הודעה אחת לדניאל וחוזרים לנסוע."]},
+fuelBar:function(n){return n===0?"המיכל ריק":n===1?"שיעור אחרון במיכל":"אזהרת דלק: נשארו "+n+" שיעורים"},fuelBarGo:"לתדלק עכשיו",
+refuel:"⛽ למלא לי את המיכל",fuelNote:"נפתח וואטסאפ עם הודעה מוכנה. נשאר רק ללחוץ על שליחה.",nextPkg:"החבילה הבאה",
+fuelMsg:function(n){return n===0?"היי דניאל! ⛽ נגמר לי הדלק באנגלית. אשמח להזמין את החבילה הבאה.":"היי דניאל! ⛽ מיכל האנגלית שלי כמעט ריק: "+(n===1?"נשאר שיעור אחד":"נשארו "+n+" שיעורים")+". אשמח להזמין את החבילה הבאה."},
 learnHint:"Let's Learn ווואטסאפ נפתחים בלשונית חדשה — סוגרים אותה כדי לחזור לכאן.",
 joinNotReady:"קישור השיעור עוד לא מוכן. דניאל שם אותו כאן לפני השיעור. מקישים שוב בזמן השיעור, או שולחים לדניאל וואטסאפ.",
 joinOpened:"השיעור נפתח בלשונית חדשה. לא נפתח? מקישים שוב על כניסה לשיעור, או שולחים לדניאל וואטסאפ.",
@@ -331,7 +371,7 @@ faq:[["איך נכנסים לשיעור?","הכפתור כניסה לשיעור 
 var TOUR = {
 en:[["Welcome! 👋","This is your menu. Everything is one tap away — no hunting around."],
 ["Language 🇮🇱🇬🇧","Tap English (🇬🇧 UK flag) for English, or עברית (🇮🇱 Israeli flag) for Hebrew."],
-["Lessons Gauge ⛽","Like a petrol gauge, 1 to 10. The needle shows how many lessons you have left. Low? Refuel on WhatsApp."],
+["Lessons Gauge ⛽","Just like a petrol gauge. The needle shows how many lessons you have left. Down to a quarter tank? Time to refuel on WhatsApp."],
 ["Next Lesson 📅","Your next lesson and countdown. Tap Join Lesson at lesson time, or add it to your calendar."],
 ["Let's Learn ⭐","Tap Let's Learn to practise speaking, grammar, news and your saved words. It opens in a new tab — close it to come back here."],
 ["Class, Homework & Stickers 📚","What We Did in Class and Your Homework are two separate boxes. Tap each one to see more. Every 5 stickers = a free lesson."],
@@ -340,7 +380,7 @@ en:[["Welcome! 👋","This is your menu. Everything is one tap away — no hunti
 ["That's it! 🎉","WhatsApp or email Daniel any time. Tap Tour to see this again."]],
 he:[["ברוכים הבאים! 👋","זה התפריט שלכם. הכול במרחק הקשה אחת — בלי לחפש."],
 ["שפה 🇮🇱🇬🇧","מקישים על English (דגל בריטניה 🇬🇧) לאנגלית, או על עברית (דגל ישראל 🇮🇱) לעברית."],
-["מד השיעורים ⛽","כמו מד דלק, מ־1 עד 10. המחט מראה כמה שיעורים נשארו. נמוך? מחדשים בוואטסאפ."],
+["מד השיעורים ⛽","בדיוק כמו מד דלק. המחט מראה כמה שיעורים נשארו. ירדתם לרבע מיכל? הגיע הזמן לתדלק בוואטסאפ."],
 ["השיעור הבא 📅","השיעור הבא והספירה לאחור. מקישים על כניסה לשיעור בזמן, או מוסיפים ליומן."],
 ["Let's Learn ⭐","מקישים על Let's Learn לתרגול דיבור, דקדוק, חדשות והמילים ששמרתם. נפתח בלשונית חדשה — סוגרים אותה כדי לחזור לכאן."],
 ["שיעורים, שיעורי בית ומדבקות 📚","מה עשינו בשיעור ושיעורי הבית נמצאים בשתי תיבות נפרדות. מקישים על כל אחת כדי לראות עוד. כל 5 מדבקות = שיעור חינם."],
@@ -430,31 +470,53 @@ function nextLabel(dt){if(!dt)return t().noNext;var now=new Date();
   var hrs=(dt-now)/36e5;
   return when+" · "+(hrs<0?t().now:hrs<24?t().startsIn(hrs):t().inDays(days));}
 
-/* Petrol gauge 1-10: needle, ticks, red low zone. Needle caps at 10;
-   big number always shows the real lessons left. */
-function gaugeSvg(left){var v=Math.max(0,Math.min(10,left));
-  var ang=function(x){return -115+((x-1)/9)*230;}; /* 1 -> -115deg, 10 -> +115deg */
-  var pt=function(a,r){var rad=(a-90)*Math.PI/180;
-    return (100+r*Math.cos(rad)).toFixed(1)+" "+(100+r*Math.sin(rad)).toFixed(1);};
+/* Fuel gauge v2. One lit bar per lesson left (big packages share bars), E to F,
+   red up to a quarter tank. The number always shows the real lessons left. */
+function quarterTank(tank){return Math.ceil(tank/4);}
+function fuelState(left,tank,warn){
+  if(warn&&left===0)return "empty";
+  if(warn&&left<tank&&left===1)return "last";
+  if(warn&&left<tank&&left<=quarterTank(tank))return "quarter";
+  return left>tank/2?"full":"half";}
+var sweepAt=0,sweepLeft=-1; /* the needle sweeps once; a redraw carries on where it was */
+function gaugeSvg(left,tank,state){
+  var C=120,f=Math.max(0,Math.min(1,left/tank)),ang=function(x){return -115+x*230;};
+  var pt=function(a,r){var q=(a-90)*Math.PI/180;return (C+r*Math.cos(q)).toFixed(1)+" "+(C+r*Math.sin(q)).toFixed(1);};
   var arc=function(a1,a2,r){return "M"+pt(a1,r)+" A"+r+" "+r+" 0 "+(a2-a1>180?1:0)+" 1 "+pt(a2,r);};
-  var ticks="",i,a;
-  for(i=1;i<=10;i++){a=ang(i);var p1=pt(a,74).split(" "),p2=pt(a,84).split(" "),pn=pt(a,60).split(" ");
-    ticks+='<line x1="'+p1[0]+'" y1="'+p1[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+
-      '" stroke="'+(i<=2?"#ff6b57":"#cfe0f7")+'" stroke-width="3" stroke-linecap="round"/>'+
-      '<text x="'+pn[0]+'" y="'+(+pn[1]+5)+'" text-anchor="middle" font-size="15" font-weight="800" fill="'+
-      (i<=2?"#ff8a75":"#eaf2ff")+'">'+i+"</text>";}
-  var na=ang(Math.max(1,v))-(v<1?13:0);
-  return '<svg width="168" height="141" viewBox="0 0 200 168" role="img" aria-label="'+
-    left+" "+t().lessons+'">'+
-    '<path d="'+arc(ang(1),ang(10),84)+'" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="11" stroke-linecap="round"/>'+
-    '<path d="'+arc(ang(1),ang(2.6),84)+'" fill="none" stroke="#e8573a" stroke-width="11" stroke-linecap="round"/>'+
-    '<path d="'+arc(ang(2.6),ang(6),84)+'" fill="none" stroke="#e8a33a" stroke-width="11"/>'+
-    '<path d="'+arc(ang(6),ang(10),84)+'" fill="none" stroke="#3cc47c" stroke-width="11" stroke-linecap="round"/>'+
-    ticks+
-    '<g transform="rotate('+na.toFixed(1)+' 100 100)"><path d="M100 30 L105 100 L95 100 Z" fill="#ffb15c"/>'+
-    '<path d="M100 30 L105 100 L100 100 Z" fill="#ef7d2e"/></g>'+
-    '<circle cx="100" cy="100" r="13" fill="#0d2c52" stroke="#e8a33a" stroke-width="3"/>'+
-    '<text x="100" y="140" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="2" fill="#bcd2f2">'+esc(lang==='he'?'שיעורים':'LESSONS')+'</text></svg>';}
+  var n=Math.max(4,Math.min(12,tank)),lit=Math.ceil(f*n),red=quarterTank(n),i,bars="",col,gap=n>8?2:3;
+  for(i=0;i<n;i++){col=i<red?"#ff4b38":i<n/2?"#ffb02e":"#35d082";
+    bars+='<path d="'+arc(ang(i/n)+gap,ang((i+1)/n)-gap,96)+'" fill="none" stroke="'+(i<lit?col:"rgba(255,255,255,.11)")+
+      '" stroke-width="15"'+(i<lit?' style="filter:drop-shadow(0 0 5px '+col+')"':"")+"/>";}
+  var lab=function(x,txt,c,z){var p=pt(ang(x),71).split(" ");
+    return '<text x="'+p[0]+'" y="'+(+p[1]+z*.36)+'" text-anchor="middle" font-size="'+z+'" font-weight="900" fill="'+c+'">'+txt+"</text>";};
+  var warn=state==="quarter"||state==="last"||state==="empty",lamp=warn?(state==="quarter"?"#ffb02e":"#ff4b38"):"rgba(255,255,255,.2)";
+  var now=Date.now();if(sweepLeft!==left){sweepLeft=left;sweepAt=now;}
+  return '<svg class="lm-dial" viewBox="0 0 240 212" direction="ltr" role="img" aria-label="'+left+" "+esc(left===1?t().lesson:t().lessons)+'">'+
+    '<defs><radialGradient id="lmFace" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#1d3a5f"/><stop offset="1" stop-color="#050d1b"/></radialGradient>'+
+    '<linearGradient id="lmRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset=".5" stop-color="#6f819b"/><stop offset="1" stop-color="#d5deea"/></linearGradient></defs>'+
+    '<clipPath id="lmCut"><rect width="240" height="212"/></clipPath><g clip-path="url(#lmCut)">'+
+    '<circle cx="120" cy="120" r="117" fill="url(#lmRim)"/><circle cx="120" cy="120" r="111" fill="url(#lmFace)"/>'+
+    bars+lab(0,"E","#ff7a68",23)+lab(.25,"¼",warn?"#ffb02e":"#cfe0f7",19)+lab(.5,"½","#cfe0f7",19)+lab(1,"F","#5fe3a0",23)+
+    '<g class="lm-lamp" transform="translate(107 72)" fill="none" stroke="'+lamp+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+
+      '<path d="M5 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15M3 21h14M15 10l3 3v5a2 2 0 0 0 4 0V9l-3-3M8 7h4v4H8z"/></g>'+
+    '<g class="lm-shake"><g class="lm-needle" style="--to:'+ang(f).toFixed(1)+"deg;animation-delay:-"+Math.min(2200,now-sweepAt)+'ms">'+
+      '<path d="M120 36 L126 124 L114 124 Z" fill="#ff5a36"/><path d="M120 36 L126 124 L120 124 Z" fill="#c9341a"/></g></g>'+
+    '<circle cx="120" cy="120" r="13" fill="#0b1626" stroke="#d5deea" stroke-width="3"/>'+
+    '<rect x="82" y="146" width="76" height="50" rx="10" fill="#030812" stroke="rgba(255,255,255,.25)"/>'+
+    '<text x="120" y="184" text-anchor="middle" font-size="38" font-weight="900" fill="'+(state==="last"||state==="empty"?"#ff6a57":warn?"#ffc22e":"#7df0b4")+'">'+left+"</text></g></svg>";}
+/* The car drives towards the "next package" petrol station as lessons are used. */
+function roadSvg(left,tank){
+  var x=(14+(1-Math.max(0,Math.min(1,left/tank)))*214).toFixed(0);
+  return '<svg class="lm-road" viewBox="0 0 400 92" direction="ltr" aria-hidden="true">'+
+    '<rect y="68" width="400" height="22" rx="6" fill="#0a1220"/><path d="M8 79H392" stroke="#ffc22e" stroke-width="2.5" stroke-dasharray="16 12"/>'+
+    '<g><rect x="306" y="10" width="90" height="17" rx="4" fill="#ef7d2e"/><text x="351" y="22.5" text-anchor="middle" font-size="'+(lang==="he"?11.5:9.6)+'" font-weight="900" fill="#fff">'+esc(t().nextPkg)+"</text>"+
+    '<path d="M313 27V68M389 27V68" stroke="#cfd9e8" stroke-width="4"/>'+
+    '<rect x="338" y="36" width="24" height="32" rx="4" fill="#f4f8ff"/><rect x="342" y="40" width="16" height="10" rx="2" fill="#12305a"/>'+
+    '<path d="M362 45h6v14a3 3 0 0 0 6 0V44" fill="none" stroke="#f4f8ff" stroke-width="2.5"/></g>'+
+    '<g transform="translate('+x+' 34)"><circle class="lm-puff" cx="-2" cy="28" r="5" fill="#cfd5de"/><circle class="lm-puff b" cx="-2" cy="28" r="6" fill="#aeb6c2"/><circle class="lm-puff c" cx="-2" cy="28" r="4" fill="#dfe4ea"/>'+
+    '<g class="lm-car"><path d="M2 30V20q0-4 5-5l9-2 8-9q2-3 6-3h12q4 0 6 3l7 10q9 1 10 7v9z" fill="#2f8bff"/>'+
+    '<path d="M20 13l6-7q1-2 4-2h4v9zM37 4h5q2 0 3 2l5 7H37z" fill="#d9ecff"/><path d="M60 20h5v4h-5z" fill="#ffe27a"/><path class="lm-lamp" d="M2 19h5v5H2z" fill="#ff4b38"/>'+
+    '<g fill="#0a0f18" stroke="#cfd9e8" stroke-width="2.5"><circle cx="17" cy="31" r="6.5"/><circle cx="51" cy="31" r="6.5"/></g></g></g></svg>';}
 
 function banner(){if(data.frozen)return '<div class="lm-banner">'+esc(t().frozen)+"</div>";
   if(data.access==="trial")return '<div class="lm-banner">'+esc(t().trial(data.freeUntil))+"</div>";
@@ -472,11 +534,13 @@ function meetUrl(v){v=String(v||"").trim();
 function joinShown(){return !data.frozen&&!data.softwareOnly&&!!meetUrl(data.meet);}
 
 function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(data.tankSize)||10),
-  free=num(data.freeLessons),low=left<=3&&!data.frozen&&!data.softwareOnly,dt=nextLesson(),
+  free=num(data.freeLessons),warn=!data.frozen&&!data.softwareOnly,fs=fuelState(left,tank,warn),low=fs==="quarter"||fs==="last"||fs==="empty",
+  fuelHref=esc(waLink(L.fuelMsg(left))),dt=nextLesson(),
   daily=data.daily||{},streak=num(daily.streak),word=data.word||{},
   stickers=Math.min(100,num(data.stickers!=null?data.stickers:data.packagesBought)),
   topic=(data.topics||[]).filter(Boolean)[0]||"",hw0=topic?String((data.homework||[])[0]||"").trim():"";
-  var h='<div class="lm-hero"><img class="lm-logo" src="'+esc(window.__LM_LOGO||LOGO)+
+  var h=(low?'<a class="lm-warnbar '+fs+'" target="_blank" rel="noopener" href="'+fuelHref+'"><span>⛽ '+esc(L.fuelBar(left))+"</span><u>"+esc(L.fuelBarGo)+"</u></a>":"")+
+    '<div class="lm-hero"><img class="lm-logo" src="'+esc(window.__LM_LOGO||LOGO)+
     '" alt="Goldman\'s English School" width="190" height="190">'+
     "<h1>"+esc(greeting())+'</h1><div class="lm-date">'+esc(dateLine())+"</div>"+
     '<div class="lm-clock" id="lm-clock">'+esc(L.israelTime+" "+clockText()+weatherText())+"</div>"+
@@ -485,17 +549,16 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
     '<button data-lm-lang="he" class="'+(lang==="he"?"on":"")+'">'+FLAG_HE+"עברית</button></div></div>"+
     banner()+
     /* instrument cluster */
-    '<section class="lm-card"><div class="lm-eyebrow">'+esc(L.lessons)+'</div><div class="lm-gauge">'+
-    gaugeSvg(left)+'<div><div class="lm-gauge-num'+(low?" low":"")+'">'+left+"</div>"+
+    '<section class="lm-card lm-fuel '+fs+(low?" low":"")+'">'+(low?'<div class="lm-hazard"></div>':"")+
+    '<div class="lm-eyebrow">'+esc(L.lessons)+"</div>"+gaugeSvg(left,tank,fs)+
     '<div class="lm-sub">'+esc(left===1?L.lesson:L.lessons)+" · "+esc(L.pkg(tank))+"</div>"+
-    (free?'<button class="lm-pill" data-lm-free aria-expanded="'+freeMsg+'">'+esc(L.free(free))+"</button>":"")+"</div></div>"+
+    (warn?'<h2 class="lm-fuel-h">'+esc(L.fuel[fs][0])+'</h2><p class="lm-fuel-p">'+esc(L.fuel[fs][1])+"</p>"+roadSvg(left,tank):"")+
+    (low?'<a class="lm-cta" target="_blank" rel="noopener" href="'+fuelHref+'">'+esc(L.refuel)+
+      '</a><div class="lm-fuel-n">'+esc(L.fuelNote)+"</div>":"")+
+    (free?'<button class="lm-pill" data-lm-free aria-expanded="'+freeMsg+'">'+esc(L.free(free))+"</button>":"")+
     (free&&freeMsg?'<div class="lm-freebox">'+esc(L.freeExplain(free))+
       ' <a target="_blank" rel="noopener" style="color:#ffd9a0;font-weight:800" href="'+
-      esc(waLink("Hi Daniel, I'd like to use my free lesson."))+'">'+esc(L.freeWa)+"</a></div>":"")+
-    (low?'<div class="lm-low"><b>'+esc(left===0?L.low0:L.lowN(left))+"</b>"+
-      '<div class="lm-sub">'+esc(L.lowSub)+'</div><a class="lm-cta" target="_blank" rel="noopener" href="'+
-      esc(waLink("Hi Daniel, I have "+left+" lesson(s) left. I'd like to book my next package."))+
-      '">'+esc(L.refuel)+"</a></div>":"")+"</section>"+
+      esc(waLink("Hi Daniel, I'd like to use my free lesson."))+'">'+esc(L.freeWa)+"</a></div>":"")+"</section>"+
     /* next lesson + join CTA */
     (locked("calendar")?"":'<button class="lm-card" data-lm-open="calendar"><div class="lm-row">'+
       '<span class="lm-chip">'+I.cal+'</span><span><span class="lm-eyebrow">'+esc(L.next)+
