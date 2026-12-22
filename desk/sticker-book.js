@@ -15,7 +15,7 @@ en:{cover:"My Sticker Book",of:function(n){return n+" of 100 Stickers";},new:"Ne
  how:"You get a sticker with every package, and for every 15 daily challenges in a row.",
  free:"Free Lesson",next:"Next!",no:function(n){return "Sticker "+n;},
  freeP:"This sticker earned you a free lesson!",freeN:"This one earns you a free lesson!",
- wait:"Not Collected Yet",close:"Close",
+ wait:"Not Collected Yet",close:"Close",newSt:"New Sticker!",
  prev:"Back",nextPg:"Next",pg:function(a,b){return a===b?"Page "+a+" of 25":"Pages "+a+"–"+b+" of 25";},
  end:"The End?",endP:"100 stickers. By then, you'll be telling the jokes in English."},
 he:{cover:"My Sticker Book",of:function(n){return n+" מתוך 100 מדבקות";},new:"הכי חדשה",on:"התקבלה ב־",
@@ -25,7 +25,7 @@ he:{cover:"My Sticker Book",of:function(n){return n+" מתוך 100 מדבקות"
  how:"מקבלים מדבקה עם כל חבילה, ועל כל 15 אתגרים יומיים ברצף.",
  free:"שיעור חינם",next:"הבאה!",no:function(n){return "מדבקה "+n;},
  freeP:"המדבקה הזאת זיכתה אתכם בשיעור חינם!",freeN:"המדבקה הזאת מזכה בשיעור חינם!",
- wait:"עוד לא נאספה",close:"סגירה",
+ wait:"עוד לא נאספה",close:"סגירה",newSt:"מדבקה חדשה!",
  prev:"הקודם",nextPg:"הבא",pg:function(a,b){return a===b?"עמוד "+a+" מתוך 25":"עמודים "+a+"–"+b+" מתוך 25";},
  end:"The End?",endP:"100 מדבקות. עד אז אתם כבר תספרו בדיחות באנגלית."}};
 var CSS=[
@@ -79,6 +79,10 @@ var CSS=[
 ".sb-card .x{display:block;margin:6px auto 0;min-height:46px;min-width:130px;border:0;border-radius:99px;background:#5b2fc0;color:#fff!important;font:800 18px/1 var(--f)!important}",
 ".sb button:focus-visible,.sb-pop button:focus-visible{outline:3px solid #ffd75a;outline-offset:3px}",
 "@media(max-width:480px){.sb-dots{gap:5px}.sb-dot{width:38px;height:38px}.sb-dot svg{width:38px;height:38px}.sb-dot.gift{padding:0 10px;font-size:15px}.sb-pager{gap:8px}.sb-pager button{min-width:88px}.sb-pager span{min-width:118px;font-size:14px}}",
+/* New sticker moment (Dan 22 Dec 2026): a sticker the student hasn't seen yet flies into the album with a confetti burst, once. */
+".sb-fly{position:fixed;z-index:70;left:0;top:0;pointer-events:none;will-change:transform}.sb-fly svg{width:100%;height:100%;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}",
+".sb-new{position:fixed;z-index:71;left:50%;pointer-events:none;padding:9px 22px;border-radius:99px;background:#5b2fc0;color:#fff;border:3px solid #ffd75a;font:800 24px/1.1 'SB Lilita','Segoe UI',Arial,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.45);white-space:nowrap;transform:translateX(-50%)}",
+".sb-bit{position:fixed;z-index:72;left:0;top:0;width:9px;height:14px;border-radius:2px;pointer-events:none}.sb-slot.landing .art>svg{visibility:hidden}",
 "@media(prefers-reduced-motion:reduce){.sb *,.sb-pop *{animation:none!important;transition:none!important}}"
 ].join("");
 var calm=false;try{calm=matchMedia("(prefers-reduced-motion:reduce)").matches;}catch(e){}
@@ -161,10 +165,42 @@ function bind(){var q=function(s,f){box.querySelectorAll(s).forEach(f);},st=box.
  st.onpointerup=function(e){if(sx==null)return;var dx=e.clientX-sx;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.clientY-sy)*1.4){swiped=true;turn(dx<0?1:-1);}sx=null;};st.onpointercancel=function(){sx=null;};}
 document.addEventListener("keydown",function(e){if(!box||!box.isConnected||pop||!box.contains(document.activeElement))return;if(e.key==="ArrowRight")turn(1);else if(e.key==="ArrowLeft")turn(-1);});
 var rw=0;window.addEventListener("resize",function(){if(!box||!box.isConnected||busy||window.innerWidth===rw)return;rw=window.innerWidth;clearTimeout(ro);ro=setTimeout(function(){if(!busy)draw();},120);});
+var cel=false,CONF=["#ffd75a","#ff4f7b","#5a9dff","#3dbd86","#9a75f5","#ff9f43"];
+function seenKey(){return "sbSeen:"+String(who||"").toLowerCase();}
+function getSeen(){try{var v=localStorage.getItem(seenKey());return v===null?null:(parseInt(v,10)||0);}catch(e){return -1;}}
+function setSeen(n){try{localStorage.setItem(seenKey(),String(n));}catch(e){}}
+function onScreen(el){var r=el.getBoundingClientRect(),h=window.innerHeight||700;return r.height>0&&r.top>=0&&r.bottom<=h;}
+function checkNew(){if(cel||!who)return;var s=getSeen(),n=o.n;
+ if(s===-1)return;                               /* no storage: skip quietly */
+ if(s===null||n<s){setSeen(n);return;}           /* first visit: remember, no show */
+ if(n===s)return;cel=true;
+ var tries=0,iv=setInterval(function(){tries++;   /* wait until the album is on screen */
+  if(!box||!box.isConnected){if(tries>1500){clearInterval(iv);cel=false;}return;}
+  var t=slot(o.n);if(!t){if(!busy){page=Math.floor((o.n-1)/PER);draw();}return;}
+  if(onScreen(t.querySelector(".art"))){clearInterval(iv);setSeen(o.n);celebrate(o.n);}},350);}
+function burst(x,y){for(var i=0;i<30;i++)(function(i){var b=document.createElement("div"),a=Math.PI*2*i/30+Math.random()*.4,
+  v=140+Math.random()*170,rot=Math.random()*720-360;b.className="sb-bit";b.style.background=CONF[i%CONF.length];document.body.appendChild(b);
+  tween(1100,function(k){var dx=Math.cos(a)*v*k,dy=Math.sin(a)*v*k+260*k*k;b.style.transform="translate("+(x+dx)+"px,"+(y+dy)+"px) rotate("+rot*k+"deg)";b.style.opacity=1-k*k;},function(){b.remove();});})(i);}
+function celebrate(n){var W0=window.innerWidth,H0=window.innerHeight,big=Math.min(230,W0*.55),lab=document.createElement("div"),fly=document.createElement("div");
+ var t=slot(n);if(t)t.classList.add("landing");
+ lab.className="sb-new";lab.setAttribute("role","status");lab.textContent=L.newSt;lab.style.top=Math.max(12,H0/2-big/2-74)+"px";document.body.appendChild(lab);
+ if(calm){setTimeout(function(){lab.remove();var s=slot(n);if(s)s.classList.remove("landing");cel=false;},1600);return;}
+ fly.className="sb-fly";fly.style.width=fly.style.height=big+"px";fly.innerHTML=sticker(n);document.body.appendChild(fly);
+ var sx=W0/2-big/2,sy=H0/2-big/2,pos=function(x,y,sc,rot){fly.style.transform="translate("+x+"px,"+y+"px) scale("+sc+") rotate("+rot+"deg)";};
+ pos(sx,sy,0,-30);
+ tween(480,function(k){var e=1+2.7*Math.pow(k-1,3)+1.7*Math.pow(k-1,2);pos(sx,sy,e,-30*(1-k));},function(){
+  setTimeout(function(){var s=slot(n),r=s?s.querySelector(".art").getBoundingClientRect():{left:W0/2,top:H0,width:40,height:40};
+   var tx=r.left+r.width/2-big/2,ty=r.top+r.height/2-big/2,sc=r.width/big;lab.style.transition="opacity .3s";lab.style.opacity="0";
+   tween(760,function(k){var e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,arc=-90*Math.sin(Math.PI*k);
+    pos(sx+(tx-sx)*e,sy+(ty-sy)*e+arc,1+(sc-1)*e,360*e);},function(){
+    fly.remove();lab.remove();var s2=slot(n);if(s2){s2.classList.remove("landing");var st=s2.querySelector(".sb-st");
+     if(st)tween(420,function(k){st.style.transform="scale("+(1+.25*Math.sin(Math.PI*k))+")";},function(){st.style.transform="";});
+     var r2=s2.querySelector(".art").getBoundingClientRect();burst(r2.left+r2.width/2,r2.top+r2.height/2);}
+    else burst(tx+big/2,ty+big/2);cel=false;});},650);});}
 window.StickerBook={mount:function(el,opt){if(!document.getElementById("sb-style")){var s=document.createElement("style");s.id="sb-style";s.textContent=CSS;document.head.appendChild(s);}
   close();busy=false;var key=opt.who||"";
   if(key!==who||(o&&o.n!==opt.n)){who=key;page=-1;}
   o=opt;L=W[o.lang==="he"?"he":"en"];box=el;rw=window.innerWidth;
   if(page<0)page=Math.floor(Math.max(0,o.n-1)/PER); /* opens at the newest sticker */
-  draw();}};
+  draw();checkNew();}};
 })();

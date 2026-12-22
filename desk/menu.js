@@ -225,7 +225,7 @@ var CSS = [
 ".lm-fuel.last:after,.lm-fuel.empty:after{box-shadow:inset 0 0 24px 4px rgba(255,60,40,.85);animation-duration:1.2s}",
 ".lm-hazard{height:7px;margin:-14px -16px 10px;background:repeating-linear-gradient(-45deg,#ffc22e 0 9px,#1b1206 9px 18px)}",
 ".lm-fuel-h{font-size:18px;font-weight:900;line-height:1.2;margin:3px 0 0}.lm-fuel.low .lm-fuel-h{font-size:20px;color:#ffd08a}.lm-fuel.last .lm-fuel-h,.lm-fuel.empty .lm-fuel-h{color:#ffb3a6}",
-".lm-fuel .lm-sub{font-size:12.5px;margin:0}.lm-fuel-p{margin:4px 0 0;font-size:13.5px;line-height:1.4;color:#e6effc}.lm-fuel.low .lm-fuel-p{color:#fff}",
+".lm-weeks{margin:2px 0 0;font-size:12.5px;font-weight:700;color:#ffd9a0}.lm-fuel .lm-sub{font-size:12.5px;margin:0}.lm-fuel-p{margin:4px 0 0;font-size:13.5px;line-height:1.4;color:#e6effc}.lm-fuel.low .lm-fuel-p{color:#fff}",
 ".lm-road{display:none;flex:0 0 250px;width:250px;height:auto}@media(min-width:760px){.lm-road{display:block}}",
 ".lm-car{animation:lmDrive .5s ease-in-out infinite alternate}@keyframes lmDrive{to{transform:translateY(-1.5px)}}",
 ".lm-fuel.low .lm-car{animation:lmSputter 1.6s ease-in-out infinite}@keyframes lmSputter{0%,50%,100%{transform:translateX(0)}10%{transform:translateX(3px)}20%{transform:translateX(-2px)}30%{transform:translateX(3px)}40%{transform:translateX(-1px)}}",
@@ -268,7 +268,7 @@ quarter:["Quarter Tank. Time to Refuel!","Every driver knows the rule: at a quar
 last:["Running on Fumes!","This is your last lesson. After that, your English is at the side of the road with its hazard lights on, waving at strangers."],
 empty:["Out of Fuel!","Your English has stopped in the middle of the Ayalon and everyone is honking. One message to Daniel gets you moving again."]},
 fuelBar:function(n){return n===0?"Your Tank Is Empty":n===1?"Last Lesson in the Tank":"Fuel Warning: "+n+" Lessons Left"},fuelBarGo:"Refuel Now",
-refuel:"⛽ Fill Up My Tank",fuelNote:"Opens WhatsApp with the message already written. You just press send.",nextPkg:"NEXT PACKAGE",
+weeksLeft:function(n){return "About "+n+" week"+(n===1?"":"s")+" left at your current pace";},refuel:"⛽ Fill Up My Tank",fuelNote:"Opens WhatsApp with the message already written. You just press send.",nextPkg:"NEXT PACKAGE",
 fuelMsg:function(n){return n===0?"Hi Daniel! ⛽ My English tank is empty. I'd like to book my next package, please.":"Hi Daniel! ⛽ My English tank is running low: "+n+" lesson"+(n===1?"":"s")+" left. I'd like to book my next package, please."},
 learnHint:"Let's Learn and WhatsApp open in a new tab — close it to come back here.",
 joinNotReady:"Your lesson link isn't ready yet. Daniel puts it here before the lesson. Tap again at lesson time, or WhatsApp Daniel.",
@@ -339,7 +339,7 @@ quarter:["רבע מיכל. הגיע הזמן לתדלק!","כל נהג מכיר 
 last:["נוסעים על אדים!","זה השיעור האחרון במיכל. אחריו האנגלית שלכם בשולי הכביש, עם ארבעה מהבהבים, מנופפת לזרים."],
 empty:["נגמר הדלק!","האנגלית שלכם נתקעה באמצע איילון וכולם צופרים. הודעה אחת לדניאל וחוזרים לנסוע."]},
 fuelBar:function(n){return n===0?"המיכל ריק":n===1?"שיעור אחרון במיכל":"אזהרת דלק: נשארו "+n+" שיעורים"},fuelBarGo:"לתדלק עכשיו",
-refuel:"⛽ למלא לי את המיכל",fuelNote:"נפתח וואטסאפ עם הודעה מוכנה. נשאר רק ללחוץ על שליחה.",nextPkg:"החבילה הבאה",
+weeksLeft:function(n){return n===1?"נשאר לכם בערך שבוע אחד בקצב הנוכחי":n===2?"נשארו לכם בערך שבועיים בקצב הנוכחי":"נשארו לכם בערך "+n+" שבועות בקצב הנוכחי";},refuel:"⛽ למלא לי את המיכל",fuelNote:"נפתח וואטסאפ עם הודעה מוכנה. נשאר רק ללחוץ על שליחה.",nextPkg:"החבילה הבאה",
 fuelMsg:function(n){return n===0?"היי דניאל! ⛽ נגמר לי הדלק באנגלית. אשמח להזמין את החבילה הבאה.":"היי דניאל! ⛽ מיכל האנגלית שלי כמעט ריק: "+(n===1?"נשאר שיעור אחד":"נשארו "+n+" שיעורים")+". אשמח להזמין את החבילה הבאה."},
 learnHint:"Let's Learn ווואטסאפ נפתחים בלשונית חדשה — סוגרים אותה כדי לחזור לכאן.",
 joinNotReady:"קישור השיעור עוד לא מוכן. דניאל שם אותו כאן לפני השיעור. מקישים שוב בזמן השיעור, או שולחים לדניאל וואטסאפ.",
@@ -453,6 +453,12 @@ function email(){try{return (bridge.email&&bridge.email())||data.email||"";}catc
 function api(){if(bridge.api)return bridge.api.apply(null,arguments);
   return Promise.reject(new Error("no bridge"));}
 
+/* "About N weeks left at your current pace" under the gauge (Dan 22 Dec 2026).
+   Weekly pace = the student's weekly lesson slots. Hidden when frozen, software only, empty or no weekly slot. */
+function yes(v){return v===true||/^(true|yes|1)$/i.test(String(v==null?"":v).trim());}
+function weeksHtml(left,L){var per=(data.lessons||[]).filter(function(s){return !!parseSlot(s);}).length;
+  if(!(left>0)||!per||yes(data.frozen)||yes(data.softwareOnly)||!L.weeksLeft)return "";
+  return '<div class="lm-weeks">'+esc(L.weeksLeft(Math.ceil(left/per)))+"</div>";}
 /* Next lesson: nearest nextDates entry, else next weekly slot.
    Same inputs desk.js used; display only. */
 var DAYS=["sun","mon","tue","wed","thu","fri","sat"];
@@ -587,7 +593,7 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
     /* fuel gauge: just above the sticker book (Dan 22 Dec) */
     '<section class="lm-card lm-fuel '+fs+(low?" low":"")+'">'+(low?'<div class="lm-hazard"></div>':"")+
     '<div class="lm-eyebrow">'+esc(L.lessons)+"</div>"+
-    '<div class="lm-fuel-row">'+gaugeSvg(left,tank,fs)+'<div class="lm-fuel-t"><div class="lm-sub">'+esc(left===1?L.lesson:L.lessons)+" · "+esc(L.pkg(tank))+"</div>"+
+    '<div class="lm-fuel-row">'+gaugeSvg(left,tank,fs)+'<div class="lm-fuel-t"><div class="lm-sub">'+esc(left===1?L.lesson:L.lessons)+" · "+esc(L.pkg(tank))+"</div>"+weeksHtml(left,L)+
     (warn?'<h2 class="lm-fuel-h">'+esc(L.fuel[fs][0])+'</h2><p class="lm-fuel-p">'+esc(L.fuel[fs][1])+"</p>":"")+
     (free?'<button class="lm-pill" data-lm-free aria-expanded="'+freeMsg+'">'+esc(L.free(free))+"</button>":"")+"</div>"+(warn?roadSvg(left,tank):"")+"</div>"+
     (low?'<a class="lm-cta" target="_blank" rel="noopener" href="'+fuelHref+'">'+esc(L.refuel)+
