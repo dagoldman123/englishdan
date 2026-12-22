@@ -148,6 +148,8 @@ var CSS = [
 "background:var(--orange);color:#fff;font-weight:800}.lm-panel .lm-sub{color:#4c5f7a}",
 ".lm-panel button.act,.lm-tour-card button.act{border:0;border-radius:14px;padding:13px 16px;font-weight:800;background:#155bb5;color:#fff;margin:6px 6px 0 0}",
 ".lm-panel button.act.alt,.lm-tour-card button.act.alt{background:#e8eef7;color:var(--ink)}",
+".lm-chat{background:#efeae2;border-radius:14px;padding:10px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.lm-chat-h{background:#075e54;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px}.lm-bub{background:#fff;border-radius:4px 12px 12px 12px;padding:6px 10px 8px;max-width:92%;align-self:flex-start;box-shadow:0 1px 1px rgba(0,0,0,.15);font-size:18px;line-height:1.7}.lm-bub.me{background:#d9fdd3;border-radius:12px 4px 12px 12px;align-self:flex-end}.lm-bub .nm{display:block;font-size:13px;font-weight:700;line-height:1.4}.lm-bub button{border:0;background:transparent;font:inherit;padding:1px 3px;border-radius:6px;color:var(--ink)}.lm-bub button.sel{background:#ffe3a1;outline:2px solid var(--gold)}.lm-bub button.fixed{background:#d9f2e2}",
+".lm-voc{margin:10px 0;border:1px solid #ddd;border-radius:12px;padding:8px 12px}.lm-voc summary{font-weight:700;cursor:pointer}.lm-voc .r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #eee}.lm-voc .r:last-child{border:0}.lm-voc button{border:1px solid #ccc;background:#fff;border-radius:8px;padding:3px 9px}",
 ".lm-pieces{font-size:21px;line-height:2}.lm-pieces button{border:0;background:transparent;font:inherit;padding:2px 5px;border-radius:8px;color:var(--ink)}",
 ".lm-pieces button.sel{background:#ffe3a1;outline:2px solid var(--gold)}.lm-pieces button.fixed{background:#d9f2e2}",
 ".lm-input{width:100%;padding:13px;border-radius:14px;border:2px solid #cfdbee;font-size:17px;margin-top:8px}",
@@ -195,6 +197,7 @@ var CSS = [
 ".lm button:focus-visible,.lm a:focus-visible{outline:3px solid #f6b73c;outline-offset:2px}",
 ".lm-trow{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:13px 15px;margin-top:9px;color:#fff}",
 ".lm-trow h3{margin:0;font-size:17px}.lm-tbadge{margin-inline-start:auto;background:rgba(232,163,58,.25);border:1px solid rgba(232,163,58,.6);color:#ffd9a0;border-radius:999px;padding:4px 11px;font-weight:800;font-size:13px;white-space:nowrap}",
+".lm-ttag{display:inline-block;margin-inline-start:8px;border-radius:999px;padding:2px 9px;font-weight:800;font-size:11px;color:#fff;vertical-align:middle;white-space:nowrap}.lm-trow[data-st]{border-inline-start:6px solid var(--st,#9e9e9e)}",
 ".lm-tbadge.low{background:#dc2626;color:#fff;border-color:#fca5a5}.lm-trow.overdue{background:rgba(220,38,38,.28)!important;border:2px solid #ef4444!important;color:#fff!important}.lm-trow.overdue .lm-sub{color:#fecaca!important}.lm-tbadge.overdue{background:#dc2626;color:#fff;border-color:#fca5a5}.lm-search{width:100%;padding:14px;border-radius:16px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:17px;margin-top:12px}",
 ".lm-search::placeholder{color:#bcd2f2}.lm-panel .lm-trow{background:#fff;color:var(--ink);border-color:#e3d9bd}.lm-panel .lm-sub{color:#4c5f7a}",
 "@media(prefers-reduced-motion:reduce){.lm *{transition:none!important}}"
@@ -683,55 +686,138 @@ function addWord(btn){var w=data.word||{},L=t();btn.disabled=true;btn.textConten
 
 /* Daily challenge: same data + bridge calls desk.js used
    (submitChallenge / skipDay / getStudent), one try, confirm tap. */
-var chal={sel:-1,fixes:{},confirm:false};
+var chal={sel:-1,fixes:{},confirm:false,busy:false};
+var CHAT_COL={Shawn:"#1f7aec",Tamir:"#d9480f",Topaz:"#7b2cbf"};
+function chatHtml(pieces,inter){var bubs=[],cur=null;
+  (pieces||[]).forEach(function(p,i){if(p.br||!cur){cur={nm:"",html:""};bubs.push(cur);}
+    if(p.hdr){cur.nm=String(p.t).replace(/:$/,"");return;}
+    var w=inter?'<button data-lm-piece="'+i+'" class="'+(chal.fixes[i]!=null?"fixed":chal.sel===i?"sel":"")+'">'+
+      esc(chal.fixes[i]!=null?chal.fixes[i]:p.t)+"</button>":esc(p.t);
+    cur.html+=w+esc(p.tail||" ")+(inter?"":" ");});
+  return '<div class="lm-chat" dir="ltr"><div class="lm-chat-h">👨‍👩‍👦‍👦 Goldman family</div>'+
+    bubs.map(function(b){return '<div class="lm-bub'+(b.nm==="Topaz"?" me":"")+'">'+(b.nm?
+      '<span class="nm" style="color:'+(CHAT_COL[b.nm]||"#555")+'">'+esc(b.nm)+"</span>":"")+b.html+"</div>";}).join("")+"</div>";}
+function vocabHtml(d,L){var v=d.vocab||[];if(!v.length)return "";
+  return '<details class="lm-voc"><summary>📖 Tricky words (optional) · מילים קשות</summary>'+
+    v.map(function(x,i){return '<div class="r" dir="ltr"><span><b>'+esc(x.w)+"</b> — <span dir='rtl'>"+esc(x.he)+"</span></span>"+
+      (isTeacher()?"":'<button data-lm-vocab="'+i+'">☆</button>')+"</div>";}).join("")+
+    (isTeacher()?"":'<div class="r"><span></span><button data-lm-vocab="all">☆ '+esc(L.addWords)+"</button></div>")+"</details>";}
+function addVocab(btn,which){var v=(data.daily||{}).vocab||[],list=which==="all"?v:[v[+which]],L=t();
+  if(!list.length||!list[0])return;btn.disabled=true;btn.textContent="…";
+  api("mwLoad",email()).then(function(r){var state={words:{}};
+    try{var p=typeof r==="string"?JSON.parse(r):r;
+      state=typeof p.state==="string"?JSON.parse(p.state):(p.state||state);}catch(e){}
+    state.words=state.words||{};
+    list.forEach(function(x){state.words[x.w]={w:x.w,u:Date.now(),d:0,f:"daily",
+      df:String(x.he).slice(0,200),m:{b:0,ok:0,no:0},at:Date.now()};});
+    return api("mwSave",email(),JSON.stringify(state));})
+  .then(function(){btn.textContent="✓";})
+  .catch(function(){btn.disabled=false;btn.textContent=L.saveErr;});}
+
+
+/* Dan 2026-12-21: Ready messages for students, back in the teacher menu (read from the Messages tab). */
+var tmsg={rows:null,loading:false,err:"",type:"",name:"",sex:"man",copied:false};
+function tmsgLoad(){if(tmsg.rows||tmsg.loading)return;tmsg.loading=true;
+  var c=bridge.getMessages?bridge.getMessages():Promise.reject(new Error("no getMessages"));
+  Promise.resolve(c).then(function(rows){tmsg.rows=rows||[];tmsg.loading=false;tmsg.err="";
+    if(tmsg.rows.length){tmsg.type=tmsg.rows[0].type;tmsg.name=tmsg.rows[0].name;}
+    if(view==="tmsg")render("tmsg");})
+  .catch(function(){tmsg.loading=false;tmsg.err=lang==="he"?"לא הצלחתי לטעון את ההודעות. נסו שוב עוד רגע.":"Couldn't load the messages. Please try again in a minute.";
+    if(view==="tmsg")render("tmsg");});}
+function tmsgPanel(){var he=lang==="he",title=he?"הודעות מוכנות לתלמידים":"Ready messages for students",body="";
+  tmsgLoad();
+  if(tmsg.err)return sheet(title,"<p class='lm-sub'>"+esc(tmsg.err)+'</p><button class="act" data-lm-tmsgretry>'+(he?"נסו שוב":"Try again")+"</button>");
+  if(!tmsg.rows)return sheet(title,"<p class='lm-sub'>"+(he?"טוען…":"Loading messages…")+"</p>");
+  if(!tmsg.rows.length)return sheet(title,"<p class='lm-sub'>"+(he?"אין הודעות בלשונית Messages.":"No messages found in the Messages tab.")+"</p>");
+  var types=[];tmsg.rows.forEach(function(r){if(types.indexOf(r.type)<0)types.push(r.type);});
+  var names=tmsg.rows.filter(function(r){return r.type===tmsg.type;});
+  var opt=function(v,cur,l){return '<option value="'+esc(v)+'"'+(v===cur?" selected":"")+">"+esc(l||v)+"</option>";};
+  var sel='style="width:100%;padding:12px;border-radius:12px;border:2px solid #cfdbea;font:inherit;margin:4px 0 10px"';
+  body+="<label>"+(he?"סוג תלמיד":"Student type")+"</label><select "+sel+" data-lm-tmsgtype>"+types.map(function(x){return opt(x,tmsg.type);}).join("")+"</select>";
+  body+="<label>"+(he?"הודעה":"Message")+"</label><select "+sel+" data-lm-tmsgname>"+names.map(function(x){return opt(x.name,tmsg.name);}).join("")+"</select>";
+  body+="<label>"+(he?"מגדר":"Man / Woman")+"</label><select "+sel+" data-lm-tmsgsex>"+opt("man",tmsg.sex,he?"גבר":"Man")+opt("woman",tmsg.sex,he?"אישה":"Woman")+"</select>";
+  var row=names.filter(function(x){return x.name===tmsg.name;})[0];
+  if(row){var heb=(tmsg.sex==="woman"&&row.woman)?row.woman:row.man;
+    body+='<div dir="rtl" style="background:#e7f8ec;border:2px solid #9bd8ae;border-radius:14px;padding:14px;font-size:18px;line-height:1.6;white-space:pre-wrap;margin-top:6px" data-lm-tmsgtext>'+esc(heb)+"</div>";
+    if(row.en)body+='<div dir="ltr" class="lm-sub" style="margin-top:8px;white-space:pre-wrap">'+esc(row.en)+"</div>";
+    body+='<button class="act" data-lm-tmsgcopy>'+(tmsg.copied?"✓ ":"")+(he?"העתקת ההודעה":"Copy Hebrew message")+"</button>";}
+  return sheet(title,body);}
+/* Dan 2026-12-21: after submitting, show the WHOLE chat with each answer marked, then the feedback. */
+var RV_COL={fixed:["#d9f7e3","#0a7d3b"],wrongfix:["#fff0d6","#b45309"],missed:["#fde2e2","#b91c1c"],extra:["#eee","#555"]};
+function reviewChatHtml(review){var bubs=[],cur=null;
+  (review||[]).forEach(function(p){if(p.br||!cur){cur={nm:"",html:""};bubs.push(cur);}
+    if(p.hdr){cur.nm=String(p.t).replace(/:$/,"");return;}
+    var w=esc(p.t),c=RV_COL[p.s];
+    if(c&&p.s!=="extra"&&p.right)w='<span style="background:'+c[0]+';color:'+c[1]+';border-radius:6px;padding:0 4px"><s>'+esc(p.t)+"</s> <b>"+esc(p.right)+"</b></span>";
+    else if(c)w='<span style="background:'+c[0]+';color:'+c[1]+';border-radius:6px;padding:0 4px">'+esc(p.t)+"</span>";
+    cur.html+=w+esc(p.tail||" ")+" ";});
+  return '<div class="lm-chat" dir="ltr"><div class="lm-chat-h">👨‍👩‍👦‍👦 Goldman family</div>'+
+    bubs.map(function(b){return '<div class="lm-bub'+(b.nm==="Topaz"?" me":"")+'">'+(b.nm?
+      '<span class="nm" style="color:'+(CHAT_COL[b.nm]||"#555")+'">'+esc(b.nm)+"</span>":"")+b.html+"</div>";}).join("")+"</div>";}
+function reviewLegend(){var he=lang==="he",x=function(k,l){return '<span style="background:'+RV_COL[k][0]+';color:'+RV_COL[k][1]+';border-radius:6px;padding:1px 8px;margin:0 6px 4px 0;display:inline-block;font-size:13px;font-weight:700">'+l+"</span>";};
+  return '<div>'+x("fixed",he?"תוקן":"Fixed")+x("wrongfix",he?"מצאת, אבל התיקון שגוי":"Found it, wrong fix")+x("missed",he?"פספוס":"Missed")+"</div>";}
+function reviewBody(r,d){var he=lang==="he",body="";
+  if(r.review&&r.review.length)body+=reviewChatHtml(r.review)+reviewLegend();
+  body+="<h3>"+esc(t().score(r.fixed,r.total))+"</h3>";
+  (r.items||[]).forEach(function(it){var c=RV_COL[it.status]||RV_COL.missed,
+    lab=it.status==="fixed"?(he?"תוקן":"Fixed"):it.status==="wrongfix"?(he?"מצאת, אבל לא מדויק":"Found it, not quite"):(he?"פספוס":"Missed");
+    body+="<p><span style='background:"+c[0]+";color:"+c[1]+";border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700'>"+lab+"</span> "+
+      esc(it.shown)+" → <b>"+esc(it.right)+"</b>"+(it.status==="wrongfix"&&it.yours?" <span class='lm-sub'>("+(he?"כתבת: ":"you wrote: ")+esc(it.yours)+")</span>":"")+
+      (it.why?"<br><span class='lm-sub'>"+esc(it.why)+"</span>":"")+"</p>";});
+  (r.extra||[]).forEach(function(x){body+="<p class='lm-sub'>"+esc(t().notMistake)+esc(x.shown)+"</p>";});
+  return body;}
 function challengePanel(){var d=data.daily||{},L=t(),body="";
   if(isTeacher()){ /* v6 display-only: no submit/skip record writes */
     if(!(d.pieces&&d.pieces.length)&&!d.result)
       return sheet(L.chal,"<p class='lm-sub'>"+esc(L.tTodayMissing)+"</p>");
     body+="<p class='lm-sub'>"+esc(d.label||"")+" · "+esc(L.tChalHow)+"</p>";
-    if(d.pieces&&d.pieces.length)body+='<div class="lm-pieces" dir="ltr">'+
-      d.pieces.map(function(p){return esc(p.t)+esc(p.tail||" ");}).join("")+"</div>";
-    if(d.done&&d.result){var rr=d.result;
-      body+="<h3>"+esc(L.score(rr.fixed,rr.total))+"</h3>";
-      (rr.items||[]).forEach(function(it){body+="<p>"+esc(it.shown)+" → <b>"+
-        esc(it.right)+"</b>"+(it.why?"<br><span class='lm-sub'>"+esc(it.why)+
-        "</span>":"")+"</p>";});}
+    if(d.pieces&&d.pieces.length)body+=chatHtml(d.pieces,false)+vocabHtml(d,L);
+    if(d.done&&d.result)body+=reviewBody(d.result,d);
     return sheet(L.chal,body);}
-  body+="<p class='lm-sub'>"+esc(d.label||"")+" · 🔥 "+num(d.streak)+" · "+esc(L.chalHow)+"</p>";
+  body+="<p class='lm-sub'>"+esc(d.label||"")+" · 🔥 "+num(d.streak)+(d.done?"":" · "+esc(L.chalHow))+"</p>";
   if(d.done&&d.result){var r=d.result;
-    body+="<h3>"+esc(L.score(r.fixed,r.total))+"</h3>";
-    (r.items||[]).forEach(function(it){body+="<p>"+esc(it.shown)+" → <b>"+esc(it.right)+
-      "</b>"+(it.why?"<br><span class='lm-sub'>"+esc(it.why)+"</span>":"")+"</p>";});
-    (r.extra||[]).forEach(function(x){body+="<p class='lm-sub'>"+esc(L.notMistake)+esc(x.shown)+"</p>";});
+    body+=reviewBody(r,d);
+    body+=vocabHtml(d,L);
     return sheet(L.chal,body);}
   if(d.skip){body+="<p>"+esc(L.skipping(d.skip.label||d.skip.day||""))+"</p>";
     return sheet(L.chal,body);}
-  body+='<div class="lm-pieces" dir="ltr">';
-  (d.pieces||[]).forEach(function(p,i){
-    body+='<button data-lm-piece="'+i+'" class="'+
-      (chal.fixes[i]!=null?"fixed":chal.sel===i?"sel":"")+'">'+
-      esc(chal.fixes[i]!=null?chal.fixes[i]:p.t)+"</button>"+esc(p.tail||" ");});
-  body+="</div>";
+  body+=chatHtml(d.pieces,true);
   if(chal.sel>-1){body+='<input class="lm-input" id="lm-fix" maxlength="80" dir="ltr" placeholder="'+
       esc(L.fixPh)+'" value="'+esc(chal.fixes[chal.sel]||"")+'">'+
     '<button class="act" data-lm-savefix>'+esc(L.saveFix)+"</button>"+
     (chal.fixes[chal.sel]!=null?'<button class="act alt" data-lm-unmark>'+esc(L.unmark)+"</button>":"");}
-  body+='<div><button class="act" data-lm-check>'+
-    esc(chal.confirm?L.check2:L.check)+"</button></div>";
+  body+=vocabHtml(d,L);
+  var he=lang==="he",ks=Object.keys(chal.fixes).sort(function(a,b){return a-b;}),pcs=d.pieces||[];
+  body+='<h3>'+(he?"התיקונים שלך":"Your corrections")+" ("+ks.length+")</h3>";
+  body+=ks.length?ks.map(function(k){return "<p dir='ltr'><s>"+esc((pcs[k]||{}).t||"")+"</s> → <b>"+esc(chal.fixes[k])+"</b></p>";}).join(""):
+    "<p class='lm-sub'>"+(he?"עוד לא תיקנת כלום. מקישים על מילה שגויה בצ'אט.":"No corrections yet. Tap a wrong word in the chat.")+"</p>";
+  if(chal.busy){body+='<div role="status" style="background:#e8f1ff;border:2px solid #155bb5;border-radius:14px;padding:14px;margin:10px 0;font-weight:800;color:#0b3a7a">⏳ '+
+    (he?"בודקים את התשובות שלך… זה לוקח כמה שניות, לא לסגור.":"Checking your answers… this takes a few seconds, please wait.")+"</div>";}
+  else if(chal.confirm){body+='<div style="background:#fff7e0;border:2px solid #f0b429;border-radius:14px;padding:12px;margin:10px 0"><b>'+
+    (he?"בטוחים שרוצים לשלוח? אי אפשר לשנות אחרי השליחה.":"Are you sure you want to submit? You can't change your answers afterwards.")+
+    '</b><div><button class="act" data-lm-check>'+(he?"כן, שולחים":"Yes, submit")+'</button><button class="act alt" data-lm-cancelconfirm>'+
+    (he?"חזרה לתיקון":"Go back")+"</button></div></div>";}
+  else body+='<div><button class="act" data-lm-check'+(ks.length?"":" disabled")+'>'+esc(L.check)+"</button></div>";
   if(d.skipOptions&&d.skipOptions.length){body+="<h3>"+esc(L.skip)+"</h3>";
     d.skipOptions.forEach(function(o){body+='<button class="act alt" data-lm-skip="'+
       esc(o.day)+'">'+esc(o.label||o.day)+"</button>";});}
   return sheet(L.chal,body);}
 function submitChallenge(){var d=data.daily||{},answers=[];
+  if(chal.busy)return;chal.busy=true;render("challenge");
   Object.keys(chal.fixes).forEach(function(i){answers.push({i:+i,fix:chal.fixes[i]});});
-  api("submitChallenge",email(),d.day,answers).then(function(r){
-    chal={sel:-1,fixes:{},confirm:false};
+  api("submitChallengeFast",email(),d.day,answers).then(function(r){
+    chal={sel:-1,fixes:{},confirm:false,busy:false};
+    if(r&&r.fast&&r.daily){ /* fast path: merge just the daily state, log activity in the background */
+      data=mergeData(data,{daily:r.daily,stickers:r.stickers});window.__STUDENT_DATA__=data;
+      var rs=r.daily.result||{};
+      try{api("logChallengeActivity",email(),num(rs.fixed),num(rs.total)).catch(function(){});}catch(x){}
+      render("challenge");return;}
     if(bridge.render)bridge.render(r);else{data=r&&r.daily?r:data;render("challenge");}
   }).catch(function(e){var code="";try{code=bridge.errCode?bridge.errCode(e):"";}catch(x){}
     if(code==="NEW_DAY"||code==="ALREADY"){
       api("getStudent",email()).then(function(r){
         if(bridge.render)bridge.render(r);});}
-    chal.confirm=false;render("challenge");});}
+    chal.confirm=false;chal.busy=false;render("challenge");});}
 
 
 /* ===== v7 teacher buttons (Dan 2026-12-20 all buttons work) on v5/v6 teacher mode — FIX 2026-12-20 Dan screenshot empty teacher data: real roster shape lessons[{day,time}], computed next/week/score, merge updates so roster never wiped, Loading not empty — Dan: desk gone for everyone =====
@@ -766,7 +852,8 @@ function lastLoggedKey(r){var v=String(r.lastLesson||r.lastLogged||r.last||"").t
    grace), and no lesson logged on/after that slot's date. Needs
    roster lastLesson from backend; missing field = never red
    (cannot know), sorting still works. */
-function overdueObj(r){if(r.frozen||r.softwareOnly)return null;
+function isActiveSt(r){return !r.status||r.status==="active student";}
+function overdueObj(r){if(r.frozen||r.softwareOnly||!isActiveSt(r))return null;
   var logged=lastLoggedKey(r);if(!logged&&!(r.lastLesson===""||r.lastLogged===""))return null;
   var now=ilNow(),t=now.dow*1440+now.min,best=null;
   var mv=(r.moved||[]).filter(function(m){return m&&m.date&&m.time;});
@@ -821,10 +908,13 @@ function tJoinMeet(){var occ=[];
         occ.push(o);});});
   occ.sort(function(a,b){return a.diff-b.diff;});
   return occ.length?occ[0].meet:"";}
-function noLink(r){return !r.frozen&&!r.softwareOnly&&!meetUrl(r.meet)&&(r.lessons||[]).length>0;}
-function tRow(r,sub,badge,low,overdue){if(noLink(r))sub=(sub?sub+" · ":"")+"\u26A0 "+(lang==="he"?"אין קישור Meet":"No Meet link");return '<button class="lm-trow'+(overdue?" overdue":"")+
-  '" data-lm-student="'+esc(r.id)+'">'+
-  '<span><h3>'+esc(r.name||r.id)+'</h3>'+(sub?'<span class="lm-sub">'+esc(sub)+"</span>":"")+
+function noLink(r){return isActiveSt(r)&&!r.frozen&&!r.softwareOnly&&!meetUrl(r.meet)&&(r.lessons||[]).length>0;}
+var STATUS_TAGS={"active student":{c:"#25A69A",en:"Active",he:"פעיל",o:0},"frozen student":{c:"#1A73E8",en:"Frozen",he:"מוקפא",o:1},"potential student":{c:"#8E44AD",en:"Potential",he:"פוטנציאלי",o:2},"warm lead":{c:"#E37400",en:"Warm lead",he:"ליד חם",o:3},"cold lead":{c:"#617D8C",en:"Cold lead",he:"ליד קר",o:4},"non classified":{c:"#9E9E9E",en:"Non classified",he:"לא מסווג",o:5}};
+function stInfo(r){return STATUS_TAGS[String((r&&r.status)||"").toLowerCase()]||null;}
+function stRank(r){var i=stInfo(r);return i?i.o:99;}
+function tRow(r,sub,badge,low,overdue){var si=stInfo(r);if(noLink(r))sub=(sub?sub+" · ":"")+"\u26A0 "+(lang==="he"?"אין קישור Meet":"No Meet link");return '<button class="lm-trow'+(overdue?" overdue":"")+
+  '"'+(si?' data-st="'+esc(r.status)+'" style="--st:'+si.c+'"':"")+' data-lm-student="'+esc(r.id)+'">'+
+  '<span><h3>'+esc(r.name||r.id)+(si?'<span class="lm-ttag" style="background:'+si.c+'">'+esc(lang==="he"?si.he:si.en)+"</span>":"")+'</h3>'+(sub?'<span class="lm-sub">'+esc(sub)+"</span>":"")+
   '</span>'+(badge?'<span class="lm-tbadge'+(overdue?" overdue":low?" low":"")+'">'+esc(badge)+"</span>":"")+"</button>";}
 function notesText(v){if(Array.isArray(v))return v.map(notesText).filter(Boolean).join("\n");
   if(v&&typeof v==="object")return Object.keys(v).map(function(k){
@@ -845,25 +935,25 @@ function teacherHomeHtml(){var L=t(),rs=roster(),meet=tJoinMeet(),notes="";
       esc(lang==="he"?"דחוף: "+n+" תלמידים בלי קישור Meet":"URGENT: "+n+" student"+(n>1?"s":"")+" without a Meet link")+"</b></div>":"";})()+
     '<section class="lm-card"><div class="lm-eyebrow">'+esc(L.tStudents)+'</div>'+
     '<div class="lm-gauge-num">'+Math.max(num(data.students),rs.length)+"</div>"+
-    '<div class="lm-sub">'+esc(L.tLow(num(data.low)))+
+    '<div class="lm-sub">'+esc(L.tLow(rs.filter(function(r){return isActiveSt(r)&&rLeft(r)<=3&&!r.frozen&&!r.softwareOnly;}).length))+
     (num(data.news)?" · "+esc(L.tNews(num(data.news))):"")+"</div>"+
     '<div class="lm-sub">'+esc(L.tTapStudent)+"</div>"+
     '<input class="lm-search" data-lm-tsearch type="search" placeholder="'+esc(L.tSearch)+
     '" value="'+esc(tQuery)+'" aria-label="'+esc(L.tSearch)+'">'+
     '<div data-lm-tlist>'+tListHtml()+"</div></section>"+
     (tHomeMsg?'<div class="lm-joinmsg" role="status">'+esc(tHomeMsg)+"</div>":"")+
-    (meet?'<a class="lm-cta" href="'+esc(meet)+'" target="_blank" rel="noopener">'+esc(L.join)+"</a>"
-      :'<button class="lm-cta" data-lm-tjoinnone>'+esc(L.join)+"</button>")+
     '<div class="lm-btns"><a class="lm-btn lm-b-learn" href="'+esc(learnUrl())+
     '" target="_blank" rel="noopener">'+I.book+"Let's Learn</a>"+
-    '<a class="lm-btn lm-b-wa" href="'+esc(waLink(""))+'" target="_blank" rel="noopener">'+
-    I.wa+esc(L.wa)+"</a></div>"+
+    "</div>"+
     '<div class="lm-grid2">'+
     '<button class="lm-card" data-lm-open="tweek"><div class="lm-row"><span class="lm-chip">'+I.cal+
     '</span><span><h3>'+esc(L.tWeek)+'</h3></span><span class="lm-chev">›</span></div></button>'+
     '<button class="lm-card" data-lm-open="trank"><div class="lm-row"><span class="lm-chip">'+I.star+
     '</span><span><h3>'+esc(L.tRank)+'</h3><span class="lm-sub">'+esc(L.tLast30)+
     '</span></span><span class="lm-chev">›</span></div></button></div>'+
+    '<button class="lm-card" data-lm-open="tmsg"><div class="lm-row"><span class="lm-chip">📨</span><span><h3>'+
+    (lang==="he"?"הודעות מוכנות לתלמידים":"Ready messages for students")+'</h3><span class="lm-sub">'+
+    (lang==="he"?"בוחרים, מעתיקים, שולחים בוואטסאפ":"Pick, copy, send on WhatsApp")+'</span></span><span class="lm-chev">›</span></div></button>'+
     tTodayHtml()+
     '<nav class="lm-foot"><button data-lm-out>'+I.out+esc(L.out)+"</button></nav>";
   return h;}
@@ -886,19 +976,21 @@ function tListHtml(){var L=t(),q=tQuery.trim().toLowerCase();
   var rs=roster().filter(function(r){return !q||(String(r.name||"")+" "+String(r.email||"")+" "+String(r.id||"")).toLowerCase().indexOf(q)>-1;});
   if(!rs.length)return '<div class="lm-sub" style="margin-top:12px">'+
     esc(rosterRaw()===null?L.tLoading:L.tNoStudents)+"</div>";
-  rs=rs.slice().sort(function(a,b){return rSortKey(a)-rSortKey(b)||
+  rs=rs.slice().sort(function(a,b){return stRank(a)-stRank(b)||rSortKey(a)-rSortKey(b)||
     String(a.name||"").localeCompare(String(b.name||""));});
   return rs.map(function(r){var left=rLeft(r),od=overdueObj(r);
     if(od)return tRow(r,L.tLessonNotLogged+" · "+od.day+" "+od.time,
       L.tNotLogged,false,true);
+    if(!isActiveSt(r))return tRow(r,rNext(r)||L.tNoLesson,"",false);
     return tRow(r,rNext(r)||L.tNoLesson,L.tLeft(left),left<=3);}).join("");}
 function tWeekPanel(){var L=t(),occ=[];
   roster().forEach(function(r){if(r.frozen||r.softwareOnly)return;
     occurrences(r).forEach(function(o){occ.push(o);});});
   occ.sort(function(a,b){return a.diff-b.diff;});
   var body=occ.length?occ.map(function(o){
+    var rr=roster().filter(function(x){return x.id===o.id;})[0]||{},act=isActiveSt(rr);
     return tRow({id:o.id,name:o.name},(o.now?"Now":o.day+" "+o.time),
-      L.tLeft(o.left),o.left<=3);}).join("")
+      act?L.tLeft(o.left):"",act&&o.left<=3);}).join("")
     :"<p class='lm-sub'>"+esc(rosterRaw()===null?L.tLoading:L.tNoWeek)+"</p>";
   if(data.rosterAt)body+="<p class='lm-sub'>"+esc(L.tUpdated)+": "+esc(data.rosterAt)+"</p>";
   return sheet(L.tWeek,body);}
@@ -925,7 +1017,9 @@ function tStudentPanel(){var L=t(),r=roster().filter(function(x){
   body+='<button class="act" data-lm-openstudent="'+esc(r.id)+'">'+esc(L.tOpenPage)+"</button>";
   var mu=meetUrl(r.meet);
   /* Dan 21 Dec: Join is a big button when a link exists; no link = red urgent box with the link field */
-  if(mu){
+  /* Dan 21 Dec: only active students get a Meet link, so others get no button, box or warning */
+  if(!isActiveSt(r)){}
+  else if(mu){
     body+='<a class="lm-cta" style="margin:12px 0" href="'+esc(mu)+'" target="_blank" rel="noopener">'+esc(L.join)+"</a>"+
       '<details style="margin-top:10px"><summary class="lm-sub">'+esc(L.tSetMeet)+"</summary>"+
       '<input class="lm-input" data-lm-meetinput dir="ltr" placeholder="'+esc(L.tMeetPh)+'" value="'+esc(r.meet||"")+'">'+
@@ -981,6 +1075,7 @@ function render(nextView){if(!root)return;view=nextView||null;
   else if(view==="profile")h+=profilePanel();
   else if(view==="word"){h+=wordPanel();lazyWordScripts();}
   else if(view==="challenge")h+=challengePanel();
+  else if(view==="tmsg")h+=tmsgPanel();
   else if(view==="tweek")h+=tWeekPanel();
   else if(view==="trank")h+=tRankPanel();
   else if(view==="tstudent")h+=tStudentPanel();
@@ -1025,6 +1120,8 @@ function bind(){root.querySelectorAll("[data-lm-lang]").forEach(function(b){
   root.querySelectorAll("[data-lm-stickpage]").forEach(function(b){
     b.onclick=function(){stickPage+=+b.getAttribute("data-lm-stickpage");
       render("stickers");};});
+  root.querySelectorAll("[data-lm-vocab]").forEach(function(b){
+    b.onclick=function(){addVocab(b,b.getAttribute("data-lm-vocab"));};});
   var aw=root.querySelector("[data-lm-addword]");
   if(aw)aw.onclick=function(){addWord(aw);};
   root.querySelectorAll("[data-lm-piece]").forEach(function(b){
@@ -1037,6 +1134,22 @@ function bind(){root.querySelectorAll("[data-lm-lang]").forEach(function(b){
     if(v&&orig&&v!==orig.t)chal.fixes[chal.sel]=v;chal.sel=-1;render("challenge");};
   var um=root.querySelector("[data-lm-unmark]");
   if(um)um.onclick=function(){delete chal.fixes[chal.sel];chal.sel=-1;render("challenge");};
+  var mt=root.querySelector("[data-lm-tmsgtype]");
+  if(mt)mt.onchange=function(){tmsg.type=mt.value;var f=tmsg.rows.filter(function(r){return r.type===tmsg.type;})[0];
+    tmsg.name=f?f.name:"";tmsg.copied=false;render("tmsg");};
+  var mn=root.querySelector("[data-lm-tmsgname]");
+  if(mn)mn.onchange=function(){tmsg.name=mn.value;tmsg.copied=false;render("tmsg");};
+  var ms=root.querySelector("[data-lm-tmsgsex]");
+  if(ms)ms.onchange=function(){tmsg.sex=ms.value;tmsg.copied=false;render("tmsg");};
+  var mr=root.querySelector("[data-lm-tmsgretry]");
+  if(mr)mr.onclick=function(){tmsg.err="";tmsg.rows=null;render("tmsg");};
+  var mc=root.querySelector("[data-lm-tmsgcopy]");
+  if(mc)mc.onclick=function(){var tx=root.querySelector("[data-lm-tmsgtext]"),v=tx?tx.innerText:"";
+    var done=function(){tmsg.copied=true;render("tmsg");};
+    try{navigator.clipboard.writeText(v).then(done,function(){fb();});}catch(e){fb();}
+    function fb(){try{var ta=document.createElement("textarea");ta.value=v;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();done();}catch(e){}}};
+  var cc=root.querySelector("[data-lm-cancelconfirm]");
+  if(cc)cc.onclick=function(){chal.confirm=false;render("challenge");};
   var ck=root.querySelector("[data-lm-check]");
   if(ck)ck.onclick=function(){if(!chal.confirm){chal.confirm=true;render("challenge");return;}
     submitChallenge();};
