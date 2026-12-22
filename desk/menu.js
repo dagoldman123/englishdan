@@ -172,32 +172,6 @@ var CSS = [
 ".lm-pieces{font-size:21px;line-height:2}.lm-pieces button{border:0;background:transparent;font:inherit;padding:2px 5px;border-radius:8px;color:var(--ink)}",
 ".lm-pieces button.sel{background:#ffe3a1;outline:2px solid var(--gold)}.lm-pieces button.fixed{background:#d9f2e2}",
 ".lm-input{width:100%;padding:13px;border-radius:14px;border:2px solid #cfdbee;font-size:17px;margin-top:8px}",
-".lm-album{position:relative;border-radius:18px;padding:18px 16px 14px;color:#0b1f4d;",
-"background:linear-gradient(90deg,#e6d9b9 0,#f8eed6 7%,#fdf6e4 45%,#f8eed6 93%,#e6d9b9 100%);",
-"box-shadow:inset 0 0 0 1px #e0cf9f,inset 18px 0 28px -18px rgba(90,65,30,.55),0 10px 26px rgba(90,65,30,.25)}",
-".lm-album:before{content:'';position:absolute;inset:10px;border:2px dashed rgba(154,123,60,.35);border-radius:12px;pointer-events:none}",
-".lm-album h3{margin:0;font-size:15px;letter-spacing:3.5px;color:#0b1f4d}",
-".lm-album .rule{width:88px;height:5px;border-radius:99px;background:#e87f25;margin:7px 0 4px}",
-".lm-album-count{font-size:52px;font-weight:900;line-height:1.05}.lm-album-count small{font-size:17px;color:#3c4656;font-weight:600}",
-".lm-giftbox{display:flex;gap:10px;align-items:center;background:rgba(246,183,60,.22);border:1.5px solid rgba(232,127,37,.55);",
-"border-radius:14px;padding:10px 12px;color:#7a3c08;font-weight:800;margin:8px 0}",
-".lm-detail{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.65);border-radius:16px;padding:12px;margin:10px 0}",
-".lm-detail .big{flex:0 0 104px;width:104px;height:104px}.lm-detail .no{color:#9a7b3c;font-weight:800;letter-spacing:2px;font-size:12px}",
-".lm-detail h4{margin:2px 0 4px;font-size:21px}.lm-detail p{margin:0;color:#3c4656;font-size:14.5px;line-height:1.45}",
-".lm-detail .free{color:#b85d12;font-weight:800}",
-".lm-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}",
-".lm-slot{position:relative;aspect-ratio:.92;border:2px dashed rgba(154,123,60,.45);border-radius:14px;",
-"background:rgba(255,255,255,.38);display:grid;place-items:center;padding:8px}",
-".lm-slot.sel{background:rgba(255,255,255,.92);border:2.5px solid rgba(31,109,216,.55)}",
-".lm-slot .st{width:88%;height:88%;filter:drop-shadow(0 5px 7px rgba(30,25,10,.32))}",
-".lm-slot .num{position:absolute;top:5px;inset-inline-start:8px;font-size:11.5px;font-weight:800;color:#9a7b3c}",
-".lm-slot .giftb{position:absolute;top:3px;inset-inline-end:5px;width:27px;height:27px;border-radius:50%;",
-"background:#e87f25;border:2px solid #fff;display:grid;place-items:center;font-size:14px;box-shadow:0 3px 8px rgba(0,0,0,.25)}",
-".lm-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;color:#3c4656;font-weight:700;font-size:13.5px}",
-".lm-pager button{border:0;border-radius:999px;padding:10px 16px;background:#0b1f4d;color:#fff;font-weight:800}",
-".lm-pager button:disabled{opacity:.35}",
-".lm-preview{display:flex;gap:4px;margin-top:10px}.lm-preview .st{width:54px;height:54px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}",
-".lm-preview .more{align-self:center;color:#f6c97b;font-weight:800;font-size:13px;margin-inline-start:4px}",
 /* One open school notebook: class on one page, homework on the other (Dan 22 Dec 2026).
    Everything written on it sits on a 30px line, so keep line heights and gaps in 30s. */
 "@font-face{font-family:LmPen;src:url(https://englishdan.com/desk/fonts/notebook-en.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}",
@@ -214,6 +188,8 @@ var CSS = [
 ".lm-nb mark{color:inherit;background:linear-gradient(transparent 12%,#ffe45c 12%,#ffe45c 88%,transparent 88%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 5px;margin:0 -5px;border-radius:4px}",
 ".lm-nb:not(.open) .old{display:none}.lm-nb-g>.lm-nb-more{grid-column:1/-1;justify-self:center;position:relative;z-index:2;margin-top:30px;min-height:44px;padding:0 20px!important;border:0;border-radius:999px;background:#12386e;color:#fff;font:800 15px/20px 'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 10px rgba(0,0,0,.3)}",
 "@media(max-width:600px){.lm-nb{margin-inline:-8px;padding:7px 6px 11px}.lm-nb-pg.l{background:repeating-linear-gradient(transparent 0 29px,#b9d3ee 29px 30px) 0 9px,#fffdf4}.lm-nb-pg.r:after{display:none}.lm-nb-g{font-size:19px}.lm-nb h3{font-size:23px}.lm-nb-w{font-size:16px}.lm-nb-g>.a,[dir=rtl] .lm-nb-g>.b{padding:0 27px 0 11px}.lm-nb-g>.b,[dir=rtl] .lm-nb-g>.a{padding:0 11px 0 27px}}",
+".lm-stk{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:7px 20px 7px 12px;border:0;border-radius:99px;background:linear-gradient(160deg,#9b6bff,#5b2fc0);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 0 0 3px #ffd75a}[dir=rtl] .lm-stk{padding:7px 12px 7px 20px}.lm-stk svg{width:44px;height:44px;transform:rotate(-8deg)}.lm-stk b{font-size:38px;line-height:1;font-weight:900;color:#ffe27a}.lm-stk span{text-align:start}.lm-stk strong{display:block;font-size:18px;line-height:1.15}.lm-stk small{display:block;font-size:14px;font-weight:700;color:#f0e6ff}",
+".lm-bookbox{margin-top:14px;min-height:560px;border-radius:24px;background:#a9682f}.lm-bookload{text-align:center;font-weight:800;font-size:18px;color:#fff}",
 ".lm-hint{color:#bcd2f2;font-size:13px;text-align:center;margin-top:9px}",
 ".lm-clock{color:#f6c97b;font-size:13.5px;font-weight:700;margin-top:5px}",
 "button.lm-pill{border:0;cursor:pointer;font:inherit}",
@@ -221,7 +197,6 @@ var CSS = [
 ".lm-joinmsg{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(246,183,60,.6);border-radius:16px;padding:13px 15px;text-align:center}",
 ".lm-joinmsg a{color:#ffd9a0;font-weight:800}",
 ".lm-calmenu a{display:inline-block;margin:6px 6px 0 0;padding:11px 15px;border-radius:13px;background:#155bb5;color:#fff!important;font-weight:800;text-decoration:none}",
-".lm-nextstick{color:#7a3c08;font-weight:700;font-size:13.5px;margin-top:6px}",
 ".lm-tour{position:fixed;inset:0;z-index:45;background:rgba(4,12,28,.66);display:grid;place-items:end center;padding:16px}",
 ".lm-tour-card{max-width:520px;width:100%;background:linear-gradient(170deg,#fdf6e3,#fffdf7);color:var(--ink);",
 "border-radius:26px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.55)}.lm-tour-card h2{margin:0 0 8px;font-size:25px}",
@@ -282,7 +257,8 @@ stickFree:"🎁 This sticker earned you a free lesson!",
 stickCollect:"Collect stickers with each package and every 15 daily challenges in a row.",
 stickFirst:"Your First Sticker",stickFirstSub:"Book your lessons and do the daily challenge to start collecting.",
 pages:function(a,b,x,y){return "Pages "+a+" of "+b+" · Stickers "+x+"–"+y},
-prev:"‹ Prev",nextPg:"Next ›",stickLoading:"Opening your sticker book…",
+prev:"‹ Prev",nextPg:"Next ›",stickLoading:"Opening Your Sticker Book…",stickN:function(n){return n===1?"Sticker":"Stickers";},stickTo:function(n){var k=5-n%5;return n>0&&k===5?"You Earned A Free Lesson!":k+" More To A Free Lesson";},
+stickErr:"The sticker book didn't open. Please go back and try again.",
 follow:"Follow Daniel",followSub:"Goldman's English School on Facebook and Instagram",
 tour:"Tour",help:"Help",out:"Sign Out",back:"‹ Back to Menu",
 fuel:{
@@ -330,7 +306,7 @@ faq:[["Lessons Left","The gauge shows how many lessons you have left in your pac
 ["How do I join my lesson?","The Join Lesson button appears here at lesson time. Tap it."],
 ["Let's Learn","Tap Let's Learn to practise speaking, grammar and your saved words."],
 ["Your Notebook","What we did in class is on one page, and your homework is on the other.","notebook"],
-["Sticker Book","Tap to see all your stickers. Every 5 stickers = a free lesson.","stickers"],
+["Sticker Book","Turn the pages to see all your stickers and when you got them. Every 5 stickers = a free lesson.","stickers"],
 ["Word of the Day","A new word every day at 11:30. Tap it for the Hebrew translation and save it to My Words."],
 ["Daily Challenge","Fix the mistakes and keep your streak. 15 days in a row earns a sticker.","challenge"],
 ["Change Language","Tap English or עברית at the top."],
@@ -352,7 +328,8 @@ stickFree:"🎁 המדבקה הזאת זיכתה אתכם בשיעור חינם!
 stickCollect:"אוספים מדבקות עם כל חבילה ועל כל 15 אתגרים יומיים ברצף.",
 stickFirst:"המדבקה הראשונה שלכם",stickFirstSub:"מזמינים שיעורים ועושים את האתגר היומי כדי להתחיל לאסוף.",
 pages:function(a,b,x,y){return "עמודים "+a+" מתוך "+b+" · מדבקות "+x+"–"+y},
-prev:"‹ הקודם",nextPg:"הבא ›",stickLoading:"פותחים את אלבום המדבקות…",
+prev:"‹ הקודם",nextPg:"הבא ›",stickLoading:"פותחים את אלבום המדבקות…",stickN:function(n){return n===1?"מדבקה":"מדבקות";},stickTo:function(n){var k=5-n%5;return n>0&&k===5?"זכיתם בשיעור חינם!":k===1?"עוד אחת לשיעור חינם":"עוד "+k+" לשיעור חינם";},
+stickErr:"אלבום המדבקות לא נפתח. חזרו לתפריט ונסו שוב.",
 follow:"עקבו אחרי דניאל",followSub:"Goldman's English School בפייסבוק ובאינסטגרם",
 tour:"סיור",help:"עזרה",out:"יציאה",back:"‹ חזרה לתפריט",
 fuel:{
@@ -400,7 +377,7 @@ faq:[["שיעורים נותרו","המד מראה כמה שיעורים נשא�
 ["איך נכנסים לשיעור?","הכפתור כניסה לשיעור מופיע כאן בזמן השיעור. פשוט מקישים עליו."],
 ["Let's Learn","מקישים על Let's Learn לתרגול דיבור, דקדוק והמילים ששמרתם."],
 ["המחברת שלכם","בעמוד אחד מה עשינו בשיעור, ובעמוד השני שיעורי הבית.","notebook"],
-["אלבום המדבקות","מקישים כדי לראות את כל המדבקות שלכם. כל 5 מדבקות = שיעור חינם.","stickers"],
+["אלבום המדבקות","מדפדפים כדי לראות את כל המדבקות ומתי קיבלתם אותן. כל 5 מדבקות = שיעור חינם.","stickers"],
 ["מילת היום","מילה חדשה כל יום ב־11:30. מקישים לתרגום לעברית ושומרים למילים שלי."],
 ["האתגר היומי","מתקנים טעויות ושומרים על הרצף. 15 ימים ברצף = מדבקה.","challenge"],
 ["שינוי שפה","מקישים על English או עברית למעלה."],
@@ -586,7 +563,7 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
     '<div class="lm-clock" id="lm-clock">'+esc(L.israelTime+" "+clockText()+weatherText())+"</div>"+
     '<div class="lm-flags" role="group" aria-label="'+esc(lang==="he"?"שפה":"Language")+'">'+
     '<button data-lm-lang="en" class="'+(lang==="en"?"on":"")+'">'+FLAG_EN+"English</button>"+
-    '<button data-lm-lang="he" class="'+(lang==="he"?"on":"")+'">'+FLAG_HE+"עברית</button></div></div>"+
+    '<button data-lm-lang="he" class="'+(lang==="he"?"on":"")+'">'+FLAG_HE+"עברית</button></div>"+(locked("stickers")?"":stickerBadge(stickers))+"</div>"+
     banner()+
     /* next lesson + join CTA */
     (locked("calendar")?"":'<button class="lm-card" data-lm-open="calendar"><div class="lm-row">'+
@@ -618,11 +595,7 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
     (free&&freeMsg?'<div class="lm-freebox">'+esc(L.freeExplain(free))+
       ' <a target="_blank" rel="noopener" style="color:#ffd9a0;font-weight:800" href="'+
       esc(waLink("Hi Daniel, I'd like to use my free lesson."))+'">'+esc(L.freeWa)+"</a></div>":"")+"</section>"+
-    (locked("stickers")?"":'<button class="lm-card" data-lm-open="stickers"><div class="lm-row">'+
-      '<span class="lm-chip">'+I.star+'</span><span><h3>'+esc(L.stickers)+
-      '</h3><span class="lm-sub">'+esc(L.stickSub(stickers))+"</span></span>"+
-      '<span class="lm-chev">›</span></div><div class="lm-bar"><i style="width:'+
-      Math.max(2,stickers)+'%"></i></div>'+stickerPreview(stickers)+"</button>")+
+    (locked("stickers")?"":stickerCard())+
     /* TODAY — word + challenge; the chat is a phone on the page (Dan 22 Dec 2026) */
     '<div class="lm-today"><h2>'+esc(L.today)+'</h2><div class="lm-daygrid">'+
     '<button class="lm-card" data-lm-open="word"><span class="lm-eyebrow">📖 '+esc(L.word)+"</span>"+
@@ -680,71 +653,37 @@ function notebookHtml(){if(locked("notebook"))return "";
    look from the old book: cream pages, STICKER BOOK, big count,
    gift rule, NO./name/meaning detail, 9 slots a page. */
 var STICKERS_URL="https://englishdan.com/desk/stickers.js";
-var stickSel=0,stickPage=-1,stickLoading=false;
+var stickLoading=false;
 function earned(){return Math.min(100,num(data.stickers!=null?data.stickers:data.packagesBought));}
 function loadStickers(){if(window.__LM_STICKERS||stickLoading)return;
   stickLoading=true;var sc=document.createElement("script");
   sc.src=window.__LM_STICKERS_URL||STICKERS_URL;
   sc.onload=function(){stickLoading=false;
-    if(view==="stickers"||(!view&&tourStep<0))render(view);};
-  sc.onerror=function(){stickLoading=false;};
+    mountBook();};
+  sc.onerror=function(){stickLoading=false;bookErr=true;mountBook();};
   document.head.appendChild(sc);}
-function stickerSvg(n,ghost){var C=window.__LM_STICKERS;if(!C||!C.ir[n-1])return "";
-  var a=C.ir[n-1],sh=C.ju[a[3]],col=C.Ku[a[2]],rot=ghost?0:(n*37%15-7);
-  return '<svg class="st" viewBox="0 0 100 100" role="img" aria-label="'+esc(a[0])+
-    '" style="transform:rotate('+rot+'deg)">'+
-    '<path d="'+sh.d+'" fill="'+(ghost?"#C3D9EA":col.bg)+'" stroke="'+
-    (ghost?"#e9eef3":"#fff")+'" stroke-width="7" stroke-linejoin="round"/>'+
-    (ghost?"":'<path d="'+sh.d+'" fill="url(#lm-shine)"/>')+
-    '<g transform="translate('+(sh.x-21)+" "+(sh.y-21)+') scale(1.75)" fill="none" '+
-    'stroke="'+(ghost?"#33414E":col.fg)+'" color="'+(ghost?"#33414E":col.fg)+
-    '" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"'+
-    (ghost?' opacity=".4"':"")+">"+a[4]+"</g></svg>";}
-var SHINE='<svg width="0" height="0" style="position:absolute"><defs>'+
-  '<linearGradient id="lm-shine" x1="0" y1="0" x2="0" y2="1">'+
-  '<stop offset="0" stop-color="#fff" stop-opacity=".32"/>'+
-  '<stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>';
-function stickerPreview(n){if(!window.__LM_STICKERS){loadStickers();return "";}
-  if(n<1)return "";var h='<div class="lm-preview">',i;
-  for(i=Math.max(1,n-3);i<=n;i++)h+=stickerSvg(i,false);
-  if(n>4)h+='<span class="more">+'+(n-4)+"</span>";
-  return h+"</div>";}
-function stickersPanel(){var L=t(),n=earned();
-  if(!window.__LM_STICKERS){loadStickers();
-    return sheet(L.stickers,"<p class='lm-sub'>"+esc(L.stickLoading)+"</p>");}
-  var total=window.__LM_STICKERS.ir.length,per=9,pages=Math.ceil(total/per);
-  if(stickPage<0)stickPage=Math.floor(Math.max(0,n-1)/per);
-  stickPage=Math.max(0,Math.min(pages-1,stickPage));
-  var sel=stickSel||Math.max(1,n),a=window.__LM_STICKERS.ir[sel-1],got=sel<=n;
-  var detail;
-  if(n===0&&!stickSel)detail='<div class="lm-detail"><div class="big">'+
-    stickerSvg(1,true)+'</div><div><h4>'+esc(L.stickFirst)+"</h4><p>"+
-    esc(L.stickFirstSub)+"</p></div></div>";
-  else detail='<div class="lm-detail"><div class="big">'+stickerSvg(sel,!got)+
-    '</div><div><div class="no">'+esc(L.stickNo(sel))+"</div>"+
-    (got?'<div dir="ltr" style="text-align:left"><h4>'+esc(a[0])+
-      "</h4><p>"+esc(a[1])+"</p></div>"
-     :"<h4>"+esc(L.stickNotYet)+"</h4><p>"+esc(L.stickUnlock(sel))+"</p>"+
-      (sel===n+1?'<p class="lm-nextstick">'+esc(L.nextStick(sel))+"</p>":""))+
-    (got&&sel%5===0?'<p class="free">'+esc(L.stickFree)+"</p>":"")+"</div></div>";
-  var slots="",i,from=stickPage*per+1,to=Math.min(total,from+per-1);
-  for(i=from;i<=to;i++)slots+='<button class="lm-slot'+(i===sel?" sel":"")+
-    '" data-lm-sticker="'+i+'" aria-label="'+
-    esc(window.__LM_STICKERS.ir[i-1][0])+'"><span class="num">'+i+"</span>"+
-    (i%5===0?'<span class="giftb">🎁</span>':"")+stickerSvg(i,i>n)+"</button>";
-  var body=SHINE+'<div class="lm-album"><h3>'+esc(L.stickBook)+
-    '</h3><div class="rule"></div><div class="lm-album-count">'+n+
-    " <small>"+esc(L.stickOf(total))+'</small></div>'+
-    '<div class="lm-giftbox">'+esc(L.stickRule)+"</div>"+
-    "<p style='margin:4px 0;color:#3c4656;font-size:14.5px'>"+esc(L.stickNext(n))+
-    "<br>"+esc(L.stickCollect)+"</p>"+detail+
-    '<div class="lm-slots">'+slots+"</div>"+
-    '<div class="lm-pager"><button data-lm-stickpage="-1"'+
-    (stickPage===0?" disabled":"")+">"+esc(L.prev)+"</button><span>"+
-    esc(L.pages(stickPage+1,pages,from,to))+
-    '</span><button data-lm-stickpage="1"'+
-    (stickPage>=pages-1?" disabled":"")+">"+esc(L.nextPg)+"</button></div></div>";
-  return sheet(L.stickers,body);}
+/* The album itself is sticker-book.js. */
+var BOOK_URL="https://englishdan.com/desk/sticker-book.js?v=1",bookLoading=false,bookErr=false;
+function loadBook(){if(window.StickerBook||bookLoading)return;bookLoading=true;bookErr=false;
+  var sc=document.createElement("script");sc.src=window.__LM_BOOK_URL||BOOK_URL;
+  sc.onload=function(){bookLoading=false;mountBook();};
+  sc.onerror=function(){bookLoading=false;bookErr=true;mountBook();};
+  document.head.appendChild(sc);}
+/* The book sits on the student page itself (Dan, 22 Dec: "inside the dashboard").
+   Its files load only when the student scrolls near it, so the page opens fast. */
+var bookNear=false,bookEye=null;
+function mountBook(){var el=root.querySelector("[data-lm-book]");if(bookEye){bookEye.disconnect();bookEye=null;}if(!el)return;
+  if(!bookNear&&window.IntersectionObserver){bookEye=new IntersectionObserver(function(es){
+    if(es[es.length-1].isIntersecting){bookNear=true;mountBook();}},{rootMargin:"700px"});bookEye.observe(el);return;}
+  if(!window.__LM_STICKERS)loadStickers();if(!window.StickerBook&&!bookErr)loadBook();
+  if(!window.__LM_STICKERS||!window.StickerBook){if(bookErr)el.textContent=t().stickErr;return;}
+  var n=earned();window.StickerBook.mount(el,{n:n,lang:lang,who:email()||data.name,dates:data.stickerDates});}
+/* The count at the top of the page, seen at a glance */
+function stickerBadge(n){var L=t();
+  return '<div><button class="lm-stk" data-lm-tobook><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 7l12.6 26.6 29.2 3.8-21.4 20.2 5.4 29L50 72.6 24.2 86.6l5.4-29L8.2 37.4l29.2-3.8z" fill="#ff4f7b" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg><b>'+n+
+    "</b><span><strong>"+esc(L.stickN(n))+"</strong><small>"+esc(L.stickTo(n))+"</small></span></button></div>";}
+function stickerCard(){var L=t();
+  return '<section class="lm-bookbox sb-home" aria-label="'+esc(L.stickers)+'"><div data-lm-book class="lm-bookload">'+esc(L.stickLoading)+"</div></section>";}
 
 /* Dan 22 Dec: Help only explains how the dashboard works — no student details here.
    Third item in a faq row = the box it describes; skipped when that box is hidden. */
@@ -963,7 +902,7 @@ function submitChallenge(){var d=data.daily||{},answers=[];
   api("submitChallengeFast",email(),d.day,answers).then(function(r){
     chal={sel:-1,fixes:{},confirm:false,busy:false};
     if(r&&r.fast&&r.daily){ /* fast path: merge just the daily state, log activity in the background */
-      data=mergeData(data,{daily:r.daily,stickers:r.stickers});window.__STUDENT_DATA__=data;
+      var up={daily:r.daily,stickers:r.stickers};if(r.stickerDates)up.stickerDates=r.stickerDates;data=mergeData(data,up);window.__STUDENT_DATA__=data;
       var rs=r.daily.result||{};
       try{api("logChallengeActivity",email(),num(rs.fixed),num(rs.total)).catch(function(){});}catch(x){}
       if(!view)render(null);else chalPaint();
@@ -1257,7 +1196,6 @@ function render(nextView){if(!root)return;view=nextView||null;
   if(tHomeMsg&&tJoinMeet())tHomeMsg="";
   var h=(data.teacherHome&&!data._studentView)?teacherHomeHtml():homeHtml(); /* Claude+Psyduck 2026-12-20 view-as */
   if(view==="calendar")h+=calendarPanel();
-  else if(view==="stickers")h+=stickersPanel();
   else if(view==="profile")h+=profilePanel();
   else if(view==="word"){h+=wordPanel();lazyWordScripts();}
   else if(view==="challenge")h+=challengePanel();
@@ -1311,12 +1249,9 @@ function bind(){if(isTeacher())ideasLoad();
       try{var p=JSON.parse(localStorage.getItem("desk-prefs-v1")||"{}");
         p.tourSeen=true;localStorage.setItem("desk-prefs-v1",JSON.stringify(p));}catch(e){}
       render(view);};});
-  root.querySelectorAll("[data-lm-sticker]").forEach(function(b){
-    b.onclick=function(){stickSel=+b.getAttribute("data-lm-sticker");
-      render("stickers");};});
-  root.querySelectorAll("[data-lm-stickpage]").forEach(function(b){
-    b.onclick=function(){stickPage+=+b.getAttribute("data-lm-stickpage");
-      render("stickers");};});
+  mountBook();
+  var tb=root.querySelector("[data-lm-tobook]");
+  if(tb)tb.onclick=function(){var bk=root.querySelector(".lm-bookbox");if(bk)bk.scrollIntoView({behavior:"smooth",block:"start"});};
   var aw=root.querySelector("[data-lm-addword]");
   if(aw)aw.onclick=function(){addWord(aw);};
   bindChal(root);
