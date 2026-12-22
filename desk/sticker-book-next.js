@@ -149,7 +149,7 @@ var CSS=[
 ".sb-count{font:400 22px/1 var(--f);color:#f3ead8;margin:0 0 24px}.sb-count b{font-weight:400;font-size:42px;color:#e3bd7a;vertical-align:-4px;margin-inline-end:4px}",
 ".sb-ttl{position:absolute;top:5%;left:0;right:0;font:400 calc(var(--w)*.066)/1 var(--f);color:#22304a}",
 ".sb-foot{position:absolute;bottom:4.4%;left:0;right:0;font:400 13px/1 var(--f);color:#7d6840}",
-".sb-slot{position:absolute;width:36%;border:0;background:none;padding:0;text-align:center;transform:translate(-50%,-50%);z-index:1}",
+".sb-slot{position:absolute;width:var(--a);border:0;background:none;padding:0;text-align:center;transform:translate(-50%,-50%);z-index:1}",
 ".sb-slot .art{position:relative;display:block;width:100%;aspect-ratio:1}",
 ".sb-slot .art>svg{position:absolute;inset:0;width:100%;height:100%}",
 ".sb-nm{display:block;margin-top:3%;font:400 clamp(13px,calc(var(--w)*.045),18px)/1.1 var(--f);color:#22304a;min-height:1.1em}",
@@ -220,13 +220,13 @@ function last(){return wide?PAGES:PAGES-1;}
 function norm(){page=Math.max(0,Math.min(PAGES-1,page));if(wide)page-=page%2;}
 function pagesHtml(){return wide?pageHtml(page,"l")+pageHtml(page+1,"r"):pageHtml(page,"r");}
 function size(){var w=box.clientWidth||360,vh=window.innerHeight||700;wide=w>=700;
- var maxH=Math.max(340,Math.min(520,vh-130));
+ var maxH=Math.max(430,Math.min(520,vh-110));
  pw=wide?Math.min(420,(w-50)/2):Math.min(400,w-40);ph=Math.min(pw*1.24,maxH);if(wide)pw=Math.min(pw,ph*1.02);else pw=Math.min(pw,ph*.98);}
 function draw(){if(!box)return;size();norm();
  var sw=wide?pw*2:pw,e=o.n%5,full=o.n>0&&e===0,k=full?5:e,dots="",st=o.n-k;
  for(var i=1;i<=5;i++){var on=i<=k;dots+=i===5?'<span class="sb-dot gift'+(k===5?" on":"")+'">'+esc(L.free)+"</span>":'<span class="sb-dot'+(on?" on":"")+'">'+(on?sticker(st+i):st+i)+"</span>";}
  var prog='<div class="sb-prog"><h3>'+esc(full?L.won(o.n):o.n?L.more(5-e):L.none)+'</h3><div class="sb-dots">'+dots+"</div><p>"+esc(o.n?L.how:L.noneP)+"</p></div>";
- box.innerHTML='<div class="sb" dir="'+(o.lang==="he"?"rtl":"ltr")+'" style="--w:'+pw+'px"><div class="sb-count">'+esc(L.of(o.n)).replace(String(o.n),"<b>"+o.n+"</b>")+"</div>"+
+ box.innerHTML='<div class="sb" dir="'+(o.lang==="he"?"rtl":"ltr")+'" style="--w:'+pw+"px;--a:"+Math.min(pw*.36,ph*.27)+'px"><div class="sb-count">'+esc(L.of(o.n)).replace(String(o.n),"<b>"+o.n+"</b>")+"</div>"+
   '<div class="sb-stage" dir="ltr" style="width:'+sw+"px;height:"+ph+'px"><div class="sb-book"><div class="sb-back"><div class="sb-edge"></div></div><div class="sb-pages">'+pagesHtml()+"</div>"+
    (page<last()-(wide?1:0)?'<button class="sb-curl" data-t="1" aria-label="'+esc(L.nextPg)+'"></button>':"")+"</div></div>"+
   '<div class="sb-pager"><button data-t="-1"'+(page<=0?" disabled":"")+">"+esc(L.prev)+'</button><span dir="auto">'+esc(L.pg(page+1,Math.min(PAGES,wide?page+2:page+1)))+
