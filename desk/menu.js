@@ -561,17 +561,6 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
     '<button data-lm-lang="en" class="'+(lang==="en"?"on":"")+'">'+FLAG_EN+"English</button>"+
     '<button data-lm-lang="he" class="'+(lang==="he"?"on":"")+'">'+FLAG_HE+"עברית</button></div></div>"+
     banner()+
-    /* instrument cluster */
-    '<section class="lm-card lm-fuel '+fs+(low?" low":"")+'">'+(low?'<div class="lm-hazard"></div>':"")+
-    '<div class="lm-eyebrow">'+esc(L.lessons)+"</div>"+
-    '<div class="lm-fuel-row">'+gaugeSvg(left,tank,fs)+'<div class="lm-fuel-t"><div class="lm-sub">'+esc(left===1?L.lesson:L.lessons)+" · "+esc(L.pkg(tank))+"</div>"+
-    (warn?'<h2 class="lm-fuel-h">'+esc(L.fuel[fs][0])+'</h2><p class="lm-fuel-p">'+esc(L.fuel[fs][1])+"</p>":"")+
-    (free?'<button class="lm-pill" data-lm-free aria-expanded="'+freeMsg+'">'+esc(L.free(free))+"</button>":"")+"</div>"+(warn?roadSvg(left,tank):"")+"</div>"+
-    (low?'<a class="lm-cta" target="_blank" rel="noopener" href="'+fuelHref+'">'+esc(L.refuel)+
-      '</a><div class="lm-fuel-n">'+esc(L.fuelNote)+"</div>":"")+
-    (free&&freeMsg?'<div class="lm-freebox">'+esc(L.freeExplain(free))+
-      ' <a target="_blank" rel="noopener" style="color:#ffd9a0;font-weight:800" href="'+
-      esc(waLink("Hi Daniel, I'd like to use my free lesson."))+'">'+esc(L.freeWa)+"</a></div>":"")+"</section>"+
     /* next lesson + join CTA */
     (locked("calendar")?"":'<button class="lm-card" data-lm-open="calendar"><div class="lm-row">'+
       '<span class="lm-chip">'+I.cal+'</span><span><span class="lm-eyebrow">'+esc(L.next)+
@@ -600,6 +589,17 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
       '<span class="lm-chip">'+I.home+'</span><span><h3>'+esc(L.hwT)+"</h3>"+
       (hw0?'<span class="lm-hw" dir="auto">'+esc(cap(hw0))+"</span>":'<span class="lm-sub">'+esc(L.hwNone)+"</span>")+
       '</span><span class="lm-chev">›</span></div></button></div>')+
+    /* fuel gauge: just above the sticker book (Dan 22 Dec) */
+    '<section class="lm-card lm-fuel '+fs+(low?" low":"")+'">'+(low?'<div class="lm-hazard"></div>':"")+
+    '<div class="lm-eyebrow">'+esc(L.lessons)+"</div>"+
+    '<div class="lm-fuel-row">'+gaugeSvg(left,tank,fs)+'<div class="lm-fuel-t"><div class="lm-sub">'+esc(left===1?L.lesson:L.lessons)+" · "+esc(L.pkg(tank))+"</div>"+
+    (warn?'<h2 class="lm-fuel-h">'+esc(L.fuel[fs][0])+'</h2><p class="lm-fuel-p">'+esc(L.fuel[fs][1])+"</p>":"")+
+    (free?'<button class="lm-pill" data-lm-free aria-expanded="'+freeMsg+'">'+esc(L.free(free))+"</button>":"")+"</div>"+(warn?roadSvg(left,tank):"")+"</div>"+
+    (low?'<a class="lm-cta" target="_blank" rel="noopener" href="'+fuelHref+'">'+esc(L.refuel)+
+      '</a><div class="lm-fuel-n">'+esc(L.fuelNote)+"</div>":"")+
+    (free&&freeMsg?'<div class="lm-freebox">'+esc(L.freeExplain(free))+
+      ' <a target="_blank" rel="noopener" style="color:#ffd9a0;font-weight:800" href="'+
+      esc(waLink("Hi Daniel, I'd like to use my free lesson."))+'">'+esc(L.freeWa)+"</a></div>":"")+"</section>"+
     (locked("stickers")?"":'<button class="lm-card" data-lm-open="stickers"><div class="lm-row">'+
       '<span class="lm-chip">'+I.star+'</span><span><h3>'+esc(L.stickers)+
       '</h3><span class="lm-sub">'+esc(L.stickSub(stickers))+"</span></span>"+
