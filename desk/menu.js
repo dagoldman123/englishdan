@@ -411,11 +411,16 @@ function nextLesson(){var now=new Date(),best=null;
     (data.lessons||[]).forEach(function(s){var sl=parseSlot(s);
       if(sl&&sl.day===dt.getDay()){dt.setHours(sl.h,sl.min,0,0);dt._hasTime=true;}});
     if(dt>new Date(now.getFullYear(),now.getMonth(),now.getDate())&&(!best||dt<best))best=dt;});
-  if(!best)(data.lessons||[]).forEach(function(s){var sl=parseSlot(s);if(!sl)return;
-    for(var add=0;add<8;add++){var dt=new Date(now.getFullYear(),now.getMonth(),
+  var mv=mvList(data.moved);
+  if(!best)(data.lessons||[]).forEach(function(s,i){var sl=parseSlot(s);if(!sl)return;
+    for(var add=0;add<22;add++){var dt=new Date(now.getFullYear(),now.getMonth(),
       now.getDate()+add,sl.h,sl.min);
-      if(dt.getDay()===sl.day&&dt.getTime()+36e5>now.getTime()){dt._hasTime=true;
+      if(dt.getDay()===sl.day&&dt.getTime()+36e5>now.getTime()&&
+         !mvCovers(mv,i,dt.getFullYear()+"-"+("0"+(dt.getMonth()+1)).slice(-2)+"-"+("0"+dt.getDate()).slice(-2))){dt._hasTime=true;
         if(!best||dt<best)best=dt;break;}}});
+  mv.forEach(function(m){var p=m.date.split("-"),hm=String(m.time).split(":"),
+      dt=new Date(+p[0],+p[1]-1,+p[2],+hm[0],+hm[1]);
+    if(dt.getTime()+36e5>now.getTime()&&(!best||dt<best)){dt._hasTime=true;best=dt;}});
   return best;}
 function nextLabel(dt){if(!dt)return t().noNext;var now=new Date();
   var days=Math.round((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-
@@ -891,15 +896,15 @@ function isActiveSt(r){return !r.status||r.status==="active student";}
 function overdueObj(r){if(r.frozen||r.softwareOnly||!isActiveSt(r))return null;
   var logged=lastLoggedKey(r);if(!logged&&!(r.lastLesson===""||r.lastLogged===""))return null;
   var now=ilNow(),t=now.dow*1440+now.min,best=null;
-  var mv=(r.moved||[]).filter(function(m){return m&&m.date&&m.time;});
-  (r.lessons||[]).forEach(function(l){var o=parseLesson(l);if(!o)return;
+  var mv=mvList(r.moved);
+  (r.lessons||[]).forEach(function(l,i){var o=parseLesson(l);if(!o)return;
     var diff=o.dow*1440+o.h*60+o.min-t; /* minutes until slot this week */
     var ago=-diff;if(ago<60)ago+=7*1440; /* last occurrence, >=60m ago */
     if(ago>=7*1440)return;
-    var daysAgo=Math.floor((ago+now.min)/1440);
+    var daysAgo=Math.max(0,Math.ceil((ago-now.min)/1440));
     var key=dateKeyOffset(daysAgo);
     if(logged&&logged>=key)return; /* logged that lesson (or later) */
-    if(mv.some(function(m){return Math.abs(dayNum(m.date)-dayNum(key))<=3;}))return; /* one-time "Lesson moved" covers this slot */
+    if(mvCovers(mv,i,key))return; /* one-time "Lesson moved" covers this slot */
     if(!best||ago<best.ago)best={ago:ago,day:o.day,time:o.time,key:key};});
   /* one-time moved lessons: red only once the NEW time has passed and nothing was logged on/after it */
   mv.forEach(function(m){var hm=String(m.time).split(":"),
@@ -908,6 +913,10 @@ function overdueObj(r){if(r.frozen||r.softwareOnly||!isActiveSt(r))return null;
     if(logged&&logged>=m.date)return;
     if(!best||ago<best.ago)best={ago:ago,day:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date(dayNum(m.date)*864e5).getUTCDay()],time:m.time,key:m.date};});
   return best;}
+/* Does a one-time "Lesson Moved" replace this weekly lesson (slot i) on this date? (Claude 22 Dec 2026) */
+function mvCovers(mv,i,key){return mv.some(function(m){if((num(m.n)||1)!==i+1)return false;
+  return m.from?m.from===key:Math.abs(dayNum(m.date)-dayNum(key))<=3;});}
+function mvList(v){return (Array.isArray(v)?v:[]).filter(function(m){return m&&m.date&&m.time;});}
 function dayNum(k){var p=String(k).split("-");return Date.UTC(+p[0],+p[1]-1,+p[2])/864e5;}
 function rSortKey(r){var od=overdueObj(r);if(od)return -100000-od.ago;
   var n=rNextObj(r);return n?n.diff:999999;}
@@ -918,17 +927,25 @@ function parseLesson(l){if(!l||!l.day||!l.time)return null;
   if(tm[3]==="pm"&&h<12)h+=12;if(tm[3]==="am"&&h===12)h=0;
   return{dow:DOW[dm[1]],h:h,min:mi,day:DAYN[DOW[dm[1]]],
     time:String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0")};}
-function occurrences(r){var now=ilNow(),t=now.dow*1440+now.min,out=[];
+function occurrences(r){var now=ilNow(),t=now.dow*1440+now.min,out=[],mv=mvList(r.moved),
+    today=dayNum(dateKeyOffset(0));
   if(r.next&&(r.next.day||r.next.time)&&!(r.lessons||[]).some(function(l){return !!parseLesson(l);})){var nd=r.next.daysAhead!=null?+r.next.daysAhead:0;
     out.push({id:r.id,name:r.name,left:rLeft(r),meet:r.meet||"",
       day:r.next.day||"",time:r.next.time||"",diff:nd*1440,off:nd,now:nd===0});}
-  (r.lessons||[]).forEach(function(l){var o=parseLesson(l);if(!o)return;
+  (r.lessons||[]).forEach(function(l,i){var o=parseLesson(l);if(!o)return;
     var diff=o.dow*1440+o.h*60+o.min-t;
     if(diff<=-60)diff+=7*1440;if(diff>=7*1440-60)return;
     var off=Math.floor((now.min+diff)/1440);
+    if(mvCovers(mv,i,dateKeyOffset(-off))){diff+=7*1440;off+=7;} /* moved this time: show the one after */
     out.push({id:r.id,name:r.name,left:rLeft(r),meet:r.meet||"",
       day:off===0?"Today":off===1?"Tomorrow":o.day,time:o.time,
       diff:diff,off:off,now:diff<=0});});
+  mv.forEach(function(m){var hm=String(m.time).split(":"),off=dayNum(m.date)-today,
+      diff=off*1440+(+hm[0])*60+(+hm[1])-now.min;
+    if(diff<=-60)return;
+    out.push({id:r.id,name:r.name,left:rLeft(r),meet:r.meet||"",
+      day:off===0?"Today":off===1?"Tomorrow":DAYN[new Date(dayNum(m.date)*864e5).getUTCDay()],
+      time:m.time,diff:diff,off:off,now:diff<=0});});
   return out.sort(function(a,b){return a.diff-b.diff;});}
 function rNextObj(r){return occurrences(r)[0]||null;}
 function rNext(r){var n=rNextObj(r);return n?[n.day,n.time].filter(Boolean).join(" "):"";}
@@ -1044,7 +1061,7 @@ function tListRow(r){var L=t(),left=rLeft(r),od=overdueObj(r);
     return tRow(r,rNext(r)||L.tNoLesson,L.tLeft(left),left<=3);}
 function tWeekPanel(){var L=t(),occ=[];
   roster().forEach(function(r){if(r.frozen||r.softwareOnly)return;
-    occurrences(r).forEach(function(o){occ.push(o);});});
+    occurrences(r).forEach(function(o){if(o.diff<7*1440)occ.push(o);});});
   occ.sort(function(a,b){return a.diff-b.diff;});
   var body=occ.length?occ.map(function(o){
     var rr=roster().filter(function(x){return x.id===o.id;})[0]||{},act=isActiveSt(rr);
@@ -1265,7 +1282,7 @@ function mergeData(prev,next){
   var freshStudent=!Array.isArray(d.roster)&&(d.lessonsLeft!=null||d.name);
   if(freshStudent&&!d.teacherHome){
     ["meet","meetLink","googleMeet","googleMeetLink","meetUrl","fields",
-     "lessons","nextDates","topics","homework","access","freeUntil",
+     "lessons","nextDates","moved","topics","homework","access","freeUntil",
      "_loadingStudent"].forEach(function(f){if(!(f in d))delete out[f];});}
   /* never let a later update without roster wipe teacher students */
   if(!Array.isArray(out.roster)&&prev&&Array.isArray(prev.roster)&&prev.roster.length)
