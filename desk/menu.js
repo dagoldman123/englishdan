@@ -85,6 +85,7 @@ var I = {
   star: ic('<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z" fill="currentColor" stroke="none"/>'),
   flame: ic('<path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1.5-4C15 8 14 9 13.5 9 13 7 12.5 5 12 3zM12 21a6 6 0 0 1-6-6c0-2 1-3.5 2-5 .3 1 .8 1.7 1.5 2C9.3 9.5 10 6 12 3c2.5 3 6 6.5 6 12a6 6 0 0 1-6 6z" fill="currentColor" stroke="none"/>'),
   compass: ic('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor" stroke="none"/>'),
+  help: ic('<circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4M12 17.3v.2"/>'),
   user: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/>'),
   out: ic('<path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/>'),
   fuel: ic('<path d="M5 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15M3 21h14M15 10l3 3v5a2 2 0 0 0 4 0V9l-3-3M8 7h4v4H8z"/>')
@@ -253,7 +254,7 @@ stickFirst:"Your First Sticker",stickFirstSub:"Book your lessons and do the dail
 pages:function(a,b,x,y){return "Pages "+a+" of "+b+" · Stickers "+x+"–"+y},
 prev:"‹ Prev",nextPg:"Next ›",stickLoading:"Opening your sticker book…",
 follow:"Follow Daniel",followSub:"Goldman's English School on Facebook and Instagram",
-tour:"Tour",help:"Profile & Help",out:"Sign Out",back:"‹ Back to Menu",
+tour:"Tour",help:"Help",out:"Sign Out",back:"‹ Back to Menu",
 fuel:{
 full:["Tank Looking Good","Foot down. Your English is purring like a brand new engine."],
 half:["Cruising Nicely","Plenty of road ahead. Just keep one eye on that needle."],
@@ -282,8 +283,8 @@ chalHow:"Tap a wrong word, type the fix. One try a day.",check:"Check My Answers
 fixPh:"Type the correct word",saveFix:"Save Fix",unmark:"Unmark",skip:"Skip a Day This Week",
 skipping:function(d){return "You're skipping "+d+". Your streak is safe."},
 score:function(f,t){return "You fixed "+f+" of "+t},notMistake:"Not a mistake: ",
-profile:"My Profile & Help",profIntro:"These details come from your account. To change them, talk to Daniel.",
-name:"Name",email:"Email",level:"Level",goal:"Goal",notSet:"Not set yet — ask Daniel",
+profile:"How Your Dashboard Works",
+email:"Email",
 tStudents:"Your Students",tWeek:"Your Week",tRank:"Most Active Students",tNotes:"Teacher Notes",
 tSearch:"Search students…",tLow:function(n){return n?n+" Running Low on Lessons":"Nobody is running low on lessons"},
 tNews:function(n){return n+" with Daily Challenge News"},tTapStudent:"Tap a name to open their page.",
@@ -294,9 +295,15 @@ tBadMeet:"That isn't a Google Meet link. It should start with https://meet.googl
 tSaveErr:"That didn't save. Please try again.",tPoints:"Points",tLast30:"Last 30 Days",
 tUpdated:"Updated",tNotLogged:"⚠ Not Logged",tLessonNotLogged:"Lesson Not Logged",tHomework:"Homework",tNextLesson:"Next Lesson",tNoLesson:"No Lesson Booked",
 tWordTap:"Tap for Hebrew and phonetics",tChalSub:"Fix the mistakes — tap to view",tChalHow:"Today's challenge, as students see it. View only.",tTodayMissing:"Not loaded yet — a new one every day at 11:30.",tOpenErr:"That page did not open. Please try again.",tNoMeet:"No Meet link yet — set one below.",tJoinNone:"No lesson link ready yet. Set a Meet link on a student page first.",tBtnErr:"That did not work. Please try again.",
-faq:[["How do I join my lesson?","The Join Lesson button appears here at lesson time. Tap it."],
-["Word of the Day","A new word every day at 11:30. Tap it for the Hebrew translation and save it to My Words."],
+faq:[["Lessons Left","The gauge shows how many lessons you have left in your package."],
+["Next Lesson","Tap it to see your next lesson and add it to your calendar.","calendar"],
+["How do I join my lesson?","The Join Lesson button appears here at lesson time. Tap it."],
 ["Let's Learn","Tap Let's Learn to practise speaking, grammar and your saved words."],
+["What We Did in Class","The topics from your lessons.","notebook"],
+["Your Homework","The homework Daniel gave you.","notebook"],
+["Sticker Book","Tap to see all your stickers. Every 5 stickers = a free lesson.","stickers"],
+["Word of the Day","A new word every day at 11:30. Tap it for the Hebrew translation and save it to My Words."],
+["Daily Challenge","Fix the mistakes and keep your streak. 15 days in a row earns a sticker.","challenge"],
 ["Change Language","Tap English or עברית at the top."],
 ["Need help?","WhatsApp or email Daniel, or visit englishdan.com."]]},
 he:{today:"היום",lessons:"שיעורים נותרו",lesson:"שיעור נותר",pkg:function(n){return "בחבילה של "+n},
@@ -318,7 +325,7 @@ stickFirst:"המדבקה הראשונה שלכם",stickFirstSub:"מזמינים 
 pages:function(a,b,x,y){return "עמודים "+a+" מתוך "+b+" · מדבקות "+x+"–"+y},
 prev:"‹ הקודם",nextPg:"הבא ›",stickLoading:"פותחים את אלבום המדבקות…",
 follow:"עקבו אחרי דניאל",followSub:"Goldman's English School בפייסבוק ובאינסטגרם",
-tour:"סיור",help:"פרופיל ועזרה",out:"יציאה",back:"‹ חזרה לתפריט",
+tour:"סיור",help:"עזרה",out:"יציאה",back:"‹ חזרה לתפריט",
 fuel:{
 full:["המיכל במצב מצוין","אפשר ללחוץ על הגז. האנגלית שלכם מגרגרת כמו מנוע חדש."],
 half:["נוסעים בכיף","יש עוד דרך לפניכם. רק תציצו במחט מדי פעם."],
@@ -347,8 +354,8 @@ chalHow:"מקישים על מילה שגויה ומקלידים תיקון. ני
 fixPh:"הקלידו את המילה הנכונה",saveFix:"שמירת תיקון",unmark:"ביטול סימון",skip:"דילוג על יום השבוע",
 skipping:function(d){return "מדלגים על "+d+". הרצף בטוח."},
 score:function(f,t){return "תיקנתם "+f+" מתוך "+t},notMistake:"לא טעות: ",
-profile:"הפרופיל שלי ועזרה",profIntro:"הפרטים האלה מהחשבון שלכם. לשינוי, דברו עם דניאל.",
-name:"שם",email:"מייל",level:"רמה",goal:"מטרה",notSet:"עוד לא הוגדר — אפשר לשאול את דניאל",
+profile:"איך הדשבורד עובד",
+email:"מייל",
 tStudents:"התלמידים שלך",tWeek:"השבוע שלך",tRank:"התלמידים הכי פעילים",tNotes:"הערות מורה",
 tSearch:"חיפוש תלמידים…",tLow:function(n){return n?n+" עם מעט שיעורים":"אף אחד לא עם מעט שיעורים"},
 tNews:function(n){return n+" עם חדשות מהאתגר היומי"},tTapStudent:"מקישים על שם כדי לפתוח את הדף.",
@@ -359,9 +366,15 @@ tBadMeet:"זה לא קישור Google Meet. צריך להתחיל ב־https://me
 tSaveErr:"לא נשמר. נסו שוב.",tPoints:"נקודות",tLast30:"30 הימים האחרונים",
 tUpdated:"עודכן",tNotLogged:"⚠ לא נרשם",tLessonNotLogged:"השיעור לא נרשם",tHomework:"שיעורי בית",tNextLesson:"השיעור הבא",tNoLesson:"אין שיעור קבוע",
 tWordTap:"מקישים לתרגום לעברית ולהגייה",tChalSub:"מתקנים טעויות — מקישים לצפייה",tChalHow:"האתגר של היום, כפי שהתלמידים רואים אותו. לצפייה בלבד.",tTodayMissing:"עוד לא נטען — חדש כל יום ב־11:30.",tOpenErr:"הדף לא נפתח. נסו שוב.",tNoMeet:"עוד אין קישור Meet — מוסיפים למטה.",tJoinNone:"עוד אין קישור שיעור מוכן. קודם מוסיפים קישור Meet בדף תלמיד.",tBtnErr:"זה לא עבד. נסו שוב.",
-faq:[["איך נכנסים לשיעור?","הכפתור כניסה לשיעור מופיע כאן בזמן השיעור. פשוט מקישים עליו."],
-["מילת היום","מילה חדשה כל יום ב־11:30. מקישים לתרגום לעברית ושומרים למילים שלי."],
+faq:[["שיעורים נותרו","המד מראה כמה שיעורים נשארו לכם בחבילה."],
+["השיעור הבא","מקישים כדי לראות את השיעור הבא ולהוסיף אותו ליומן.","calendar"],
+["איך נכנסים לשיעור?","הכפתור כניסה לשיעור מופיע כאן בזמן השיעור. פשוט מקישים עליו."],
 ["Let's Learn","מקישים על Let's Learn לתרגול דיבור, דקדוק והמילים ששמרתם."],
+["מה עשינו בשיעור","הנושאים מהשיעורים שלכם.","notebook"],
+["שיעורי הבית","שיעורי הבית שדניאל נתן לכם.","notebook"],
+["אלבום המדבקות","מקישים כדי לראות את כל המדבקות שלכם. כל 5 מדבקות = שיעור חינם.","stickers"],
+["מילת היום","מילה חדשה כל יום ב־11:30. מקישים לתרגום לעברית ושומרים למילים שלי."],
+["האתגר היומי","מתקנים טעויות ושומרים על הרצף. 15 ימים ברצף = מדבקה.","challenge"],
 ["שינוי שפה","מקישים על English או עברית למעלה."],
 ["צריכים עזרה?","וואטסאפ או מייל לדניאל, או englishdan.com."]]}
 };
@@ -614,7 +627,7 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
     '<a href="'+IG_URL+'" target="_blank" rel="noopener noreferrer" aria-label="Goldman\'s English School on Instagram">'+ICON_IG+"</a>"+
     "</div></section>"+
     '<nav class="lm-foot"><button data-lm-tour>'+I.compass+esc(L.tour)+"</button>"+
-    '<button data-lm-open="profile">'+I.user+esc(L.help)+"</button>"+
+    '<button data-lm-open="profile">'+I.help+esc(L.help)+"</button>"+
     '<button data-lm-out>'+I.out+esc(L.out)+"</button></nav>";
   return h;}
 
@@ -721,13 +734,11 @@ function stickersPanel(){var L=t(),n=earned();
     (stickPage>=pages-1?" disabled":"")+">"+esc(L.nextPg)+"</button></div></div>";
   return sheet(L.stickers,body);}
 
-function profilePanel(){var L=t(),row=function(k,v){return "<p><b>"+esc(k)+":</b> "+
-    esc(v||L.notSet)+"</p>";};
-  var goal=Array.isArray(data.goal||data.goals)?(data.goal||data.goals).join(", "):(data.goal||data.goals);
-  var body="<p class='lm-sub'>"+esc(L.profIntro)+"</p>"+
-    row(L.name,data.name)+row(L.email,email())+
-    row(L.level,data.level||data.cefr||data.levelHe)+row(L.goal,goal);
-  L.faq.forEach(function(q){body+="<h3>"+esc(q[0])+"</h3><p class='lm-sub'>"+esc(q[1])+"</p>";});
+/* Dan 22 Dec: Help only explains how the dashboard works — no student details here.
+   Third item in a faq row = the box it describes; skipped when that box is hidden. */
+function profilePanel(){var L=t(),body="";
+  L.faq.forEach(function(q){if(q[2]&&locked(q[2]))return;
+    body+="<h3>"+esc(q[0])+"</h3><p class='lm-sub'>"+esc(q[1])+"</p>";});
   return sheet(L.profile,body);}
 
 /* Word panel keeps .dc.wp/.wd/.acts hooks so existing signed word-he.js
