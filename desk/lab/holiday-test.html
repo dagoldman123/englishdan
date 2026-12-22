@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Holiday test</title></head>
+<body style="margin:0;background:#0b2347;font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#fff;padding:14px">
+<p style="opacity:.8;font-size:14px;margin:0 0 12px">Test page: holiday banner. Add ?d=2027-04-22 to see another day. Not live.</p>
+<div id="b"></div><div style="text-align:center;font-size:26px;font-weight:800;margin-top:8px">Good Evening</div>
+<script src="../holidays.js?v=1"></script>
+<script>var q=/d=([\d-]+)/.exec(location.search),lang=/he/.test(location.hash)?"he":"en",el=document.getElementById("b");
+el.innerHTML=Holidays.html(lang,q?q[1]:null)||"<p>No holiday on this day.</p>";Holidays.bind(el);if(/card/.test(location.search))el.querySelector("[data-hb]").click();</script></body></html>
