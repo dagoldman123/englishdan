@@ -198,9 +198,22 @@ var CSS = [
 ".lm-pager button:disabled{opacity:.35}",
 ".lm-preview{display:flex;gap:4px;margin-top:10px}.lm-preview .st{width:54px;height:54px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}",
 ".lm-preview .more{align-self:center;color:#f6c97b;font-weight:800;font-size:13px;margin-inline-start:4px}",
-".lm-now{display:block;font-weight:700;margin-top:2px}.lm-hwcard .lm-hw{display:block;font-weight:700;color:#0b2347}.lm-hwcard .lm-row>span:nth-child(2){flex:1;min-width:0}.lm-sec{margin:16px 0 6px}.lm-from{margin:5px 0 14px}",
-".lm-route-item{border-inline-start:3px dotted var(--gold);padding:6px 0 14px 16px;position:relative}",
-"[dir=rtl] .lm-route-item{padding:6px 16px 14px 0}.lm-hw{background:#fff3d6;border-radius:12px;padding:9px 12px;margin-top:6px}",
+/* One open school notebook: class on one page, homework on the other (Dan 22 Dec 2026).
+   Everything written on it sits on a 30px line, so keep line heights and gaps in 30s. */
+"@font-face{font-family:LmPen;src:url(https://englishdan.com/desk/fonts/notebook-en.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}",
+"@font-face{font-family:LmPen;src:url(https://englishdan.com/desk/fonts/notebook-he.woff2) format('woff2');font-display:swap;unicode-range:U+0590-05FF}",
+".lm-nb{position:relative;margin-top:18px;padding:9px 10px 13px;border-radius:16px;background:linear-gradient(90deg,#12386e,#1c4f94 48%,#0c2a55 50%,#1c4f94 52%,#12386e);box-shadow:0 20px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3)}",
+".lm-nb-in{position:relative;border-radius:8px;box-shadow:0 2px 0 #e9e1cb,0 3px 0 #b9ae92,0 5px 0 #f1ead7,0 6px 0 #b9ae92}",
+".lm-nb-pg{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,transparent 21px,#ef8f8f 21px,#ef8f8f 23px,transparent 23px),repeating-linear-gradient(transparent 0 29px,#b9d3ee 29px 30px) 0 9px,#fffdf4}",
+".lm-nb-pg.l{left:0;border-radius:8px 0 0 8px;box-shadow:inset -34px 0 30px -24px rgba(70,50,20,.42)}.lm-nb-pg.r{right:0;border-radius:0 8px 8px 0;box-shadow:inset 34px 0 30px -24px rgba(70,50,20,.42)}.lm-nb-pg.r{background:repeating-linear-gradient(transparent 0 29px,#b9d3ee 29px 30px) 0 9px,#fffdf4}.lm-nb-pg.r:after{content:'';position:absolute;top:0;bottom:0;left:41px;width:2px;background:#ef8f8f}",
+".lm-nb-rings{position:absolute;z-index:1;top:9px;bottom:9px;left:50%;width:44px;margin-left:-22px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='30'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23f7f9fc'/%3E%3Cstop offset='.5' stop-color='%23a3adba'/%3E%3Cstop offset='1' stop-color='%23566070'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='7' cy='16' r='4.5' fill='%23271a10' opacity='.75'/%3E%3Ccircle cx='37' cy='16' r='4.5' fill='%23271a10' opacity='.75'/%3E%3Cpath d='M7 16C9 5 35 5 37 16' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E\") 0 0/44px 30px repeat-y;pointer-events:none}",
+".lm-nb-g{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:9px 0 30px;font:22px/30px LmPen,'Segoe Print','Comic Sans MS',cursive;color:#1d3f8f}",
+".lm-nb-g>*{margin:0;min-width:0;overflow-wrap:anywhere;padding:0 32px 0 34px}.lm-nb-g>.b{padding:0 16px 0 54px}[dir=rtl] .lm-nb-g>.a{padding:0 16px 0 54px}[dir=rtl] .lm-nb-g>.b{padding:0 32px 0 34px}",
+".lm-nb h3{padding-top:30px!important;font:inherit;font-size:29px;color:#12306f}.lm-nb h3.b{color:#c02a1c}.lm-nb h3 span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}",
+".lm-nb-w{color:#5c6675;font-size:18px;padding-top:30px!important}.lm-nb-t.b{color:#1f2430}.lm-nb-t.none{color:#5c6675}",
+".lm-nb mark{color:inherit;background:linear-gradient(transparent 12%,#ffe45c 12%,#ffe45c 88%,transparent 88%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 5px;margin:0 -5px;border-radius:4px}",
+".lm-nb:not(.open) .old{display:none}.lm-nb-g>.lm-nb-more{grid-column:1/-1;justify-self:center;position:relative;z-index:2;margin-top:30px;min-height:44px;padding:0 20px!important;border:0;border-radius:999px;background:#12386e;color:#fff;font:800 15px/20px 'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 10px rgba(0,0,0,.3)}",
+"@media(max-width:600px){.lm-nb{margin-inline:-8px;padding:7px 6px 11px}.lm-nb-pg.l{background:repeating-linear-gradient(transparent 0 29px,#b9d3ee 29px 30px) 0 9px,#fffdf4}.lm-nb-pg.r:after{display:none}.lm-nb-g{font-size:19px}.lm-nb h3{font-size:23px}.lm-nb-w{font-size:16px}.lm-nb-g>.a,[dir=rtl] .lm-nb-g>.b{padding:0 27px 0 11px}.lm-nb-g>.b,[dir=rtl] .lm-nb-g>.a{padding:0 11px 0 27px}}",
 ".lm-hint{color:#bcd2f2;font-size:13px;text-align:center;margin-top:9px}",
 ".lm-clock{color:#f6c97b;font-size:13.5px;font-weight:700;margin-top:5px}",
 "button.lm-pill{border:0;cursor:pointer;font:inherit}",
@@ -256,7 +269,7 @@ en:{today:"Today",lessons:"Lessons Left",lesson:"Lesson Left",pkg:function(n){re
 free:function(n){return "+ "+n+" Free Lesson"+(n>1?"s":"")},join:"Join Lesson",wa:"WhatsApp",mail:"Email Daniel",
 next:"Next Lesson",word:"Word of the Day",wordTap:"Tap for Hebrew, phonetics and My Words",
 chal:"Daily Challenge",chalSub:function(s){return s+(s===1?" day":" days")+" in a row · Fix the mistakes"},
-chalDone:"Done for today — well done!",cls:"What We Did in Class",clsNone:"Your lesson topics will show up here.",clsLast:"Last Lesson",clsBefore:"Earlier Lessons",hwT:"Your Homework",hwNone:"No homework from your last lesson.",hwNow:"Homework from Your Last Lesson",hwBefore:"Earlier Homework",hwFrom:"From the Lesson: ",
+chalDone:"Done for today — well done!",cls:"What We Did in Class",clsNone:"Your lesson topics will show up here.",clsLast:"Last Lesson",hwT:"Your Homework",hwNone:"No homework from this lesson.",nbMore:"See Earlier Lessons",nbLess:"Hide Earlier Lessons",nbWas:"Earlier Lesson",
 stickers:"Sticker Book",stickSub:function(n){return n+" of 100 stickers · Every 5 = a free lesson"},
 stickBook:"STICKER BOOK",stickOf:function(n){return "of "+n+" stickers"},
 stickRule:"🎁 Every 5 stickers = 1 free lesson",
@@ -316,8 +329,7 @@ faq:[["Lessons Left","The gauge shows how many lessons you have left in your pac
 ["Next Lesson","Tap it to see your next lesson and add it to your calendar.","calendar"],
 ["How do I join my lesson?","The Join Lesson button appears here at lesson time. Tap it."],
 ["Let's Learn","Tap Let's Learn to practise speaking, grammar and your saved words."],
-["What We Did in Class","The topics from your lessons.","notebook"],
-["Your Homework","The homework Daniel gave you.","notebook"],
+["Your Notebook","What we did in class is on one page, and your homework is on the other.","notebook"],
 ["Sticker Book","Tap to see all your stickers. Every 5 stickers = a free lesson.","stickers"],
 ["Word of the Day","A new word every day at 11:30. Tap it for the Hebrew translation and save it to My Words."],
 ["Daily Challenge","Fix the mistakes and keep your streak. 15 days in a row earns a sticker.","challenge"],
@@ -327,7 +339,7 @@ he:{today:"היום",lessons:"שיעורים נותרו",lesson:"שיעור נו
 free:function(n){return "+ "+n+" "+(n>1?"שיעורי חינם":"שיעור חינם")},join:"כניסה לשיעור",wa:"וואטסאפ",mail:"מייל לדניאל",
 next:"השיעור הבא",word:"מילת היום",wordTap:"מקישים לתרגום לעברית, הגייה ומילים שלי",
 chal:"האתגר היומי",chalSub:function(s){return s+" ימים ברצף · מתקנים טעויות"},
-chalDone:"סיימתם להיום — כל הכבוד!",cls:"מה עשינו בשיעור",clsNone:"נושאי השיעורים יופיעו כאן.",clsLast:"השיעור האחרון",clsBefore:"שיעורים קודמים",hwT:"שיעורי הבית שלכם",hwNone:"אין שיעורי בית מהשיעור האחרון.",hwNow:"שיעורי בית מהשיעור האחרון",hwBefore:"שיעורי בית קודמים",hwFrom:"מהשיעור: ",
+chalDone:"סיימתם להיום — כל הכבוד!",cls:"מה עשינו בשיעור",clsNone:"נושאי השיעורים יופיעו כאן.",clsLast:"השיעור האחרון",hwT:"שיעורי הבית שלכם",hwNone:"אין שיעורי בית מהשיעור הזה.",nbMore:"לשיעורים קודמים",nbLess:"הסתרת שיעורים קודמים",nbWas:"שיעור קודם",
 stickers:"אלבום המדבקות",stickSub:function(n){return n+" מתוך 100 מדבקות · כל 5 = שיעור חינם"},
 stickBook:"אלבום המדבקות",stickOf:function(n){return "מתוך "+n+" מדבקות"},
 stickRule:"🎁 כל 5 מדבקות = שיעור חינם",
@@ -387,8 +399,7 @@ faq:[["שיעורים נותרו","המד מראה כמה שיעורים נשא�
 ["השיעור הבא","מקישים כדי לראות את השיעור הבא ולהוסיף אותו ליומן.","calendar"],
 ["איך נכנסים לשיעור?","הכפתור כניסה לשיעור מופיע כאן בזמן השיעור. פשוט מקישים עליו."],
 ["Let's Learn","מקישים על Let's Learn לתרגול דיבור, דקדוק והמילים ששמרתם."],
-["מה עשינו בשיעור","הנושאים מהשיעורים שלכם.","notebook"],
-["שיעורי הבית","שיעורי הבית שדניאל נתן לכם.","notebook"],
+["המחברת שלכם","בעמוד אחד מה עשינו בשיעור, ובעמוד השני שיעורי הבית.","notebook"],
 ["אלבום המדבקות","מקישים כדי לראות את כל המדבקות שלכם. כל 5 מדבקות = שיעור חינם.","stickers"],
 ["מילת היום","מילה חדשה כל יום ב־11:30. מקישים לתרגום לעברית ושומרים למילים שלי."],
 ["האתגר היומי","מתקנים טעויות ושומרים על הרצף. 15 ימים ברצף = מדבקה.","challenge"],
@@ -567,8 +578,7 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
   free=num(data.freeLessons),warn=!data.frozen&&!data.softwareOnly,fs=fuelState(left,tank,warn),low=fs==="quarter"||fs==="last"||fs==="empty",
   fuelHref=esc(waLink(L.fuelMsg(left))),dt=nextLesson(),
   daily=data.daily||{},streak=num(daily.streak),word=data.word||{},
-  stickers=Math.min(100,num(data.stickers!=null?data.stickers:data.packagesBought)),
-  topic=(data.topics||[]).filter(Boolean)[0]||"",hw0=topic?String((data.homework||[])[0]||"").trim():"";
+  stickers=Math.min(100,num(data.stickers!=null?data.stickers:data.packagesBought));
   var h=(low?'<a class="lm-warnbar '+fs+'" target="_blank" rel="noopener" href="'+fuelHref+'"><span>⛽ '+esc(L.fuelBar(left))+"</span><u>"+esc(L.fuelBarGo)+"</u></a>":"")+
     '<div class="lm-hero"><img class="lm-logo" src="'+esc(window.__LM_LOGO||LOGO)+
     '" alt="Goldman\'s English School" width="190" height="190">'+
@@ -596,16 +606,7 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
     '<button class="lm-btn lm-b-mail" style="grid-column:span 2" data-lm-mail>'+I.mail+esc(L.mail)+"</button></div>"+
     '<div class="lm-hint">'+esc(L.learnHint)+"</div>"+
     /* route + stickers rich cards (above Today, Dan v2) */
-    /* Dan 22 Dec: class and homework are two separate boxes (students mixed them up) */
-    (locked("notebook")?"":'<div class="lm-grid2"><button class="lm-card" data-lm-open="class"><div class="lm-row">'+
-      '<span class="lm-chip">'+I.book+'</span><span><h3>'+esc(L.cls)+"</h3>"+
-      (topic?'<span class="lm-eyebrow">'+esc(L.clsLast)+'</span><span class="lm-now" dir="auto">'+esc(cap(topic))+"</span>"
-        :'<span class="lm-sub">'+esc(L.clsNone)+"</span>")+
-      '</span><span class="lm-chev">›</span></div></button>'+
-      '<button class="lm-card lm-hwcard" data-lm-open="homework"><div class="lm-row">'+
-      '<span class="lm-chip">'+I.home+'</span><span><h3>'+esc(L.hwT)+"</h3>"+
-      (hw0?'<span class="lm-hw" dir="auto">'+esc(cap(hw0))+"</span>":'<span class="lm-sub">'+esc(L.hwNone)+"</span>")+
-      '</span><span class="lm-chev">›</span></div></button></div>')+
+    notebookHtml()+
     /* fuel gauge: just above the sticker book (Dan 22 Dec) */
     '<section class="lm-card lm-fuel '+fs+(low?" low":"")+'">'+(low?'<div class="lm-hazard"></div>':"")+
     '<div class="lm-eyebrow">'+esc(L.lessons)+"</div>"+
@@ -656,21 +657,22 @@ function calendarPanel(){var dt=nextLesson(),L=t(),body="<p class='lm-sub'>"+esc
     '" target="_blank" rel="noopener">'+esc(L.join)+"</a>";
   return sheet(L.next,body);}
 
-/* Class and homework, newest first. data.homework[i] belongs to data.topics[i]. */
 function cap(v){return String(v||"").trim().replace(/^([^A-Za-z\u0590-\u05ff]*)([a-z])(?!\S*(?:\.|:\/\/|@)\S)/,function(m,a,b){return a+b.toUpperCase();});}
-function classPanel(){var L=t(),ts=(data.topics||[]).filter(Boolean).slice(0,5),body="";
-  if(!ts.length)body="<p class='lm-sub'>"+esc(L.clsNone)+"</p>";
-  ts.forEach(function(tp,i){if(i<2)body+='<div class="lm-eyebrow lm-sec">'+esc(i?L.clsBefore:L.clsLast)+"</div>";
-    body+='<div class="lm-route-item" dir="auto"><b>'+esc(cap(tp))+"</b></div>";});
-  return sheet(L.cls,body);}
-function homeworkPanel(){var L=t(),ts=(data.topics||[]).slice(0,5),hw=data.homework||[],old="",
-  one=function(i){return '<div class="lm-hw" dir="auto">'+esc(cap(hw[i]))+'</div><div class="lm-sub lm-from">'+
-    esc(L.hwFrom)+"<bdi>"+esc(cap(ts[i]))+"</bdi></div>";},
-  has=function(i){return !!(String(ts[i]||"").trim()&&String(hw[i]||"").trim());},
-  body=has(0)?'<div class="lm-eyebrow lm-sec">'+esc(L.hwNow)+"</div>"+one(0):"<p class='lm-sub'>"+esc(L.hwNone)+"</p>";
-  for(var i=1;i<ts.length;i++)if(has(i))old+=one(i);
-  if(old)body+='<div class="lm-eyebrow lm-sec">'+esc(L.hwBefore)+"</div>"+old;
-  return sheet(L.hwT,body);}
+/* The open notebook, newest lesson first. data.homework[i] belongs to data.topics[i]; each
+   lesson is one row across both pages, so its homework always sits opposite it. */
+var nbOpen=false;
+function notebookHtml(){if(locked("notebook"))return "";
+  var L=t(),hw=data.homework||[],rows=(data.topics||[]).map(function(tp,i){
+    return [cap(tp),cap(hw[i])];}).filter(function(r){return r[0]||r[1];}).slice(0,5),
+  cell=function(c,x){return '<div class="lm-nb-t '+c+'" dir="auto">'+x+"</div>";},
+  h='<section class="lm-nb'+(nbOpen?" open":"")+'"><div class="lm-nb-in"><i class="lm-nb-pg l"></i><i class="lm-nb-pg r"></i><i class="lm-nb-rings"></i>'+
+    '<div class="lm-nb-g"><h3 class="a"><span>'+esc(L.cls)+'</span></h3><h3 class="b"><span>'+esc(L.hwT)+"</span></h3>";
+  if(!rows.length)h+='<div class="lm-nb-t a none">'+esc(L.clsNone)+'</div><div class="b"></div>';
+  rows.forEach(function(r,i){var o=i?" old":"",w='">'+esc(i?L.nbWas:L.clsLast)+"</div>";
+    h+='<div class="lm-nb-w a'+o+w+'<div class="lm-nb-w b'+o+w+cell("a"+o,esc(r[0]||"–"))+
+      (r[1]?cell("b"+o,i?esc(r[1]):"<mark>"+esc(r[1])+"</mark>"):'<div class="lm-nb-t none b'+o+'">'+esc(L.hwNone)+"</div>");});
+  if(rows.length>1)h+='<button class="lm-nb-more" data-lm-nb aria-expanded="'+nbOpen+'">'+esc(nbOpen?L.nbLess:L.nbMore)+"</button>";
+  return h+"</div></div></section>";}
 
 /* OLD stickers, exactly as desk.js drew them (yh()): same catalog
    (lazy stickers.js), shapes, colours, white border, rotation
@@ -1257,8 +1259,6 @@ function render(nextView){if(!root)return;view=nextView||null;
   if(tHomeMsg&&tJoinMeet())tHomeMsg="";
   var h=(data.teacherHome&&!data._studentView)?teacherHomeHtml():homeHtml(); /* Claude+Psyduck 2026-12-20 view-as */
   if(view==="calendar")h+=calendarPanel();
-  else if(view==="class")h+=classPanel();
-  else if(view==="homework")h+=homeworkPanel();
   else if(view==="stickers")h+=stickersPanel();
   else if(view==="profile")h+=profilePanel();
   else if(view==="word"){h+=wordPanel();lazyWordScripts();}
@@ -1296,6 +1296,9 @@ function bind(){if(isTeacher())ideasLoad();
       joinMsg=true;setTimeout(function(){if(!view)render(null);},50);};});
   root.querySelectorAll("[data-lm-joinmsg]").forEach(function(b){
     b.onclick=function(){joinMsg=true;render(view);};});
+  var nb=root.querySelector("[data-lm-nb]");
+  if(nb)nb.onclick=function(){nbOpen=!nbOpen;nb.closest(".lm-nb").classList.toggle("open",nbOpen);
+    nb.setAttribute("aria-expanded",nbOpen);nb.textContent=nbOpen?t().nbLess:t().nbMore;};
   var fb=root.querySelector("[data-lm-free]");
   if(fb)fb.onclick=function(){freeMsg=!freeMsg;render(view);};
   var mail=root.querySelector("[data-lm-mail]");
