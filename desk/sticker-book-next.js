@@ -15,7 +15,7 @@ en:{cover:"My Sticker Book",of:function(n){return n+" of 100 Stickers";},new:"Ne
  how:"You get a sticker with every package, and for every 15 daily challenges in a row.",
  free:"Free Lesson",next:"Next!",no:function(n){return "Sticker "+n;},
  freeP:"This sticker earned you a free lesson!",freeN:"This one earns you a free lesson!",
- wait:"Not Collected Yet",close:"Close",newSt:"New Sticker!",frT:"Bring a Friend 🎁",frP:"If a friend signs up for lessons with Daniel, you both get a sticker.",frB:"Invite a Friend on WhatsApp",frN:"Opens WhatsApp with a ready message in Hebrew. You choose who to send it to.",
+ wait:"Not Collected Yet",close:"Close",newSt:"New Sticker!",frT:"Bring a Friend 🎁",frP:"If a friend signs up for lessons with Daniel, you both get a sticker.",frB:"Invite a Friend on WhatsApp",frN:"Opens WhatsApp with a ready message in Hebrew. You choose who to send it to.",frL:"More About Bring A Buddy",
  prev:"Back",nextPg:"Next",pg:function(a,b){return a===b?"Page "+a+" of 25":"Pages "+a+"–"+b+" of 25";},
  end:"The End?",endP:"100 stickers. By then, you'll be telling the jokes in English."},
 he:{cover:"My Sticker Book",of:function(n){return n+" מתוך 100 מדבקות";},new:"הכי חדשה",on:"התקבלה ב־",
@@ -25,7 +25,7 @@ he:{cover:"My Sticker Book",of:function(n){return n+" מתוך 100 מדבקות"
  how:"מקבלים מדבקה עם כל חבילה, ועל כל 15 אתגרים יומיים ברצף.",
  free:"שיעור חינם",next:"הבאה!",no:function(n){return "מדבקה "+n;},
  freeP:"המדבקה הזאת זיכתה אתכם בשיעור חינם!",freeN:"המדבקה הזאת מזכה בשיעור חינם!",
- wait:"עוד לא נאספה",close:"סגירה",newSt:"מדבקה חדשה!",frT:"חבר מביא חבר 🎁",frP:"חבר או חברה נרשמים לשיעורים אצל דניאל? שניכם מקבלים מדבקה.",frB:"להזמין חבר בוואטסאפ",frN:"נפתח וואטסאפ עם הודעה מוכנה. אתם בוחרים למי לשלוח.",
+ wait:"עוד לא נאספה",close:"סגירה",newSt:"מדבקה חדשה!",frT:"חבר מביא חבר 🎁",frP:"חבר או חברה נרשמים לשיעורים אצל דניאל? שניכם מקבלים מדבקה.",frB:"להזמין חבר בוואטסאפ",frN:"נפתח וואטסאפ עם הודעה מוכנה. אתם בוחרים למי לשלוח.",frL:"עוד על Bring A Buddy",
  prev:"הקודם",nextPg:"הבא",pg:function(a,b){return a===b?"עמוד "+a+" מתוך 25":"עמודים "+a+"–"+b+" מתוך 25";},
  end:"The End?",endP:"100 מדבקות. עד אז אתם כבר תספרו בדיחות באנגלית."}};
 var CSS=[
@@ -67,7 +67,7 @@ var CSS=[
 ".sb-prog h3{margin:0 0 10px;font:800 20px/1.15 var(--f);color:#5b2fc0}.sb-dots{display:flex;justify-content:center;gap:8px;direction:ltr}",
 ".sb-dot{flex:none;width:50px;height:50px;border-radius:50%;border:2.5px dashed #b9a7df;display:grid;place-items:center;font:800 18px/1 var(--f);color:#8f7bbd}.sb-dot svg{width:50px;height:50px}.sb-dot.on{border:0}",
 ".sb-dot.gift{width:auto;border-radius:99px;padding:0 13px;border:2.5px solid #ffb02e;background:#fff0c4;color:#7a3d00;font-size:16px;white-space:nowrap}.sb-dot.gift.on{background:linear-gradient(180deg,#ffe07a,#ffb02e)}",
-".sb-friend{max-width:560px;margin:14px auto 0;padding:14px 16px;border-radius:20px;background:linear-gradient(160deg,#e8fff1,#c9f2da);box-shadow:0 8px 20px rgba(50,20,0,.32)}.sb-friend h3{margin:0 0 6px;font:800 20px/1.15 var(--f);color:#0a7d3b}.sb-friend p{margin:0 0 10px;font-size:15px;line-height:1.4;color:#24452f}.sb-friend a{display:inline-block;min-height:44px;line-height:44px;padding:0 20px;border-radius:99px;background:#1fa855;color:#fff;font:800 17px/44px var(--f);text-decoration:none;box-shadow:0 4px 0 #137a3c}.sb-friend small{display:block;margin-top:8px;font-size:12.5px;color:#4c6656}",
+".sb-friend{max-width:560px;margin:14px auto 0;padding:14px 16px;border-radius:20px;background:linear-gradient(160deg,#e8fff1,#c9f2da);box-shadow:0 8px 20px rgba(50,20,0,.32)}.sb-friend h3{margin:0 0 6px;font:800 20px/1.15 var(--f);color:#0a7d3b}.sb-friend p{margin:0 0 10px;font-size:15px;line-height:1.4;color:#24452f}.sb-friend a{display:inline-block;min-height:44px;line-height:44px;padding:0 20px;border-radius:99px;background:#1fa855;color:#fff;font:800 17px/44px var(--f);text-decoration:none;box-shadow:0 4px 0 #137a3c}.sb-friend a.sb-more{margin-top:10px;background:#fff;color:#0a7d3b;border:2px solid #1fa855;box-shadow:none;line-height:40px;min-height:44px}.sb-friend small{display:block;margin-top:8px;font-size:12.5px;color:#4c6656}",
 ".sb-prog p{margin:11px 0 0;font-size:14.5px;line-height:1.4;color:#4c4066}",
 ".sb-pop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:18px;background:rgba(40,14,80,.66)}",
 ".sb-card{position:relative;width:min(380px,100%);padding:20px 22px 24px;border-radius:26px;background:radial-gradient(circle at 50% 34%,#fff6cf,#ffd977 62%,#ffb347);box-shadow:0 26px 60px rgba(0,0,0,.5);overflow:hidden;animation:sbPop .42s cubic-bezier(.3,1.5,.5,1) both}@keyframes sbPop{0%{transform:scale(.6) rotate(-5deg);opacity:0}}",
@@ -139,7 +139,7 @@ function draw(){if(!box)return;size();norm();
   prog+friend()+"</div>";
  bind();}
 var FMSG="היי! אני לוקח/ת שיעורי אנגלית אצל דניאל גולדמן (Goldman's English School), וזה ממש עוזר לי לדבר בביטחון. אם גם לך האנגלית נתקעת כשצריך לדבר, בישיבה, בראיון עבודה או בטיול בחו״ל, שווה לבדוק:\nhttps://englishdan.com/contact/\nכשנרשמים, מספרים לדניאל שאני שלחתי אותך, ושנינו מקבלים מדבקה 🙂";
-function friend(){return '<div class="sb-friend"><h3>'+esc(L.frT)+"</h3><p>"+esc(L.frP)+'</p><a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(FMSG)+'">'+esc(L.frB)+"</a><small>"+esc(L.frN)+"</small></div>";}
+function friend(){return '<div class="sb-friend"><h3>'+esc(L.frT)+"</h3><p>"+esc(L.frP)+'</p><a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(FMSG)+'">'+esc(L.frB)+"</a><small>"+esc(L.frN)+'</small><a class="sb-more" target="_blank" rel="noopener" href="https://englishdan.com/pricing/#buddy">'+esc(L.frL)+"</a></div>";}
 function slot(n){return box.querySelector('.sb-pages [data-n="'+n+'"]');}
 function turn(d){if(busy)return;var np=page+d*(wide?2:1);
  if(wide)np-=np%2;if(np<0||np>last()||(wide&&np>PAGES-1)||np===page)return;busy=true;close();
