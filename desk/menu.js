@@ -750,6 +750,33 @@ function tmsgPanel(){var he=lang==="he",title=he?"הודעות מוכנות לת
     if(row.en)body+='<div dir="ltr" class="lm-sub" style="margin-top:8px;white-space:pre-wrap">'+esc(row.en)+"</div>";
     body+='<button class="act" data-lm-tmsgcopy>'+(tmsg.copied?"✓ ":"")+(he?"העתקת ההודעה":"Copy Hebrew Message")+"</button>";}
   return sheet(title,body);}
+/* Dan 2026-12-22: topic ideas students send from "Even More English!" in Let's Learn. */
+var ideas={rows:null,loading:false,err:false,busy:{},bad:{}};
+function ideasLoad(){if(ideas.rows||ideas.loading||ideas.err||!bridge.getIdeas)return;ideas.loading=true;
+  Promise.resolve(bridge.getIdeas()).then(function(r){ideas.rows=r||[];ideas.loading=false;ideasPaint();})
+  .catch(function(){ideas.loading=false;ideas.err=true;ideasPaint();});}
+function ideasPaint(){if(view==="tideas"){render("tideas");return;}
+  var c=root&&root.querySelector("[data-lm-ideacard]");if(c)c.innerHTML=ideaCardIn();}
+function ideaCardIn(){var he=lang==="he",n=(ideas.rows||[]).filter(function(x){return !x.done;}).length;
+  return '<div class="lm-row"><span class="lm-chip">💡</span><span><h3>'+(he?"רעיונות לנושאים מתלמידים":"Topic Ideas from Students")+'</h3><span class="lm-sub">'+
+    (ideas.rows?(n?(he?n+" רעיונות חדשים":n+" New Idea"+(n>1?"s":"")):(he?"אין רעיונות חדשים":"No New Ideas")):ideas.err?(he?"לא נטען":"Couldn't load"):(he?"טוען…":"Loading…"))+
+    "</span></span>"+(n?'<span class="lm-tbadge low">'+n+"</span>":"")+'<span class="lm-chev">›</span></div>';}
+function ideasPanel(){var he=lang==="he",title=he?"רעיונות לנושאים מתלמידים":"Topic Ideas from Students";ideasLoad();
+  if(ideas.err)return sheet(title,"<p class='lm-sub'>"+(he?"לא הצלחתי לטעון את הרעיונות.":"Couldn't load the ideas.")+'</p><button class="act" data-lm-idearetry>'+(he?"נסו שוב":"Try Again")+"</button>");
+  if(!ideas.rows)return sheet(title,"<p class='lm-sub'>"+(he?"טוען…":"Loading…")+"</p>");
+  if(!ideas.rows.length)return sheet(title,"<p class='lm-sub'>"+(he?"עוד אין רעיונות. כשתלמיד יציע נושא ב-Even More English הוא יופיע כאן.":"No ideas yet. When a student suggests a topic in Even More English!, it appears here.")+"</p>");
+  var one=function(x){return '<div style="border:2px solid '+(x.done?"#d9e2ec":"#f0b429")+';border-radius:14px;padding:12px 14px;margin:10px 0;'+(x.done?"opacity:.75":"background:#fffaf0")+'">'+
+    '<b dir="auto" style="display:block;font-size:18px">'+esc(x.topic)+"</b>"+(x.note?'<div dir="auto" style="white-space:pre-wrap;margin-top:4px">'+esc(x.note)+"</div>":"")+
+    '<div class="lm-sub" style="margin-top:6px">'+esc(x.name)+" · "+esc(x.date)+"</div>"+
+    '<button class="act'+(x.done?" alt":"")+'" data-lm-idea="'+esc(x.id)+'"'+(ideas.busy[x.id]?" disabled":"")+">"+(x.done?(he?"החזרה לחדשים":"Move Back to New"):(he?"✓ טופל":"✓ Done"))+"</button>"+
+    (ideas.bad[x.id]?'<div role="alert" style="color:#b91c1c;font-weight:700">'+(he?"לא נשמר. נסו שוב.":"Not saved. Try again.")+"</div>":"")+"</div>";},
+    nw=ideas.rows.filter(function(x){return !x.done;}),dn=ideas.rows.filter(function(x){return x.done;});
+  return sheet(title,(nw.length?nw.map(one).join(""):"<p class='lm-sub'>"+(he?"אין רעיונות חדשים.":"No new ideas.")+"</p>")+
+    (dn.length?"<details><summary class='lm-sub'>"+(he?"טופלו":"Done")+" ("+dn.length+")</summary>"+dn.map(one).join("")+"</details>":""));}
+function ideaFlip(id){var x=(ideas.rows||[]).filter(function(r){return String(r.id)===String(id);})[0];if(!x||ideas.busy[id])return;
+  var want=!x.done;ideas.busy[id]=true;ideas.bad[id]=false;render("tideas");
+  Promise.resolve(bridge.setIdeaDone(id,want)).then(function(r){if(!r||r.ok!==true)throw 0;x.done=want;})
+  .catch(function(){ideas.bad[id]=true;}).then(function(){ideas.busy[id]=false;if(view==="tideas")render("tideas");else ideasPaint();});}
 /* Dan 2026-12-21: after submitting, show the WHOLE chat with each answer marked, then the feedback. */
 var RV_COL={fixed:["#d9f7e3","#0a7d3b"],wrongfix:["#fff0d6","#b45309"],missed:["#fde2e2","#b91c1c"],extra:["#eee","#555"]};
 function reviewChatHtml(review){var bubs=[],cur=null;
@@ -984,6 +1011,7 @@ function teacherHomeHtml(){var L=t(),rs=roster(),meet=tJoinMeet(),notes="";
     '<button class="lm-card" data-lm-open="tmsg"><div class="lm-row"><span class="lm-chip">📨</span><span><h3>'+
     (lang==="he"?"הודעות מוכנות לתלמידים":"Ready Messages for Students")+'</h3><span class="lm-sub">'+
     (lang==="he"?"בוחרים, מעתיקים, שולחים בוואטסאפ":"Pick, copy, send on WhatsApp")+'</span></span><span class="lm-chev">›</span></div></button>'+
+    (bridge.getIdeas?'<button class="lm-card" data-lm-open="tideas" data-lm-ideacard>'+ideaCardIn()+"</button>":"")+
     tTodayHtml()+
     '<nav class="lm-foot"><button data-lm-out>'+I.out+esc(L.out)+"</button></nav>";
   return h;}
@@ -1108,6 +1136,7 @@ function render(nextView){if(!root)return;view=nextView||null;
   else if(view==="word"){h+=wordPanel();lazyWordScripts();}
   else if(view==="challenge")h+=challengePanel();
   else if(view==="tmsg")h+=tmsgPanel();
+  else if(view==="tideas")h+=ideasPanel();
   else if(view==="tweek")h+=tWeekPanel();
   else if(view==="trank")h+=tRankPanel();
   else if(view==="tstudent")h+=tStudentPanel();
@@ -1118,7 +1147,10 @@ function bindStudents(){root.querySelectorAll("[data-lm-student]").forEach(funct
   b.onclick=function(){tSel=b.getAttribute("data-lm-student");tMeetMsg="";render("tstudent");};});
   root.querySelectorAll("[data-lm-joinsw]").forEach(function(b){
     b.onclick=function(){flipJoin(b.getAttribute("data-lm-joinsw"));};});}
-function bind(){root.querySelectorAll("[data-lm-lang]").forEach(function(b){
+function bind(){if(isTeacher())ideasLoad();
+  root.querySelectorAll("[data-lm-idea]").forEach(function(b){b.onclick=function(){ideaFlip(b.getAttribute("data-lm-idea"));};});
+  var ir=root.querySelector("[data-lm-idearetry]");if(ir)ir.onclick=function(){ideas.err=false;render("tideas");};
+  root.querySelectorAll("[data-lm-lang]").forEach(function(b){
     b.onclick=function(){lang=b.getAttribute("data-lm-lang");
       joinMsg=false;tHomeMsg="";tMeetMsg="";
       try{localStorage.setItem("dgLang",lang);

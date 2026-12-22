@@ -80,6 +80,7 @@ var I = {
   book: ic('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'),
   wa: ic('<path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C10 16.3 7.7 14 7.2 9c-.2-1.5.8-2.7 2.3-3l1 2.5z" fill="currentColor" stroke="none"/>'),
   mail: ic('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/>'),
+  home: ic('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M9.5 15.5l2 2 3.5-4"/>'),
   route: ic('<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 16.5v-3a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3" stroke-dasharray="3 3"/>'),
   star: ic('<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z" fill="currentColor" stroke="none"/>'),
   flame: ic('<path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1.5-4C15 8 14 9 13.5 9 13 7 12.5 5 12 3zM12 21a6 6 0 0 1-6-6c0-2 1-3.5 2-5 .3 1 .8 1.7 1.5 2C9.3 9.5 10 6 12 3c2.5 3 6 6.5 6 12a6 6 0 0 1-6 6z" fill="currentColor" stroke="none"/>'),
@@ -179,6 +180,7 @@ var CSS = [
 ".lm-pager button:disabled{opacity:.35}",
 ".lm-preview{display:flex;gap:4px;margin-top:10px}.lm-preview .st{width:54px;height:54px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}",
 ".lm-preview .more{align-self:center;color:#f6c97b;font-weight:800;font-size:13px;margin-inline-start:4px}",
+".lm-now{display:block;font-weight:700;margin-top:2px}.lm-hwcard .lm-hw{display:block;font-weight:700;color:#0b2347}.lm-hwcard .lm-row>span:nth-child(2){flex:1;min-width:0}.lm-sec{margin:16px 0 6px}.lm-from{margin:5px 0 14px}",
 ".lm-route-item{border-inline-start:3px dotted var(--gold);padding:6px 0 14px 16px;position:relative}",
 "[dir=rtl] .lm-route-item{padding:6px 16px 14px 0}.lm-hw{background:#fff3d6;border-radius:12px;padding:9px 12px;margin-top:6px}",
 ".lm-hint{color:#bcd2f2;font-size:13px;text-align:center;margin-top:9px}",
@@ -206,12 +208,12 @@ var CSS = [
 ].join("");
 
 var S = {
-en:{today:"Today",lessons:"lessons left",lesson:"lesson left",pkg:function(n){return "in your package of "+n},
-free:function(n){return "+ "+n+" free lesson"+(n>1?"s":"")},join:"Join lesson",wa:"WhatsApp",mail:"Email Daniel",
-next:"Next lesson",word:"Word of the day",wordTap:"Tap for Hebrew, phonetics and My Words",
-chal:"Daily challenge",chalSub:function(s){return s+" days in a row · fix the mistakes"},
-chalDone:"Done for today — well done!",route:"Your route",routeSub:function(t){return t?"Last lesson: "+t:"Your lesson topics will show up here."},
-stickers:"Sticker book",stickSub:function(n){return n+" of 100 stickers · every 5 = a free lesson"},
+en:{today:"Today",lessons:"Lessons Left",lesson:"Lesson Left",pkg:function(n){return "In Your Package of "+n},
+free:function(n){return "+ "+n+" Free Lesson"+(n>1?"s":"")},join:"Join Lesson",wa:"WhatsApp",mail:"Email Daniel",
+next:"Next Lesson",word:"Word of the Day",wordTap:"Tap for Hebrew, phonetics and My Words",
+chal:"Daily Challenge",chalSub:function(s){return s+(s===1?" day":" days")+" in a row · Fix the mistakes"},
+chalDone:"Done for today — well done!",cls:"What We Did in Class",clsNone:"Your lesson topics will show up here.",clsLast:"Last Lesson",clsBefore:"Earlier Lessons",hwT:"Your Homework",hwNone:"No homework from your last lesson.",hwNow:"Homework from Your Last Lesson",hwBefore:"Earlier Homework",hwFrom:"From the Lesson: ",
+stickers:"Sticker Book",stickSub:function(n){return n+" of 100 stickers · Every 5 = a free lesson"},
 stickBook:"STICKER BOOK",stickOf:function(n){return "of "+n+" stickers"},
 stickRule:"🎁 Every 5 stickers = 1 free lesson",
 stickNext:function(n){var e=n%5;return n>0&&e===0?
@@ -221,54 +223,54 @@ stickNo:function(n){return "NO. "+n},stickNotYet:"Not collected yet",
 stickUnlock:function(n){return "Keep collecting to unlock sticker No. "+n+"."},
 stickFree:"🎁 This sticker earned you a free lesson!",
 stickCollect:"Collect stickers with each package and every 15 daily challenges in a row.",
-stickFirst:"Your first sticker",stickFirstSub:"Book your lessons and do the daily challenge to start collecting.",
+stickFirst:"Your First Sticker",stickFirstSub:"Book your lessons and do the daily challenge to start collecting.",
 pages:function(a,b,x,y){return "Pages "+a+" of "+b+" · Stickers "+x+"–"+y},
 prev:"‹ Prev",nextPg:"Next ›",stickLoading:"Opening your sticker book…",
 follow:"Follow Daniel",followSub:"Goldman's English School on Facebook and Instagram",
-tour:"Tour",help:"Profile & help",out:"Sign out",back:"‹ Back to menu",
+tour:"Tour",help:"Profile & Help",out:"Sign Out",back:"‹ Back to Menu",
 low0:"Your package has run out",lowN:function(n){return "Only "+n+" lesson"+(n===1?"":"s")+" left"},
 lowSub:"Time to refuel — message Daniel to book your next package and keep your spot.",refuel:"Renew on WhatsApp",
 learnHint:"Let's Learn and WhatsApp open in a new tab — close it to come back here.",
 joinNotReady:"Your lesson link isn't ready yet. Daniel puts it here before the lesson. Tap again at lesson time, or WhatsApp Daniel.",
 joinOpened:"Lesson opened in a new tab. Didn't open? Tap Join again, or WhatsApp Daniel.",
 freeExplain:function(n){return "You have "+n+" free lesson"+(n>1?"s":"")+" saved. Daniel adds them to your package — WhatsApp him to use one."},
-freeWa:"WhatsApp Daniel about my free lesson",
-israelTime:"Israel time",herzliya:"Herzliya",
+freeWa:"WhatsApp Daniel About My Free Lesson",
+israelTime:"Israel Time",herzliya:"Herzliya",
 nextStick:function(n){return "Next sticker: No. "+n+" — with your next package, or after 15 daily challenges in a row."},
-inDays:function(d){return d===0?"today":d===1?"tomorrow":"in "+d+" days"},
-startsIn:function(h){return h<1?"starting soon":"starts in "+Math.round(h)+"h"},now:"Happening now",
-addCal:"Add to calendar",noNext:"No lesson booked yet — message Daniel.",
+inDays:function(d){return d===0?"Today":d===1?"Tomorrow":"In "+d+" days"},
+startsIn:function(h){return h<1?"Starting soon":"Starts in "+Math.round(h)+"h"},now:"Happening Now",
+addCal:"Add to Calendar",noNext:"No lesson booked yet — message Daniel.",
 frozen:"Your lessons are paused. Message Daniel on WhatsApp.",
 trial:function(d){return "Free trial access"+(d?" until "+d:"")+"."},
 ended:"Your free Let's Learn access has ended. Message Daniel to continue.",
-wordNew:"A new word every day at 11:30.",addWords:"☆ Add to My Words",myList:"📖 My word list",
+wordNew:"A new word every day at 11:30.",addWords:"☆ Add to My Words",myList:"📖 My Word List",
 practise:"⭐ Practise in Let's Learn",saved:"Saved to My Words ✓",saving:"Saving…",saveErr:"Could not save — try again",
-chalHow:"Tap a wrong word, type the fix. One try a day.",check:"Check my answers",check2:"Tap again to confirm",
-fixPh:"Type the correct word",saveFix:"Save fix",unmark:"Unmark",skip:"Skip a day this week",
+chalHow:"Tap a wrong word, type the fix. One try a day.",check:"Check My Answers",check2:"Tap again to confirm",
+fixPh:"Type the correct word",saveFix:"Save Fix",unmark:"Unmark",skip:"Skip a Day This Week",
 skipping:function(d){return "You're skipping "+d+". Your streak is safe."},
 score:function(f,t){return "You fixed "+f+" of "+t},notMistake:"Not a mistake: ",
-profile:"My profile & help",profIntro:"These details come from your account. To change them, talk to Daniel.",
+profile:"My Profile & Help",profIntro:"These details come from your account. To change them, talk to Daniel.",
 name:"Name",email:"Email",level:"Level",goal:"Goal",notSet:"Not set yet — ask Daniel",
-tStudents:"Your students",tWeek:"Your week",tRank:"Most active students",tNotes:"Teacher notes",
-tSearch:"Search students…",tLow:function(n){return n?n+" running low on lessons":"Nobody is running low on lessons"},
-tNews:function(n){return n+" with daily challenge news"},tTapStudent:"Tap a name to open their page.",
-tNoStudents:"No students yet",tLoading:"Loading your students…",tNoWeek:"No lessons in the next 7 days.",tLeft:function(n){return n+" left"},
-tOpenPage:"Open student page",tSetMeet:"Set Meet link",tMeetPh:"https://meet.google.com/…",
+tStudents:"Your Students",tWeek:"Your Week",tRank:"Most Active Students",tNotes:"Teacher Notes",
+tSearch:"Search students…",tLow:function(n){return n?n+" Running Low on Lessons":"Nobody is running low on lessons"},
+tNews:function(n){return n+" with Daily Challenge News"},tTapStudent:"Tap a name to open their page.",
+tNoStudents:"No students yet",tLoading:"Loading your students…",tNoWeek:"No lessons in the next 7 days.",tLeft:function(n){return n+" Left"},
+tOpenPage:"Open Student Page",tSetMeet:"Set Meet Link",tMeetPh:"https://meet.google.com/…",
 tSave:"Save",tRemove:"Remove",tSaved:"Saved to their tab.",tRemoved:"Removed from their tab.",
 tBadMeet:"That isn't a Google Meet link. It should start with https://meet.google.com/",
-tSaveErr:"That didn't save. Please try again.",tPoints:"points",tLast30:"Last 30 days",
-tUpdated:"Updated",tNotLogged:"⚠ Not logged",tLessonNotLogged:"Lesson not logged",tHomework:"Homework",tNextLesson:"Next lesson",tNoLesson:"No lesson booked",
+tSaveErr:"That didn't save. Please try again.",tPoints:"Points",tLast30:"Last 30 Days",
+tUpdated:"Updated",tNotLogged:"⚠ Not Logged",tLessonNotLogged:"Lesson Not Logged",tHomework:"Homework",tNextLesson:"Next Lesson",tNoLesson:"No Lesson Booked",
 tWordTap:"Tap for Hebrew and phonetics",tChalSub:"Fix the mistakes — tap to view",tChalHow:"Today's challenge, as students see it. View only.",tTodayMissing:"Not loaded yet — a new one every day at 11:30.",tOpenErr:"That page did not open. Please try again.",tNoMeet:"No Meet link yet — set one below.",tJoinNone:"No lesson link ready yet. Set a Meet link on a student page first.",tBtnErr:"That did not work. Please try again.",
-faq:[["How do I join my lesson?","The Join lesson button appears here at lesson time. Tap it."],
-["Word of the day","A new word every day at 11:30. Tap it for the Hebrew translation and save it to My Words."],
+faq:[["How do I join my lesson?","The Join Lesson button appears here at lesson time. Tap it."],
+["Word of the Day","A new word every day at 11:30. Tap it for the Hebrew translation and save it to My Words."],
 ["Let's Learn","Tap Let's Learn to practise speaking, grammar and your saved words."],
-["Change language","Tap English or עברית at the top."],
+["Change Language","Tap English or עברית at the top."],
 ["Need help?","WhatsApp or email Daniel, or visit englishdan.com."]]},
 he:{today:"היום",lessons:"שיעורים נותרו",lesson:"שיעור נותר",pkg:function(n){return "בחבילה של "+n},
 free:function(n){return "+ "+n+" "+(n>1?"שיעורי חינם":"שיעור חינם")},join:"כניסה לשיעור",wa:"וואטסאפ",mail:"מייל לדניאל",
 next:"השיעור הבא",word:"מילת היום",wordTap:"מקישים לתרגום לעברית, הגייה ומילים שלי",
 chal:"האתגר היומי",chalSub:function(s){return s+" ימים ברצף · מתקנים טעויות"},
-chalDone:"סיימתם להיום — כל הכבוד!",route:"המסלול שלכם",routeSub:function(t){return t?"השיעור האחרון: "+t:"נושאי השיעורים יופיעו כאן."},
+chalDone:"סיימתם להיום — כל הכבוד!",cls:"מה עשינו בשיעור",clsNone:"נושאי השיעורים יופיעו כאן.",clsLast:"השיעור האחרון",clsBefore:"שיעורים קודמים",hwT:"שיעורי הבית שלכם",hwNone:"אין שיעורי בית מהשיעור האחרון.",hwNow:"שיעורי בית מהשיעור האחרון",hwBefore:"שיעורי בית קודמים",hwFrom:"מהשיעור: ",
 stickers:"אלבום המדבקות",stickSub:function(n){return n+" מתוך 100 מדבקות · כל 5 = שיעור חינם"},
 stickBook:"אלבום המדבקות",stickOf:function(n){return "מתוך "+n+" מדבקות"},
 stickRule:"🎁 כל 5 מדבקות = שיעור חינם",
@@ -329,23 +331,23 @@ faq:[["איך נכנסים לשיעור?","הכפתור כניסה לשיעור 
 var TOUR = {
 en:[["Welcome! 👋","This is your menu. Everything is one tap away — no hunting around."],
 ["Language 🇮🇱🇬🇧","Tap English (🇬🇧 UK flag) for English, or עברית (🇮🇱 Israeli flag) for Hebrew."],
-["Lessons gauge ⛽","Like a petrol gauge, 1 to 10. The needle shows how many lessons you have left. Low? Refuel on WhatsApp."],
-["Next lesson 📅","Your next lesson and countdown. Tap Join lesson at lesson time, or add it to your calendar."],
+["Lessons Gauge ⛽","Like a petrol gauge, 1 to 10. The needle shows how many lessons you have left. Low? Refuel on WhatsApp."],
+["Next Lesson 📅","Your next lesson and countdown. Tap Join Lesson at lesson time, or add it to your calendar."],
 ["Let's Learn ⭐","Tap Let's Learn to practise speaking, grammar, news and your saved words. It opens in a new tab — close it to come back here."],
-["Your route & stickers 🗺️","Your route shows your last lessons and homework. Every 5 stickers = a free lesson."],
-["Today: word of the day 📖","A new word every day at 11:30. Tap it for the Hebrew translation, phonetics, and to save it to My Words."],
-["Today: daily challenge 🔥","Fix the mistakes, keep your streak. 15 days in a row earns a sticker."],
+["Class, Homework & Stickers 📚","What We Did in Class and Your Homework are two separate boxes. Tap each one to see more. Every 5 stickers = a free lesson."],
+["Today: Word of the Day 📖","A new word every day at 11:30. Tap it for the Hebrew translation, phonetics, and to save it to My Words."],
+["Today: Daily Challenge 🔥","Fix the mistakes, keep your streak. 15 days in a row earns a sticker."],
 ["That's it! 🎉","WhatsApp or email Daniel any time. Tap Tour to see this again."]],
 he:[["ברוכים הבאים! 👋","זה התפריט שלכם. הכול במרחק הקשה אחת — בלי לחפש."],
 ["שפה 🇮🇱🇬🇧","מקישים על English (דגל בריטניה 🇬🇧) לאנגלית, או על עברית (דגל ישראל 🇮🇱) לעברית."],
 ["מד השיעורים ⛽","כמו מד דלק, מ־1 עד 10. המחט מראה כמה שיעורים נשארו. נמוך? מחדשים בוואטסאפ."],
 ["השיעור הבא 📅","השיעור הבא והספירה לאחור. מקישים על כניסה לשיעור בזמן, או מוסיפים ליומן."],
 ["Let's Learn ⭐","מקישים על Let's Learn לתרגול דיבור, דקדוק, חדשות והמילים ששמרתם. נפתח בלשונית חדשה — סוגרים אותה כדי לחזור לכאן."],
-["המסלול והמדבקות 🗺️","המסלול מראה את השיעורים האחרונים ושיעורי הבית. כל 5 מדבקות = שיעור חינם."],
+["שיעורים, שיעורי בית ומדבקות 📚","מה עשינו בשיעור ושיעורי הבית נמצאים בשתי תיבות נפרדות. מקישים על כל אחת כדי לראות עוד. כל 5 מדבקות = שיעור חינם."],
 ["היום: מילת היום 📖","מילה חדשה כל יום ב־11:30. מקישים לתרגום לעברית, הגייה, ושמירה למילים שלי."],
 ["היום: האתגר היומי 🔥","מתקנים טעויות ושומרים על הרצף. 15 ימים ברצף = מדבקה."],
 ["זהו! 🎉","וואטסאפ או מייל לדניאל בכל זמן. מקישים על סיור כדי לראות שוב."]]};
-var TOUR_NAV = {en:{next:"Next",back:"Back",skip:"Skip the tour",done:"Finish"},
+var TOUR_NAV = {en:{next:"Next",back:"Back",skip:"Skip the Tour",done:"Finish"},
                 he:{next:"הבא",back:"הקודם",skip:"דלגו על הסיור",done:"סיום"}};
 
 var root=null, bridge={}, data={}, lang="en", joinVis=true, poll=null, wordScriptsLoaded=false;
@@ -358,7 +360,7 @@ function firstName(){var n=String(data.name||"").trim().split(/\s+/)[0]||"";
   return /^guest$/i.test(n)?"":n;}
 function greeting(){var h=new Date().getHours(),n=firstName();
   var g=lang==="he"?(h<12?"בוקר טוב":h<18?"צהריים טובים":"ערב טוב")
-                   :(h<12?"Good morning":h<18?"Good afternoon":"Good evening");
+                   :(h<12?"Good Morning":h<18?"Good Afternoon":"Good Evening");
   return g+(n?", "+n:"");}
 function dateLine(){try{return new Intl.DateTimeFormat(lang==="he"?"he-IL":"en-GB",
   {weekday:"long",day:"numeric",month:"long"}).format(new Date());}catch(e){return "";}}
@@ -468,7 +470,7 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
   free=num(data.freeLessons),low=left<=3&&!data.frozen&&!data.softwareOnly,dt=nextLesson(),
   daily=data.daily||{},streak=num(daily.streak),word=data.word||{},
   stickers=Math.min(100,num(data.stickers!=null?data.stickers:data.packagesBought)),
-  topic=(data.topics||[]).filter(Boolean)[0]||"";
+  topic=(data.topics||[]).filter(Boolean)[0]||"",hw0=topic?String((data.homework||[])[0]||"").trim():"";
   var h='<div class="lm-hero"><img class="lm-logo" src="'+esc(window.__LM_LOGO||LOGO)+
     '" alt="Goldman\'s English School" width="190" height="190">'+
     "<h1>"+esc(greeting())+'</h1><div class="lm-date">'+esc(dateLine())+"</div>"+
@@ -507,16 +509,21 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
     '<button class="lm-btn lm-b-mail" style="grid-column:span 2" data-lm-mail>'+I.mail+esc(L.mail)+"</button></div>"+
     '<div class="lm-hint">'+esc(L.learnHint)+"</div>"+
     /* route + stickers rich cards (above Today, Dan v2) */
-    '<div class="lm-grid2">'+
-    (locked("notebook")?"":'<button class="lm-card" data-lm-open="route"><div class="lm-row">'+
-      '<span class="lm-chip">'+I.route+'</span><span><h3>'+esc(L.route)+
-      '</h3><span class="lm-sub">'+esc(L.routeSub(topic))+
-      '</span></span><span class="lm-chev">›</span></div></button>')+
+    /* Dan 22 Dec: class and homework are two separate boxes (students mixed them up) */
+    (locked("notebook")?"":'<div class="lm-grid2"><button class="lm-card" data-lm-open="class"><div class="lm-row">'+
+      '<span class="lm-chip">'+I.book+'</span><span><h3>'+esc(L.cls)+"</h3>"+
+      (topic?'<span class="lm-eyebrow">'+esc(L.clsLast)+'</span><span class="lm-now" dir="auto">'+esc(cap(topic))+"</span>"
+        :'<span class="lm-sub">'+esc(L.clsNone)+"</span>")+
+      '</span><span class="lm-chev">›</span></div></button>'+
+      '<button class="lm-card lm-hwcard" data-lm-open="homework"><div class="lm-row">'+
+      '<span class="lm-chip">'+I.home+'</span><span><h3>'+esc(L.hwT)+"</h3>"+
+      (hw0?'<span class="lm-hw" dir="auto">'+esc(cap(hw0))+"</span>":'<span class="lm-sub">'+esc(L.hwNone)+"</span>")+
+      '</span><span class="lm-chev">›</span></div></button></div>')+
     (locked("stickers")?"":'<button class="lm-card" data-lm-open="stickers"><div class="lm-row">'+
       '<span class="lm-chip">'+I.star+'</span><span><h3>'+esc(L.stickers)+
       '</h3><span class="lm-sub">'+esc(L.stickSub(stickers))+"</span></span>"+
       '<span class="lm-chev">›</span></div><div class="lm-bar"><i style="width:'+
-      Math.max(2,stickers)+'%"></i></div>'+stickerPreview(stickers)+"</button>")+"</div>"+
+      Math.max(2,stickers)+'%"></i></div>'+stickerPreview(stickers)+"</button>")+
     /* TODAY — word + challenge, closer to the bottom (Dan v2) */
     '<div class="lm-today"><h2>'+esc(L.today)+'</h2><div class="lm-grid2">'+
     '<button class="lm-card" data-lm-open="word"><span class="lm-eyebrow">📖 '+esc(L.word)+"</span>"+
@@ -558,13 +565,21 @@ function calendarPanel(){var dt=nextLesson(),L=t(),body="<p class='lm-sub'>"+esc
     '" target="_blank" rel="noopener">'+esc(L.join)+"</a>";
   return sheet(L.next,body);}
 
-/* Route/homework: display existing topics/homework exactly. Untouched. */
-function routePanel(){var topics=(data.topics||[]),hw=(data.homework||[]),L=t(),body="";
-  if(!topics.filter(Boolean).length)body="<p class='lm-sub'>"+esc(L.routeSub(""))+"</p>";
-  topics.slice(0,5).forEach(function(tp,i){if(!String(tp||"").trim())return;
-    body+='<div class="lm-route-item"><b>'+esc(tp)+"</b>"+
-      (hw[i]?'<div class="lm-hw">✎ '+esc(hw[i])+"</div>":"")+"</div>";});
-  return sheet(L.route,body);}
+/* Class and homework, newest first. data.homework[i] belongs to data.topics[i]. */
+function cap(v){return String(v||"").trim().replace(/^([^A-Za-z\u0590-\u05ff]*)([a-z])(?!\S*(?:\.|:\/\/|@)\S)/,function(m,a,b){return a+b.toUpperCase();});}
+function classPanel(){var L=t(),ts=(data.topics||[]).filter(Boolean).slice(0,5),body="";
+  if(!ts.length)body="<p class='lm-sub'>"+esc(L.clsNone)+"</p>";
+  ts.forEach(function(tp,i){if(i<2)body+='<div class="lm-eyebrow lm-sec">'+esc(i?L.clsBefore:L.clsLast)+"</div>";
+    body+='<div class="lm-route-item" dir="auto"><b>'+esc(cap(tp))+"</b></div>";});
+  return sheet(L.cls,body);}
+function homeworkPanel(){var L=t(),ts=(data.topics||[]).slice(0,5),hw=data.homework||[],old="",
+  one=function(i){return '<div class="lm-hw" dir="auto">'+esc(cap(hw[i]))+'</div><div class="lm-sub lm-from">'+
+    esc(L.hwFrom)+"<bdi>"+esc(cap(ts[i]))+"</bdi></div>";},
+  has=function(i){return !!(String(ts[i]||"").trim()&&String(hw[i]||"").trim());},
+  body=has(0)?'<div class="lm-eyebrow lm-sec">'+esc(L.hwNow)+"</div>"+one(0):"<p class='lm-sub'>"+esc(L.hwNone)+"</p>";
+  for(var i=1;i<ts.length;i++)if(has(i))old+=one(i);
+  if(old)body+='<div class="lm-eyebrow lm-sec">'+esc(L.hwBefore)+"</div>"+old;
+  return sheet(L.hwT,body);}
 
 /* OLD stickers, exactly as desk.js drew them (yh()): same catalog
    (lazy stickers.js), shapes, colours, white border, rotation
@@ -687,7 +702,7 @@ function chatHtml(pieces,inter){var bubs=[],cur=null;
     var w=inter?'<button data-lm-piece="'+i+'" class="'+(chal.fixes[i]!=null?"fixed":chal.sel===i?"sel":"")+'">'+
       esc(chal.fixes[i]!=null?chal.fixes[i]:p.t)+"</button>":esc(p.t);
     cur.html+=w+esc(p.tail||" ")+(inter?"":" ");});
-  return '<div class="lm-chat" dir="ltr"><div class="lm-chat-h">👨‍👩‍👦‍👦 Goldman family</div>'+
+  return '<div class="lm-chat" dir="ltr"><div class="lm-chat-h">👨‍👩‍👦‍👦 Goldman Family</div>'+
     bubs.map(function(b){return '<div class="lm-bub'+(b.nm==="Topaz"?" me":"")+'">'+(b.nm?
       '<span class="nm" style="color:'+(CHAT_COL[b.nm]||"#555")+'">'+esc(b.nm)+"</span>":"")+b.html+"</div>";}).join("")+"</div>";}
 function vocabHtml(d,L){var v=d.vocab||[];if(!v.length)return "";
@@ -717,23 +732,23 @@ function tmsgLoad(){if(tmsg.rows||tmsg.loading)return;tmsg.loading=true;
     if(view==="tmsg")render("tmsg");})
   .catch(function(){tmsg.loading=false;tmsg.err=lang==="he"?"לא הצלחתי לטעון את ההודעות. נסו שוב עוד רגע.":"Couldn't load the messages. Please try again in a minute.";
     if(view==="tmsg")render("tmsg");});}
-function tmsgPanel(){var he=lang==="he",title=he?"הודעות מוכנות לתלמידים":"Ready messages for students",body="";
+function tmsgPanel(){var he=lang==="he",title=he?"הודעות מוכנות לתלמידים":"Ready Messages for Students",body="";
   tmsgLoad();
-  if(tmsg.err)return sheet(title,"<p class='lm-sub'>"+esc(tmsg.err)+'</p><button class="act" data-lm-tmsgretry>'+(he?"נסו שוב":"Try again")+"</button>");
+  if(tmsg.err)return sheet(title,"<p class='lm-sub'>"+esc(tmsg.err)+'</p><button class="act" data-lm-tmsgretry>'+(he?"נסו שוב":"Try Again")+"</button>");
   if(!tmsg.rows)return sheet(title,"<p class='lm-sub'>"+(he?"טוען…":"Loading messages…")+"</p>");
   if(!tmsg.rows.length)return sheet(title,"<p class='lm-sub'>"+(he?"אין הודעות בלשונית Messages.":"No messages found in the Messages tab.")+"</p>");
   var types=[];tmsg.rows.forEach(function(r){if(types.indexOf(r.type)<0)types.push(r.type);});
   var names=tmsg.rows.filter(function(r){return r.type===tmsg.type;});
   var opt=function(v,cur,l){return '<option value="'+esc(v)+'"'+(v===cur?" selected":"")+">"+esc(l||v)+"</option>";};
   var sel='style="width:100%;padding:12px;border-radius:12px;border:2px solid #cfdbea;font:inherit;margin:4px 0 10px"';
-  body+="<label>"+(he?"סוג תלמיד":"Student type")+"</label><select "+sel+" data-lm-tmsgtype>"+types.map(function(x){return opt(x,tmsg.type);}).join("")+"</select>";
+  body+="<label>"+(he?"סוג תלמיד":"Student Type")+"</label><select "+sel+" data-lm-tmsgtype>"+types.map(function(x){return opt(x,tmsg.type);}).join("")+"</select>";
   body+="<label>"+(he?"הודעה":"Message")+"</label><select "+sel+" data-lm-tmsgname>"+names.map(function(x){return opt(x.name,tmsg.name);}).join("")+"</select>";
   body+="<label>"+(he?"מגדר":"Man / Woman")+"</label><select "+sel+" data-lm-tmsgsex>"+opt("man",tmsg.sex,he?"גבר":"Man")+opt("woman",tmsg.sex,he?"אישה":"Woman")+"</select>";
   var row=names.filter(function(x){return x.name===tmsg.name;})[0];
   if(row){var heb=(tmsg.sex==="woman"&&row.woman)?row.woman:row.man;
     body+='<div dir="rtl" style="background:#e7f8ec;border:2px solid #9bd8ae;border-radius:14px;padding:14px;font-size:18px;line-height:1.6;white-space:pre-wrap;margin-top:6px" data-lm-tmsgtext>'+esc(heb)+"</div>";
     if(row.en)body+='<div dir="ltr" class="lm-sub" style="margin-top:8px;white-space:pre-wrap">'+esc(row.en)+"</div>";
-    body+='<button class="act" data-lm-tmsgcopy>'+(tmsg.copied?"✓ ":"")+(he?"העתקת ההודעה":"Copy Hebrew message")+"</button>";}
+    body+='<button class="act" data-lm-tmsgcopy>'+(tmsg.copied?"✓ ":"")+(he?"העתקת ההודעה":"Copy Hebrew Message")+"</button>";}
   return sheet(title,body);}
 /* Dan 2026-12-21: after submitting, show the WHOLE chat with each answer marked, then the feedback. */
 var RV_COL={fixed:["#d9f7e3","#0a7d3b"],wrongfix:["#fff0d6","#b45309"],missed:["#fde2e2","#b91c1c"],extra:["#eee","#555"]};
@@ -744,18 +759,18 @@ function reviewChatHtml(review){var bubs=[],cur=null;
     if(c&&p.s!=="extra"&&p.right)w='<span style="background:'+c[0]+';color:'+c[1]+';border-radius:6px;padding:0 4px"><s>'+esc(p.t)+"</s> <b>"+esc(p.right)+"</b></span>";
     else if(c)w='<span style="background:'+c[0]+';color:'+c[1]+';border-radius:6px;padding:0 4px">'+esc(p.t)+"</span>";
     cur.html+=w+esc(p.tail||" ")+" ";});
-  return '<div class="lm-chat" dir="ltr"><div class="lm-chat-h">👨‍👩‍👦‍👦 Goldman family</div>'+
+  return '<div class="lm-chat" dir="ltr"><div class="lm-chat-h">👨‍👩‍👦‍👦 Goldman Family</div>'+
     bubs.map(function(b){return '<div class="lm-bub'+(b.nm==="Topaz"?" me":"")+'">'+(b.nm?
       '<span class="nm" style="color:'+(CHAT_COL[b.nm]||"#555")+'">'+esc(b.nm)+"</span>":"")+b.html+"</div>";}).join("")+"</div>";}
 function reviewLegend(){var he=lang==="he",x=function(k,l){return '<span style="background:'+RV_COL[k][0]+';color:'+RV_COL[k][1]+';border-radius:6px;padding:1px 8px;margin:0 6px 4px 0;display:inline-block;font-size:13px;font-weight:700">'+l+"</span>";};
-  return '<div>'+x("fixed",he?"תוקן":"Fixed")+x("wrongfix",he?"מצאת, אבל התיקון שגוי":"Found it, wrong fix")+x("missed",he?"פספוס":"Missed")+"</div>";}
+  return '<div>'+x("fixed",he?"תוקן":"Fixed")+x("wrongfix",he?"מצאת, אבל התיקון שגוי":"Found It, Wrong Fix")+x("missed",he?"פספוס":"Missed")+"</div>";}
 function reviewBody(r,d){var he=lang==="he",body="";
   if(r.review&&r.review.length)body+=reviewChatHtml(r.review)+reviewLegend();
   body+="<h3>"+esc(t().score(r.fixed,r.total))+"</h3>";
   (r.items||[]).forEach(function(it){var c=RV_COL[it.status]||RV_COL.missed,
-    lab=it.status==="fixed"?(he?"תוקן":"Fixed"):it.status==="wrongfix"?(he?"מצאת, אבל לא מדויק":"Found it, not quite"):(he?"פספוס":"Missed");
+    lab=it.status==="fixed"?(he?"תוקן":"Fixed"):it.status==="wrongfix"?(he?"מצאת, אבל לא מדויק":"Found It, Not Quite"):(he?"פספוס":"Missed");
     body+="<p><span style='background:"+c[0]+";color:"+c[1]+";border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700'>"+lab+"</span> "+
-      esc(it.shown)+" → <b>"+esc(it.right)+"</b>"+(it.status==="wrongfix"&&it.yours?" <span class='lm-sub'>("+(he?"כתבת: ":"you wrote: ")+esc(it.yours)+")</span>":"")+
+      esc(it.shown)+" → <b>"+esc(it.right)+"</b>"+(it.status==="wrongfix"&&it.yours?" <span class='lm-sub'>("+(he?"כתבת: ":"You wrote: ")+esc(it.yours)+")</span>":"")+
       (it.why?"<br><span class='lm-sub'>"+esc(it.why)+"</span>":"")+"</p>";});
   (r.extra||[]).forEach(function(x){body+="<p class='lm-sub'>"+esc(t().notMistake)+esc(x.shown)+"</p>";});
   return body;}
@@ -781,15 +796,15 @@ function challengePanel(){var d=data.daily||{},L=t(),body="";
     (chal.fixes[chal.sel]!=null?'<button class="act alt" data-lm-unmark>'+esc(L.unmark)+"</button>":"");}
   body+=vocabHtml(d,L);
   var he=lang==="he",ks=Object.keys(chal.fixes).sort(function(a,b){return a-b;}),pcs=d.pieces||[];
-  body+='<h3>'+(he?"התיקונים שלך":"Your corrections")+" ("+ks.length+")</h3>";
+  body+='<h3>'+(he?"התיקונים שלך":"Your Corrections")+" ("+ks.length+")</h3>";
   body+=ks.length?ks.map(function(k){return "<p dir='ltr'><s>"+esc((pcs[k]||{}).t||"")+"</s> → <b>"+esc(chal.fixes[k])+"</b></p>";}).join(""):
     "<p class='lm-sub'>"+(he?"עוד לא תיקנת כלום. מקישים על מילה שגויה בצ'אט.":"No corrections yet. Tap a wrong word in the chat.")+"</p>";
   if(chal.busy){body+='<div role="status" style="background:#e8f1ff;border:2px solid #155bb5;border-radius:14px;padding:14px;margin:10px 0;font-weight:800;color:#0b3a7a">⏳ '+
     (he?"בודקים את התשובות שלך… זה לוקח כמה שניות, לא לסגור.":"Checking your answers… this takes a few seconds, please wait.")+"</div>";}
   else if(chal.confirm){body+='<div style="background:#fff7e0;border:2px solid #f0b429;border-radius:14px;padding:12px;margin:10px 0"><b>'+
     (he?"בטוחים שרוצים לשלוח? אי אפשר לשנות אחרי השליחה.":"Are you sure you want to submit? You can't change your answers afterwards.")+
-    '</b><div><button class="act" data-lm-check>'+(he?"כן, שולחים":"Yes, submit")+'</button><button class="act alt" data-lm-cancelconfirm>'+
-    (he?"חזרה לתיקון":"Go back")+"</button></div></div>";}
+    '</b><div><button class="act" data-lm-check>'+(he?"כן, שולחים":"Yes, Submit")+'</button><button class="act alt" data-lm-cancelconfirm>'+
+    (he?"חזרה לתיקון":"Go Back")+"</button></div></div>";}
   else body+='<div><button class="act" data-lm-check'+(ks.length?"":" disabled")+'>'+esc(L.check)+"</button></div>";
   if(d.skipOptions&&d.skipOptions.length){body+="<h3>"+esc(L.skip)+"</h3>";
     d.skipOptions.forEach(function(o){body+='<button class="act alt" data-lm-skip="'+
@@ -902,10 +917,10 @@ function tJoinMeet(){var occ=[];
   occ.sort(function(a,b){return a.diff-b.diff;});
   return occ.length?occ[0].meet:"";}
 function noLink(r){return isActiveSt(r)&&!r.frozen&&!r.softwareOnly&&!meetUrl(r.meet)&&(r.lessons||[]).length>0;}
-var STATUS_TAGS={"active student":{c:"#25A69A",en:"Active",he:"פעיל",o:0},"frozen student":{c:"#1A73E8",en:"Frozen",he:"מוקפא",o:1},"potential student":{c:"#8E44AD",en:"Potential",he:"פוטנציאלי",o:2},"warm lead":{c:"#E37400",en:"Warm lead",he:"ליד חם",o:3},"cold lead":{c:"#617D8C",en:"Cold lead",he:"ליד קר",o:4},"non classified":{c:"#9E9E9E",en:"Non classified",he:"לא מסווג",o:5}};
+var STATUS_TAGS={"active student":{c:"#25A69A",en:"Active",he:"פעיל",o:0},"frozen student":{c:"#1A73E8",en:"Frozen",he:"מוקפא",o:1},"potential student":{c:"#8E44AD",en:"Potential",he:"פוטנציאלי",o:2},"warm lead":{c:"#E37400",en:"Warm Lead",he:"ליד חם",o:3},"cold lead":{c:"#617D8C",en:"Cold Lead",he:"ליד קר",o:4},"non classified":{c:"#9E9E9E",en:"Non Classified",he:"לא מסווג",o:5}};
 function stInfo(r){return STATUS_TAGS[String((r&&r.status)||"").toLowerCase()]||null;}
 function stRank(r){var i=stInfo(r);return i?i.o:99;}
-function tRow(r,sub,badge,low,overdue){var si=stInfo(r);if(noLink(r))sub=(sub?sub+" · ":"")+"\u26A0 "+(lang==="he"?"אין קישור Meet":"No Meet link");return '<button class="lm-trow'+(overdue?" overdue":"")+
+function tRow(r,sub,badge,low,overdue){var si=stInfo(r);if(noLink(r))sub=(sub?sub+" · ":"")+"\u26A0 "+(lang==="he"?"אין קישור Meet":"No Meet Link");return '<button class="lm-trow'+(overdue?" overdue":"")+
   '"'+(si?' data-st="'+esc(r.status)+'" style="--st:'+si.c+'"':"")+' data-lm-student="'+esc(r.id)+'">'+
   '<span><h3>'+esc(r.name||r.id)+(si?'<span class="lm-ttag" style="background:'+si.c+'">'+esc(lang==="he"?si.he:si.en)+"</span>":"")+'</h3>'+(sub?'<span class="lm-sub">'+esc(sub)+"</span>":"")+
   '</span>'+(badge?'<span class="lm-tbadge'+(overdue?" overdue":low?" low":"")+'">'+esc(badge)+"</span>":"")+"</button>";}
@@ -918,8 +933,8 @@ function tMeetCtl(r){var mu=meetUrl(r.meet),on=!!r.joinOn,he=lang==="he";
   return '<div class="lm-tctl"><a class="lm-tjoin" href="'+esc(mu)+'" target="_blank" rel="noopener" aria-label="'+
     esc(t().join+": "+nm)+'">'+esc(t().join)+"</a>"+
     (bridge.setJoinOn&&r.joinOn!=null?'<button class="lm-tsw" role="switch" aria-checked="'+on+'" data-lm-joinsw="'+esc(r.id)+'"'+
-      (joinBusy[r.id]?' aria-busy="true"':"")+' aria-label="'+esc((he?"כפתור השיעור אצל ":"Join button for ")+nm)+'"><i></i><span>'+
-      esc(on?(he?"התלמיד רואה כפתור":"Student sees button"):(he?"מוסתר מהתלמיד":"Hidden from student"))+"</span></button>":"")+
+      (joinBusy[r.id]?' aria-busy="true"':"")+' aria-label="'+esc((he?"כפתור השיעור אצל ":"Join Button for ")+nm)+'"><i></i><span>'+
+      esc(on?(he?"התלמיד רואה כפתור":"Student Sees Button"):(he?"מוסתר מהתלמיד":"Hidden from Student"))+"</span></button>":"")+
     (joinErr[r.id]?'<span class="lm-terr" role="alert">'+esc(he?"לא נשמר. נסו שוב.":"Not saved. Try again.")+"</span>":"")+"</div>";}
 function tItem(r,row){var c=tMeetCtl(r);return c?'<div class="lm-titem">'+row+c+"</div>":row;}
 function drawList(){var l=root&&root.querySelector("[data-lm-tlist]");if(l){l.innerHTML=tListHtml();bindStudents();}}
@@ -947,7 +962,7 @@ function teacherHomeHtml(){var L=t(),rs=roster(),meet=tJoinMeet(),notes="";
     (notes?'<div class="lm-banner" dir="auto" style="white-space:pre-line"><b>'+esc(L.tNotes)+
       "</b><br>"+esc(notes)+"</div>":"")+
     (function(){var n=rs.filter(noLink).length;return n?'<div class="lm-banner" role="alert" style="background:#dc2626;color:#fff;border:2px solid #fca5a5"><b>'+
-      esc(lang==="he"?"דחוף: "+n+" תלמידים בלי קישור Meet":"URGENT: "+n+" student"+(n>1?"s":"")+" without a Meet link")+"</b></div>":"";})()+
+      esc(lang==="he"?"דחוף: "+n+" תלמידים בלי קישור Meet":"URGENT: "+n+" Student"+(n>1?"s":"")+" Without a Meet Link")+"</b></div>":"";})()+
     '<section class="lm-card"><div class="lm-eyebrow">'+esc(L.tStudents)+'</div>'+
     '<div class="lm-gauge-num">'+Math.max(num(data.students),rs.length)+"</div>"+
     '<div class="lm-sub">'+esc(L.tLow(rs.filter(function(r){return isActiveSt(r)&&rLeft(r)<=3&&!r.frozen&&!r.softwareOnly;}).length))+
@@ -967,7 +982,7 @@ function teacherHomeHtml(){var L=t(),rs=roster(),meet=tJoinMeet(),notes="";
     '</span><span><h3>'+esc(L.tRank)+'</h3><span class="lm-sub">'+esc(L.tLast30)+
     '</span></span><span class="lm-chev">›</span></div></button></div>'+
     '<button class="lm-card" data-lm-open="tmsg"><div class="lm-row"><span class="lm-chip">📨</span><span><h3>'+
-    (lang==="he"?"הודעות מוכנות לתלמידים":"Ready messages for students")+'</h3><span class="lm-sub">'+
+    (lang==="he"?"הודעות מוכנות לתלמידים":"Ready Messages for Students")+'</h3><span class="lm-sub">'+
     (lang==="he"?"בוחרים, מעתיקים, שולחים בוואטסאפ":"Pick, copy, send on WhatsApp")+'</span></span><span class="lm-chev">›</span></div></button>'+
     tTodayHtml()+
     '<nav class="lm-foot"><button data-lm-out>'+I.out+esc(L.out)+"</button></nav>";
@@ -1043,8 +1058,8 @@ function tStudentPanel(){var L=t(),r=roster().filter(function(x){
       '<button class="act alt" data-lm-removemeet="'+esc(r.id)+'">'+esc(L.tRemove)+"</button></details>";
   }else{
     body+='<div role="alert" style="margin:14px 0;padding:14px;border-radius:14px;background:#dc2626;color:#fff;border:2px solid #fca5a5">'+
-      '<b style="font-size:17px">'+esc(lang==="he"?"דחוף: אין קישור Meet לתלמיד הזה":"URGENT: no Meet link for this student")+"</b>"+
-      '<div style="margin:6px 0 8px">'+esc(lang==="he"?"מדביקים כאן את הקישור. אחרי השמירה יופיע כפתור כניסה לשיעור.":"Paste the link here. After you save, a Join lesson button appears.")+"</div>"+
+      '<b style="font-size:17px">'+esc(lang==="he"?"דחוף: אין קישור Meet לתלמיד הזה":"URGENT: No Meet Link for This Student")+"</b>"+
+      '<div style="margin:6px 0 8px">'+esc(lang==="he"?"מדביקים כאן את הקישור. אחרי השמירה יופיע כפתור כניסה לשיעור.":"Paste the link here. After you save, a Join Lesson button appears.")+"</div>"+
       '<input class="lm-input" data-lm-meetinput dir="ltr" placeholder="'+esc(L.tMeetPh)+'" value="">'+
       '<button class="act" style="background:#fff;color:#b91c1c" data-lm-savemeet="'+esc(r.id)+'">'+esc(L.tSave)+"</button></div>";
   }
@@ -1086,7 +1101,8 @@ function render(nextView){if(!root)return;view=nextView||null;
   if(tHomeMsg&&tJoinMeet())tHomeMsg="";
   var h=(data.teacherHome&&!data._studentView)?teacherHomeHtml():homeHtml(); /* Claude+Psyduck 2026-12-20 view-as */
   if(view==="calendar")h+=calendarPanel();
-  else if(view==="route")h+=routePanel();
+  else if(view==="class")h+=classPanel();
+  else if(view==="homework")h+=homeworkPanel();
   else if(view==="stickers")h+=stickersPanel();
   else if(view==="profile")h+=profilePanel();
   else if(view==="word"){h+=wordPanel();lazyWordScripts();}
