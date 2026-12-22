@@ -675,7 +675,7 @@ function holidayHtml(){if(window.Holidays){try{return window.Holidays.html(lang)
     sc.onload=function(){try{if(root&&window.Holidays.html(lang)&&tourStep<0&&!view)render(view);}catch(e){}};document.head.appendChild(sc);}
   return "";}
 /* The album itself is sticker-book.js. */
-var BOOK_URL="https://englishdan.com/desk/sticker-book.js?v=5",bookLoading=false,bookErr=false;
+var BOOK_URL="https://englishdan.com/desk/sticker-book.js?v=6",bookLoading=false,bookErr=false;
 function loadBook(){if(window.StickerBook||bookLoading)return;bookLoading=true;bookErr=false;
   var sc=document.createElement("script");sc.src=window.__LM_BOOK_URL||BOOK_URL;
   sc.onload=function(){bookLoading=false;mountBook();};
