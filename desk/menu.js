@@ -694,6 +694,7 @@ function addWord(btn){var w=data.word||{},L=t();btn.disabled=true;btn.textConten
     state.words[w.word]={w:w.word,u:Date.now(),d:0,f:"daily",
       df:String(w.meaning||"").slice(0,200),m:{b:0,ok:0,no:0},at:Date.now()};
     return api("mwSave",email(),JSON.stringify(state));})
+   .then(function(r){try{r=typeof r==="string"?JSON.parse(r):r;}catch(e){}if(r&&r.ok===false)throw new Error("not saved");})
   .then(function(){btn.textContent=L.saved;})
   .catch(function(){btn.disabled=false;btn.textContent=L.saveErr;});}
 
@@ -724,6 +725,7 @@ function addVocab(btn,which){var v=(data.daily||{}).vocab||[],list=which==="all"
     list.forEach(function(x){state.words[x.w]={w:x.w,u:Date.now(),d:0,f:"daily",
       df:String(x.he).slice(0,200),m:{b:0,ok:0,no:0},at:Date.now()};});
     return api("mwSave",email(),JSON.stringify(state));})
+   .then(function(r){try{r=typeof r==="string"?JSON.parse(r):r;}catch(e){}if(r&&r.ok===false)throw new Error("not saved");})
   .then(function(){btn.textContent="✓";})
   .catch(function(){btn.disabled=false;btn.textContent=L.saveErr;});}
 

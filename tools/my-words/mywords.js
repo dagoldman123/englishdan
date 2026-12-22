@@ -8,6 +8,8 @@
    that logic is preserved, and tools/my-words/mywords.js in dagoldman123/englishdan
    was synced to this exact code as the source of truth. See tools/my-words/CHANGELOG.md.
    Before/after screenshots were shown to Dan and approved before this went live.
+   Claude, 2026-12-22: words must always reach the student's account. Failed connections are retried,
+   a refused save is no longer shown as saved, and switching students never wipes unsaved words.
    Dan's instructions, do not undo: sign-in stays as is; /preview/ (locked trial),
    /shawn/, homework, and the manually-placed Join button are left alone. */
 /* ===== My Words: save words from any card, play games with them, glossary of saved words =====
@@ -61,18 +63,18 @@ function buildIndex(){
   const DATA_=typeof DATA!=="undefined"?DATA:null,LS_=typeof LS!=="undefined"?LS:null,TEN=typeof TENSES!=="undefined"?TENSES:null,
     RL_=typeof RL!=="undefined"?RL:null,R16_=typeof R16!=="undefined"?R16:null,ST16_=typeof ST16!=="undefined"?ST16:null,PIT=typeof PITCHES!=="undefined"?PITCHES:null;
   if(Array.isArray(DATA_))DATA_.forEach(d=>{const tag=TOPIC_TAG[d.id]||"other";
-    const l=L("t"+d.id,"In Class Work","עבודה בכיתה",d.title,["topic",d.id,0],tag,"Key words");
+    const l=L("t"+d.id,"In Class Work","עבודה בכיתה",d.title,["topic",d.id,0],tag,"Key Words");
     (d.vocab||[]).forEach(v=>addW(v.w,v.he,v.def,v.ex,l));
     const r=L("tr"+d.id,"In Class Work","עבודה בכיתה",d.title,["topic",d.id,4],tag,"Read");
     (d.tv||[]).forEach(v=>addW(v.w,v.he,v.def,v.ex,r));});
   if(LS_&&Array.isArray(TEN))TEN.forEach(t=>{const x=LS_[t.id];if(!x||!x.k)return;
-    const l=L("g"+t.id,"Grammar: the 12 tenses","דקדוק: 12 הזמנים",t.name,["tense",t.id],"grammar","Key words");
+    const l=L("g"+t.id,"Grammar: the 12 tenses","דקדוק: 12 הזמנים",t.name,["tense",t.id],"grammar","Key Words");
     x.k.forEach(v=>addW(v.w,v.he,v.def,v.ex,l));});
-  if(RL_)Object.keys(RL_).forEach(k=>{const R=RL_[k],l=L("r"+k,"Shark Tank","שארק טנק",R.title,["role",k,1],"business","Words + reading");
+  if(RL_)Object.keys(RL_).forEach(k=>{const R=RL_[k],l=L("r"+k,"Shark Tank","שארק טנק",R.title,["role",k,1],"business","Words + Reading");
     (R.words||[]).forEach(w=>addW(w[0],w[1],w[2],w[3],l));
     const r=R16_&&R16_[k];if(r){[(r.read||{}).w,(r.neww||{}).w].forEach(ws=>(ws||[]).forEach(w=>addW(w[0],w[1],w[2],w[3],l)));}});
   if(Array.isArray(PIT))PIT.forEach((p,i)=>{const s=ST16_&&ST16_[i];
-    const a=L("pa"+i,"Shark Tank","שארק טנק",p.n,["pitch",i,2],"business","The product"),b=L("pb"+i,"Shark Tank","שארק טנק",p.n,["pitch",i,3],"business","The doubts");
+    const a=L("pa"+i,"Shark Tank","שארק טנק",p.n,["pitch",i,2],"business","The Product"),b=L("pb"+i,"Shark Tank","שארק טנק",p.n,["pitch",i,3],"business","The Doubts");
     if(s){(s.A&&s.A.w||[]).forEach(w=>addW(w[0],w[1],w[2],w[3],a));(s.B&&s.B.w||[]).forEach(w=>addW(w[0],w[1],w[2],w[3],b));}
     (p.w||[]).forEach(v=>addW(v.w,v.he,v.def,v.ex,a));});
   const GD=window.GF_DATA;
@@ -88,15 +90,22 @@ function buildIndex(){
   if(Array.isArray(CE))CE.forEach(c=>(c.lessons||[]).forEach((les,i)=>{if(!les||!les.words)return;
     const l=L("c"+c.id+i,"Career English","אנגלית למקצוע",`${c.name} · ${les.title}`,["career",`lesson-${c.id}-${i+1}`],CAREER_TAG(c),"Words");
     les.words.forEach(w=>addW(w[0],w[1],w[3],w[2],l));}));
+  const EM=window.EME_DATA,EMT={basics:"other",travel:"travel",shop:"shopping",sport:"fun"};
+  if(Array.isArray(EM))EM.forEach(t=>{const l=L("e"+t.id,"Even More English!","עוד אנגלית!",t.title,["more","topic-"+t.id],(t.id==="shopping"?"shopping":EMT[t.g]||"other"),"Words");
+    t.words.forEach(w=>addW(w[0],w[1],w[3],w[2],l));});
+  if(Array.isArray(window.SLE_DATA))window.SLE_DATA.forEach(u=>{const l=L("s"+u.id,"Sounds Like English","Sounds Like English",u.title,["sounds",u.id],"other","Words");u.words.forEach(w=>addW(w.w,w.he,"",w.s,l));});
   return IDX;
 }
 const idx=()=>IDX||buildIndex();
 const info=k=>idx()[k]||null;
 
 /* ---------- saved state: browser + student account ---------- */
-const SKEY="mw_state_v1",EKEY="mw_email";
-let ST={words:{}};try{const s=JSON.parse(localStorage.getItem(SKEY)||"null");if(s&&s.words)ST=s;}catch(e){}
-let EMAIL="";try{EMAIL=localStorage.getItem(EKEY)||"";}catch(e){}
+/* Opened with a personal link, each student has their own drawer in this browser, so on a shared
+   device nobody's unsaved words are shown to, or wiped by, someone else. */
+const LK=window.LL_LINK||null,OLDKEY="mw_state_v1",SKEY=LK?OLDKEY+":"+LK.s:OLDKEY,EKEY="mw_email";
+const readST=k=>{try{const s=JSON.parse(localStorage.getItem(k)||"null");if(s&&s.words)return s;}catch(e){}return null;};
+let ST=readST(SKEY)||{words:{}};
+let EMAIL="";if(!LK)try{EMAIL=localStorage.getItem(EKEY)||"";}catch(e){}
 let SRV=null; /* null = unknown, true = account sync works, false = this browser only */
 let LOADING=true; /* until the first account check/pull settles, don't claim there are no words */
 let NAME="",SYNC="",IS_T=false;
@@ -107,24 +116,39 @@ function merge(a,b){const out={words:{}};[a,b].forEach(s=>s&&s.words&&Object.key
 function store(){try{localStorage.setItem(SKEY,JSON.stringify(ST));}catch(e){}}
 const RUN=(fn,...a)=>new Promise((ok,no)=>{try{google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a);}catch(e){no(e);}});
 let saveT=null;
-function changed(){store();paintStars();if(SRV&&EMAIL){clearTimeout(saveT);SYNC="wait";saveT=setTimeout(push,1200);}}
-function push(){if(!(SRV&&EMAIL))return;SYNC="busy";
-  RUN("mwSave",EMAIL,JSON.stringify(ST)).then(r=>{if(r&&r.state){ST=merge(ST,JSON.parse(r.state));store();}SYNC="ok";paintSync();}).catch(()=>{SYNC="err";paintSync();clearTimeout(saveT);saveT=setTimeout(push,20000);});}
+const hasAcc=()=>typeof google!=="undefined"&&!!(google.script&&google.script.run); /* false only on pages with no accounts, like the preview */
+const repaint=()=>{if(ACTIVE&&!GAME)render();else paintSync();};
+function changed(){store();paintStars();if(SRV&&EMAIL){clearTimeout(saveT);SYNC="wait";saveT=setTimeout(push,500);paintSync();}else if(hasAcc()&&SRV===false)hello();}
+function push(){if(!(SRV&&EMAIL))return;clearTimeout(saveT);SYNC="busy";const who=EMAIL,sent=JSON.stringify(ST);
+  RUN("mwSave",who,sent).then(r=>{if(!r||!r.ok)throw new Error("not saved");if(who!==EMAIL)return;
+    const newer=JSON.stringify(ST)!==sent;if(r.state){ST=merge(ST,JSON.parse(r.state));store();}
+    if(newer){SYNC="wait";clearTimeout(saveT);saveT=setTimeout(push,500);}else SYNC="ok";paintSync();})
+  .catch(()=>{SYNC="err";paintSync();clearTimeout(saveT);saveT=setTimeout(push,10000);});}
 function pull(){if(!(SRV&&EMAIL)){LOADING=false;return Promise.resolve();}
   LOADING=true;
-  return RUN("mwLoad",EMAIL).then(r=>{if(!r||!r.ok){if(r&&r.error==="unknown"){EMAIL="";try{localStorage.removeItem(EKEY);}catch(e){}}return;}
+  return RUN("mwLoad",EMAIL).then(r=>{if(!r||!r.ok){if(LINKED||!r||r.error!=="unknown")throw new Error("not loaded");EMAIL="";try{localStorage.removeItem(EKEY);}catch(e){}return;}
     NAME=r.name||"";IS_T=!!r.teacher;const server=r.state?JSON.parse(r.state):{words:{}};const before=JSON.stringify(ST);ST=merge(ST,server);store();
     if(JSON.stringify(merge(server,ST))!==JSON.stringify(server))push();else SYNC="ok";if(before!==JSON.stringify(ST)){paintStars();if(ACTIVE)render();}})
     .then(()=>{LOADING=false;if(ACTIVE&&!GAME)render();},e=>{LOADING=false;if(ACTIVE&&!GAME)render();throw e;});}
+/* Words this browser kept before each student had a drawer: moved in once, and only for the student they belong to */
+function adoptOld(email){const old=LK&&readST(OLDKEY);if(!old)return;let own="",em="";
+  try{own=localStorage.getItem("mw_owner")||"";em=localStorage.getItem(EKEY)||"";}catch(e){}
+  if(own?own!==String(LK.s):!!em&&em!==email)return;
+  ST=merge(ST,old);store();if(readST(SKEY))try{localStorage.removeItem(OLDKEY);}catch(e){}paintStars();}
+let helloT=null,helloN=0,helloOn=false;
 function hello(){
-  const L=window.LL_LINK; /* the student's personal link, set by the dashboard script */
-  (L?RUN("mwLink",L.s,L.k):RUN("mwHello",EMAIL||"")).then(r=>{SRV=!!(r&&r.v);
-    if(L&&SRV){LINKED=true;const em=r.ok?r.email:"";
-      let own="";try{own=localStorage.getItem("mw_owner")||"";localStorage.setItem("mw_owner",String(L.s));}catch(e){}
-      if((own&&own!==String(L.s))||(EMAIL&&EMAIL!==em)){ST={words:{}};store();paintStars();} /* someone else used this device before */
-      EMAIL=em;NAME=r.ok?r.name:"";IS_T=!!r.teacher;try{localStorage.setItem(EKEY,EMAIL);}catch(e){}}
-    if(SRV&&EMAIL)return pull();}).catch(()=>{SRV=false;}).then(()=>{LOADING=false;if(ACTIVE)render();});
+  if(helloOn||SRV)return;clearTimeout(helloT);
+  if(!hasAcc()){SRV=false;LOADING=false;repaint();return;}
+  helloOn=true;const L=LK,first=LOADING; /* the student's personal link, set by the dashboard script */
+  (L?RUN("mwLink",L.s,L.k):RUN("mwHello",EMAIL||"")).then(r=>{
+    if(!r||!r.v||(L&&!r.ok))throw new Error("no account yet");
+    SRV=true;
+    if(L){LINKED=true;EMAIL=r.email;NAME=r.name||"";IS_T=!!r.teacher;adoptOld(EMAIL);}
+    if(EMAIL)return pull();}).then(()=>{helloN=0;},()=>{SRV=false;helloT=setTimeout(hello,Math.min(60000,3000*Math.pow(2,helloN++)));})
+    .then(()=>{helloOn=false;LOADING=false;if(first||SRV)repaint();else paintSync();});
 }
+window.addEventListener("online",()=>{hello();if(SYNC==="err")push();});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(SYNC==="wait"||SYNC==="err")push();}else hello();});
 function addWord(k,w,from,extra){const old=ST.words[k],keep=old&&!old.d;
   ST.words[k]=Object.assign({},keep?old:{m:{b:0,ok:0,no:0},at:NOW()},extra||{},{w,u:NOW(),d:0,f:from||(keep&&old.f)||""});changed();}
 function removeWord(k){const o=ST.words[k];if(!o)return;ST.words[k]={w:o.w,u:NOW(),d:1};changed();}
@@ -163,7 +187,7 @@ function scan(){
   }));
   paintStars();
 }
-function paintStars(){document.querySelectorAll(".mwadd").forEach(b=>{const on=isSaved(b.dataset.k);b.classList.toggle("on",on);b.innerHTML=starLab(on);b.title=on?Tt("Saved in My Words. Click to remove.","שמור במילים שלי. לחיצה מסירה."):Tt("Save this word to My Words","שמירת המילה במילים שלי");});}
+function paintStars(){try{if(window.SLE_STARS)window.SLE_STARS();}catch(e){}document.querySelectorAll(".mwadd").forEach(b=>{const on=isSaved(b.dataset.k);b.classList.toggle("on",on);b.innerHTML=starLab(on);b.title=on?Tt("Saved in My Words. Click to remove.","שמור במילים שלי. לחיצה מסירה."):Tt("Save this word to My Words","שמירת המילה במילים שלי");});}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".mwadd");if(!b)return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   const k=b.dataset.k;
@@ -198,6 +222,8 @@ function goWord(k){const x=W(k);
 function goLoc(l,w){
   window.go.apply(window,l.go);
   const after=()=>{
+    if(l.go[0]==="more"){const b=document.querySelector('.eme .steps [data-step="0"]:not(.on)');if(b)b.click();}
+    if(l.go[0]==="sounds"){window.SLE_WORDS();}
     if(l.go[0]==="career"){const b=document.querySelector('.ce .steps [data-step="0"]:not(.on)');if(b)b.click();}
     if(l.go[0]==="gf"&&window.GF&&typeof GF.step==="function"){const on=document.querySelector("#gfsteps .on");if(!on||on!==document.querySelector("#gfsteps button"))GF.step(0);}
     if(l.go[0]==="topic"&&l.go[2]===4&&typeof window.rtab==="function"){try{rtab("words");}catch(e){}}
@@ -212,8 +238,9 @@ let ACTIVE=false,VIEW="games",SORT="az",Q="",GAME=null,TEACH=null;
 try{SORT=localStorage.getItem("mw_sort")||"az";}catch(e){}
 function syncLine(){
   if(SRV===null)return `<span class="mwsync">${T("Connecting…","מתחבר…")}</span>`;
-  if(SRV&&EMAIL)return `<span class="mwsync ok">${SYNC==="err"?T("⚠ Couldn't save to your account. We'll try again.","⚠ השמירה בחשבון לא הצליחה. ננסה שוב."):T("☁ Saved to your account","☁ נשמר בחשבון שלך")}${NAME?` · ${E(NAME)}`:""}${LINKED?"":` · <a href="#" id="mwout">${T("not you?","לא את/ה?")}</a>`}</span>`;
+  if(SRV&&EMAIL)return `<span class="mwsync ok">${SYNC==="err"?T("⚠ Couldn't save to your account. We'll try again.","⚠ השמירה בחשבון לא הצליחה. ננסה שוב."):SYNC==="wait"||SYNC==="busy"?T("Saving to your account…","שומר בחשבון שלך…"):T("☁ Saved to your account","☁ נשמר בחשבון שלך")}${NAME?` · ${E(NAME)}`:""}${LINKED?"":` · <a href="#" id="mwout">${T("not you?","לא את/ה?")}</a>`}</span>`;
   if(SRV&&!LINKED)return "";
+  if(hasAcc())return `<span class="mwsync">${T("⚠ Not in your account yet. Trying again, please keep this page open.","⚠ עדיין לא נשמר בחשבון. מנסים שוב, נא להשאיר את הדף פתוח.")}</span>`;
   return `<span class="mwsync">${T("Saved on this device","נשמר במכשיר הזה")}</span>`;
 }
 function paintSync(){const s=$("#mwsyncw");if(s)s.innerHTML=syncLine();}
@@ -227,7 +254,7 @@ function render(){
     <p>${T("Every word card in Let's Learn has a ☆ <b>Add to My Words</b> button. Save the words you want to remember, then play games with them. Words you know well come up less.","בכל כרטיס מילה ב-Let's Learn יש כפתור ☆ <b>הוספה למילים שלי</b>. שמרו את המילים שאתם רוצים לזכור ושחקו איתן. מילים שאתם כבר יודעים יופיעו פחות.")}</p>
     <div class="mwstats"><span><b>${dn(n)}</b> ${T("words","מילים")}</span><span class="new"><b>${dn(lv.new)}</b> ${T("new","חדשות")}</span><span class="learn"><b>${dn(lv.learn)}</b> ${T("learning","בלמידה")}</span><span class="known"><b>${dn(lv.known)}</b> ${T("known","ידועות")}</span><span id="mwsyncw">${syncLine()}</span></div></div>
     ${sign}
-    <div class="pltabs mwtabs"><button type="button" class="${VIEW==="games"?"on":""}" data-v="games">🎮 ${T("Games","משחקים")}</button><button type="button" class="${VIEW==="list"?"on":""}" data-v="list">📖 ${T("My word list","רשימת המילים שלי")} (${dn(n)})</button>${SRV&&(IS_T||hasTok())?`<button type="button" class="${VIEW==="teach"?"on":""} mwteachb" data-v="teach">👩‍🏫 ${T("Teacher","מורה")}</button>`:""}</div>
+    <div class="pltabs mwtabs"><button type="button" class="${VIEW==="games"?"on":""}" data-v="games">🎮 ${T("Games","משחקים")}</button><button type="button" class="${VIEW==="list"?"on":""}" data-v="list">📖 ${T("My Word List","רשימת המילים שלי")} (${dn(n)})</button>${SRV&&(IS_T||hasTok())?`<button type="button" class="${VIEW==="teach"?"on":""} mwteachb" data-v="teach">👩‍🏫 ${T("Teacher","מורה")}</button>`:""}</div>
     <div id="mwpane"></div></div>`;
   $("#app").querySelectorAll(".mwtabs [data-v]").forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;GAME=null;render();});
   const eb=$("#mwemb");if(eb){const go_=()=>{const v=$("#mwem").value.trim();if(!v)return;$("#mwemr").textContent="בודקים…";
@@ -272,21 +299,21 @@ function loadingHtml(){return `<section class="card mwempty" role="status" aria-
   <p>${T("One moment — checking your account.","רגע אחד — בודקים את החשבון שלך.")}</p></section>`;}
 function emptyHtml(){return `<section class="card mwempty"><div class="big">⭐</div><h2>${T("No saved words yet","עוד לא שמרתם מילים")}</h2>
   <p>${T("Open any lesson. On every word card there is a ☆ <b>Add to My Words</b> button. Tap it to save the word here.","פתחו שיעור כלשהו. בכל כרטיס מילה יש כפתור ☆ <b>הוספה למילים שלי</b>. הקישו עליו כדי לשמור את המילה כאן.")}</p>
-  <div class="mwrow"><button type="button" class="btn" data-home>${T("Go to the lessons →","לשיעורים ←")}</button></div></section>`;}
+  <div class="mwrow"><button type="button" class="btn" data-home>${T("Go to the Lessons →","לשיעורים ←")}</button></div></section>`;}
 function wireEmpty(){const b=pane().querySelector("[data-home]");if(b)b.onclick=()=>window.go("home");}
 
 /* ----- games ----- */
 const GAMES=[
  {id:"memory",ic:"🧠",en:"Memory",he:"משחק זיכרון",den:"Turn two cards. Find the word and its Hebrew translation.",dhe:"הפכו שני קלפים. מצאו את המילה ואת התרגום שלה.",min:4,hard:2,max:6},
- {id:"heb",ic:"🔗",en:"Connect: word + Hebrew",he:"חיבור: מילה + תרגום",den:"Tap a word, then tap its Hebrew translation.",dhe:"הקישו על מילה, ואז על התרגום שלה.",min:4,hard:2,max:6},
- {id:"sent",ic:"📝",en:"Connect: word + sentence",he:"חיבור: מילה + משפט",den:"Tap a word, then tap the sentence it completes.",dhe:"הקישו על מילה, ואז על המשפט שהיא משלימה.",min:4,hard:2,max:5},
- {id:"quiz",ic:"⚡",en:"Quick quiz",he:"חידון מהיר",den:"Read the meaning. Choose the right word, fast!",dhe:"קראו את המשמעות. בחרו את המילה הנכונה, מהר!",min:1,hard:1,max:10},
- {id:"spell",ic:"🎧",en:"Listen and spell",he:"שומעים ומאייתים",den:"Listen to the word and type it.",dhe:"הקשיבו למילה והקלידו אותה.",min:1,hard:1,max:8},
+ {id:"heb",ic:"🔗",en:"Connect: Word + Hebrew",he:"חיבור: מילה + תרגום",den:"Tap a word, then tap its Hebrew translation.",dhe:"הקישו על מילה, ואז על התרגום שלה.",min:4,hard:2,max:6},
+ {id:"sent",ic:"📝",en:"Connect: Word + Sentence",he:"חיבור: מילה + משפט",den:"Tap a word, then tap the sentence it completes.",dhe:"הקישו על מילה, ואז על המשפט שהיא משלימה.",min:4,hard:2,max:5},
+ {id:"quiz",ic:"⚡",en:"Quick Quiz",he:"חידון מהיר",den:"Read the meaning. Choose the right word, fast!",dhe:"קראו את המשמעות. בחרו את המילה הנכונה, מהר!",min:1,hard:1,max:10},
+ {id:"spell",ic:"🎧",en:"Listen and Spell",he:"שומעים ומאייתים",den:"Listen to the word and type it.",dhe:"הקשיבו למילה והקלידו אותה.",min:1,hard:1,max:8},
  {id:"scram",ic:"🔤",en:"Unscramble",he:"סדרו את האותיות",den:"Put the letters in the right order.",dhe:"סדרו את האותיות בסדר הנכון.",min:1,hard:1,max:8}
 ];
 function renderGames(){
   const keys=live();
-  pane().innerHTML=(keys.length?"":LOADING?loadingHtml():emptyHtml())+`<section class="card"><h2>${T("Play with your words","משחקים עם המילים שלכם")}</h2>
+  pane().innerHTML=(keys.length?"":LOADING?loadingHtml():emptyHtml())+`<section class="card"><h2>${T("Play with Your Words","משחקים עם המילים שלכם")}</h2>
    <p class="mwsub">${T("Each game picks the words you know least first.","כל משחק בוחר קודם את המילים שאתם הכי פחות יודעים.")}</p>
    <div class="mwgames">${GAMES.map(g=>`<button type="button" class="mwgame" data-g="${g.id}"><span class="ic">${g.ic}</span><b>${T(g.en,g.he)}</b><small>${T(g.den,g.dhe)}</small></button>`).join("")}</div></section>`;
   wireEmpty();
@@ -455,10 +482,10 @@ function hook(){
     ACTIVE=false;b.classList.remove("on");closeModal();LAST=[].slice.call(arguments);return og.apply(this,arguments);
   };
   document.addEventListener("sitelang",()=>{lab();paintStars();if(ACTIVE){const y=window.scrollY;if(GAME)GAME.draw();else render();window.scrollTo(0,y);}});
-  window.addEventListener("storage",e=>{if(e.key===SKEY){try{ST=JSON.parse(e.newValue)||ST;}catch(x){}paintStars();}});
+  window.addEventListener("storage",e=>{if(e.key===SKEY){try{const n=JSON.parse(e.newValue);if(n&&n.words)ST=merge(ST,n);}catch(x){}paintStars();}});
   document.addEventListener("click",e=>{if(!e.target||e.target.id!=="mwout")return;e.preventDefault();
     EMAIL="";NAME="";IS_T=false;ST={words:{}};try{localStorage.removeItem(EKEY);localStorage.removeItem(SKEY);sessionStorage.removeItem("mw_tt");}catch(x){}paintStars();VIEW="games";render();});
-  window.MW={go:goWord,state:()=>ST,index:idx,sync:pull};
+  window.MW={add:w=>{const k=KEY(w);addWord(k,w,hereLoc(info(k)),{});toast(Tt(`Saved “${w}” to My Words ⭐`,`“${w}” נשמרה במילים שלי ⭐`));},rm:w=>{removeWord(KEY(w));},has:w=>isSaved(KEY(w)),go:goWord,state:()=>ST,index:idx,sync:pull};
   watch();hello();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else hook();

@@ -3,6 +3,20 @@
 For future agents (and Dan): what changed, why, and how it was verified.
 Newest first. Sign every entry with agent name and date.
 
+## 2026-12-22 — Words always reach the student's account
+Signed: Claude, at Dan's request (a student's list was missing on his new laptop).
+
+- **Symptom:** a list existed only in the old laptop's browser and never reached the "My Words (app)" tab.
+- **Causes (all reproduced):** one failed connection when the page opened switched the whole visit to
+  "Saved on this device" with no retry; a refused save was still shown as saved; opening another student's
+  link on the same device wiped words that weren't saved yet.
+- **Fix, `mywords.js`:** retries until connected; a save counts only when the server says ok; each student has
+  their own drawer in the browser (`mw_state_v1:<tab id>`, old drawer adopted once by its owner); the status
+  line says plainly when words are not in the account yet; unsaved words are sent when the page is hidden.
+- **Fix, `MyWords.gs`:** `flush()` before the lock is released (two saves at once had made a duplicate row);
+  duplicate rows are merged; an unreadable list is never saved over. The repo copy now matches the live script.
+- **Fix, `desk/menu.js`:** the add-word buttons show an error if the save is refused.
+
 ## 2026-12-18 — Fix false "No saved words yet" while loading
 Signed: Merlin (Muse, Dan's agent), at Dan's request ("Make the fix live.
 Also sign it in a way that other agents later know what you did and how you fixed it").

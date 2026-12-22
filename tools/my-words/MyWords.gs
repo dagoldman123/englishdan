@@ -8,6 +8,9 @@
  * val_, teacherEmail_, requireTeacher_), so students sign in with the same email as on the
  * dashboard, and you use your usual teacher password to see and assign words.
  *
+ * A student with no email is known by the phone number on their tab instead: the words are kept
+ * under that number, and the page only ever gets a scrambled code for it, never the number.
+ *
  * The words are stored on a hidden tab called "My Words (app)". Data starts in column G on
  * purpose, so the dashboard never mistakes that tab for a student's tab. Please don't edit it by hand.
  *
@@ -24,35 +27,52 @@ var MW_KEEP_DELETED_DAYS = 120;
 
 // Who is this? Also tells the page that My Words is installed ({v:1}).
 function mwHello(email) {
-  email = normEmail_(email);
+  email = mwNorm_(email);
   if (!email) return { v: 1, ok: false };
   var who = mwWho_(email);
   if (!who) return { v: 1, ok: false, error: 'unknown' };
   return { v: 1, ok: true, email: email, name: who.name, teacher: email === teacherEmail_() };
 }
 
+// Opened from the dashboard: the personal link already says who this is, so nothing is typed.
+function mwLink(s, k) {
+  s = String(s || ''); k = String(k || '');
+  var email = '';
+  if (s === 't') {
+    if (k === learnKey_('teacher|' + teacherEmail_())) email = teacherEmail_();
+  } else {
+    var t = s && tabById_(s);
+    if (t && k === learnKey_(s + '|' + t.email)) email = mwId_(t);
+  }
+  var r = mwHello(email);
+  if (!r.ok) r.email = '';
+  return r;
+}
+
 function mwLoad(email) {
-  email = normEmail_(email);
+  email = mwNorm_(email);
   var who = email && mwWho_(email);
   if (!who) return { ok: false, error: 'unknown' };
-  return { ok: true, name: who.name, teacher: email === teacherEmail_(), state: JSON.stringify(mwRead_(email)) };
+  if (who.old) mwAdopt_(who);
+  return { ok: true, name: who.name, teacher: email === teacherEmail_(), state: JSON.stringify(mwRead_(who.key)) };
 }
 
 // The page sends its whole list; it is merged word by word (newest change wins), so two devices
 // or a word you assigned in the meantime are never lost.
 function mwSave(email, json) {
-  email = normEmail_(email);
-  if (!email || !mwWho_(email)) return { ok: false, error: 'unknown' };
+  email = mwNorm_(email);
+  var who = email && mwWho_(email);
+  if (!who) return { ok: false, error: 'unknown' };
   if (String(json || '').length > MW_MAX) throw new Error('TOO_BIG');
   var incoming = mwClean_(JSON.parse(json || '{}'));
   var lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
-    var merged = mwMerge_(mwRead_(email), incoming);
-    mwWrite_(email, merged);
+    var merged = mwMerge_(mwRead_(who.key), incoming);
+    mwWrite_(who.key, merged);
     return { ok: true, state: JSON.stringify(merged) };
   } finally {
-    lock.releaseLock();
+    try { SpreadsheetApp.flush(); } finally { lock.releaseLock(); }   // finish writing before the next save may start
   }
 }
 
@@ -62,28 +82,28 @@ function mwTeacherStudents(token) {
   requireTeacher_(token);
   var all = mwAll_();
   return studentTabs_().map(function (t) {
-    var s = all[t.email] || { words: {} }, c = mwCount_(s);
-    return { email: t.email, name: val_(t, 'name') || t.sheet.getName().trim(), count: c.count, known: c.known, assigned: c.assigned };
-  }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+    var id = mwId_(t), s = all[t.email || 'tel:' + mwPhone_(t)] || { words: {} }, c = mwCount_(s);
+    return { email: id, name: val_(t, 'name') || t.sheet.getName().trim(), count: c.count, known: c.known, assigned: c.assigned };
+  }).filter(function (x) { return x.email; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
 }
 
 function mwTeacherGet(token, email) {
   requireTeacher_(token);
-  email = normEmail_(email);
-  if (!email) throw new Error('NOT_FOUND');
-  return { state: JSON.stringify(mwRead_(email)) };
+  var who = mwWho_(mwNorm_(email));
+  if (!who) throw new Error('NOT_FOUND');
+  return { state: JSON.stringify(mwRead_(who.key)) };
 }
 
 // items: JSON list of {k, w, h, f}. Words the student already has are left as they are.
 function mwTeacherAssign(token, email, itemsJson) {
   requireTeacher_(token);
-  email = normEmail_(email);
-  if (!email || !mwWho_(email)) throw new Error('NOT_FOUND');
+  var who = mwWho_(mwNorm_(email));
+  if (!who) throw new Error('NOT_FOUND');
   var items = JSON.parse(itemsJson || '[]');
   var lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
-    var s = mwRead_(email), now = Date.now();
+    var s = mwRead_(who.key), now = Date.now();
     items.slice(0, 300).forEach(function (it) {
       var k = mwKey_(it.k || it.w);
       if (!k) return;
@@ -92,36 +112,80 @@ function mwTeacherAssign(token, email, itemsJson) {
       s.words[k] = { w: String(it.w || k).slice(0, 80), h: String(it.h || '').slice(0, 120), f: String(it.f || '').slice(0, 40),
         a: 1, d: 0, at: now, u: now, m: { b: 0, ok: 0, no: 0 } };
     });
-    mwWrite_(email, s);
+    mwWrite_(who.key, s);
     var c = mwCount_(s);
     return { state: JSON.stringify(s), count: c.count, assigned: c.assigned };
   } finally {
-    lock.releaseLock();
+    try { SpreadsheetApp.flush(); } finally { lock.releaseLock(); }   // finish writing before the next save may start
   }
 }
 
 function mwTeacherRemove(token, email, key) {
   requireTeacher_(token);
-  email = normEmail_(email);
-  if (!email) throw new Error('NOT_FOUND');
+  var who = mwWho_(mwNorm_(email));
+  if (!who) throw new Error('NOT_FOUND');
   var lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
-    var s = mwRead_(email), k = mwKey_(key), o = s.words[k];
+    var s = mwRead_(who.key), k = mwKey_(key), o = s.words[k];
     if (o) s.words[k] = { w: o.w, d: 1, u: Date.now() };
-    mwWrite_(email, s);
+    mwWrite_(who.key, s);
     return { state: JSON.stringify(s), count: mwCount_(s).count };
   } finally {
-    lock.releaseLock();
+    try { SpreadsheetApp.flush(); } finally { lock.releaseLock(); }   // finish writing before the next save may start
   }
 }
 
 /* ---------- helpers ---------- */
 
-function mwWho_(email) {
-  if (email === teacherEmail_()) return { name: typeof TEACHER_NAME !== 'undefined' ? TEACHER_NAME : 'Teacher' };   // so you can try it yourself
-  var t = findTab_(function (t) { return t.email === email; });
-  return t ? { name: val_(t, 'name') || t.sheet.getName().trim() } : null;
+// Who an id belongs to. id = the student's email, or the phone code for a student with no email.
+// key = where their words are kept. old = a phone list left over from before they had an email.
+function mwWho_(id) {
+  if (!id) return null;
+  if (id === teacherEmail_()) return { name: typeof TEACHER_NAME !== 'undefined' ? TEACHER_NAME : 'Teacher', key: id };   // so you can try it yourself
+  var tabs = studentTabs_();
+  for (var i = 0; i < tabs.length; i++) {
+    var t = tabs[i];
+    if (mwId_(t) !== id) continue;
+    var phone = mwPhone_(t), old = '';
+    // only when no one else has this number, so a family phone never mixes two students' words
+    if (t.email && phone && tabs.filter(function (x) { return mwPhone_(x) === phone; }).length === 1) old = 'tel:' + phone;
+    return { name: val_(t, 'name') || t.sheet.getName().trim(), key: t.email || 'tel:' + phone, old: old };
+  }
+  return null;
+}
+
+function mwPhone_(t) {
+  var p = normPhone_(val_(t, 'phone'));
+  return p.length >= 9 && p.length <= 11 ? p : '';
+}
+
+// Email if there is one, otherwise a code made from the phone number
+function mwId_(t) {
+  if (t.email) return t.email;
+  var p = mwPhone_(t);
+  return p ? 'ph-' + learnKey_('words|' + p).toLowerCase() : '';
+}
+
+function mwNorm_(id) {
+  id = String(id || '').trim().toLowerCase();
+  return /^ph-[a-z0-9]{10,}$/.test(id) ? id : normEmail_(id);
+}
+
+// A student who used their phone and now has an email keeps their words
+function mwAdopt_(who) {
+  if (!mwRow_(mwSheet_(), who.old)) return;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var sh = mwSheet_();
+    if (!mwRow_(sh, who.old)) return;
+    mwWrite_(who.key, mwMerge_(mwRead_(who.key), mwRead_(who.old)));
+    var row = mwRow_(sh, who.old);
+    sh.getRange(row, MW_COL, 1, sh.getLastColumn() - MW_COL + 1).clearContent();
+  } finally {
+    try { SpreadsheetApp.flush(); } finally { lock.releaseLock(); }   // finish writing before the next save may start
+  }
 }
 
 function mwKey_(w) { return String(w || '').toLowerCase().replace(/[‘’`]/g, "'").replace(/\s+/g, ' ').trim().slice(0, 80); }
@@ -145,10 +209,17 @@ function mwRow_(sh, email) {
   return 0;
 }
 
+// Every row of this student. There should be one, but two saves at the same moment once made a second.
+function mwRows_(sh, email) {
+  var last = sh.getLastRow(), out = [];
+  if (last < 2) return out;
+  sh.getRange(2, MW_COL, last - 1, 1).getValues().forEach(function (v, i) { if (String(v[0]).toLowerCase() === email) out.push(i + 2); });
+  return out;
+}
+
 function mwRead_(email) {
-  var sh = mwSheet_(), row = mwRow_(sh, email);
-  if (!row) return { words: {} };
-  return mwParseRow_(sh, row);
+  var sh = mwSheet_();
+  return mwRows_(sh, email).reduce(function (s, row) { return mwMerge_(s, mwParseRow_(sh, row)); }, { words: {} });
 }
 
 function mwParseRow_(sh, row) {
@@ -157,14 +228,15 @@ function mwParseRow_(sh, row) {
   var v = sh.getRange(row, MW_COL + 3, 1, lastCol - MW_COL - 2).getValues()[0];
   var json = v.map(function (c) { c = String(c || ''); return c.charAt(0) === '~' ? c.slice(1) : c; }).join('');
   if (!json) return { words: {} };
-  try { var s = JSON.parse(json); return s && s.words ? s : { words: {} }; } catch (e) { return { words: {} }; }
+  var s = JSON.parse(json);   // if a list can't be read, stop here: carrying on would save over it
+  return s && s.words ? s : { words: {} };
 }
 
 function mwAll_() {
   var sh = mwSheet_(), last = sh.getLastRow(), out = {};
   for (var r = 2; r <= last; r++) {
     var email = String(sh.getRange(r, MW_COL).getValue()).toLowerCase();
-    if (email) out[email] = mwParseRow_(sh, r);
+    if (email) try { out[email] = mwMerge_(out[email], mwParseRow_(sh, r)); } catch (e) {}
   }
   return out;
 }
@@ -175,7 +247,7 @@ function mwWrite_(email, s) {
   var json = JSON.stringify(s), chunks = [];
   for (var i = 0; i < json.length; i += MW_CHUNK) chunks.push('~' + json.slice(i, i + MW_CHUNK));   // "~" keeps Sheets from reading a chunk as a formula or number
   if (!chunks.length) chunks.push('~');
-  var sh = mwSheet_(), row = mwRow_(sh, email) || Math.max(2, sh.getLastRow() + 1);
+  var sh = mwSheet_(), rows = mwRows_(sh, email), row = rows[0] || Math.max(2, sh.getLastRow() + 1);
   var lastCol = sh.getLastColumn();
   if (lastCol >= MW_COL + 3) sh.getRange(row, MW_COL + 3, 1, lastCol - MW_COL - 2).clearContent();
   var c = mwCount_(s);
@@ -185,6 +257,7 @@ function mwWrite_(email, s) {
   range.setValues([cells]);
   sh.getRange(row, MW_COL + 1).setNumberFormat('yyyy-mm-dd hh:mm');
   sh.getRange(row, MW_COL + 2).setNumberFormat('0');
+  rows.slice(1).forEach(function (r) { sh.getRange(r, MW_COL, 1, Math.max(lastCol, MW_COL + 3) - MW_COL + 1).clearContent(); });   // already merged into the first row
 }
 
 function mwMerge_(a, b) {
@@ -230,13 +303,22 @@ function mwCount_(s) {
 
 // Run from the editor: checks the helpers from Code.gs are there and the hidden tab can be written.
 function testMyWords() {
-  ['normEmail_', 'findTab_', 'studentTabs_', 'val_', 'teacherEmail_', 'requireTeacher_'].forEach(function (f) {
+  ['normEmail_', 'normPhone_', 'learnKey_', 'studentTabs_', 'val_', 'teacherEmail_', 'requireTeacher_'].forEach(function (f) {
     if (typeof globalThis[f] !== 'function') throw new Error('Code.gs is missing ' + f + '. Is MyWords in the same project as Code.gs?');
   });
   var me = teacherEmail_();
   var before = mwRead_(me);
   mwSave(me, JSON.stringify({ words: { test: { w: 'test', u: Date.now(), d: 0, m: { b: 0 } } } }));
   mwSave(me, JSON.stringify({ words: { test: { w: 'test', u: Date.now() + 1, d: 1 } } }));
+  var seen = {}, shared = [], byPhone = [], none = [];
+  studentTabs_().forEach(function (t) {
+    var n = t.sheet.getName().trim(), id = mwId_(t);
+    if (!id) return none.push(n);
+    if (!t.email) byPhone.push(n);
+    if (seen[id]) shared.push(seen[id] + ' + ' + n); else seen[id] = n;
+  });
   Logger.log('My Words OK. Students found: ' + studentTabs_().length + '. Your test word was saved and removed.');
+  Logger.log('Saved by phone number: ' + (byPhone.join(', ') || 'none') + '.');
+  Logger.log('Sharing one list: ' + (shared.join(', ') || 'none') + '. No email or phone: ' + (none.join(', ') || 'none') + '.');
   return before;
 }
