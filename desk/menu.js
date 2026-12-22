@@ -205,8 +205,8 @@ var CSS = [
 ".lm-tsw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer;flex:1 1 172px;text-align:start}.lm-tsw span{font-size:13px;line-height:1.25}.lm-tsw i{position:relative;flex:none;width:42px;height:24px;border-radius:99px;background:#64748b;transition:background .15s}.lm-tsw i:after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}.lm-tsw[aria-checked=true] i{background:#22a06b}.lm-tsw[aria-checked=true] i:after{inset-inline-start:21px}.lm-tsw[aria-busy]{opacity:.65}.lm-tjoin:focus-visible,.lm-tsw:focus-visible{outline:3px solid #fff;outline-offset:2px}.lm-terr{color:#fecaca;font-weight:700;font-size:13px}",
 ".lm-search::placeholder{color:#bcd2f2}.lm-panel .lm-trow{background:#fff;color:var(--ink);border-color:#e3d9bd}.lm-panel .lm-sub{color:#4c5f7a}",
 /* Fuel gauge v2 (Dan 22 Dec 2026: eye-catching, funny but urgent; refuel at a quarter tank) */
-".lm-fuel{position:relative;overflow:hidden;text-align:center}.lm-fuel .lm-eyebrow{text-align:start}",
-".lm-dial{display:block;width:min(330px,100%);height:auto;margin:2px auto 0}",
+".lm-fuel{position:relative;overflow:hidden;padding:14px 16px}.lm-fuel-row{display:flex;align-items:center;gap:14px;margin-top:4px}.lm-fuel-t{flex:1 1 0;min-width:0}",
+".lm-dial{display:block;flex:0 0 auto;width:132px;height:auto}",
 ".lm-needle{transform-box:view-box;transform-origin:120px 120px;transform:rotate(var(--to));animation:lmSweep 2.2s cubic-bezier(.35,.05,.25,1) both}",
 "@keyframes lmSweep{0%{transform:rotate(-115deg)}42%{transform:rotate(115deg)}80%{transform:rotate(calc(var(--to) - 7deg))}90%{transform:rotate(calc(var(--to) + 3deg))}100%{transform:rotate(var(--to))}}",
 ".lm-shake{transform-box:view-box;transform-origin:120px 120px}.lm-fuel.low .lm-shake{animation:lmShake 1.1s 2.3s ease-in-out infinite}",
@@ -215,20 +215,20 @@ var CSS = [
 ".lm-fuel.half{border-color:rgba(232,163,58,.6)}",
 ".lm-fuel.low{border:2px solid #ff9f43;background:radial-gradient(420px 260px at 50% 24%,rgba(255,140,40,.34),transparent 72%),linear-gradient(160deg,#4a2410,#23140f)}",
 ".lm-fuel.last,.lm-fuel.empty{border-color:#ff5a45;background:radial-gradient(420px 260px at 50% 24%,rgba(255,60,40,.42),transparent 72%),linear-gradient(160deg,#5a1414,#260b10)}",
-".lm-fuel.low:after{content:'';position:absolute;inset:0;border-radius:22px;pointer-events:none;box-shadow:inset 0 0 34px 6px rgba(255,140,40,.75);animation:lmBlink 1.8s ease-in-out infinite}",
-".lm-fuel.last:after,.lm-fuel.empty:after{box-shadow:inset 0 0 40px 8px rgba(255,60,40,.85);animation-duration:1.2s}",
-".lm-hazard{height:12px;margin:-18px -18px 14px;background:repeating-linear-gradient(-45deg,#ffc22e 0 14px,#1b1206 14px 28px)}",
-".lm-fuel-h{font-size:25px;font-weight:900;line-height:1.15;margin:8px 0 0}.lm-fuel.low .lm-fuel-h{font-size:31px;color:#ffd08a}.lm-fuel.last .lm-fuel-h,.lm-fuel.empty .lm-fuel-h{color:#ffb3a6}",
-".lm-fuel-p{max-width:430px;margin:7px auto 0;font-size:16px;line-height:1.5;color:#e6effc}.lm-fuel.low .lm-fuel-p{color:#fff}",
-".lm-road{display:block;width:100%;max-width:470px;height:auto;margin:12px auto 0}",
+".lm-fuel.low:after{content:'';position:absolute;inset:0;border-radius:22px;pointer-events:none;box-shadow:inset 0 0 20px 3px rgba(255,140,40,.75);animation:lmBlink 1.8s ease-in-out infinite}",
+".lm-fuel.last:after,.lm-fuel.empty:after{box-shadow:inset 0 0 24px 4px rgba(255,60,40,.85);animation-duration:1.2s}",
+".lm-hazard{height:7px;margin:-14px -16px 10px;background:repeating-linear-gradient(-45deg,#ffc22e 0 9px,#1b1206 9px 18px)}",
+".lm-fuel-h{font-size:18px;font-weight:900;line-height:1.2;margin:3px 0 0}.lm-fuel.low .lm-fuel-h{font-size:20px;color:#ffd08a}.lm-fuel.last .lm-fuel-h,.lm-fuel.empty .lm-fuel-h{color:#ffb3a6}",
+".lm-fuel .lm-sub{font-size:12.5px;margin:0}.lm-fuel-p{margin:4px 0 0;font-size:13.5px;line-height:1.4;color:#e6effc}.lm-fuel.low .lm-fuel-p{color:#fff}",
+".lm-road{display:none;flex:0 0 250px;width:250px;height:auto}@media(min-width:760px){.lm-road{display:block}}",
 ".lm-car{animation:lmDrive .5s ease-in-out infinite alternate}@keyframes lmDrive{to{transform:translateY(-1.5px)}}",
 ".lm-fuel.low .lm-car{animation:lmSputter 1.6s ease-in-out infinite}@keyframes lmSputter{0%,50%,100%{transform:translateX(0)}10%{transform:translateX(3px)}20%{transform:translateX(-2px)}30%{transform:translateX(3px)}40%{transform:translateX(-1px)}}",
 ".lm-fuel.empty .lm-car{animation:none}.lm-puff{opacity:0}.lm-fuel.low .lm-puff{animation:lmPuff 1.8s ease-out infinite}.lm-puff.b{animation-delay:.6s!important}.lm-puff.c{animation-delay:1.2s!important}",
 "@keyframes lmPuff{0%{opacity:.85;transform:translate(0,0)}100%{opacity:0;transform:translate(-20px,-20px)}}",
-".lm-fuel .lm-cta{position:relative;z-index:1;max-width:470px;margin-inline:auto;font-size:21px;padding:18px 14px;background:linear-gradient(90deg,#ffc22e,#ff8a1e);color:#241300;animation:lmPump 1.5s ease-in-out infinite}",
+".lm-fuel .lm-cta{position:relative;z-index:1;max-width:360px;margin:11px auto 0;font-size:16.5px;padding:11px 14px;border-radius:14px;background:linear-gradient(90deg,#ffc22e,#ff8a1e);color:#241300;animation:lmPump 1.5s ease-in-out infinite}",
 "@keyframes lmPump{0%,100%{transform:scale(1);box-shadow:0 8px 22px rgba(255,150,30,.35)}50%{transform:scale(1.025);box-shadow:0 10px 38px rgba(255,170,40,.75)}}",
-".lm-fuel .lm-pill,.lm-fuel .lm-freebox{position:relative;z-index:1}.lm-fuel-n{font-size:13.5px;color:#ffe3bd;margin-top:9px}",
-".lm-warnbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#ffc22e;color:#241300!important;font-weight:900;font-size:16px;text-decoration:none;box-shadow:0 8px 24px rgba(255,170,40,.4)}",
+".lm-fuel .lm-pill,.lm-fuel .lm-freebox{position:relative;z-index:1}.lm-fuel-n{font-size:12px;color:#ffe3bd;margin-top:6px;text-align:center}",
+".lm-warnbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#ffc22e;color:#241300!important;font-weight:900;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(255,170,40,.4)}",
 ".lm-warnbar.last,.lm-warnbar.empty{background:#d92d20;color:#fff!important;box-shadow:0 8px 24px rgba(217,45,32,.5)}.lm-warnbar u{text-underline-offset:3px}",
 "@media(prefers-reduced-motion:reduce){.lm *{transition:none!important}.lm-fuel,.lm-fuel *,.lm-fuel:after{animation:none!important}}"
 ].join("");
@@ -550,12 +550,12 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
     banner()+
     /* instrument cluster */
     '<section class="lm-card lm-fuel '+fs+(low?" low":"")+'">'+(low?'<div class="lm-hazard"></div>':"")+
-    '<div class="lm-eyebrow">'+esc(L.lessons)+"</div>"+gaugeSvg(left,tank,fs)+
-    '<div class="lm-sub">'+esc(left===1?L.lesson:L.lessons)+" · "+esc(L.pkg(tank))+"</div>"+
-    (warn?'<h2 class="lm-fuel-h">'+esc(L.fuel[fs][0])+'</h2><p class="lm-fuel-p">'+esc(L.fuel[fs][1])+"</p>"+roadSvg(left,tank):"")+
+    '<div class="lm-eyebrow">'+esc(L.lessons)+"</div>"+
+    '<div class="lm-fuel-row">'+gaugeSvg(left,tank,fs)+'<div class="lm-fuel-t"><div class="lm-sub">'+esc(left===1?L.lesson:L.lessons)+" · "+esc(L.pkg(tank))+"</div>"+
+    (warn?'<h2 class="lm-fuel-h">'+esc(L.fuel[fs][0])+'</h2><p class="lm-fuel-p">'+esc(L.fuel[fs][1])+"</p>":"")+
+    (free?'<button class="lm-pill" data-lm-free aria-expanded="'+freeMsg+'">'+esc(L.free(free))+"</button>":"")+"</div>"+(warn?roadSvg(left,tank):"")+"</div>"+
     (low?'<a class="lm-cta" target="_blank" rel="noopener" href="'+fuelHref+'">'+esc(L.refuel)+
       '</a><div class="lm-fuel-n">'+esc(L.fuelNote)+"</div>":"")+
-    (free?'<button class="lm-pill" data-lm-free aria-expanded="'+freeMsg+'">'+esc(L.free(free))+"</button>":"")+
     (free&&freeMsg?'<div class="lm-freebox">'+esc(L.freeExplain(free))+
       ' <a target="_blank" rel="noopener" style="color:#ffd9a0;font-weight:800" href="'+
       esc(waLink("Hi Daniel, I'd like to use my free lesson."))+'">'+esc(L.freeWa)+"</a></div>":"")+"</section>"+
