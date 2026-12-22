@@ -846,20 +846,9 @@ function reviewChatHtml(review){return phoneHtml(review,function(p){var w=esc(p.
   barHtml(lang==="he"?"סיימתם להיום ✓":"Done for Today ✓"));}
 function reviewLegend(){var he=lang==="he",x=function(k,l){return '<span style="background:'+RV_COL[k][0]+';color:'+RV_COL[k][1]+';border-radius:6px;padding:1px 8px;margin:0 6px 4px 0;display:inline-block;font-size:13px;font-weight:700">'+l+"</span>";};
   return '<div>'+x("fixed",he?"תוקן":"Fixed")+x("wrongfix",he?"מצאת, אבל התיקון שגוי":"Found It, Wrong Fix")+x("missed",he?"פספוס":"Missed")+"</div>";}
-/* One Hebrew line on the rule behind most of today's misses (Dan 22 Dec 2026). Fixed text, no AI. */
-var TIPS=[[/happening now/i,"משהו שקורה עכשיו, ממש ברגע זה, מקבל <bdi>am / is / are + ing</bdi>.","I am answering emails right now."],
- [/temporary/i,"מצב זמני, כמו השבוע או בימים אלה, מקבל <bdi>am / is / are + ing</bdi>.","I am finishing a big project this week."],
- [/routine|habit/i,"הרגל או משהו שחוזר על עצמו מקבל צורה פשוטה, בלי <bdi>ing</bdi>.","I fly to London once a month."],
- [/fact|permanent/i,"עובדה או מצב קבוע מקבלים צורה פשוטה, בלי <bdi>ing</bdi>.","She speaks three languages."],
- [/state verb/i,"פעלי מצב כמו <bdi>want, know, like, need</bdi> לא מקבלים <bdi>ing</bdi>.","I want a quiet weekend."]];
-function tipHtml(r){var c=TIPS.map(function(){return 0;});
-  (r.items||[]).forEach(function(it){if(it.status==="fixed")return;TIPS.forEach(function(tp,i){if(tp[0].test(it.why||""))c[i]++;});});
-  var best=-1;c.forEach(function(n,i){if(n&&(best<0||n>c[best]))best=i;});if(best<0)return "";
-  return '<div dir="rtl" style="text-align:right;margin:10px 0 6px;padding:11px 14px;border-radius:14px;background:#fff3c4;border:2px solid #f0b23c;color:#5a3a00;font-size:16px;line-height:1.6;font-weight:600">💡 הכלל: '+
-    TIPS[best][1]+'<br>למשל: <bdi dir="ltr" style="font-weight:800">'+esc(TIPS[best][2])+"</bdi></div>";}
 function reviewBody(r,d){var he=lang==="he",body="";
   if(r.review&&r.review.length)body+=reviewLegend();
-  body+="<h3>"+esc(t().score(r.fixed,r.total))+"</h3>"+tipHtml(r);
+  body+="<h3>"+esc(t().score(r.fixed,r.total))+"</h3>";
   (r.items||[]).forEach(function(it){var c=RV_COL[it.status]||RV_COL.missed,
     lab=it.status==="fixed"?(he?"תוקן":"Fixed"):it.status==="wrongfix"?(he?"מצאת, אבל לא מדויק":"Found It, Not Quite"):(he?"פספוס":"Missed");
     body+="<p><span style='background:"+c[0]+";color:"+c[1]+";border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700'>"+lab+"</span> "+
