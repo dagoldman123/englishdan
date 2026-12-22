@@ -153,12 +153,12 @@ var CSS = [
 ".lm-daygrid{display:grid;gap:14px;margin-top:14px;align-items:start}.lm-daygrid>.lm-card{margin-top:0}.lm-chalhome{display:contents}.lm-phonecell{display:flex;justify-content:center;min-width:0;scroll-margin-top:10px}",
 "@media(min-width:900px){.lm-daygrid{grid-template-columns:minmax(0,1fr) 372px;grid-template-rows:auto 1fr;gap:14px 24px}.lm-phonecell{grid-column:2;grid-row:1/span 2}.lm-daygrid>.lm-card,.lm-chalside{grid-column:1}}",
 ".lm-panel.lm-chalside{max-width:none;width:100%;margin:0;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.32)}.lm-today .lm-chalside h2{margin:0 0 4px;font-size:23px;letter-spacing:0;text-transform:none;color:var(--ink)}.lm-chalside .lm-bar{background:#e3e8f0;margin:6px 0}.lm-skip summary{cursor:pointer;font-weight:800;padding:8px 0}",
-".lm-phone{width:100%;max-width:372px;height:740px;max-height:calc(100vh - 24px);min-height:480px;margin:0 auto;padding:10px;border-radius:50px;background:linear-gradient(145deg,#3b4048,#0b0d10 30%,#0b0d10 70%,#3b4048);box-shadow:0 26px 60px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.14)}",
-".lm-screen{height:100%;display:flex;flex-direction:column;border-radius:40px;overflow:hidden;background:#efeae2;color:#111b21;text-align:left}",
+".lm-phone{width:100%;max-width:372px;margin:0 auto;padding:10px;border-radius:50px;background:linear-gradient(145deg,#3b4048,#0b0d10 30%,#0b0d10 70%,#3b4048);box-shadow:0 26px 60px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.14)}",
+".lm-screen{min-height:700px;display:flex;flex-direction:column;border-radius:40px;overflow:hidden;overflow:clip;background:#efeae2;color:#111b21;text-align:left}",
 ".lm-stat{flex:none;display:flex;align-items:center;justify-content:space-between;background:#075e54;color:#fff;font-size:12.5px;padding:9px 24px 3px}.lm-stat b{flex:1}.lm-stat b:last-child{text-align:right;font-size:11px}.lm-stat i{width:84px;height:22px;border-radius:99px;background:#0b0d10}",
 ".lm-chat-h{flex:none;display:flex;align-items:center;gap:9px;background:#075e54;color:#fff;padding:7px 14px 10px 10px}.lm-arr{font-size:32px;line-height:.8;margin-top:-5px}.lm-gt{flex:1;min-width:0}.lm-gt b{display:block;font-size:16.5px;line-height:1.25}.lm-gt small{font-size:12.5px;opacity:.85}.lm-hi{display:flex;gap:14px}.lm-hi svg{width:21px;height:21px}",
 ".lm-av{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}.lm-gav{flex-basis:38px;width:38px;height:38px;background:#d7ece6;font-size:19px}",
-".lm-chat{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:auto;padding:10px 10px 14px;display:flex;flex-direction:column;gap:8px;background:#efeae2 radial-gradient(circle at 8px 8px,rgba(120,100,70,.10) 1.5px,transparent 2px) 0 0/26px 26px}",
+".lm-foot2{position:sticky;bottom:0;z-index:2;background:#efeae2;border-radius:0 0 40px 40px}.lm-chat{flex:1;padding:10px 10px 14px;display:flex;flex-direction:column;gap:8px;background:#efeae2 radial-gradient(circle at 8px 8px,rgba(120,100,70,.10) 1.5px,transparent 2px) 0 0/26px 26px}",
 ".lm-day{align-self:center;background:#fff;color:#54656f;font-size:12px;font-weight:600;padding:4px 12px;border-radius:8px;box-shadow:0 1px 1px rgba(0,0,0,.12)}",
 ".lm-msg{display:flex;gap:9px;align-items:flex-start;max-width:93%}.lm-msg.me{align-self:flex-end;max-width:86%}",
 ".lm-bub{position:relative;min-width:0;background:#fff;border-radius:0 9px 9px 9px;padding:5px 9px 6px;box-shadow:0 1px 1px rgba(0,0,0,.16);font-size:16px;line-height:1.55}.lm-bub.me{background:#d9fdd3;border-radius:9px 0 9px 9px}",
@@ -798,11 +798,11 @@ function phoneHtml(pieces,word,foot){var bubs=[],cur=null,d=data.daily||{};
   return '<div class="lm-phone" dir="ltr"><div class="lm-screen"><div class="lm-stat" aria-hidden="true"><b>'+esc(clockText())+'</b><i></i><b>5G ▮▮▮</b></div>'+
     '<div class="lm-chat-h"><span class="lm-arr" aria-hidden="true">‹</span><span class="lm-av lm-gav" aria-hidden="true">👨‍👩‍👦‍👦</span><span class="lm-gt"><b>Goldman Family</b><small>Shawn, Tamir, Topaz</small></span>'+
     '<span class="lm-hi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2.5L21 6v12l-6-3.500V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></g></svg></span></div>'+
-    '<div class="lm-chat" data-lm-chatscroll><span class="lm-day">'+esc(d.label||"Today")+"</span>"+
+    '<div class="lm-chat"><span class="lm-day">'+esc(d.label||"Today")+"</span>"+
     bubs.map(function(b,i){var me=b.nm==="Topaz",m=30+i,tm=(11+Math.floor(m/60))+":"+("0"+m%60).slice(-2);
       return '<div class="lm-msg'+(me?" me":"")+'">'+(me?"":av(b.nm))+'<div class="lm-bub'+(me?" me":"")+'">'+(b.nm?
       '<span class="nm" style="color:'+(CHAT_COL[b.nm]||"#555")+'">'+esc(b.nm)+"</span>":"")+b.html+
-      '<span class="lm-tm" aria-hidden="true">'+tm+(me?' <em>✓✓</em>':"")+"</span></div></div>";}).join("")+"</div>"+foot+"</div></div>";}
+      '<span class="lm-tm" aria-hidden="true">'+tm+(me?' <em>✓✓</em>':"")+"</span></div></div>";}).join("")+"</div><div class=\"lm-foot2\" data-lm-phonefoot>"+foot+"</div></div></div>";}
 function chatHtml(pieces,inter){return phoneHtml(pieces,function(p,i){
     return inter?'<button data-lm-piece="'+i+'" class="'+(chal.sel===i?"sel":chal.fixes[i]!=null?"fixed":"")+'">'+
       esc(chal.fixes[i]!=null?chal.fixes[i]:p.t)+"</button>":esc(p.t);},
@@ -921,13 +921,11 @@ function chalHome(){return '<section class="lm-chalhome" data-lm-chalhome aria-l
 /* repaint only the challenge, so tapping a word never restarts the rest of the page */
 function chalPaint(){var c=root.querySelector("[data-lm-chalhome]");
   if(view==="challenge"||!c){render(view);return;}
-  var o=c.querySelector("[data-lm-chatscroll]"),y=o?o.scrollTop:0;
-  c.innerHTML=chalHomeIn();bindChal(c);
-  o=c.querySelector("[data-lm-chatscroll]");if(o){o.scrollTop=y;chalReveal(o);}}
-/* keep the word being fixed in sight inside the phone */
-function chalReveal(o){var b=o.querySelector("button.sel");if(!b)return;
-  var a=b.getBoundingClientRect(),z=o.getBoundingClientRect();
-  if(a.bottom>z.bottom-8)o.scrollTop+=a.bottom-z.bottom+16;}
+    c.innerHTML=chalHomeIn();bindChal(c);
+  chalReveal(c);}
+/* the typing bar stays at the bottom of the window; never let it cover the word being fixed */
+function chalReveal(o){var b=o.querySelector("button.sel"),f=root.querySelector("[data-lm-phonefoot]");if(!b||!f)return;
+  if(b.getBoundingClientRect().bottom>f.getBoundingClientRect().top-4)b.scrollIntoView({block:"center"});}
 function chalBody(){var d=data.daily||{},L=t(),body="";
   if(isTeacher()){ /* v6 display-only: no submit/skip record writes */
     if(!(d.pieces&&d.pieces.length)&&!d.result)
@@ -1269,10 +1267,9 @@ function render(nextView){if(!root)return;view=nextView||null;
   else if(view==="trank")h+=tRankPanel();
   else if(view==="tstudent")h+=tStudentPanel();
   if(tourStep>-1)h+=tourHtml(tourStep);
-  var os=root.querySelector("[data-lm-chatscroll]"),oy=os?os.scrollTop:0,ae=document.activeElement,typing=!!(ae&&ae.id==="lm-fix"&&root.contains(ae)),at=typing?ae.selectionStart:0;
+  var ae=document.activeElement,typing=!!(ae&&ae.id==="lm-fix"&&root.contains(ae)),at=typing?ae.selectionStart:0;
   root.innerHTML='<div class="lm-wrap">'+h+"</div>";
   bind();
-  os=root.querySelector("[data-lm-chatscroll]");if(os)os.scrollTop=oy;
   if(typing){var fx=root.querySelector("#lm-fix");if(fx){fx.focus({preventScroll:true});try{fx.setSelectionRange(at,at);}catch(e){}}}}
 function bindStudents(){root.querySelectorAll("[data-lm-student]").forEach(function(b){
   b.onclick=function(){tSel=b.getAttribute("data-lm-student");tMeetMsg="";render("tstudent");};});
