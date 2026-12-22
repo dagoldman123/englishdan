@@ -15,7 +15,7 @@ en:{cover:"My Sticker Book",of:function(n){return n+" of 100 Stickers";},new:"Ne
  how:"You get a sticker with every package, and for every 15 daily challenges in a row.",
  free:"Free Lesson",next:"Next!",no:function(n){return "Sticker "+n;},
  freeP:"This sticker earned you a free lesson!",freeN:"This one earns you a free lesson!",
- wait:"Not Collected Yet",close:"Close",newSt:"New Sticker!",frT:"Bring a Friend 🎁",frP:"If a friend signs up for lessons with Daniel, you both get a sticker.",frB:"Invite a Friend on WhatsApp",frN:"Opens WhatsApp with a ready message in Hebrew. You choose who to send it to.",frL:"More About Bring A Buddy",
+ wait:"Not Collected Yet",close:"Close",newSt:"New Sticker!",frT:"Bring A Buddy 🎁",frP:"If a buddy signs up for lessons with Daniel, you both get a sticker.",frB:"Invite a Buddy on WhatsApp",frN:"Opens WhatsApp with a ready message in Hebrew. You choose who to send it to.",frL:"More About Bring A Buddy",
  prev:"Back",nextPg:"Next",pg:function(a,b){return a===b?"Page "+a+" of 25":"Pages "+a+"–"+b+" of 25";},
  end:"The End?",endP:"100 stickers. By then, you'll be telling the jokes in English."},
 he:{cover:"My Sticker Book",of:function(n){return n+" מתוך 100 מדבקות";},new:"הכי חדשה",on:"התקבלה ב־",
@@ -25,7 +25,7 @@ he:{cover:"My Sticker Book",of:function(n){return n+" מתוך 100 מדבקות"
  how:"מקבלים מדבקה עם כל חבילה, ועל כל 15 אתגרים יומיים ברצף.",
  free:"שיעור חינם",next:"הבאה!",no:function(n){return "מדבקה "+n;},
  freeP:"המדבקה הזאת זיכתה אתכם בשיעור חינם!",freeN:"המדבקה הזאת מזכה בשיעור חינם!",
- wait:"עוד לא נאספה",close:"סגירה",newSt:"מדבקה חדשה!",frT:"חבר מביא חבר 🎁",frP:"חבר או חברה נרשמים לשיעורים אצל דניאל? שניכם מקבלים מדבקה.",frB:"להזמין חבר בוואטסאפ",frN:"נפתח וואטסאפ עם הודעה מוכנה. אתם בוחרים למי לשלוח.",frL:"עוד על Bring A Buddy",
+ wait:"עוד לא נאספה",close:"סגירה",newSt:"מדבקה חדשה!",frT:"Bring A Buddy 🎁",frP:"חבר או חברה נרשמים לשיעורים אצל דניאל? שניכם מקבלים מדבקה.",frB:"להזמין חבר בוואטסאפ",frN:"נפתח וואטסאפ עם הודעה מוכנה. אתם בוחרים למי לשלוח.",frL:"עוד על Bring A Buddy",
  prev:"הקודם",nextPg:"הבא",pg:function(a,b){return a===b?"עמוד "+a+" מתוך 25":"עמודים "+a+"–"+b+" מתוך 25";},
  end:"The End?",endP:"100 מדבקות. עד אז אתם כבר תספרו בדיחות באנגלית."}};
 var CSS=[
