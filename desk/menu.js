@@ -783,9 +783,9 @@ function profilePanel(){var L=t(),body="";
 function wordPanel(){var w=data.word||{},L=t();
   if(!w.word)return sheet(L.word,"<p class='lm-sub'>"+esc(isTeacher()?L.tTodayMissing:L.wordNew)+"</p>");
   var body='<div class="dc wp"><div class="wd lm-word" dir="ltr">'+esc(w.word)+"</div>"+
-    (w.type?'<div class="lm-word-type">'+esc(w.type)+"</div>":"")+
-    (w.meaning?"<p>"+esc(w.meaning)+"</p>":"")+
-    (w.example?"<p class='lm-sub'><i>"+esc(w.example)+"</i></p>":"")+
+    (w.type?'<div class="lm-word-type" dir="ltr">'+esc(w.type)+"</div>":"")+
+    (w.meaning?'<p dir="ltr">'+esc(w.meaning)+"</p>":"")+
+    (w.example?"<p class='lm-sub' dir='ltr'><i>"+esc(w.example)+"</i></p>":"")+
     (isTeacher()?"":'<div class="acts"><button class="act" data-lm-addword>'+esc(L.addWords)+"</button>"+
     '<a href="'+esc(learnUrl()+(learnUrl().indexOf("?")>-1?"&":"?")+"mw=list")+
       '" target="_blank" rel="noopener"><button class="act alt">'+esc(L.myList)+"</button></a>"+
@@ -1637,6 +1637,11 @@ function mergeData(prev,next){
 function isTeacher(){return !data._studentView&&!!(data.teacherHome||(bridge.teacher&&bridge.teacher()));}
 window.LightMenu={
   mount:function(el,b){bridge=b||{};
+    /* Claude 2026-12-23: after sign-out the host's English sign-in page
+       must not keep the menu's Hebrew right-to-left page direction. */
+    if(typeof bridge.signOut==="function"&&!bridge.signOut.__lmWrapped){var lmSo=bridge.signOut;
+      bridge.signOut=function(){try{document.documentElement.dir="ltr";document.documentElement.lang="en";}catch(e){}
+        return lmSo.apply(this,arguments);};bridge.signOut.__lmWrapped=true;}
     data=mergeData(data,window.__STUDENT_DATA__||{});
     try{lang=localStorage.getItem("dgLang")==="he"?"he":"en";}catch(e){}
     if(!document.getElementById("lm-style")){var st=document.createElement("style");
