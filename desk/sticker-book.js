@@ -114,7 +114,8 @@ en:{cover:"My Sticker Book",of:function(n){return n+" of 100 Stickers";},new:"Ne
  none:"Your First Sticker Goes Here",noneP:"Book your lessons and do the daily challenge to start collecting.",
  more:function(k){return k===1?"Just 1 More Sticker to Your Next Free Lesson!":k+" More Stickers to Your Next Free Lesson";},
  won:function(n){return "Sticker "+n+" Earned You a Free Lesson!";},
- how:"You get a sticker with every package, and for every 15 daily challenges in a row.",
+ how:"See How to Earn Stickers above the book for all the ways to get one.",
+ wayT:"How to Earn Stickers",ways:[["Buy a Package","You get a sticker with every lesson package."],["Keep Your Streak","Do the daily challenge 15 days in a row."],["Bring A Buddy","If your buddy signs up for lessons, you both get a sticker."],["Suggest 10 Topics","Suggest topics for Let's Learn. When 10 of your ideas have been added, Daniel gives you a sticker."]],wayF:"Every 5 stickers = 1 free lesson!",
  free:"Free Lesson",next:"Next!",no:function(n){return "Sticker "+n;},
  freeP:"This sticker earned you a free lesson!",freeN:"This one earns you a free lesson!",
  wait:"Not Collected Yet",close:"Close",ex:"Your Expression",eg:"Example",story:"The Story Behind It",tap:"Tap a sticker you've earned to see its expression.",newSt:"New Sticker!",frT:"Bring A Buddy",frP:"If a buddy signs up for lessons with Daniel, you both get a special discount on one package each, plus a sticker.",frB:"Invite a Buddy on WhatsApp",frN:"Opens WhatsApp with a ready message in Hebrew. You choose who to send it to.",frL:"More About Bring A Buddy",
@@ -129,7 +130,8 @@ he:{cover:"My Sticker Book",of:function(n){return n+" מתוך 100 מדבקות"
  none:"כאן תודבק המדבקה הראשונה שלכם",noneP:"מזמינים שיעורים ועושים את האתגר היומי כדי להתחיל לאסוף.",
  more:function(k){return k===1?"עוד מדבקה אחת לשיעור החינם הבא!":"עוד "+k+" מדבקות לשיעור החינם הבא";},
  won:function(n){return "מדבקה "+n+" זיכתה אתכם בשיעור חינם!";},
- how:"מקבלים מדבקה עם כל חבילה, ועל כל 15 אתגרים יומיים ברצף.",
+ how:"כל הדרכים לקבל מדבקות מופיעות מעל האלבום.",
+ wayT:"איך מקבלים מדבקות?",ways:[["קונים חבילה","מקבלים מדבקה עם כל חבילת שיעורים."],["שומרים על הרצף","עושים את האתגר היומי 15 ימים ברצף."],["Bring A Buddy","חבר או חברה שלכם נרשמים לשיעורים? שניכם מקבלים מדבקה."],["מציעים 10 נושאים","מציעים נושאים ל־Let's Learn. אחרי ש־10 מהרעיונות שלכם נוספו, דניאל נותן לכם מדבקה."]],wayF:"כל 5 מדבקות = שיעור חינם!",
  free:"שיעור חינם",next:"הבאה!",no:function(n){return "מדבקה "+n;},
  freeP:"המדבקה הזאת זיכתה אתכם בשיעור חינם!",freeN:"המדבקה הזאת מזכה בשיעור חינם!",
  wait:"עוד לא נאספה",close:"סגירה",ex:"הביטוי שלכם",eg:"דוגמה",story:"הסיפור מאחורי הביטוי",tap:"לוחצים על מדבקה שקיבלתם ומגלים ביטוי באנגלית.",newSt:"מדבקה חדשה!",frT:"Bring A Buddy",frP:"חבר או חברה נרשמים לשיעורים אצל דניאל? כל אחד מכם מקבל הנחה מיוחדת על חבילה אחת, וגם מדבקה.",frB:"להזמין חבר בוואטסאפ",frN:"נפתח וואטסאפ עם הודעה מוכנה. אתם בוחרים למי לשלוח.",frL:"עוד על Bring A Buddy",
@@ -181,6 +183,7 @@ var CSS=[
 ".sb-dot.gift{width:auto;height:42px;border-radius:4px;padding:0 13px;border:1px solid #8f6a2e;color:#76551f;font:600 14.5px/1 var(--s);white-space:nowrap}.sb-dot.gift.on{border:1px solid #8f6a2e;background:#8f6a2e;color:#fff}",
 ".sb-friend{max-width:560px;margin:14px auto 0;padding:18px;border-radius:8px;background:#fbf7ee;box-shadow:0 8px 20px rgba(0,0,0,.28)}.sb-friend h3{margin:0 0 6px;font:400 22px/1.15 var(--f);color:#22304a}.sb-friend p{margin:0 0 12px;font-size:15.5px;line-height:1.45;color:#3a4559}.sb-friend a{display:inline-block;padding:0 20px;border-radius:6px;background:#15803d;color:#fff;font:600 15.5px/44px var(--s);text-decoration:none}.sb-friend a.sb-more{margin-top:12px;background:transparent;color:#22304a;border:1px solid #22304a;line-height:42px}.sb-friend small{display:block;margin-top:8px;font-size:13px;color:#5d6575}",
 ".sb-bud{margin:0 0 14px;padding:12px 14px;border-radius:6px;background:#f3e6c4;border-inline-start:4px solid #8f6a2e;font-size:16px;line-height:1.45;color:#22304a}.sb-bud b{display:block;margin-bottom:4px;font-weight:700}",
+".sb-ways{max-width:860px;margin:0 auto 30px;padding:18px;border-radius:8px;background:#fbf7ee;box-shadow:0 8px 20px rgba(0,0,0,.28)}.sb-ways h3{margin:0 0 14px;font:400 23px/1.2 var(--f);color:#22304a}.sb-ways ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px 26px;text-align:start}.sb-ways li{margin:0;padding-inline-start:12px;border-inline-start:3px solid #c9a35c;font-size:15px;line-height:1.45;color:#3a4559}.sb-ways li b{display:block;font-weight:600;font-size:16px;color:#22304a}.sb-ways p{margin:16px 0 0;font-size:15.5px;font-weight:600;color:#76551f}",
 ".sb-prog p{margin:12px 0 0;font-size:14.5px;line-height:1.4;color:#4a5365}",
 ".sb-pop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(14,19,27,.74);font-family:var(--s)}.sb-pop *{box-sizing:border-box}",
 ".sb-card{position:relative;width:min(430px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;padding:22px 26px 24px;border-radius:8px;background:#fbf7ee;box-shadow:0 26px 60px rgba(0,0,0,.5);animation:sbPop .22s ease-out both}@keyframes sbPop{0%{transform:translateY(12px);opacity:0}}",
@@ -236,8 +239,8 @@ function size(){var w=box.clientWidth||360,vh=window.innerHeight||700;wide=w>=70
 function draw(){if(!box)return;size();norm();
  var sw=wide?pw*2:pw,e=o.n%5,full=o.n>0&&e===0,k=full?5:e,dots="",st=o.n-k;
  for(var i=1;i<=5;i++){var on=i<=k;dots+=i===5?'<span class="sb-dot gift'+(k===5?" on":"")+'">'+esc(L.free)+"</span>":'<span class="sb-dot'+(on?" on":"")+'">'+(on?sticker(st+i):st+i)+"</span>";}
- var prog='<div class="sb-prog"><h3>'+esc(full?L.won(o.n):o.n?L.more(5-e):L.none)+'</h3><div class="sb-dots">'+dots+"</div><p>"+esc(o.n?L.how:L.noneP)+"</p></div>";
- box.innerHTML='<div class="sb" dir="'+(o.lang==="he"?"rtl":"ltr")+'" style="--w:'+pw+"px;--a:"+Math.min(pw*.36,ph*.27)+'px"><div class="sb-count">'+esc(L.of(o.n)).replace(String(o.n),"<b>"+o.n+"</b>")+"</div>"+
+ var prog='<div class="sb-prog"><h3>'+esc(full?L.won(o.n):o.n?L.more(5-e):L.none)+'</h3><div class="sb-dots">'+dots+"</div>"+(o.n?"":"<p>"+esc(L.noneP)+"</p>")+"</div>";
+ box.innerHTML='<div class="sb" dir="'+(o.lang==="he"?"rtl":"ltr")+'" style="--w:'+pw+"px;--a:"+Math.min(pw*.36,ph*.27)+'px"><div class="sb-count">'+esc(L.of(o.n)).replace(String(o.n),"<b>"+o.n+"</b>")+"</div>"+ways()+
   '<div class="sb-stage" dir="ltr" style="width:'+sw+"px;height:"+ph+'px"><div class="sb-book"><div class="sb-back"><div class="sb-edge"></div></div><div class="sb-pages">'+pagesHtml()+"</div>"+
    (page<last()-(wide?1:0)?'<button class="sb-curl" data-t="1" aria-label="'+esc(L.nextPg)+'"></button>':"")+"</div></div>"+
   '<div class="sb-pager"><button data-t="-1"'+(page<=0?" disabled":"")+">"+esc(L.prev)+'</button><span dir="auto">'+esc(L.pg(page+1,Math.min(PAGES,wide?page+2:page+1)))+
@@ -252,6 +255,8 @@ function buddyLine(){var b=(o.buddies||[]).map(function(x){return String(x).trim
  if(by)h+="<b>"+L.frBy(bdi(by))+"</b>";
  return h?'<div class="sb-bud">'+h+"<span>"+esc(b.length?L.frAsk:L.frAsk1)+"</span></div>":"";}
 function friend(){return '<div class="sb-friend"><h3>'+esc(L.frT)+"</h3>"+buddyLine()+"<p>"+esc(L.frP)+'</p><a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(FMSG)+'">'+esc(L.frB)+"</a><small>"+esc(L.frN)+'</small><a class="sb-more" target="_blank" rel="noopener" href="https://englishdan.com/pricing/#buddy">'+esc(L.frL)+"</a></div>";}
+/* Every way to earn a sticker, above the book (Dan, 23 Dec 2026). A new way? Add it to "ways" in both languages. */
+function ways(){return '<section class="sb-ways"><h3>'+esc(L.wayT)+"</h3><ul>"+L.ways.map(function(x){return "<li><b>"+esc(x[0])+"</b>"+esc(x[1])+"</li>";}).join("")+"</ul><p>"+esc(L.wayF)+"</p></section>";}
 function slot(n){return box.querySelector('.sb-pages [data-n="'+n+'"]');}
 function turn(d){if(busy)return;var np=page+d*(wide?2:1);
  if(wide)np-=np%2;if(np<0||np>last()||(wide&&np>PAGES-1)||np===page)return;busy=true;close();
