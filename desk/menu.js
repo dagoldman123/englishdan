@@ -430,12 +430,14 @@ function t(){return S[lang];}
 function num(v){v=Math.floor(Number(v));return isFinite(v)&&v>0?v:0;}
 function firstName(){var n=String(data.name||"").trim().split(/\s+/)[0]||"";
   return /^guest$/i.test(n)?"":n;}
-function greeting(){var h=new Date().getHours(),n=firstName();
+/* Lesson times are Israel times, so "now" is always Israel's clock, even on a phone set to another country. */
+function ilWall(){var n=ilNow();return new Date(n.y,n.m-1,n.d,Math.floor(n.min/60)%24,n.min%60);}
+function greeting(){var h=ilWall().getHours(),n=firstName();
   var g=lang==="he"?(h<12?"בוקר טוב":h<18?"צהריים טובים":"ערב טוב")
                    :(h<12?"Good Morning":h<18?"Good Afternoon":"Good Evening");
   return g+(n?", "+n:"");}
 function dateLine(){try{return new Intl.DateTimeFormat(lang==="he"?"he-IL":"en-GB",
-  {weekday:"long",day:"numeric",month:"long"}).format(new Date());}catch(e){return "";}}
+  {weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Jerusalem"}).format(new Date());}catch(e){return "";}}
 function clockText(){try{return new Intl.DateTimeFormat(lang==="he"?"he-IL":"en-GB",
   {hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jerusalem"}).format(new Date());}catch(e){return "";}}
 function wxIcon(c){return c===0?"☀️":c<3?"🌤️":c<50?"☁️":c<70?"🌧️":c<80?"❄️":"⛈️";}
@@ -481,7 +483,7 @@ function parseSlot(s){var m=/^([a-z]{3})/i.exec(String(s.day||""));if(!m)return 
   var tm=/(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/i.exec(String(s.time||""));if(!tm)return null;
   var h=+tm[1];if(/pm/i.test(tm[3]||"")&&h<12)h+=12;if(/am/i.test(tm[3]||"")&&h===12)h=0;
   return{day:d,h:h,min:+(tm[2]||0)};}
-function nextLesson(){var now=new Date(),best=null;
+function nextLesson(){var now=ilWall(),best=null;
   var hasWeekly=(data.lessons||[]).some(function(s){return !!parseSlot(s);});
   if(!hasWeekly)(data.nextDates||[]).forEach(function(ds){var p=String(ds).split(/[/.\-]/);
     if(p.length<3)return;var y=+p[2];if(y<100)y+=2000;
@@ -500,7 +502,7 @@ function nextLesson(){var now=new Date(),best=null;
       dt=new Date(+p[0],+p[1]-1,+p[2],+hm[0],+hm[1]);
     if(dt.getTime()+36e5>now.getTime()&&(!best||dt<best)){dt._hasTime=true;best=dt;}});
   return best;}
-function nextLabel(dt){if(!dt)return t().noNext;var now=new Date();
+function nextLabel(dt){if(!dt)return t().noNext;var now=ilWall();
   var days=Math.round((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-
     new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
   var when;try{when=new Intl.DateTimeFormat(lang==="he"?"he-IL":"en-GB",
@@ -653,7 +655,7 @@ function studentBlocks(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left
 /* Words to Work On (Dan 22 Dec 2026): words he adds in Log a Lesson, shown to the student only on the
    day of their next lesson, until that lesson is over. Nothing shows if he left the box empty. */
 function warmupHtml(){var w=data.warmup,L=t();if(!w||!Array.isArray(w.words)||!w.words.length||locked("calendar"))return "";
-  if(!data._sample){var dt=nextLesson(),n=new Date();if(!dt||dt.toDateString()!==n.toDateString())return "";
+  if(!data._sample){var dt=nextLesson(),n=ilWall();if(!dt||dt.toDateString()!==n.toDateString())return "";
     if(String(w.from||"")>=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2))return "";}
   return '<section class="lm-card lm-wu"><span class="lm-eyebrow">🔥 '+esc(L.wuEye)+"</span><h3>"+esc(L.wuT)+'</h3><div class="lm-sub">'+esc(L.wuS)+
     '</div><div class="lm-wu-w" dir="ltr">'+w.words.map(function(x){return '<span dir="auto">'+esc(x)+"</span>";}).join("")+"</div></section>";}
