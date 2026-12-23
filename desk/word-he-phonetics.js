@@ -448,7 +448,7 @@ window.__WORD_PHONETICS__ = {
     wrap.dataset.word = info.word;
     wrap.innerHTML =
       '<button type="button" class="wp-phon-btn" aria-expanded="false">' +
-      "Show phonetics · " +
+      "Show Phonetics · " +
       '<span dir="rtl" lang="he">הצג הגייה בעברית</span></button>' +
       '<section class="wp-phon-box" hidden>' +
       '<div class="wp-phon-word" dir="rtl" lang="he">' + esc(info.phonetics) + "</div>" +

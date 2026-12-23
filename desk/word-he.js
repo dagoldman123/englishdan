@@ -1607,7 +1607,7 @@ window.__WORD_HE__ = {
     wrap.className = "wt-wrap";
     wrap.dataset.word = info.word;
     wrap.innerHTML =
-      '<button type="button" class="wt-btn">Show Hebrew translation · ' +
+      '<button type="button" class="wt-btn">Show Hebrew Translation · ' +
       '<span dir="rtl" lang="he">הצג תרגום לעברית</span></button>';
 
     wrap.querySelector(".wt-btn").addEventListener("click", function (ev) {
