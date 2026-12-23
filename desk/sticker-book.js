@@ -118,6 +118,11 @@ en:{cover:"My Sticker Book",of:function(n){return n+" of 100 Stickers";},new:"Ne
  free:"Free Lesson",next:"Next!",no:function(n){return "Sticker "+n;},
  freeP:"This sticker earned you a free lesson!",freeN:"This one earns you a free lesson!",
  wait:"Not Collected Yet",close:"Close",ex:"Your Expression",eg:"Example",story:"The Story Behind It",tap:"Tap a sticker you've earned to see its expression.",newSt:"New Sticker!",frT:"Bring A Buddy",frP:"If a buddy signs up for lessons with Daniel, you both get a special discount on one package each, plus a sticker.",frB:"Invite a Buddy on WhatsApp",frN:"Opens WhatsApp with a ready message in Hebrew. You choose who to send it to.",frL:"More About Bring A Buddy",
+ frY:function(n,k){return "You brought "+n+" with you and got "+(k>1?"new stickers and discounts":"a new sticker and a discount")+".";},
+ frBy:function(n){return n+" brought you here, so you both got a sticker and a discount.";},
+ frAsk:"Want another sticker and another discount? Got any more buddies who want to learn English?",
+ frAsk1:"Want another sticker and another discount? Got any buddies of your own who want to learn English?",and:" and ",
+
  prev:"Back",nextPg:"Next",pg:function(a,b){return a===b?"Page "+a+" of 25":"Pages "+a+"–"+b+" of 25";},
  end:"The End?",endP:"100 stickers. By then, you'll be telling the jokes in English."},
 he:{cover:"My Sticker Book",of:function(n){return n+" מתוך 100 מדבקות";},new:"הכי חדשה",on:"התקבלה ב־",
@@ -128,6 +133,11 @@ he:{cover:"My Sticker Book",of:function(n){return n+" מתוך 100 מדבקות"
  free:"שיעור חינם",next:"הבאה!",no:function(n){return "מדבקה "+n;},
  freeP:"המדבקה הזאת זיכתה אתכם בשיעור חינם!",freeN:"המדבקה הזאת מזכה בשיעור חינם!",
  wait:"עוד לא נאספה",close:"סגירה",ex:"הביטוי שלכם",eg:"דוגמה",story:"הסיפור מאחורי הביטוי",tap:"לוחצים על מדבקה שקיבלתם ומגלים ביטוי באנגלית.",newSt:"מדבקה חדשה!",frT:"Bring A Buddy",frP:"חבר או חברה נרשמים לשיעורים אצל דניאל? כל אחד מכם מקבל הנחה מיוחדת על חבילה אחת, וגם מדבקה.",frB:"להזמין חבר בוואטסאפ",frN:"נפתח וואטסאפ עם הודעה מוכנה. אתם בוחרים למי לשלוח.",frL:"עוד על Bring A Buddy",
+ frY:function(n,k){return "הבאתם איתכם את "+n+" וקיבלתם "+(k>1?"מדבקות חדשות והנחות":"מדבקה חדשה והנחה")+".";},
+ frBy:function(n){return "הגעתם לכאן בזכות "+n+", וכל אחד מכם קיבל מדבקה והנחה.";},
+ frAsk:"רוצים עוד מדבקה ועוד הנחה? יש לכם עוד חברים שרוצים ללמוד אנגלית?",
+ frAsk1:"רוצים עוד מדבקה ועוד הנחה? יש לכם חברים שרוצים ללמוד אנגלית?",and:" ו־",
+
  prev:"הקודם",nextPg:"הבא",pg:function(a,b){return a===b?"עמוד "+a+" מתוך 25":"עמודים "+a+"–"+b+" מתוך 25";},
  end:"The End?",endP:"100 מדבקות. עד אז אתם כבר תספרו בדיחות באנגלית."}};
 var CSS=[
@@ -170,6 +180,7 @@ var CSS=[
 ".sb-dot{flex:none;width:50px;height:50px;border-radius:50%;border:1px solid #b9a57c;display:grid;place-items:center;font:400 17px/1 var(--f);color:#74664a}.sb-dot svg{width:50px;height:50px}.sb-dot.on{border:0}",
 ".sb-dot.gift{width:auto;height:42px;border-radius:4px;padding:0 13px;border:1px solid #8f6a2e;color:#76551f;font:600 14.5px/1 var(--s);white-space:nowrap}.sb-dot.gift.on{border:1px solid #8f6a2e;background:#8f6a2e;color:#fff}",
 ".sb-friend{max-width:560px;margin:14px auto 0;padding:18px;border-radius:8px;background:#fbf7ee;box-shadow:0 8px 20px rgba(0,0,0,.28)}.sb-friend h3{margin:0 0 6px;font:400 22px/1.15 var(--f);color:#22304a}.sb-friend p{margin:0 0 12px;font-size:15.5px;line-height:1.45;color:#3a4559}.sb-friend a{display:inline-block;padding:0 20px;border-radius:6px;background:#15803d;color:#fff;font:600 15.5px/44px var(--s);text-decoration:none}.sb-friend a.sb-more{margin-top:12px;background:transparent;color:#22304a;border:1px solid #22304a;line-height:42px}.sb-friend small{display:block;margin-top:8px;font-size:13px;color:#5d6575}",
+".sb-bud{margin:0 0 14px;padding:12px 14px;border-radius:6px;background:#f3e6c4;border-inline-start:4px solid #8f6a2e;font-size:16px;line-height:1.45;color:#22304a}.sb-bud b{display:block;margin-bottom:4px;font-weight:700}",
 ".sb-prog p{margin:12px 0 0;font-size:14.5px;line-height:1.4;color:#4a5365}",
 ".sb-pop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(14,19,27,.74);font-family:var(--s)}.sb-pop *{box-sizing:border-box}",
 ".sb-card{position:relative;width:min(430px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;padding:22px 26px 24px;border-radius:8px;background:#fbf7ee;box-shadow:0 26px 60px rgba(0,0,0,.5);animation:sbPop .22s ease-out both}@keyframes sbPop{0%{transform:translateY(12px);opacity:0}}",
@@ -234,7 +245,13 @@ function draw(){if(!box)return;size();norm();
   prog+friend()+"</div>";
  bind();}
 var FMSG="היי! אני לוקח/ת שיעורי אנגלית אצל דניאל גולדמן (Goldman's English School), וזה ממש עוזר לי לדבר בביטחון. אם גם לך האנגלית נתקעת כשצריך לדבר, בישיבה, בראיון עבודה או בטיול בחו״ל, שווה לבדוק:\nhttps://englishdan.com/contact/\nכשנרשמים, מספרים לדניאל שאני שלחתי אותך, וכל אחד מאיתנו מקבל הנחה מיוחדת על חבילה אחת, וגם מדבקה 🙂\nכל הפרטים על Bring A Buddy:\nhttps://englishdan.com/pricing/#buddy";
-function friend(){return '<div class="sb-friend"><h3>'+esc(L.frT)+"</h3><p>"+esc(L.frP)+'</p><a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(FMSG)+'">'+esc(L.frB)+"</a><small>"+esc(L.frN)+'</small><a class="sb-more" target="_blank" rel="noopener" href="https://englishdan.com/pricing/#buddy">'+esc(L.frL)+"</a></div>";}
+/* Who they brought, and who brought them (Dan, 23 Dec 2026). Names come from the BRING A BUDDY box on the student's tab. */
+function buddyLine(){var b=(o.buddies||[]).map(function(x){return String(x).trim();}).filter(Boolean),by=String(o.broughtBy||"").trim(),h="";
+ var bdi=function(x){return "<bdi>"+esc(x)+"</bdi>";};
+ if(b.length)h+="<b>"+L.frY(b.length>1?b.slice(0,-1).map(bdi).join(", ")+L.and+bdi(b[b.length-1]):bdi(b[0]),b.length)+"</b>";
+ if(by)h+="<b>"+L.frBy(bdi(by))+"</b>";
+ return h?'<div class="sb-bud">'+h+"<span>"+esc(b.length?L.frAsk:L.frAsk1)+"</span></div>":"";}
+function friend(){return '<div class="sb-friend"><h3>'+esc(L.frT)+"</h3>"+buddyLine()+"<p>"+esc(L.frP)+'</p><a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(FMSG)+'">'+esc(L.frB)+"</a><small>"+esc(L.frN)+'</small><a class="sb-more" target="_blank" rel="noopener" href="https://englishdan.com/pricing/#buddy">'+esc(L.frL)+"</a></div>";}
 function slot(n){return box.querySelector('.sb-pages [data-n="'+n+'"]');}
 function turn(d){if(busy)return;var np=page+d*(wide?2:1);
  if(wide)np-=np%2;if(np<0||np>last()||(wide&&np>PAGES-1)||np===page)return;busy=true;close();

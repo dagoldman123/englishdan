@@ -747,7 +747,7 @@ function holidayHtml(){if(window.Holidays){try{return window.Holidays.html(lang)
     sc.onload=function(){try{if(root&&window.Holidays.html(lang)&&tourStep<0&&!view)render(view);}catch(e){}};document.head.appendChild(sc);}
   return "";}
 /* The album itself is sticker-book.js. */
-var BOOK_URL="https://englishdan.com/desk/sticker-book.js?v=7",bookLoading=false,bookErr=false;
+var BOOK_URL="https://englishdan.com/desk/sticker-book.js?v=8",bookLoading=false,bookErr=false;
 function loadBook(){if(window.StickerBook||bookLoading)return;bookLoading=true;bookErr=false;
   var sc=document.createElement("script");sc.src=window.__LM_BOOK_URL||BOOK_URL;
   sc.onload=function(){bookLoading=false;mountBook();};
@@ -761,7 +761,7 @@ function mountBook(){var el=root.querySelector("[data-lm-book]");if(bookEye){boo
     if(es[es.length-1].isIntersecting){bookNear=true;mountBook();}},{rootMargin:"700px"});bookEye.observe(el);return;}
   if(!window.__LM_STICKERS)loadStickers();if(!window.StickerBook&&!bookErr)loadBook();
   if(!window.__LM_STICKERS||!window.StickerBook){if(bookErr)el.textContent=t().stickErr;return;}
-  var n=view==="arrange"?ARR_SAMPLE.stickers:earned();window.StickerBook.mount(el,{n:n,lang:lang,who:email()||data.name,dates:data.stickerDates});}
+  var n=view==="arrange"?ARR_SAMPLE.stickers:earned();window.StickerBook.mount(el,{n:n,lang:lang,who:email()||data.name,dates:data.stickerDates,buddies:data.buddies,broughtBy:data.broughtBy});}
 /* The count at the top of the page, seen at a glance */
 function stickerBadge(n){var L=t();
   return '<div><button class="lm-stk" data-lm-tobook><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 7l12.6 26.6 29.2 3.8-21.4 20.2 5.4 29L50 72.6 24.2 86.6l5.4-29L8.2 37.4l29.2-3.8z" fill="#ff4f7b" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg><b>'+n+
