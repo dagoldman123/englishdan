@@ -1,0 +1,71 @@
+/* ===== Articles (Dec 2026) ===== */
+.art { max-width: 820px; padding-top: 24px; }
+.art-crumb { font-size: 14px; color: #d6deef; }
+.art-crumb a { color: #e0b96a; font-weight: 600; }
+.art-head h1 { margin-top: 14px; font-size: 38px; line-height: 1.25; font-weight: 800; letter-spacing: -.5px; }
+.art-by { display: flex; align-items: center; gap: 10px; margin: 16px 0 20px; font-size: 15px; color: #d6deef; }
+.art-by img { width: 40px; height: 40px; border-radius: 50%; }
+.art-card { padding: 32px 40px 40px; box-shadow: var(--shadow-soft); font-size: 18px; line-height: 1.8; }
+.art-card > * + * { margin-top: 18px; }
+.card.art-card p { color: #2b3442 !important; }
+.art-card h2 { margin-top: 44px; font-size: 27px; line-height: 1.35; font-weight: 800; }
+.art-card h3 { margin-top: 28px; font-size: 20px; line-height: 1.45; font-weight: 700; }
+.art-card h3 + p { margin-top: 6px; }
+.art-card a:not(.btn) { color: #1657b0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.art-card ul, .art-card ol { padding-inline-start: 24px; display: grid; gap: 10px; }
+.art-card > ul { list-style: disc; }
+.art-card li::marker { color: var(--highlight); font-weight: 700; }
+.art-card small { font-size: 15px; }
+.art-toc { padding: 14px 18px; border-radius: 14px; background: #eef4fd; font-size: 16px; }
+.art-toc summary { font-weight: 700; cursor: pointer; }
+.art-toc ul { margin-top: 10px; gap: 6px !important; list-style: disc; }
+.art-en { display: grid; gap: 14px; padding: 18px 20px; border-radius: 14px; background: #f1f5fb; border-inline-start: 4px solid var(--accent); }
+.art-en b, .art-en span { display: block; }
+.art-en b { text-align: left; font-size: 17.5px; font-weight: 600; line-height: 1.55; }
+.art-en span { margin-top: 2px; font-size: 15.5px; color: #55606e; line-height: 1.55; }
+.art-fix { display: grid; gap: 12px; }
+.art-fix > div { padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px; }
+.art-fix p { text-align: left; line-height: 1.55; font-size: 17px; }
+.art-fix i { font-style: normal; font-weight: 800; }
+.card.art-card .art-fix .no { color: #a3281a !important; }
+.card.art-card .art-fix .yes { margin-top: 4px; color: #11683d !important; font-weight: 600; }
+.art-fix small { display: block; margin-top: 6px; color: #55606e; }
+.art-tw { overflow-x: auto; }
+.art-tw table { width: 100%; border-collapse: collapse; font-size: 16.5px; line-height: 1.55; }
+.art-tw th, .art-tw td { padding: 12px 14px; text-align: right; vertical-align: top; border-bottom: 1px solid var(--border); }
+.art-tw thead th { background: #1f3f86; color: #fff; }
+.art-pre { padding: 16px; border-radius: 14px; background: #f1f5fb; }
+.art-pre pre { margin: 14px 0 0; white-space: pre-wrap; text-align: left; font: 400 15.5px/1.65 Heebo, Arial, sans-serif; color: #192029; }
+.art-trial { margin-top: 40px !important; padding: 26px 28px; border-radius: 18px; background: #0b1f4d; border: 2px solid #F5C451; color: #fff; text-align: center; }
+.art-trial > span { font-size: 15px; font-weight: 700; color: #F5C451; }
+.art-card .art-trial h2 { margin-top: 6px; font-size: 24px; }
+.card.art-card .art-trial p { margin-top: 8px; color: #dfe6f4 !important; font-size: 17px; line-height: 1.7; }
+.art-trial .btn { margin-top: 18px; padding: 14px 28px; font-size: 17px; }
+.art-shot { display: block; max-width: 460px; margin: 18px auto 0; }
+.art-shot img { width: 100%; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .25); }
+.art-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; }
+.art-card > .art-fig { margin: 24px 0 0; }
+.art-fig img { width: 100%; max-width: 640px; margin-inline: auto; border-radius: 14px; }
+.art-fig figcaption { margin-top: 8px; text-align: center; font-size: 15px; color: #55606e; }
+.art-faq { display: grid; gap: 10px; }
+.art-faq details { border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; }
+.art-faq summary { cursor: pointer; font-weight: 700; }
+.art-faq p { margin-top: 8px; }
+.art-more { margin-top: 36px; }
+.art-more > h2 { font-size: 24px; font-weight: 800; }
+.art-more .home-cards { margin-top: 16px; }
+.art-more h3 { font-size: 18px; font-weight: 800; line-height: 1.4; }
+.art-list .home-cards { margin-top: 28px; }
+.art-list .home-cards h2 { line-height: 1.4; }
+.art-tc { border: 2px solid #F5C451; }
+@media (max-width: 767px) {
+  .art { padding-inline: 14px; padding-top: 16px; }
+  .art-crumb, .art-head { padding-inline: 6px; }
+  .art-head h1 { font-size: 28px; }
+  .art-card { padding: 20px 18px 28px; font-size: 17px; line-height: 1.75; }
+  .art-card h2 { margin-top: 36px; font-size: 23px; }
+  .art-trial { padding: 22px 18px; }
+  .art-trial .btn { width: 100%; }
+  .art-tw table { font-size: 15.5px; }
+  .art-tw th, .art-tw td { padding: 10px 8px; }
+}

@@ -362,3 +362,21 @@ div.footer-social:hover { transform: none; box-shadow: 0 8px 22px -12px rgba(24,
 }
 .ig-dot .icon { width: 22px; height: 22px; }
 .footer-social .fb-dot { margin-inline-end: -4px; }
+
+/* Articles inside the Let's Learn strip on the home page (Dec 2026) */
+.home-articles { flex: 1 0 100%; padding-top: 16px; border-top: 1px solid var(--border); }
+.home-articles h3 { font-size: 17px; font-weight: 800; }
+.home-articles ul { display: grid; gap: 8px 24px; margin-top: 10px; }
+.home-articles a { display: block; padding: 4px 0; color: #1657b0; font-weight: 600; font-size: 15.5px; }
+.home-articles a:hover { text-decoration: underline; }
+.home-sounds { flex: 1 0 100%; display: flex; align-items: center; gap: 24px; padding: 16px; border-radius: 16px; background: #eef4fd; font-size: 15.5px; line-height: 1.6; color: #2b3442; }
+.home-sounds img { width: 300px; border-radius: 12px; flex: none; }
+.home-sounds b { display: block; font-size: 18px; font-weight: 800; color: #192029; }
+.home-sounds em { display: block; margin-top: 4px; font-style: normal; font-weight: 700; color: #1657b0; }
+@media (max-width: 640px) { .home-sounds { flex-direction: column; flex-basis: auto; text-align: start; gap: 14px; padding: 12px 12px 16px; } .home-sounds img { width: 100%; } }
+@media (min-width: 700px) { .home-articles ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .home-articles { flex-basis: auto; text-align: start; } }
+.read-more { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; padding-top: 32px; font-size: 16px; color: #d6deef; }
+.read-more a { color: #e0b96a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+main > .read-more:last-child { padding-bottom: 40px; }
+.sounds-strip { padding-top: 32px; }
