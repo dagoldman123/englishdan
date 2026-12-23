@@ -168,6 +168,14 @@ var CSS = [
 ".lm-reply{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 8px;padding:8px 12px;background:#fff;border-left:4px solid #06a884;border-radius:10px 10px 0 0;font-size:14px}.lm-reply button{border:0;background:none;color:#b91c1c;font-weight:700;padding:4px}",
 ".lm-compose{flex:none;display:flex;align-items:center;gap:7px;padding:7px 9px 16px}.lm-inp{flex:1;min-width:0;height:44px;line-height:44px;border:0;border-radius:99px;background:#fff;color:#111b21;padding:0 16px;font:16px/44px inherit;font-family:inherit;font-size:16px}span.lm-inp{color:#667781;font-size:14.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}",
 ".lm-send{flex:0 0 44px;width:44px;height:44px;border:0;border-radius:50%;background:#06a884;color:#fff;display:grid;place-items:center;font-size:18px}.lm-send.off{opacity:.45}",
+".lm-blocks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px}.lm-bk{grid-column:span 2;min-width:0;display:flex;flex-direction:column}.lm-bk.ph{grid-column:span 1}.lm-bk.top{align-self:start}.lm-bk>.lm-card{flex:1 0 auto}.lm-bk>.lm-btn{margin-top:12px;width:100%;flex:1 0 auto}.lm-bk .lm-tb{margin-top:0}.lm-bk.half .lm-nb-g{font-size:18px}.lm-bk.half .lm-nb h3{font-size:22px}.lm-bk.half .lm-nb-w{font-size:15px}.lm-bk.half .lm-nb-pg.l{background:repeating-linear-gradient(transparent 0 29px,#b9d3ee 29px 30px) 0 9px,#fffdf4}.lm-bk.half .lm-nb-pg.r:after{display:none}.lm-bk.half .lm-nb-g>.a,.lm[dir=rtl] .lm-bk.half .lm-nb-g>.b{padding:0 27px 0 11px}.lm-bk.half .lm-nb-g>.b,.lm[dir=rtl] .lm-bk.half .lm-nb-g>.a{padding:0 11px 0 27px}.lm-bk.half .lm-road{display:none}@media(min-width:900px){.lm-bk.half{grid-column:span 1}.lm-daygrid.flip{grid-template-columns:372px minmax(0,1fr)}.lm-daygrid.flip>.lm-card,.lm-daygrid.flip .lm-chalside{grid-column:2}.lm-daygrid.flip .lm-phonecell{grid-column:1}.lm-bk.half .lm-daygrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.lm-bk.half .lm-phonecell,.lm-bk.half .lm-chalside{grid-column:1;grid-row:auto}}",
+".lm-arrbar{position:sticky;top:8px;z-index:20;background:#fdf6e3;color:var(--ink);border-radius:20px;padding:14px 16px;box-shadow:0 14px 34px rgba(0,0,0,.45)}.lm-arrbar h1{margin:0;font-size:21px}.lm-arrbar p{margin:3px 0 0;font-size:14px}.lm-arrbar p.bad{color:#b91c1c;font-weight:800}.lm-arrbar p.good{color:#0a7d3b;font-weight:800}",
+".lm-arrbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.lm-arrbtns button{min-height:44px;border:0;border-radius:13px;padding:0 14px;font-weight:800;font-size:14.5px;background:#e2e9f4;color:var(--ink)}.lm-arrbtns .go{background:#0a7d3b;color:#fff;font-size:16px;padding:0 20px}.lm-arrbtns button:disabled{opacity:.42;cursor:default}",
+".lm-pin{margin-top:14px;border:1px dashed rgba(255,255,255,.45);border-radius:14px;padding:11px 14px;color:#cfe0f7;font-size:14px;text-align:center}",
+".lm-mv .lm-bk{position:relative;margin-top:14px;border:2px dashed rgba(246,201,123,.6);border-radius:22px;padding:0 8px 10px;cursor:grab;user-select:none;-webkit-user-select:none}.lm-mv .lm-bk.off{opacity:.25}.lm-mv .lm-bk.swap{border:3px solid #3cc47c;background:rgba(60,196,124,.18)}.lm-arrbody{pointer-events:none;display:flex;flex-direction:column;flex:1;max-height:330px;overflow:hidden}.lm-arrbody>.lm-card{flex:1 0 auto;margin-top:4px}.lm-arrbody>.lm-btn,.lm-arrbody>.lm-cta,.lm-arrbody>.lm-today{margin-top:4px}",
+".lm-arrh{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:7px 0}.lm-grip{display:flex;align-items:center;gap:8px;flex:1 1 130px;min-height:40px;font-weight:800;font-size:14px;color:#ffe3b0;touch-action:none}.lm-grip:before{content:'⠿';font-size:22px;line-height:1}.lm-arrh button{min-width:40px;min-height:40px;border:1px solid rgba(255,255,255,.35);border-radius:11px;background:#12385f;color:#fff;font-weight:700;font-size:13px;padding:0 10px}.lm-arrh button:disabled{opacity:.35;cursor:default}",
+".lm-ghost{position:fixed;z-index:60;pointer-events:none;opacity:.88;transform:rotate(-1.5deg);box-shadow:0 24px 60px rgba(0,0,0,.6);background:#0d2c52;border-radius:22px;max-height:230px;overflow:hidden;color:#fff}.lm-dropline{position:fixed;z-index:59;pointer-events:none;background:#3cc47c;border-radius:9px;box-shadow:0 0 14px #3cc47c}",
+".lm-tray{margin-top:22px;border:2px dashed rgba(255,255,255,.4);border-radius:22px;padding:14px 16px}.lm-tray.swap{border-color:#ff8a7a;background:rgba(217,45,32,.22)}.lm-tray h2{margin:0;font-size:18px}.lm-tray .lm-arrh{border-top:1px solid rgba(255,255,255,.15);cursor:grab;user-select:none;-webkit-user-select:none}.lm-mv.phone{max-width:430px}.lm-mv.phone .lm-bk{grid-column:span 2}.lm-mv.phone .lm-bk.ph{grid-column:span 1}.lm-mv.phone .lm-road{display:none}",
 ".lm-voc{margin:10px 0;border:1px solid #ddd;border-radius:12px;padding:8px 12px}.lm-voc summary{font-weight:700;cursor:pointer}.lm-voc .r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #eee}.lm-voc .r:last-child{border:0}.lm-voc button{border:1px solid #ccc;background:#fff;border-radius:8px;padding:3px 9px}",
 ".lm-pieces{font-size:21px;line-height:2}.lm-pieces button{border:0;background:transparent;font:inherit;padding:2px 5px;border-radius:8px;color:var(--ink)}",
 ".lm-pieces button.sel{background:#ffe3a1;outline:2px solid var(--gold)}.lm-pieces button.fixed{background:#d9f2e2}",
@@ -557,41 +565,58 @@ function meetUrl(v){v=String(v||"").trim();
    data.meet only then, so nothing else (e.g. the teacher's own link in fields) may count. */
 function joinShown(){return !data.frozen&&!data.softwareOnly&&!!meetUrl(data.meet);}
 
-function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(data.tankSize)||10),
+/* ===== Movable blocks (Dan 22 Dec 2026: "drag and drop the elements we make") =====
+   Each part of the student page is one block. To add a new one: give it an id here, a name in
+   BLOCK_NAMES and a place in DEFAULT_ROWS. It then shows up in Arrange the Student Page by itself.
+   A saved layout is {v:1,rows:[["next"],["learn","whatsapp"]],hidden:[]}: a row holds one or two blocks. */
+var DEFAULT_ROWS=[["next"],["join"],["learn","whatsapp"],["email"],["hint"],["notebook"],["fuel"],["stickers"],["today"],["word","challenge"],["follow"]];
+var BLOCK_NAMES={next:["Next Lesson","השיעור הבא"],join:["Join Lesson Button","כפתור כניסה לשיעור"],learn:["Let's Learn Button","כפתור Let's Learn"],
+  whatsapp:["WhatsApp Button","כפתור וואטסאפ"],email:["Email Button","כפתור מייל"],hint:["Small Note About New Tabs","הערה על לשוניות"],
+  notebook:["Notebook: Class and Homework","מחברת: שיעור ושיעורי בית"],fuel:["Fuel Gauge","מד הדלק"],stickers:["Sticker Book","אלבום המדבקות"],
+  today:["\"Today\" Heading","הכותרת \"היום\""],word:["Word of the Day","מילת היום"],challenge:["Daily Challenge","האתגר היומי"],follow:["Follow Daniel","עקבו אחרי דניאל"]};
+var ALWAYS_ON={join:1,fuel:1}; /* can move, cannot be hidden: Join has its own switch, fuel is the lessons left */
+var SMALL_BTN={learn:1,whatsapp:1,email:1}; /* may sit side by side on a phone too */
+function cleanLayout(l){var seen={},rows=[],hidden=[];
+  var ok=function(id){return typeof id==="string"&&Object.prototype.hasOwnProperty.call(BLOCK_NAMES,id)&&!seen[id];};
+  if(!l||!Array.isArray(l.rows))return{v:1,rows:DEFAULT_ROWS.map(function(r){return r.slice();}),hidden:[]};
+  l.rows.forEach(function(r){var o=[];(Array.isArray(r)?r:[]).forEach(function(id){if(ok(id)&&o.length<2){seen[id]=1;o.push(id);}});if(o.length)rows.push(o);});
+  (Array.isArray(l.hidden)?l.hidden:[]).forEach(function(id){if(ok(id)&&!ALWAYS_ON[id]){seen[id]=1;hidden.push(id);}});
+  /* a block made after this layout was saved goes in just after its usual neighbour */
+  var flat=[].concat.apply([],DEFAULT_ROWS);
+  flat.forEach(function(id,k){if(seen[id])return;seen[id]=1;var at=0;
+    for(var q=k-1;q>=0&&!at;q--)rows.forEach(function(r,n){if(r.indexOf(flat[q])>-1)at=n+1;});
+    rows.splice(at,0,[id]);});
+  return{v:1,rows:rows,hidden:hidden};}
+function liveRows(){return cleanLayout(data.layout).rows;}
+function rowsHtml(rows,B,wrap){return '<div class="lm-blocks">'+rows.map(function(r,n){
+  var on=r.filter(function(id){return B[id];}),ph=on.length===2&&SMALL_BTN[on[0]]&&SMALL_BTN[on[1]];
+  /* the word and the chat share one grid, so the word sits beside the phone */
+  if(!wrap&&on.length===2&&on.indexOf("word")>-1&&on.indexOf("challenge")>-1){var f=on[0]==="challenge";
+    return '<div class="lm-bk"><div class="lm-today lm-tb"><div class="lm-daygrid'+(f?" flip":"")+'">'+(f?chalHome()+B.word:B.word+chalHome())+"</div></div></div>";}
+  return on.map(function(id){return '<div class="lm-bk'+(on.length===2?" half":"")+(ph?" ph":"")+(!wrap&&(on.indexOf("challenge")>-1||on.indexOf("stickers")>-1)?" top":"")+'"'+(wrap?wrap(id,n,on):">"+B[id])+"</div>";}).join("");}).join("")+"</div>";}
+function studentBlocks(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(data.tankSize)||10),
   free=num(data.freeLessons),warn=!data.frozen&&!data.softwareOnly,fs=fuelState(left,tank,warn),low=fs==="quarter"||fs==="last"||fs==="empty",
   fuelHref=esc(waLink(L.fuelMsg(left))),dt=nextLesson(),
   daily=data.daily||{},streak=num(daily.streak),word=data.word||{},
   stickers=Math.min(100,num(data.stickers!=null?data.stickers:data.packagesBought));
-  var h=(low?'<a class="lm-warnbar '+fs+'" target="_blank" rel="noopener" href="'+fuelHref+'"><span>⛽ '+esc(L.fuelBar(left))+"</span><u>"+esc(L.fuelBarGo)+"</u></a>":"")+
-    holidayHtml()+'<div class="lm-hero"><img class="lm-logo" src="'+esc(window.__LM_LOGO||LOGO)+
-    '" alt="Goldman\'s English School" width="190" height="190">'+
-    "<h1>"+esc(greeting())+'</h1><div class="lm-date">'+esc(dateLine())+"</div>"+
-    '<div class="lm-clock" id="lm-clock">'+esc(L.israelTime+" "+clockText()+weatherText())+"</div>"+
-    '<div class="lm-flags" role="group" aria-label="'+esc(lang==="he"?"שפה":"Language")+'">'+
-    '<button data-lm-lang="en" class="'+(lang==="en"?"on":"")+'">'+FLAG_EN+"English</button>"+
-    '<button data-lm-lang="he" class="'+(lang==="he"?"on":"")+'">'+FLAG_HE+"עברית</button></div>"+(locked("stickers")?"":stickerBadge(stickers))+"</div>"+
-    banner()+
-    /* next lesson + join CTA */
-    (locked("calendar")?"":'<button class="lm-card" data-lm-open="calendar"><div class="lm-row">'+
+  return {
+  next:(locked("calendar")?"":'<button class="lm-card" data-lm-open="calendar"><div class="lm-row">'+
       '<span class="lm-chip">'+I.cal+'</span><span><span class="lm-eyebrow">'+esc(L.next)+
-      "</span><h3>"+esc(nextLabel(dt))+'</h3></span><span class="lm-chev">›</span></div></button>')+
-    (joinShown()?'<a class="lm-cta" data-lm-join href="'+esc(meetUrl(data.meet))+
+      "</span><h3>"+esc(nextLabel(dt))+'</h3></span><span class="lm-chev">›</span></div></button>'),
+  join:(joinShown()?'<a class="lm-cta" data-lm-join href="'+esc(meetUrl(data.meet))+
       '" target="_blank" rel="noopener">'+esc(L.join)+"</a>":"")+
     (joinMsg&&joinShown()?'<div class="lm-joinmsg" role="status">'+
       esc(L.joinOpened)+
       ' <a target="_blank" rel="noopener" href="'+esc(waLink("Hi Daniel, I can't join my lesson. "))+
-      '">WhatsApp</a></div>':"")+
-    '<div class="lm-btns">'+
-    '<a class="lm-btn lm-b-learn" href="'+esc(learnUrl())+'" target="_blank" rel="noopener">'+
-      I.book+"Let's Learn</a>"+
-    '<a class="lm-btn lm-b-wa" href="'+esc(waLink("Hi Daniel, "))+
-      '" target="_blank" rel="noopener">'+I.wa+esc(L.wa)+"</a>"+
-    '<button class="lm-btn lm-b-mail" style="grid-column:span 2" data-lm-mail>'+I.mail+esc(L.mail)+"</button></div>"+
-    '<div class="lm-hint">'+esc(L.learnHint)+"</div>"+
-    /* route + stickers rich cards (above Today, Dan v2) */
-    notebookHtml()+
-    /* fuel gauge: just above the sticker book (Dan 22 Dec) */
-    '<section class="lm-card lm-fuel '+fs+(low?" low":"")+'">'+(low?'<div class="lm-hazard"></div>':"")+
+      '">WhatsApp</a></div>':""),
+  learn:'<a class="lm-btn lm-b-learn" href="'+esc(learnUrl())+'" target="_blank" rel="noopener">'+
+      I.book+"Let's Learn</a>",
+  whatsapp:'<a class="lm-btn lm-b-wa" href="'+esc(waLink("Hi Daniel, "))+
+      '" target="_blank" rel="noopener">'+I.wa+esc(L.wa)+"</a>",
+  email:'<button class="lm-btn lm-b-mail" data-lm-mail>'+I.mail+esc(L.mail)+"</button>",
+  hint:'<div class="lm-hint">'+esc(L.learnHint)+"</div>",
+  notebook:notebookHtml(),
+  fuel:'<section class="lm-card lm-fuel '+fs+(low?" low":"")+'">'+(low?'<div class="lm-hazard"></div>':"")+
     '<div class="lm-eyebrow">'+esc(L.lessons)+"</div>"+
     '<div class="lm-fuel-row">'+gaugeSvg(left,tank,fs)+'<div class="lm-fuel-t"><div class="lm-sub">'+esc(left===1?L.lesson:L.lessons)+" · "+esc(L.pkg(tank))+"</div>"+weeksHtml(left,L)+
     (warn?'<h2 class="lm-fuel-h">'+esc(L.fuel[fs][0])+'</h2><p class="lm-fuel-p">'+esc(L.fuel[fs][1])+"</p>":"")+
@@ -600,22 +625,35 @@ function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(
       '</a><div class="lm-fuel-n">'+esc(L.fuelNote)+"</div>":"")+
     (free&&freeMsg?'<div class="lm-freebox">'+esc(L.freeExplain(free))+
       ' <a target="_blank" rel="noopener" style="color:#ffd9a0;font-weight:800" href="'+
-      esc(waLink("Hi Daniel, I'd like to use my free lesson."))+'">'+esc(L.freeWa)+"</a></div>":"")+"</section>"+
-    (locked("stickers")?"":stickerCard())+
-    /* TODAY — word + challenge; the chat is a phone on the page (Dan 22 Dec 2026) */
-    '<div class="lm-today"><h2>'+esc(L.today)+'</h2><div class="lm-daygrid">'+
-    '<button class="lm-card" data-lm-open="word"><span class="lm-eyebrow">📖 '+esc(L.word)+"</span>"+
+      esc(waLink("Hi Daniel, I'd like to use my free lesson."))+'">'+esc(L.freeWa)+"</a></div>":"")+"</section>",
+  stickers:(locked("stickers")?"":stickerCard()),
+  today:'<div class="lm-today"><h2>'+esc(L.today)+"</h2></div>",
+  word:'<button class="lm-card" data-lm-open="word"><span class="lm-eyebrow">📖 '+esc(L.word)+"</span>"+
       (word.word?'<div class="lm-word" dir="ltr">'+esc(word.word)+"</div>"+
         (word.type?'<span class="lm-word-type">'+esc(word.type)+"</span>":"")+
         '<div class="lm-sub">'+esc(L.wordTap)+"</div>"
-       :'<div class="lm-sub">'+esc(L.wordNew)+"</div>")+"</button>"+
-    (locked("challenge")?"":chalHome())+"</div></div>"+
-    /* follow */
-    '<section class="lm-card lm-follow"><h3 style="margin:0;font-size:20px">'+esc(L.follow)+
+       :'<div class="lm-sub">'+esc(L.wordNew)+"</div>")+"</button>",
+  challenge:locked("challenge")?"":'<div class="lm-today lm-tb"><div class="lm-daygrid">'+chalHome()+"</div></div>",
+  follow:'<section class="lm-card lm-follow"><h3 style="margin:0;font-size:20px">'+esc(L.follow)+
     '</h3><div class="lm-sub">'+esc(L.followSub)+'</div><div class="lm-follow-icons">'+
     '<a href="'+FB_URL+'" target="_blank" rel="noopener noreferrer" aria-label="Goldman\'s English School on Facebook">'+ICON_FB+"</a>"+
     '<a href="'+IG_URL+'" target="_blank" rel="noopener noreferrer" aria-label="Goldman\'s English School on Instagram">'+ICON_IG+"</a>"+
-    "</div></section>"+
+    "</div></section>"
+  };}
+
+function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(data.tankSize)||10),
+  warn=!data.frozen&&!data.softwareOnly,fs=fuelState(left,tank,warn),low=fs==="quarter"||fs==="last"||fs==="empty",
+  fuelHref=esc(waLink(L.fuelMsg(left)));
+  var h=(low?'<a class="lm-warnbar '+fs+'" target="_blank" rel="noopener" href="'+fuelHref+'"><span>⛽ '+esc(L.fuelBar(left))+"</span><u>"+esc(L.fuelBarGo)+"</u></a>":"")+
+    holidayHtml()+'<div class="lm-hero"><img class="lm-logo" src="'+esc(window.__LM_LOGO||LOGO)+
+    '" alt="Goldman\'s English School" width="190" height="190">'+
+    "<h1>"+esc(greeting())+'</h1><div class="lm-date">'+esc(dateLine())+"</div>"+
+    '<div class="lm-clock" id="lm-clock">'+esc(L.israelTime+" "+clockText()+weatherText())+"</div>"+
+    '<div class="lm-flags" role="group" aria-label="'+esc(lang==="he"?"שפה":"Language")+'">'+
+    '<button data-lm-lang="en" class="'+(lang==="en"?"on":"")+'">'+FLAG_EN+"English</button>"+
+    '<button data-lm-lang="he" class="'+(lang==="he"?"on":"")+'">'+FLAG_HE+"עברית</button></div>"+(locked("stickers")||cleanLayout(data.layout).hidden.indexOf("stickers")>-1?"":stickerBadge(earned()))+"</div>"+
+    banner()+
+    rowsHtml(liveRows(),studentBlocks())+
     '<nav class="lm-foot"><button data-lm-tour>'+I.compass+esc(L.tour)+"</button>"+
     '<button data-lm-open="profile">'+I.help+esc(L.help)+"</button>"+
     '<button data-lm-out>'+I.out+esc(L.out)+"</button></nav>";
@@ -689,7 +727,7 @@ function mountBook(){var el=root.querySelector("[data-lm-book]");if(bookEye){boo
     if(es[es.length-1].isIntersecting){bookNear=true;mountBook();}},{rootMargin:"700px"});bookEye.observe(el);return;}
   if(!window.__LM_STICKERS)loadStickers();if(!window.StickerBook&&!bookErr)loadBook();
   if(!window.__LM_STICKERS||!window.StickerBook){if(bookErr)el.textContent=t().stickErr;return;}
-  var n=earned();window.StickerBook.mount(el,{n:n,lang:lang,who:email()||data.name,dates:data.stickerDates});}
+  var n=view==="arrange"?ARR_SAMPLE.stickers:earned();window.StickerBook.mount(el,{n:n,lang:lang,who:email()||data.name,dates:data.stickerDates});}
 /* The count at the top of the page, seen at a glance */
 function stickerBadge(n){var L=t();
   return '<div><button class="lm-stk" data-lm-tobook><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 7l12.6 26.6 29.2 3.8-21.4 20.2 5.4 29L50 72.6 24.2 86.6l5.4-29L8.2 37.4l29.2-3.8z" fill="#ff4f7b" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg><b>'+n+
@@ -700,7 +738,8 @@ function stickerCard(){var L=t();
 /* Dan 22 Dec: Help only explains how the dashboard works — no student details here.
    Third item in a faq row = the box it describes; skipped when that box is hidden. */
 function profilePanel(){var L=t(),body="";
-  L.faq.forEach(function(q){if(q[2]&&locked(q[2]))return;
+  var hid=cleanLayout(data.layout).hidden;
+  L.faq.forEach(function(q){if(q[2]&&(locked(q[2])||hid.indexOf(q[2]==="calendar"?"next":q[2])>-1))return;
     body+="<h3>"+esc(q[0])+"</h3><p class='lm-sub'>"+esc(q[1])+"</p>";});
   return sheet(L.profile,body);}
 
@@ -1061,6 +1100,147 @@ function notesText(v){if(Array.isArray(v))return v.map(notesText).filter(Boolean
   if(v&&typeof v==="object")return Object.keys(v).map(function(k){
     return k+": "+notesText(v[k]);}).join("\n");
   return String(v||"").replace(/\s*\|\s*/g,"\n").trim();}
+/* ===== Arrange the Student Page (Dan 22 Dec 2026) =====
+   Teacher only. Shows the real student blocks with made-up details; nothing reaches students until
+   Make It Live, which goes through bridge.saveLayout (the server checks the teacher sign-in). */
+var arr={cur:null,live:null,prev:null,hist:[],state:"",msg:"",bad:false,busy:false,phone:false,drag:null,late:false,focus:""};
+var ARR_KEY="lmArrangeDraft";
+var ARR_SAMPLE={name:"Sample",_studentView:true,lessonsLeft:7,tankSize:10,freeLessons:0,lessons:[{day:"Tuesday",time:"17:00"}],
+  meet:"https://meet.google.com/abc-defg-hij",topics:["Small Talk Before Meetings"],homework:["Write Five Small Talk Questions"],stickers:7,
+  word:{word:"deadline",type:"noun"},daily:{label:"Today",streak:4,toNext:11,perSticker:15,pieces:[{t:"Shawn:",hdr:1,br:1},{t:"I"},{t:"wait"},{t:"outside"},{t:"the"},{t:"gym."},
+    {t:"Tamir:",hdr:1,br:1},{t:"Give"},{t:"me"},{t:"five"},{t:"minutes."},{t:"Topaz:",hdr:1,br:1},{t:"Dinner"},{t:"is"},{t:"ready!"}]}};
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+function copyL(l){return JSON.parse(JSON.stringify(l));}
+function bName(id){return BLOCK_NAMES[id][lang==="he"?1:0];}
+function arrOpen(){arr.state="loading";arr.cur=null;arr.hist=[];arr.msg="";arr.bad=false;render("arrange");
+  try{root.scrollIntoView({block:"start"});}catch(e){}
+  Promise.resolve().then(function(){return bridge.getLayout();}).then(function(r){
+    if(!r||r.ok!==true)throw 0;
+    arr.live=cleanLayout(r.layout);arr.prev=r.prev?cleanLayout(r.prev):null;arr.cur=copyL(arr.live);
+    try{var d=JSON.parse(localStorage.getItem(ARR_KEY)||"null");
+      if(d&&same(cleanLayout(d.from),arr.live)&&!same(cleanLayout(d.cur),arr.live)){arr.cur=cleanLayout(d.cur);
+        arr.msg=lang==="he"?"המשכנו מהסידור שלא פרסמת.":"Carried on from the changes you hadn't made live.";}}catch(e){}
+    arr.state="ready";if(view==="arrange")render("arrange");
+  }).catch(function(){arr.state="error";if(view==="arrange")render("arrange");});}
+function arrDraft(){try{if(same(arr.cur,arr.live))localStorage.removeItem(ARR_KEY);
+  else localStorage.setItem(ARR_KEY,JSON.stringify({from:arr.live,cur:arr.cur}));}catch(e){}}
+function arrDo(fn,focus){if(arr.busy)return;var was=copyL(arr.cur);fn(arr.cur);
+  arr.cur.rows=arr.cur.rows.filter(function(r){return r.length;});
+  if(!same(was,arr.cur)){arr.hist.push(was);if(arr.hist.length>50)arr.hist.shift();}
+  arr.msg="";arr.bad=false;arr.focus=focus||"";arrDraft();render("arrange");}
+function rowOf(l,id){for(var i=0;i<l.rows.length;i++)if(l.rows[i].indexOf(id)>-1)return i;return -1;}
+function takeOut(l,id){var i=rowOf(l,id);if(i>-1){l.rows[i]=l.rows[i].filter(function(x){return x!==id;});}
+  l.hidden=l.hidden.filter(function(x){return x!==id;});}
+function arrDrop(id,to){if(!to)return;arrDo(function(l){
+  if(to.how==="hide"){if(ALWAYS_ON[id]||l.hidden.indexOf(id)>-1)return;takeOut(l,id);l.hidden.push(id);return;}
+  if(to.how==="swap"){var a=rowOf(l,id),b=rowOf(l,to.id),x=l.rows[a].indexOf(id),y=l.rows[b].indexOf(to.id);
+    l.rows[a][x]=to.id;l.rows[b][y]=id;return;}
+  takeOut(l,id);var n=rowOf(l,to.id);
+  if(to.how==="left")l.rows[n].unshift(id);else if(to.how==="right")l.rows[n].push(id);
+  else l.rows.splice(to.how==="after"?n+1:n,0,[id]);});}
+function arrangeHtml(){var he=lang==="he",x=function(e,h){return esc(he?h:e);};
+  if(arr.state!=="ready")return '<div class="lm-arrbar"><h1>'+x("Arrange the Student Page","סידור עמוד התלמיד")+'</h1><p role="status"'+(arr.state==="error"?' class="bad"':"")+">"+
+    (arr.state==="error"?x("Couldn't load the student page layout. Please try again.","לא הצלחנו לטעון את הסידור. נסה שוב."):x("Loading…","טוען…"))+'</p><div class="lm-arrbtns">'+
+    (arr.state==="error"?"<button data-arr=\"retry\">"+x("Try Again","לנסות שוב")+"</button>":"")+'<button data-arr="close">'+x("Close","סגירה")+"</button></div></div>";
+  var changed=!same(arr.cur,arr.live),keep=data,B;
+  data=Object.assign({},ARR_SAMPLE);
+  try{B=studentBlocks();}finally{data=keep;}
+  var last=arr.cur.rows.length-1;
+  var h='<div class="lm-arrbar"><h1>'+x("Arrange the Student Page","סידור עמוד התלמיד")+'</h1><p role="status" class="'+(arr.bad?"bad":!changed?"good":"")+'">'+
+    esc(arr.msg||(changed?(he?"יש שינויים שעוד לא פורסמו. התלמידים עדיין רואים את העמוד הקודם.":"Changes not live yet. Students still see the old page."):(he?"זה מה שהתלמידים רואים עכשיו.":"This is what students see now.")))+
+    '</p><div class="lm-arrbtns"><button class="go" data-arr="live"'+(changed&&!arr.busy?"":" disabled")+">"+(arr.busy?x("Saving…","שומר…"):x("Make It Live","לפרסם"))+"</button>"+
+    '<button data-arr="undo"'+(arr.hist.length&&!arr.busy?"":" disabled")+">"+x("Undo","ביטול")+"</button>"+
+    '<button data-arr="phone" aria-pressed="'+arr.phone+'">'+(arr.phone?x("Show Laptop","תצוגת מחשב"):x("Show Phone","תצוגת טלפון"))+"</button>"+
+    (arr.prev&&!same(arr.prev,arr.cur)?'<button data-arr="prev">'+x("Last Live Version","הגרסה הקודמת")+"</button>":"")+
+    '<button data-arr="reset">'+x("Original Layout","הסידור המקורי")+'</button><button data-arr="close">'+x("Close","סגירה")+"</button></div></div>"+
+    '<div class="lm-pin">'+x("Logo, greeting and language buttons always stay on top","הלוגו, הברכה וכפתורי השפה תמיד למעלה")+"</div>"+
+    rowsHtml(arr.cur.rows,B,function(id,n,on){var two=on.length===2,nx=arr.cur.rows[n+1],b=function(act,label,name,dis){
+      return '<button data-arr="'+act+'" data-id="'+id+'" aria-label="'+esc(name+": "+bName(id))+'"'+(dis?" disabled":"")+">"+esc(label)+"</button>";};
+      return ' data-bk="'+id+'"><div class="lm-arrh"><span class="lm-grip">'+esc(bName(id))+"</span>"+
+        b("up","↑",he?"למעלה":"Move Up",n===0)+b("down","↓",he?"למטה":"Move Down",n===last)+
+        (two?b("split",he?"רוחב מלא":"Full Width",he?"רוחב מלא":"Full Width"):b("pair",he?"זה לצד זה":"Side by Side",he?"לצד הבא":"Side by Side With the Next One",!nx||nx.length!==1))+
+        (ALWAYS_ON[id]?"":b("hide",he?"הסתרה":"Hide",he?"הסתרה":"Hide"))+
+        '</div><div class="lm-arrbody" inert>'+B[id]+"</div>";})+
+    '<div class="lm-pin">'+x("Tour, help and sign out always stay at the bottom","סיור, עזרה ויציאה תמיד למטה")+"</div>"+
+    '<section class="lm-tray" data-arrtray><h2>'+x("Hidden Blocks","חלקים מוסתרים")+'</h2><div class="lm-sub">'+
+    x("Drag a block here to hide it from students.","גוררים לכאן חלק כדי להסתיר אותו מהתלמידים.")+"</div>"+
+    arr.cur.hidden.map(function(id){return '<div class="lm-arrh" data-hid="'+id+'"><span class="lm-grip">'+esc(bName(id))+'</span><button data-arr="show" data-id="'+id+'">'+
+      x("Put Back","להחזיר")+"</button></div>";}).join("")+"</section>";
+  return h;}
+function arrSave(){arr.busy=true;arr.msg="";arr.bad=false;render("arrange");var want=copyL(arr.cur);
+  Promise.resolve().then(function(){return bridge.saveLayout(want);}).then(function(r){
+    if(!r||r.ok!==true||!same(cleanLayout(r.layout),want))throw 0;
+    arr.prev=arr.live;arr.live=want;arr.hist=[];arrDraft();
+    arr.msg=lang==="he"?"פורסם! התלמידים יראו את זה בפעם הבאה שיפתחו את העמוד.":"Live! Students see it the next time they open their page.";
+  }).catch(function(e){arr.bad=true;
+    var out=/SESSION_EXPIRED/.test(String(e&&e.message||e));
+    arr.msg=lang==="he"?(out?"החיבור שלך פג. התחבר שוב, הסידור שלך נשמר במחשב הזה.":"הפרסום לא הצליח. השינויים שלך עדיין כאן, נסה שוב."):
+      (out?"You've been signed out. Sign in again: your changes are kept on this computer.":"That didn't go live. Your changes are still here, please try again.");
+  }).then(function(){arr.busy=false;if(view==="arrange")render("arrange");});}
+function bindArrange(){root.querySelectorAll("[data-lm-arrange]").forEach(function(b){b.onclick=arrOpen;});
+  if(view!=="arrange")return;
+  root.querySelectorAll("[data-arr]").forEach(function(b){b.onclick=function(){var a=b.getAttribute("data-arr"),id=b.getAttribute("data-id");
+    if(a==="close"){render(null);return;}
+    if(a==="retry"){arrOpen();return;}
+    if(arr.busy)return;
+    if(a==="live"){arrSave();return;}
+    if(a==="phone"){arr.phone=!arr.phone;render("arrange");return;}
+    if(a==="undo"){arr.cur=arr.hist.pop();arr.msg="";arr.bad=false;arrDraft();render("arrange");return;}
+    if(a==="hide"){arrDrop(id,{how:"hide"});return;}
+    arrDo(function(l){var n=rowOf(l,id),q;
+      if(a==="reset"||a==="prev"){q=a==="reset"?cleanLayout(null):copyL(arr.prev);l.rows=q.rows;l.hidden=q.hidden;}
+      else if(a==="show"){takeOut(l,id);l.rows.push([id]);}
+      else if(a==="split"){q=l.rows[n];l.rows.splice(n,1,[q[0]],[q[1]]);}
+      else if(a==="pair"){l.rows.splice(n,2,[id,l.rows[n+1][0]]);}
+      else{q=a==="up"?n-1:n+1;var tmp=l.rows[q];if(!tmp)return;l.rows[q]=l.rows[n];l.rows[n]=tmp;}
+    },id?a+"|"+id:"");};});
+  if(arr.focus){var f=arr.focus.split("|"),el=root.querySelector('[data-arr="'+f[0]+'"][data-id="'+f[1]+'"]')||root.querySelector('[data-bk="'+f[1]+'"] button');
+    arr.focus="";if(el&&el.disabled)el=root.querySelector('[data-bk="'+f[1]+'"] button:not(:disabled)');if(el)el.focus();}
+  root.querySelectorAll("[data-bk],[data-hid]").forEach(function(el){el.onpointerdown=function(e){
+    if(e.button||arr.busy||arr.drag||e.target.closest("button"))return;
+    if(e.pointerType!=="mouse"&&!e.target.closest(".lm-grip"))return; /* fingers can still scroll the page */
+    arrDrag(el,e);};});}
+function arrDrag(el,e0){var id=el.getAttribute("data-bk")||el.getAttribute("data-hid"),box=el.getBoundingClientRect(),
+    dx=e0.clientX-box.left,dy=Math.min(e0.clientY-box.top,60),px=e0.clientX,py=e0.clientY,ghost=null,line=null,to=null,raf=0,pid=e0.pointerId;
+  function scroller(){for(var n=root;n&&n!==document.body&&n!==document.documentElement;n=n.parentElement){
+    if(n.scrollHeight>n.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(n).overflowY))return n;}return document.scrollingElement||document.documentElement;}
+  var sc=scroller();
+  function clear(){root.querySelectorAll(".swap").forEach(function(n){n.classList.remove("swap");});if(line)line.style.display="none";}
+  function show(l,t2,w,h){line.style.cssText="display:block;left:"+l+"px;top:"+t2+"px;width:"+w+"px;height:"+h+"px";}
+  function aim(){clear();to=null;var tray=root.querySelector("[data-arrtray]"),tb=tray.getBoundingClientRect();
+    if(py>=tb.top&&py<=tb.bottom){if(!ALWAYS_ON[id]&&el.hasAttribute("data-bk")){to={how:"hide"};tray.classList.add("swap");}return;}
+    var best=null,bd=1e9,R;root.querySelectorAll("[data-bk]").forEach(function(n){
+      var r=n.getBoundingClientRect(),d=Math.max(r.top-py,py-r.bottom,0)*3+Math.max(r.left-px,px-r.right,0);
+      if(d<bd){bd=d;best=n;R=r;}});
+    if(!best)return;
+    var tid=best.getAttribute("data-bk"),row=arr.cur.rows[rowOf(arr.cur,tid)],fy=(py-R.top)/R.height,fx=(px-R.left)/R.width,
+      mine=row.indexOf(id)>-1,W=root.querySelector(".lm-blocks").getBoundingClientRect(),rtl=lang==="he";
+    if(tid===id&&!(row.length===2&&(fy<.25||fy>.75)))return;
+    if(row.length===2){
+      if(fy<.25||fy>.75){to={how:fy<.5?"before":"after",id:tid===id?row[row[0]===id?1:0]:tid};show(W.left,fy<.5?R.top-10:R.bottom+4,W.width,6);return;}
+      if(el.hasAttribute("data-bk")){to={how:"swap",id:tid};best.classList.add("swap");}
+      else{to={how:fy<.5?"before":"after",id:tid};show(W.left,fy<.5?R.top-10:R.bottom+4,W.width,6);}
+      return;}
+    if(fx<.25||fx>.75){var l=fx<.5;to={how:l!==rtl?"left":"right",id:tid};show(l?R.left-3:R.right-3,R.top,6,R.height);return;}
+    to={how:fy<.5?"before":"after",id:tid};show(W.left,fy<.5?R.top-10:R.bottom+4,W.width,6);}
+  function tick(){if(!ghost)return;var bar=root.querySelector(".lm-arrbar").getBoundingClientRect().bottom,H=window.innerHeight,
+      v=py<bar+60?-Math.min(18,(bar+60-py)/5):py>H-90?Math.min(18,(py-H+90)/5):0;
+    if(v){sc.scrollTop+=v;aim();}raf=requestAnimationFrame(tick);}
+  function move(e){if(e.pointerId!==pid)return;px=e.clientX;py=e.clientY;
+    if(!ghost){if(Math.abs(px-e0.clientX)+Math.abs(py-e0.clientY)<6)return;
+      arr.drag=id;ghost=el.cloneNode(true);ghost.className="lm-ghost";ghost.style.width=box.width+"px";ghost.removeAttribute("data-bk");ghost.removeAttribute("data-hid");
+      line=document.createElement("div");line.className="lm-dropline";root.appendChild(line);root.appendChild(ghost);el.classList.add("off");raf=requestAnimationFrame(tick);}
+    e.preventDefault();ghost.style.left=(px-dx)+"px";ghost.style.top=(py-dy)+"px";aim();}
+  function end(ok){document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);
+    document.removeEventListener("pointercancel",stop);document.removeEventListener("keydown",esc1,true);cancelAnimationFrame(raf);
+    if(!ghost)return;clear();ghost.remove();line.remove();ghost=null;el.classList.remove("off");arr.drag=null;
+    var late=arr.late;arr.late=false;if(ok&&to)arrDrop(id,to);else if(late)render(view);}
+  function up(e){if(e.pointerId===pid)end(true);}
+  function stop(e){if(e.pointerId===pid)end(false);}
+  function esc1(e){if(e.key==="Escape"){e.stopPropagation();end(false);}}
+  document.addEventListener("pointermove",move,{passive:false});document.addEventListener("pointerup",up);
+  document.addEventListener("pointercancel",stop);document.addEventListener("keydown",esc1,true);}
+
 function teacherHomeHtml(){var L=t(),rs=roster(),meet=tJoinMeet(),notes="";
   try{notes=notesText(bridge.teacherNotes?bridge.teacherNotes():(data.teacherNotes||data.notes||""));}catch(e){}
   var h='<div class="lm-hero"><img class="lm-logo" src="'+esc(window.__LM_LOGO||LOGO)+
@@ -1095,6 +1275,9 @@ function teacherHomeHtml(){var L=t(),rs=roster(),meet=tJoinMeet(),notes="";
     '<button class="lm-card" data-lm-open="tmsg"><div class="lm-row"><span class="lm-chip">📨</span><span><h3>'+
     (lang==="he"?"הודעות מוכנות לתלמידים":"Ready Messages for Students")+'</h3><span class="lm-sub">'+
     (lang==="he"?"בוחרים, מעתיקים, שולחים בוואטסאפ":"Pick, copy, send on WhatsApp")+'</span></span><span class="lm-chev">›</span></div></button>'+
+    (bridge.saveLayout&&bridge.getLayout?'<button class="lm-card" data-lm-arrange><div class="lm-row"><span class="lm-chip">🧩</span><span><h3>'+
+    (lang==="he"?"סידור עמוד התלמיד":"Arrange the Student Page")+'</h3><span class="lm-sub">'+
+    (lang==="he"?"גוררים, משחררים, מפרסמים":"Drag, drop, make it live")+'</span></span><span class="lm-chev">›</span></div></button>':"")+
     (bridge.getIdeas?'<button class="lm-card" data-lm-open="tideas" data-lm-ideacard>'+ideaCardIn()+"</button>":"")+
     tTodayHtml()+
     '<nav class="lm-foot"><button data-lm-out>'+I.out+esc(L.out)+"</button></nav>";
@@ -1200,13 +1383,14 @@ function tourHtml(step){var steps=TOUR[lang],nav=TOUR_NAV[lang],s=steps[step],do
 
 var view=null; /* null=home, else panel name; tour step separate */
 var tourStep=-1;
-function render(nextView){if(!root)return;view=nextView||null;
+function render(nextView){if(!root)return;if(arr.drag){arr.late=true;return;}view=nextView||null;
+  if(view==="arrange"&&!isTeacher())view=null;
   root.setAttribute("dir",lang==="he"?"rtl":"ltr");
   root.setAttribute("lang",lang);
   try{document.documentElement.lang=lang;
     document.documentElement.dir=lang==="he"?"rtl":"ltr";}catch(e){}
   if(tHomeMsg&&tJoinMeet())tHomeMsg="";
-  var h=(data.teacherHome&&!data._studentView)?teacherHomeHtml():homeHtml(); /* Claude+Psyduck 2026-12-20 view-as */
+  var h=view==="arrange"?arrangeHtml():(data.teacherHome&&!data._studentView)?teacherHomeHtml():homeHtml(); /* Claude+Psyduck 2026-12-20 view-as */
   if(view==="calendar")h+=calendarPanel();
   else if(view==="profile")h+=profilePanel();
   else if(view==="word"){h+=wordPanel();lazyWordScripts();}
@@ -1220,6 +1404,7 @@ function render(nextView){if(!root)return;view=nextView||null;
   var ae=document.activeElement,typing=!!(ae&&ae.id==="lm-fix"&&root.contains(ae)),at=typing?ae.selectionStart:0;
   root.innerHTML='<div class="lm-wrap">'+h+"</div>";
   try{if(window.Holidays)window.Holidays.bind(root);}catch(e){}
+  if(view==="arrange")root.firstChild.className+=" lm-mv"+(arr.phone?" phone":"");
   bind();
   if(typing){var fx=root.querySelector("#lm-fix");if(fx){fx.focus({preventScroll:true});try{fx.setSelectionRange(at,at);}catch(e){}}}}
 function bindStudents(){root.querySelectorAll("[data-lm-student]").forEach(function(b){
@@ -1227,6 +1412,7 @@ function bindStudents(){root.querySelectorAll("[data-lm-student]").forEach(funct
   root.querySelectorAll("[data-lm-joinsw]").forEach(function(b){
     b.onclick=function(){flipJoin(b.getAttribute("data-lm-joinsw"));};});}
 function bind(){if(isTeacher())ideasLoad();
+  bindArrange();
   root.querySelectorAll("[data-lm-idea]").forEach(function(b){b.onclick=function(){ideaFlip(b.getAttribute("data-lm-idea"));};});
   var ir=root.querySelector("[data-lm-idearetry]");if(ir)ir.onclick=function(){ideas.err=false;render("tideas");};
   root.querySelectorAll("[data-lm-lang]").forEach(function(b){
@@ -1408,7 +1594,7 @@ window.LightMenu={
   setMeet:function(url){url=meetUrl(url);if(data.teacherHome&&!data._studentView)return;
     if(meetUrl(data.meet)===url)return;data.meet=url;if(!url)joinMsg=false;
     if(root&&tourStep<0&&(!view||view==="calendar"))render(view);},
-  _test:{render:render,setTour:function(n){tourStep=n;render(view);},
+  _test:{render:render,arrange:arrOpen,setTour:function(n){tourStep=n;render(view);},
     setLang:function(l){lang=l;render(view);}}
 };
 })();
