@@ -1158,8 +1158,10 @@ function tRow(r,sub,badge,low,overdue){var si=stInfo(r);if(noLink(r))sub=(sub?su
 /* Dan 22 Dec: beside each student with a Meet link, his own Join button (always there) and
    a switch that shows or hides the student's Join button. */
 var joinBusy={},joinErr={};
+/* Dan 23 Dec: a potential student with a Meet link in the sheet (trial lesson) gets the same Join button and switch */
+function canMeet(r){return isActiveSt(r)||(r.status==="potential student"&&!!meetUrl(r.meet));}
 function tMeetCtl(r){var mu=meetUrl(r.meet),on=!!r.joinOn,he=lang==="he";
-  if(!mu||r.frozen||r.softwareOnly||!(isActiveSt(r)||on))return "";
+  if(!mu||r.frozen||r.softwareOnly||!(canMeet(r)||on))return "";
   var nm=r.name||r.id;
   return '<div class="lm-tctl"><a class="lm-tjoin" href="'+esc(mu)+'" target="_blank" rel="noopener" aria-label="'+
     esc(t().join+": "+nm)+'">'+esc(t().join)+"</a>"+
@@ -1424,7 +1426,7 @@ function tStudentPanel(){var L=t(),r=roster().filter(function(x){
   var mu=meetUrl(r.meet);
   /* Dan 21 Dec: Join is a big button when a link exists; no link = red urgent box with the link field */
   /* Dan 21 Dec: only active students get a Meet link, so others get no button, box or warning */
-  if(!isActiveSt(r)){}
+  if(!canMeet(r)){}
   else if(mu){
     body+='<a class="lm-cta" style="margin:12px 0" href="'+esc(mu)+'" target="_blank" rel="noopener">'+esc(L.join)+"</a>"+
       '<details style="margin-top:10px"><summary class="lm-sub">'+esc(L.tSetMeet)+"</summary>"+
