@@ -889,27 +889,64 @@ var ideas={rows:null,loading:false,err:false,busy:{},bad:{}};
 function ideasLoad(){if(ideas.rows||ideas.loading||ideas.err||!bridge.getIdeas)return;ideas.loading=true;
   Promise.resolve(bridge.getIdeas()).then(function(r){ideas.rows=r||[];ideas.loading=false;ideasPaint();})
   .catch(function(){ideas.loading=false;ideas.err=true;ideasPaint();});}
+/* Dan 23 Dec 2026: 10 topics added to Let's Learn = a sticker. Counted per student from "Added" on the Topic Ideas tab;
+   Give the Sticker uses up 10 of them and puts a dated sticker in the student's book. */
+var TOPIC_GOAL=10,gift={busy:"",bad:"",ok:"",day:{}};
+function topicCounts(){if(!bridge.giveTopicSticker)return [];var by={},out=[];
+  (ideas.rows||[]).forEach(function(x){if(!x.sid||x.sid==="t")return;var c=by["_"+x.sid];
+    if(!c){c=by["_"+x.sid]={sid:x.sid,name:x.name,n:0,given:0};out.push(c);}
+    if(x.status==="Added")c.n++;else if(x.status==="Added + Sticker")c.given++;});
+  return out.filter(function(c){return c.n||c.given;}).sort(function(a,b){return b.n-a.n||(a.name<b.name?-1:1);});}
+function topicReady(){return topicCounts().filter(function(c){return c.n>=TOPIC_GOAL;});}
+function ideaAlertIn(){var he=lang==="he";return topicReady().map(function(c){
+  return '<button class="lm-warnbar" style="width:100%;border:0;font-family:inherit;cursor:pointer" data-lm-open="tideas"><span dir="auto">🎉 '+esc(he?c.name+": "+c.n+" נושאים נוספו. מגיעה מדבקה!":c.name+" Has "+c.n+" Topics Added and Earned a Sticker!")+"</span><u>"+(he?"לתת מדבקה":"Give the Sticker")+"</u></button>";}).join("");}
+function topicCountHtml(){var he=lang==="he",cs=topicCounts();if(!cs.length&&!gift.ok)return "";
+  return (gift.ok?'<div role="status" style="color:#0a7d3b;font-weight:700;margin:8px 0">✓ '+esc(gift.ok)+"</div>":"")+
+   (cs.length?'<h3 style="margin:14px 0 4px">'+(he?"נושאים שנוספו (10 = מדבקה)":"Topics Added (10 = a Sticker)")+"</h3>":"")+cs.map(function(c){var on=c.n>=TOPIC_GOAL,d=new Date(),b=gift.busy===c.sid,
+     td=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+    return '<div data-lm-tcount="'+esc(c.sid)+'" style="margin:8px 0;padding:10px 14px;border-radius:14px;background:'+(on?"#fff3d6;border:2px solid #f0b429":"#eef3fa;border:2px solid transparent")+'">'+
+     '<div style="display:flex;justify-content:space-between;gap:10px;font-weight:800"><span dir="auto">'+(on?"🎉 ":"")+esc(c.name)+"</span><span>"+(he?c.n+" מתוך "+TOPIC_GOAL:c.n+" of "+TOPIC_GOAL)+"</span></div>"+
+     '<div style="height:8px;margin-top:7px;border-radius:9px;background:#d3deec;overflow:hidden"><div style="height:100%;width:'+Math.min(100,c.n*100/TOPIC_GOAL)+'%;background:'+(on?"#e39b12":"#155bb5")+'"></div></div>'+
+     (c.given?'<div class="lm-sub" style="margin-top:6px">'+(he?"מדבקות שכבר ניתנו: ":"Stickers Already Given: ")+Math.floor(c.given/TOPIC_GOAL)+"</div>":"")+
+     (on?'<label style="display:block;margin-top:10px;font-weight:700">'+(he?"תאריך קבלת המדבקה":"Date Awarded")+'<input class="lm-input" type="date" data-lm-giftday="'+esc(c.sid)+'" value="'+esc(gift.day[c.sid]||td)+'"'+(b?" disabled":"")+"></label>"+
+       '<button class="act" data-lm-gift="'+esc(c.sid)+'"'+(gift.busy?" disabled":"")+">"+(b?(he?"שומר…":"Saving…"):(he?"לתת את המדבקה":"Give the Sticker"))+"</button>"+
+       (gift.bad===c.sid?'<div role="alert" style="color:#b91c1c;font-weight:700">'+(he?"לא נשמר. רעננו את העמוד ונסו שוב.":"Not saved. Refresh the page and try again.")+"</div>":""):"")+"</div>";}).join("");}
+function giveGift(sid){if(gift.busy)return;var c=topicCounts().filter(function(x){return x.sid===sid;})[0],i=root.querySelector('[data-lm-giftday="'+sid+'"]'),day=i&&i.value;
+  if(!c||!day)return;gift.day[sid]=day;gift.busy=sid;gift.bad="";gift.ok="";render("tideas");
+  Promise.resolve(bridge.giveTopicSticker(sid,day)).then(function(r){if(!r||r.ok!==true)throw 0;
+    (ideas.rows||[]).forEach(function(x){if((r.ids||[]).indexOf(x.id)>-1){x.status="Added + Sticker";x.done=true;}});delete gift.day[sid];
+    gift.ok=lang==="he"?"מדבקה "+r.n+" נוספה לאלבום של "+c.name+".":"Sticker "+r.n+" is in "+c.name+"'s book"+(r.n%5===0?". It earns a free lesson!":".");})
+  .catch(function(){gift.bad=sid;}).then(function(){gift.busy="";if(view==="tideas")render("tideas");else ideasPaint();});}
+function bindIdeas(el){el.querySelectorAll("[data-lm-open]").forEach(function(b){b.onclick=function(){render(b.getAttribute("data-lm-open"));};});}
 function ideasPaint(){if(view==="tideas"){render("tideas");return;}
+  var al=root&&root.querySelector("[data-lm-ideaalert]");if(al){al.innerHTML=ideaAlertIn();bindIdeas(al);}
   var c=root&&root.querySelector("[data-lm-ideacard]");if(c)c.innerHTML=ideaCardIn();}
 function ideaCardIn(){var he=lang==="he",n=(ideas.rows||[]).filter(function(x){return !x.done;}).length;
   return '<div class="lm-row"><span class="lm-chip">💡</span><span><h3>'+(he?"רעיונות לנושאים מתלמידים":"Topic Ideas from Students")+'</h3><span class="lm-sub">'+
     (ideas.rows?(n?(he?n+" רעיונות חדשים":n+" New Idea"+(n>1?"s":"")):(he?"אין רעיונות חדשים":"No New Ideas")):ideas.err?(he?"לא נטען":"Couldn't load"):(he?"טוען…":"Loading…"))+
     "</span></span>"+(n?'<span class="lm-tbadge low">'+n+"</span>":"")+'<span class="lm-chev">›</span></div>';}
+function ideaBtns(x){var he=lang==="he",g=!!bridge.giveTopicSticker,b=function(to,txt,alt){
+    return '<button class="act'+(alt?" alt":"")+'" data-lm-idea="'+esc(x.id)+'" data-to="'+to+'"'+(ideas.busy[x.id]||gift.busy?" disabled":"")+">"+txt+"</button>";},
+    tag=function(s){return '<div style="margin-top:6px;font-weight:800;color:#0a7d3b">✓ '+s+"</div>";},add=b("added",he?"✓ נוסף ל־Let's Learn":"✓ Added to Let's Learn");
+  if(!g)return b(x.done?"new":"done",x.done?(he?"החזרה לחדשים":"Move Back to New"):(he?"✓ טופל":"✓ Done"),x.done);
+  if(x.status==="Added + Sticker")return tag(he?"נוסף, והמדבקה ניתנה":"Added, Sticker Given");
+  var back=b("new",he?"החזרה לחדשים":"Move Back to New",1);
+  if(x.status==="Added")return tag(he?"נוסף ל־Let's Learn":"Added to Let's Learn")+back;
+  return x.done?add+back:add+b("done",he?"טופל, לא נוסף":"Done, Not Added",1);}
 function ideasPanel(){var he=lang==="he",title=he?"רעיונות לנושאים מתלמידים":"Topic Ideas from Students";ideasLoad();
   if(ideas.err)return sheet(title,"<p class='lm-sub'>"+(he?"לא הצלחתי לטעון את הרעיונות.":"Couldn't load the ideas.")+'</p><button class="act" data-lm-idearetry>'+(he?"נסו שוב":"Try Again")+"</button>");
   if(!ideas.rows)return sheet(title,"<p class='lm-sub'>"+(he?"טוען…":"Loading…")+"</p>");
   if(!ideas.rows.length)return sheet(title,"<p class='lm-sub'>"+(he?"עוד אין רעיונות. כשתלמיד יבקש נושא הוא יופיע כאן.":"No ideas yet. When a student requests a topic, it appears here.")+"</p>");
   var one=function(x){return '<div style="border:2px solid '+(x.done?"#d9e2ec":"#f0b429")+';border-radius:14px;padding:12px 14px;margin:10px 0;'+(x.done?"opacity:.75":"background:#fffaf0")+'">'+
     '<b dir="auto" style="display:block;font-size:18px">'+esc(x.topic)+"</b>"+(x.note?'<div dir="auto" style="white-space:pre-wrap;margin-top:4px">'+esc(x.note)+"</div>":"")+
-    '<div class="lm-sub" style="margin-top:6px">'+esc(x.name)+" · "+esc(x.date)+"</div>"+
-    '<button class="act'+(x.done?" alt":"")+'" data-lm-idea="'+esc(x.id)+'"'+(ideas.busy[x.id]?" disabled":"")+">"+(x.done?(he?"החזרה לחדשים":"Move Back to New"):(he?"✓ טופל":"✓ Done"))+"</button>"+
+    '<div class="lm-sub" style="margin-top:6px">'+esc(x.name)+" · "+esc(x.date)+"</div>"+ideaBtns(x)+
     (ideas.bad[x.id]?'<div role="alert" style="color:#b91c1c;font-weight:700">'+(he?"לא נשמר. נסו שוב.":"Not saved. Try again.")+"</div>":"")+"</div>";},
     nw=ideas.rows.filter(function(x){return !x.done;}),dn=ideas.rows.filter(function(x){return x.done;});
-  return sheet(title,(nw.length?nw.map(one).join(""):"<p class='lm-sub'>"+(he?"אין רעיונות חדשים.":"No new ideas.")+"</p>")+
+  return sheet(title,topicCountHtml()+(nw.length?nw.map(one).join(""):"<p class='lm-sub'>"+(he?"אין רעיונות חדשים.":"No new ideas.")+"</p>")+
     (dn.length?"<details><summary class='lm-sub'>"+(he?"טופלו":"Done")+" ("+dn.length+")</summary>"+dn.map(one).join("")+"</details>":""));}
-function ideaFlip(id){var x=(ideas.rows||[]).filter(function(r){return String(r.id)===String(id);})[0];if(!x||ideas.busy[id])return;
-  var want=!x.done;ideas.busy[id]=true;ideas.bad[id]=false;render("tideas");
-  Promise.resolve(bridge.setIdeaDone(id,want)).then(function(r){if(!r||r.ok!==true)throw 0;x.done=want;})
+function ideaFlip(id,to){var x=(ideas.rows||[]).filter(function(r){return String(r.id)===String(id);})[0];if(!x||ideas.busy[id])return;
+  var want=to==="added"?"added":to==="done";ideas.busy[id]=true;ideas.bad[id]=false;render("tideas");
+  Promise.resolve(bridge.setIdeaDone(id,want)).then(function(r){if(!r||r.ok!==true)throw 0;x.done=!!want;x.status=want==="added"?"Added":want?"Done":"New";gift.ok="";})
   .catch(function(){ideas.bad[id]=true;}).then(function(){ideas.busy[id]=false;if(view==="tideas")render("tideas");else ideasPaint();});}
 /* Dan 2026-12-21: after submitting, show the WHOLE chat with each answer marked, then the feedback. */
 var RV_COL={fixed:["#d9f7e3","#0a7d3b"],wrongfix:["#fff0d6","#b45309"],missed:["#fde2e2","#b91c1c"],extra:["#eee","#555"]};
@@ -1277,7 +1314,7 @@ function arrDrag(el,e0){var id=el.getAttribute("data-bk")||el.getAttribute("data
 
 function teacherHomeHtml(){var L=t(),rs=roster(),meet=tJoinMeet(),notes="";
   try{notes=notesText(bridge.teacherNotes?bridge.teacherNotes():(data.teacherNotes||data.notes||""));}catch(e){}
-  var h='<div class="lm-hero"><img class="lm-logo" src="'+esc(window.__LM_LOGO||LOGO)+
+  var h='<div data-lm-ideaalert role="status">'+ideaAlertIn()+'</div><div class="lm-hero"><img class="lm-logo" src="'+esc(window.__LM_LOGO||LOGO)+
     '" alt="Goldman\'s English School" width="190" height="190">'+
     "<h1>"+esc(greeting())+'</h1><div class="lm-date">'+esc(dateLine())+"</div>"+
     '<div class="lm-clock" id="lm-clock">'+esc(L.israelTime+" "+clockText()+weatherText())+"</div>"+
@@ -1366,6 +1403,8 @@ function tStudentPanel(){var L=t(),r=roster().filter(function(x){
   body+="<p><b>"+esc(L.lessons)+":</b> "+rLeft(r)+"</p>";
   var asks=(ideas.rows||[]).filter(function(x){return !x.done&&x.name===r.name;});
   if(asks.length)body+='<div class="lm-asks"><b>💡 '+(lang==="he"?"ביקשו בשיעור הבא":"Topic Requests")+"</b>"+asks.map(function(x){return '<div dir="auto">'+esc(x.topic)+"</div>";}).join("")+"</div>";
+  var tc=topicCounts().filter(function(c){return c.sid===String(r.id);})[0];
+  if(tc)body+="<p><b>"+(lang==="he"?"נושאים שנוספו":"Topics Added")+":</b> "+(lang==="he"?tc.n+" מתוך "+TOPIC_GOAL+" למדבקה הבאה":tc.n+" of "+TOPIC_GOAL+" for the next sticker")+(tc.n>=TOPIC_GOAL?' <button class="act" data-lm-open="tideas">'+(lang==="he"?"לתת את המדבקה":"Give the Sticker")+"</button>":"")+"</p>";
   if(r.homework)body+="<p><b>"+esc(L.tHomework)+":</b> "+esc(
     Array.isArray(r.homework)?r.homework.filter(Boolean).join(" · "):r.homework)+"</p>";
   if(r.email)body+="<p><b>"+esc(L.email)+":</b> "+esc(r.email)+"</p>";
@@ -1449,7 +1488,9 @@ function bindStudents(){root.querySelectorAll("[data-lm-student]").forEach(funct
     b.onclick=function(){flipJoin(b.getAttribute("data-lm-joinsw"));};});}
 function bind(){if(isTeacher())ideasLoad();
   bindArrange();
-  root.querySelectorAll("[data-lm-idea]").forEach(function(b){b.onclick=function(){ideaFlip(b.getAttribute("data-lm-idea"));};});
+  root.querySelectorAll("[data-lm-idea]").forEach(function(b){b.onclick=function(){ideaFlip(b.getAttribute("data-lm-idea"),b.getAttribute("data-to"));};});
+  root.querySelectorAll("[data-lm-gift]").forEach(function(b){b.onclick=function(){giveGift(b.getAttribute("data-lm-gift"));};});
+  root.querySelectorAll("[data-lm-giftday]").forEach(function(i){i.onchange=function(){gift.day[i.getAttribute("data-lm-giftday")]=i.value;};});
   var ir=root.querySelector("[data-lm-idearetry]");if(ir)ir.onclick=function(){ideas.err=false;render("tideas");};
   root.querySelectorAll("[data-lm-lang]").forEach(function(b){
     b.onclick=function(){lang=b.getAttribute("data-lm-lang");
