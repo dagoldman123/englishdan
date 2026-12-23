@@ -148,7 +148,7 @@ var CSS = [
 "border-radius:26px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.5)}",
 ".lm-panel h2{margin:4px 0 10px;font-size:26px}.lm-back{border:0;border-radius:999px;padding:10px 16px;",
 "background:var(--orange);color:#fff;font-weight:800}.lm-panel .lm-sub{color:#4c5f7a}",
-".lm-panel button.act,.lm-tour-card button.act{border:0;border-radius:14px;padding:13px 16px;font-weight:800;background:#155bb5;color:#fff;margin:6px 6px 0 0}",
+".lm-panel button.act,.lm-tour-card button.act,.lm-rq button.act{border:0;border-radius:14px;padding:13px 16px;font-weight:800;background:#155bb5;color:#fff;margin:6px 6px 0 0}",
 ".lm-panel button.act.alt,.lm-tour-card button.act.alt{background:#e8eef7;color:var(--ink)}",
 ".lm-daygrid{display:grid;gap:14px;margin-top:14px;align-items:start}.lm-daygrid>.lm-card{margin-top:0}.lm-chalhome{display:contents}.lm-phonecell{display:flex;justify-content:center;min-width:0;scroll-margin-top:10px}",
 "@media(min-width:900px){.lm-daygrid{grid-template-columns:minmax(0,1fr) 372px;grid-template-rows:auto 1fr;gap:14px 24px}.lm-phonecell{grid-column:2;grid-row:1/span 2}.lm-daygrid>.lm-card,.lm-chalside{grid-column:1}}",
@@ -168,6 +168,7 @@ var CSS = [
 ".lm-reply{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 8px;padding:8px 12px;background:#fff;border-left:4px solid #06a884;border-radius:10px 10px 0 0;font-size:14px}.lm-reply button{border:0;background:none;color:#b91c1c;font-weight:700;padding:4px}",
 ".lm-compose{flex:none;display:flex;align-items:center;gap:7px;padding:7px 9px 16px}.lm-inp{flex:1;min-width:0;height:44px;line-height:44px;border:0;border-radius:99px;background:#fff;color:#111b21;padding:0 16px;font:16px/44px inherit;font-family:inherit;font-size:16px}span.lm-inp{color:#667781;font-size:14.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}",
 ".lm-send{flex:0 0 44px;width:44px;height:44px;border:0;border-radius:50%;background:#06a884;color:#fff;display:grid;place-items:center;font-size:18px}.lm-send.off{opacity:.45}",
+".lm-wu{border:3px solid var(--gold)}.lm-wu-w{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.lm-wu-w span{background:#fff3d6;color:#10243f;border:2px solid #f0b429;border-radius:12px;padding:7px 13px;font-size:18px;font-weight:800;overflow-wrap:anywhere}.lm-rq label{display:block;margin:4px 0 8px}.lm-rq textarea{width:100%;border:2px solid #9fb3c8;border-radius:12px;padding:11px 13px;font:inherit;font-size:16px;color:#10243f;background:#fff;resize:vertical}.lm-rq-m{font-weight:700;color:#8ff0b5;margin-top:8px}.lm-rq-m:empty{display:none}.lm-rq-m.bad{color:#ffc2c2}.lm-asks{color:#10243f;background:#fffaf0;border:2px solid #f0b429;border-radius:14px;padding:10px 14px;margin:10px 0}.lm-asks div{margin-top:4px}",
 ".lm-blocks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px}.lm-bk{grid-column:span 2;min-width:0;display:flex;flex-direction:column}.lm-bk.ph{grid-column:span 1}.lm-bk.top{align-self:start}.lm-bk>.lm-card{flex:1 0 auto}.lm-bk>.lm-btn{margin-top:12px;width:100%;flex:1 0 auto}.lm-bk .lm-tb{margin-top:0}.lm-bk.half .lm-nb-g{font-size:18px}.lm-bk.half .lm-nb h3{font-size:22px}.lm-bk.half .lm-nb-w{font-size:15px}.lm-bk.half .lm-nb-pg.l{background:repeating-linear-gradient(transparent 0 29px,#b9d3ee 29px 30px) 0 9px,#fffdf4}.lm-bk.half .lm-nb-pg.r:after{display:none}.lm-bk.half .lm-nb-g>.a,.lm[dir=rtl] .lm-bk.half .lm-nb-g>.b{padding:0 27px 0 11px}.lm-bk.half .lm-nb-g>.b,.lm[dir=rtl] .lm-bk.half .lm-nb-g>.a{padding:0 11px 0 27px}.lm-bk.half .lm-road{display:none}@media(min-width:900px){.lm-bk.half{grid-column:span 1}.lm-daygrid.flip{grid-template-columns:372px minmax(0,1fr)}.lm-daygrid.flip>.lm-card,.lm-daygrid.flip .lm-chalside{grid-column:2}.lm-daygrid.flip .lm-phonecell{grid-column:1}.lm-bk.half .lm-daygrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.lm-bk.half .lm-phonecell,.lm-bk.half .lm-chalside{grid-column:1;grid-row:auto}}",
 ".lm-arrbar{position:sticky;top:8px;z-index:20;background:#fdf6e3;color:var(--ink);border-radius:20px;padding:14px 16px;box-shadow:0 14px 34px rgba(0,0,0,.45)}.lm-arrbar h1{margin:0;font-size:21px}.lm-arrbar p{margin:3px 0 0;font-size:14px}.lm-arrbar p.bad{color:#b91c1c;font-weight:800}.lm-arrbar p.good{color:#0a7d3b;font-weight:800}",
 ".lm-arrbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.lm-arrbtns button{min-height:44px;border:0;border-radius:13px;padding:0 14px;font-weight:800;font-size:14.5px;background:#e2e9f4;color:var(--ink)}.lm-arrbtns .go{background:#0a7d3b;color:#fff;font-size:16px;padding:0 20px}.lm-arrbtns button:disabled{opacity:.42;cursor:default}",
@@ -252,7 +253,9 @@ en:{today:"Today",lessons:"Lessons Left",lesson:"Lesson Left",pkg:function(n){re
 free:function(n){return "+ "+n+" Free Lesson"+(n>1?"s":"")},join:"Join Lesson",wa:"WhatsApp",mail:"Email Daniel",
 next:"Next Lesson",word:"Word of the Day",wordTap:"Tap for Hebrew, phonetics and My Words",
 chal:"Daily Challenge",chalSub:function(s){return s+(s===1?" day":" days")+" in a row · Fix the mistakes"},
-chalDone:"Done for today — well done!",cls:"What We Did in Class",clsNone:"Your lesson topics will show up here.",clsLast:"Last Lesson",hwT:"Your Homework",hwNone:"No homework from this lesson.",nbMore:"See Earlier Lessons",nbLess:"Hide Earlier Lessons",nbWas:"Earlier Lesson",
+chalDone:"Done for today — well done!",wuEye:"Lesson Day",wuT:"Words to Work On",wuS:"Warm up before today's lesson. Try to use each word in a sentence.",
+rqT:"Request a Topic",rqS:"What would you like to do in your next lesson?",rqPh:"For example: practise a job interview",rqGo:"Send to Daniel",rqBusy:"Sending…",rqOk:"Sent ✓ Daniel can see your request.",rqEmpty:"Please write a topic first.",rqErr:"That didn't send. Your text is still here, please try again.",rqLimit:"You've sent a few requests already. Please try again later.",rqTeacher:"This button works for the student only.",
+cls:"What We Did in Class",clsNone:"Your lesson topics will show up here.",clsLast:"Last Lesson",hwT:"Your Homework",hwNone:"No homework from this lesson.",nbMore:"See Earlier Lessons",nbLess:"Hide Earlier Lessons",nbWas:"Earlier Lesson",
 stickers:"Sticker Book",stickSub:function(n){return n+" of 100 stickers · Every 5 = a free lesson"},
 stickBook:"STICKER BOOK",stickOf:function(n){return "of "+n+" stickers"},
 stickRule:"🎁 Every 5 stickers = 1 free lesson",
@@ -309,7 +312,7 @@ tBadMeet:"That isn't a Google Meet link. It should start with https://meet.googl
 tSaveErr:"That didn't save. Please try again.",tPoints:"Points",tLast30:"Last 30 Days",
 tUpdated:"Updated",tNotLogged:"⚠ Not Logged",tLessonNotLogged:"Lesson Not Logged",tHomework:"Homework",tNextLesson:"Next Lesson",tNoLesson:"No Lesson Booked",
 tWordTap:"Tap for Hebrew and phonetics",tChalSub:"Fix the mistakes — tap to view",tChalHow:"Today's challenge, as students see it. View only.",tTodayMissing:"Not loaded yet — a new one every day at 11:30.",tOpenErr:"That page did not open. Please try again.",tNoMeet:"No Meet link yet — set one below.",tJoinNone:"No lesson link ready yet. Set a Meet link on a student page first.",tBtnErr:"That did not work. Please try again.",
-faq:[["Lessons Left","The gauge shows how many lessons you have left in your package."],
+faq:[["Words to Work On","On the day of a lesson, words from your last lesson can appear here so you can warm up.","warmup"],["Request a Topic","Write what you'd like to do in your next lesson and send it to Daniel.","request"],["Lessons Left","The gauge shows how many lessons you have left in your package."],
 ["Next Lesson","Tap it to see your next lesson and add it to your calendar.","calendar"],
 ["How do I join my lesson?","The Join Lesson button appears here at lesson time. Tap it."],
 ["Let's Learn","Tap Let's Learn to practise speaking, grammar and your saved words."],
@@ -323,7 +326,9 @@ he:{today:"היום",lessons:"שיעורים נותרו",lesson:"שיעור נו
 free:function(n){return "+ "+n+" "+(n>1?"שיעורי חינם":"שיעור חינם")},join:"כניסה לשיעור",wa:"וואטסאפ",mail:"מייל לדניאל",
 next:"השיעור הבא",word:"מילת היום",wordTap:"מקישים לתרגום לעברית, הגייה ומילים שלי",
 chal:"האתגר היומי",chalSub:function(s){return s+" ימים ברצף · מתקנים טעויות"},
-chalDone:"סיימתם להיום — כל הכבוד!",cls:"מה עשינו בשיעור",clsNone:"נושאי השיעורים יופיעו כאן.",clsLast:"השיעור האחרון",hwT:"שיעורי הבית שלכם",hwNone:"אין שיעורי בית מהשיעור הזה.",nbMore:"לשיעורים קודמים",nbLess:"הסתרת שיעורים קודמים",nbWas:"שיעור קודם",
+chalDone:"סיימתם להיום — כל הכבוד!",wuEye:"יום שיעור",wuT:"מילים לעבוד עליהן",wuS:"חימום קצר לפני השיעור היום. נסו להשתמש בכל מילה במשפט.",
+rqT:"בקשת נושא לשיעור",rqS:"מה תרצו לעשות בשיעור הבא?",rqPh:"לדוגמה: לתרגל ראיון עבודה",rqGo:"שליחה לדניאל",rqBusy:"שולחים…",rqOk:"נשלח ✓ דניאל יראה את הבקשה.",rqEmpty:"כתבו קודם נושא.",rqErr:"השליחה לא הצליחה. הטקסט עדיין כאן, נסו שוב.",rqLimit:"כבר שלחתם כמה בקשות. נסו שוב מאוחר יותר.",rqTeacher:"הכפתור הזה עובד רק אצל התלמיד.",
+cls:"מה עשינו בשיעור",clsNone:"נושאי השיעורים יופיעו כאן.",clsLast:"השיעור האחרון",hwT:"שיעורי הבית שלכם",hwNone:"אין שיעורי בית מהשיעור הזה.",nbMore:"לשיעורים קודמים",nbLess:"הסתרת שיעורים קודמים",nbWas:"שיעור קודם",
 stickers:"אלבום המדבקות",stickSub:function(n){return n+" מתוך 100 מדבקות · כל 5 = שיעור חינם"},
 stickBook:"אלבום המדבקות",stickOf:function(n){return "מתוך "+n+" מדבקות"},
 stickRule:"🎁 כל 5 מדבקות = שיעור חינם",
@@ -380,7 +385,7 @@ tBadMeet:"זה לא קישור Google Meet. צריך להתחיל ב־https://me
 tSaveErr:"לא נשמר. נסו שוב.",tPoints:"נקודות",tLast30:"30 הימים האחרונים",
 tUpdated:"עודכן",tNotLogged:"⚠ לא נרשם",tLessonNotLogged:"השיעור לא נרשם",tHomework:"שיעורי בית",tNextLesson:"השיעור הבא",tNoLesson:"אין שיעור קבוע",
 tWordTap:"מקישים לתרגום לעברית ולהגייה",tChalSub:"מתקנים טעויות — מקישים לצפייה",tChalHow:"האתגר של היום, כפי שהתלמידים רואים אותו. לצפייה בלבד.",tTodayMissing:"עוד לא נטען — חדש כל יום ב־11:30.",tOpenErr:"הדף לא נפתח. נסו שוב.",tNoMeet:"עוד אין קישור Meet — מוסיפים למטה.",tJoinNone:"עוד אין קישור שיעור מוכן. קודם מוסיפים קישור Meet בדף תלמיד.",tBtnErr:"זה לא עבד. נסו שוב.",
-faq:[["שיעורים נותרו","המד מראה כמה שיעורים נשארו לכם בחבילה."],
+faq:[["מילים לעבוד עליהן","ביום של שיעור יכולות להופיע כאן מילים מהשיעור הקודם, לחימום קצר.","warmup"],["בקשת נושא לשיעור","כותבים מה תרצו לעשות בשיעור הבא ושולחים לדניאל.","request"],["שיעורים נותרו","המד מראה כמה שיעורים נשארו לכם בחבילה."],
 ["השיעור הבא","מקישים כדי לראות את השיעור הבא ולהוסיף אותו ליומן.","calendar"],
 ["איך נכנסים לשיעור?","הכפתור כניסה לשיעור מופיע כאן בזמן השיעור. פשוט מקישים עליו."],
 ["Let's Learn","מקישים על Let's Learn לתרגול דיבור, דקדוק והמילים ששמרתם."],
@@ -569,9 +574,10 @@ function joinShown(){return !data.frozen&&!data.softwareOnly&&!!meetUrl(data.mee
    Each part of the student page is one block. To add a new one: give it an id here, a name in
    BLOCK_NAMES and a place in DEFAULT_ROWS. It then shows up in Arrange the Student Page by itself.
    A saved layout is {v:1,rows:[["next"],["learn","whatsapp"]],hidden:[]}: a row holds one or two blocks. */
-var DEFAULT_ROWS=[["next"],["join"],["learn","whatsapp"],["email"],["hint"],["notebook"],["fuel"],["stickers"],["today"],["word","challenge"],["follow"]];
+var DEFAULT_ROWS=[["next"],["join"],["learn","whatsapp"],["email"],["hint"],["warmup"],["notebook"],["fuel"],["stickers"],["request"],["today"],["word","challenge"],["follow"]];
 var BLOCK_NAMES={next:["Next Lesson","השיעור הבא"],join:["Join Lesson Button","כפתור כניסה לשיעור"],learn:["Let's Learn Button","כפתור Let's Learn"],
   whatsapp:["WhatsApp Button","כפתור וואטסאפ"],email:["Email Button","כפתור מייל"],hint:["Small Note About New Tabs","הערה על לשוניות"],
+  warmup:["Words to Work On (Lesson Days Only)","מילים לחימום (רק ביום שיעור)"],request:["Request a Topic","בקשת נושא לשיעור"],
   notebook:["Notebook: Class and Homework","מחברת: שיעור ושיעורי בית"],fuel:["Fuel Gauge","מד הדלק"],stickers:["Sticker Book","אלבום המדבקות"],
   today:["\"Today\" Heading","הכותרת \"היום\""],word:["Word of the Day","מילת היום"],challenge:["Daily Challenge","האתגר היומי"],follow:["Follow Daniel","עקבו אחרי דניאל"]};
 var ALWAYS_ON={join:1,fuel:1}; /* can move, cannot be hidden: Join has its own switch, fuel is the lessons left */
@@ -615,6 +621,8 @@ function studentBlocks(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left
       '" target="_blank" rel="noopener">'+I.wa+esc(L.wa)+"</a>",
   email:'<button class="lm-btn lm-b-mail" data-lm-mail>'+I.mail+esc(L.mail)+"</button>",
   hint:'<div class="lm-hint">'+esc(L.learnHint)+"</div>",
+  warmup:warmupHtml(),
+  request:requestHtml(),
   notebook:notebookHtml(),
   fuel:'<section class="lm-card lm-fuel '+fs+(low?" low":"")+'">'+(low?'<div class="lm-hazard"></div>':"")+
     '<div class="lm-eyebrow">'+esc(L.lessons)+"</div>"+
@@ -640,6 +648,32 @@ function studentBlocks(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left
     '<a href="'+IG_URL+'" target="_blank" rel="noopener noreferrer" aria-label="Goldman\'s English School on Instagram">'+ICON_IG+"</a>"+
     "</div></section>"
   };}
+
+/* Words to Work On (Dan 22 Dec 2026): words he adds in Log a Lesson, shown to the student only on the
+   day of their next lesson, until that lesson is over. Nothing shows if he left the box empty. */
+function warmupHtml(){var w=data.warmup,L=t();if(!w||!Array.isArray(w.words)||!w.words.length||locked("calendar"))return "";
+  if(!data._sample){var dt=nextLesson(),n=new Date();if(!dt||dt.toDateString()!==n.toDateString())return "";
+    if(String(w.from||"")>=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2))return "";}
+  return '<section class="lm-card lm-wu"><span class="lm-eyebrow">🔥 '+esc(L.wuEye)+"</span><h3>"+esc(L.wuT)+'</h3><div class="lm-sub">'+esc(L.wuS)+
+    '</div><div class="lm-wu-w" dir="ltr">'+w.words.map(function(x){return '<span dir="auto">'+esc(x)+"</span>";}).join("")+"</div></section>";}
+/* Request a Topic (Dan 22 Dec 2026): goes to Topic Ideas from Students on the teacher menu */
+var req={draft:"",busy:false,msg:"",bad:false};
+function requestHtml(){var L=t();if(locked("calendar")||!data.topicBox)return ""; /* topicBox: the script is ready to take requests */
+  return '<section class="lm-card lm-rq" data-lm-rq><h3>💡 '+esc(L.rqT)+'</h3><label class="lm-sub" for="lm-req">'+esc(L.rqS)+"</label>"+
+    '<textarea id="lm-req" maxlength="200" rows="2" dir="auto" placeholder="'+esc(L.rqPh)+'"'+(req.busy?" disabled":"")+">"+esc(req.draft)+"</textarea>"+
+    '<button class="act" data-lm-rqsend'+(req.busy?" disabled":"")+">"+esc(req.busy?L.rqBusy:L.rqGo)+"</button>"+
+    '<div role="status" class="lm-rq-m'+(req.bad?" bad":"")+'">'+esc(req.msg)+"</div></section>";}
+function rqPaint(){var c=root&&root.querySelector("[data-lm-rq]");if(!c)return;var d=document.createElement("div");d.innerHTML=requestHtml();
+  if(d.firstChild){c.parentNode.replaceChild(d.firstChild,c);bindReq();}}
+function bindReq(){var i=root.querySelector("#lm-req"),b=root.querySelector("[data-lm-rqsend]");if(!i||!b||view==="arrange")return;
+  i.oninput=function(){req.draft=i.value;};
+  b.onclick=function(){var L=t(),v=req.draft.replace(/\s+/g," ").trim();if(req.busy)return;
+    if(bridge.teacher&&bridge.teacher()){req.msg=L.rqTeacher;req.bad=true;rqPaint();return;}
+    if(v.length<2){req.msg=L.rqEmpty;req.bad=true;rqPaint();return;}
+    req.busy=true;req.msg="";req.bad=false;rqPaint();
+    api("studentRequestTopic",email(),v).then(function(r){if(!r||r.ok!==true)throw new Error(r&&r.error||"");
+      req.draft="";req.msg="ok";}).catch(function(e){req.bad=true;req.msg=/limit/.test(String(e&&e.message))?"limit":"err";})
+    .then(function(){req.busy=false;req.msg=t()[{ok:"rqOk",limit:"rqLimit",err:"rqErr"}[req.msg]];rqPaint();});};}
 
 function homeHtml(){var L=t(),left=num(data.lessonsLeft),tank=Math.max(left,num(data.tankSize)||10),
   warn=!data.frozen&&!data.softwareOnly,fs=fuelState(left,tank,warn),low=fs==="quarter"||fs==="last"||fs==="empty",
@@ -739,7 +773,7 @@ function stickerCard(){var L=t();
    Third item in a faq row = the box it describes; skipped when that box is hidden. */
 function profilePanel(){var L=t(),body="";
   var hid=cleanLayout(data.layout).hidden;
-  L.faq.forEach(function(q){if(q[2]&&(locked(q[2])||hid.indexOf(q[2]==="calendar"?"next":q[2])>-1))return;
+  L.faq.forEach(function(q){if(q[2]==="request"&&!data.topicBox)return;if(q[2]&&(locked(q[2]==="warmup"||q[2]==="request"?"calendar":q[2])||hid.indexOf(q[2]==="calendar"?"next":q[2])>-1))return;
     body+="<h3>"+esc(q[0])+"</h3><p class='lm-sub'>"+esc(q[1])+"</p>";});
   return sheet(L.profile,body);}
 
@@ -864,7 +898,7 @@ function ideaCardIn(){var he=lang==="he",n=(ideas.rows||[]).filter(function(x){r
 function ideasPanel(){var he=lang==="he",title=he?"רעיונות לנושאים מתלמידים":"Topic Ideas from Students";ideasLoad();
   if(ideas.err)return sheet(title,"<p class='lm-sub'>"+(he?"לא הצלחתי לטעון את הרעיונות.":"Couldn't load the ideas.")+'</p><button class="act" data-lm-idearetry>'+(he?"נסו שוב":"Try Again")+"</button>");
   if(!ideas.rows)return sheet(title,"<p class='lm-sub'>"+(he?"טוען…":"Loading…")+"</p>");
-  if(!ideas.rows.length)return sheet(title,"<p class='lm-sub'>"+(he?"עוד אין רעיונות. כשתלמיד יציע נושא ב-Even More English הוא יופיע כאן.":"No ideas yet. When a student suggests a topic in Even More English!, it appears here.")+"</p>");
+  if(!ideas.rows.length)return sheet(title,"<p class='lm-sub'>"+(he?"עוד אין רעיונות. כשתלמיד יבקש נושא הוא יופיע כאן.":"No ideas yet. When a student requests a topic, it appears here.")+"</p>");
   var one=function(x){return '<div style="border:2px solid '+(x.done?"#d9e2ec":"#f0b429")+';border-radius:14px;padding:12px 14px;margin:10px 0;'+(x.done?"opacity:.75":"background:#fffaf0")+'">'+
     '<b dir="auto" style="display:block;font-size:18px">'+esc(x.topic)+"</b>"+(x.note?'<div dir="auto" style="white-space:pre-wrap;margin-top:4px">'+esc(x.note)+"</div>":"")+
     '<div class="lm-sub" style="margin-top:6px">'+esc(x.name)+" · "+esc(x.date)+"</div>"+
@@ -1105,7 +1139,7 @@ function notesText(v){if(Array.isArray(v))return v.map(notesText).filter(Boolean
    Make It Live, which goes through bridge.saveLayout (the server checks the teacher sign-in). */
 var arr={cur:null,live:null,prev:null,hist:[],state:"",msg:"",bad:false,busy:false,phone:false,drag:null,late:false,focus:""};
 var ARR_KEY="lmArrangeDraft";
-var ARR_SAMPLE={name:"Sample",_studentView:true,lessonsLeft:7,tankSize:10,freeLessons:0,lessons:[{day:"Tuesday",time:"17:00"}],
+var ARR_SAMPLE={name:"Sample",_studentView:true,_sample:true,topicBox:true,warmup:{words:["deadline","follow up","on schedule"]},lessonsLeft:7,tankSize:10,freeLessons:0,lessons:[{day:"Tuesday",time:"17:00"}],
   meet:"https://meet.google.com/abc-defg-hij",topics:["Small Talk Before Meetings"],homework:["Write Five Small Talk Questions"],stickers:7,
   word:{word:"deadline",type:"noun"},daily:{label:"Today",streak:4,toNext:11,perSticker:15,pieces:[{t:"Shawn:",hdr:1,br:1},{t:"I"},{t:"wait"},{t:"outside"},{t:"the"},{t:"gym."},
     {t:"Tamir:",hdr:1,br:1},{t:"Give"},{t:"me"},{t:"five"},{t:"minutes."},{t:"Topaz:",hdr:1,br:1},{t:"Dinner"},{t:"is"},{t:"ready!"}]}};
@@ -1330,6 +1364,8 @@ function tStudentPanel(){var L=t(),r=roster().filter(function(x){
   var body="";
   if(rNext(r))body+="<p><b>"+esc(L.tNextLesson)+":</b> "+esc(rNext(r))+"</p>";
   body+="<p><b>"+esc(L.lessons)+":</b> "+rLeft(r)+"</p>";
+  var asks=(ideas.rows||[]).filter(function(x){return !x.done&&x.name===r.name;});
+  if(asks.length)body+='<div class="lm-asks"><b>💡 '+(lang==="he"?"ביקשו בשיעור הבא":"Topic Requests")+"</b>"+asks.map(function(x){return '<div dir="auto">'+esc(x.topic)+"</div>";}).join("")+"</div>";
   if(r.homework)body+="<p><b>"+esc(L.tHomework)+":</b> "+esc(
     Array.isArray(r.homework)?r.homework.filter(Boolean).join(" · "):r.homework)+"</p>";
   if(r.email)body+="<p><b>"+esc(L.email)+":</b> "+esc(r.email)+"</p>";
@@ -1401,12 +1437,12 @@ function render(nextView){if(!root)return;if(arr.drag){arr.late=true;return;}vie
   else if(view==="trank")h+=tRankPanel();
   else if(view==="tstudent")h+=tStudentPanel();
   if(tourStep>-1)h+=tourHtml(tourStep);
-  var ae=document.activeElement,typing=!!(ae&&ae.id==="lm-fix"&&root.contains(ae)),at=typing?ae.selectionStart:0;
+  var ae=document.activeElement,typing=!!(ae&&(ae.id==="lm-fix"||ae.id==="lm-req")&&root.contains(ae)),tid=typing?ae.id:"",at=typing?ae.selectionStart:0;
   root.innerHTML='<div class="lm-wrap">'+h+"</div>";
   try{if(window.Holidays)window.Holidays.bind(root);}catch(e){}
   if(view==="arrange")root.firstChild.className+=" lm-mv"+(arr.phone?" phone":"");
   bind();
-  if(typing){var fx=root.querySelector("#lm-fix");if(fx){fx.focus({preventScroll:true});try{fx.setSelectionRange(at,at);}catch(e){}}}}
+  if(typing){var fx=root.querySelector("#"+tid);if(fx){fx.focus({preventScroll:true});try{fx.setSelectionRange(at,at);}catch(e){}}}}
 function bindStudents(){root.querySelectorAll("[data-lm-student]").forEach(function(b){
   b.onclick=function(){tSel=b.getAttribute("data-lm-student");tMeetMsg="";render("tstudent");};});
   root.querySelectorAll("[data-lm-joinsw]").forEach(function(b){
@@ -1453,7 +1489,7 @@ function bind(){if(isTeacher())ideasLoad();
   if(tb)tb.onclick=function(){var bk=root.querySelector(".lm-bookbox");if(bk)bk.scrollIntoView({behavior:"smooth",block:"start"});};
   var aw=root.querySelector("[data-lm-addword]");
   if(aw)aw.onclick=function(){addWord(aw);};
-  bindChal(root);
+  bindChal(root);bindReq();
   var mt=root.querySelector("[data-lm-tmsgtype]");
   if(mt)mt.onchange=function(){tmsg.type=mt.value;var f=tmsg.rows.filter(function(r){return r.type===tmsg.type;})[0];
     tmsg.name=f?f.name:"";tmsg.copied=false;render("tmsg");};
@@ -1533,7 +1569,7 @@ function mergeData(prev,next){
   var freshStudent=!Array.isArray(d.roster)&&(d.lessonsLeft!=null||d.name);
   if(freshStudent&&!d.teacherHome){
     ["meet","meetLink","googleMeet","googleMeetLink","meetUrl","fields",
-     "lessons","nextDates","moved","topics","homework","access","freeUntil",
+     "lessons","nextDates","moved","warmup","topicBox","topics","homework","access","freeUntil",
      "_loadingStudent"].forEach(function(f){if(!(f in d))delete out[f];});}
   /* never let a later update without roster wipe teacher students */
   if(!Array.isArray(out.roster)&&prev&&Array.isArray(prev.roster)&&prev.roster.length)
