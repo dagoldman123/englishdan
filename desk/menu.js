@@ -970,8 +970,11 @@ function reviewBody(r,d){var he=lang==="he",body="";
   (r.extra||[]).forEach(function(x){body+="<p class='lm-sub'>"+esc(t().notMistake)+esc(x.shown)+"</p>";});
   return body;}
 function challengePanel(){return sheet(t().chal,chalPhone()+chalBody());}
-/* Claude 2026-12-23: a skip chosen for a LATER day must not hide today's challenge. */
-function skipNow(d){return !!d.skip&&(!d.skip.day||String(d.skip.day)===String(d.day)||!(d.pieces&&d.pieces.length));}
+/* Claude 2026-12-23: one skip a week. Only a skip for TODAY hides the challenge; a skip on a later
+   or an earlier day must not. The script sends skip={used:"2026-12-26",label:"Sat 26 Dec",today:false}. */
+function skipDay(d){return d.skip?String(d.skip.used||d.skip.day||""):"";}
+function skipNow(d){if(!d.skip)return false;var u=skipDay(d);
+  return d.skip.today===true||!u||u===String(d.day)||!(d.pieces&&d.pieces.length);}
 function chalPhone(){var d=data.daily||{},tch=isTeacher();
   if(!tch&&d.done&&d.result)return d.result.review&&d.result.review.length?reviewChatHtml(d.result.review):"";
   if(!tch&&skipNow(d))return "";
@@ -1005,7 +1008,7 @@ function chalBody(){var d=data.daily||{},L=t(),body="";
     body+=reviewBody(r,d);
     body+=vocabHtml(d,L);
     return body;}
-  if(d.skip){body+="<p>"+esc(L.skipping(d.skip.label||d.skip.day||""))+"</p>";
+  if(d.skip){if(skipNow(d)||skipDay(d)>String(d.day))body+="<p>"+esc(L.skipping(d.skip.label||skipDay(d)))+"</p>";
     if(skipNow(d))return body;}
   body+=vocabHtml(d,L);
   var he=lang==="he",ks=Object.keys(chal.fixes).sort(function(a,b){return a-b;}),pcs=d.pieces||[];
