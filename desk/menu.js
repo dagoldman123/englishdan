@@ -1599,8 +1599,14 @@ function bindChal(el){
   if(ck)ck.onclick=function(){if(!chal.confirm){chal.confirm=true;chalPaint();return;}
     submitChallenge();};
   el.querySelectorAll("[data-lm-skip]").forEach(function(b){
-    b.onclick=function(){api("skipDay",email(),b.getAttribute("data-lm-skip"))
-      .then(function(r){if(bridge.render)bridge.render(r);});};});}
+    /* Claude 2026-12-23: show "Saving…", block a second tap, and say so if it fails */
+    b.onclick=function(){var all=el.querySelectorAll("[data-lm-skip]"),lbl=b.textContent;
+      var lock=function(x){all.forEach(function(q){q.disabled=x;});};
+      lock(true);b.textContent=t().saving;
+      Promise.resolve(api("skipDay",email(),b.getAttribute("data-lm-skip")))
+      .then(function(r){if(bridge.render)bridge.render(r);})
+      .catch(function(){lock(false);b.textContent=t().saveErr;
+        setTimeout(function(){b.textContent=lbl;},4000);});};});}
 
 function mergeData(prev,next){
   var d=next||{};
