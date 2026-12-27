@@ -7,7 +7,11 @@
  *        5) sections/cards fade and rise as they scroll into view,
  *        3) cards tilt slightly in 3D towards the mouse with a soft
  *           light following the cursor,
- *        4) real trust numbers already on the site count up in view.
+ *        4) real trust numbers already on the site count up in view,
+ *        8) review stars fill with a gold liquid wave on hover (Dan:
+ *           "Do 8 as well", 27 Dec 2026). Decoration only on the real
+ *           5.0 rating: the value, text and aria never change, and the
+ *           stars settle back to normal full stars on mouse-leave.
  * Why:   Dan asked for more ways to jazz up the site after the magnetic
  *        buttons, and picked these three. Public pages only; dashboard
  *        and Let's Learn untouched.
@@ -26,7 +30,7 @@
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   var hasIO = 'IntersectionObserver' in window;
 
-  window.SiteJazz = { version: '2026122703' };
+  window.SiteJazz = { version: '2026122704' };
   if (reducedMotion.matches || !hasIO) return; // content stays fully visible
 
   /* ---------- styles ---------- */
@@ -36,7 +40,11 @@
     '.jazz-tilt{position:relative;transform-style:preserve-3d}',
     '.jazz-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s ease;background:radial-gradient(420px circle at var(--jazz-x,50%) var(--jazz-y,50%),rgba(255,255,255,.22),rgba(255,255,255,0) 60%)}',
     '.jazz-tilt.jazz-lit::after{opacity:1}',
-    '.jazz-count{font-variant-numeric:tabular-nums}'
+    '.jazz-count{font-variant-numeric:tabular-nums}',
+    '.jazz-star{position:relative;display:inline-flex;line-height:0}',
+    '.jazz-star>svg{display:block;transition:color .35s ease}',
+    '.jazz-stars.jazz-liquid-on .jazz-star>svg:first-child{color:rgba(232,127,37,.16)}',
+    '.jazz-star-fill{position:absolute;inset:0;color:#ffb400;pointer-events:none;filter:drop-shadow(0 0 3px rgba(245,166,35,.55))}'
   ].join('\n');
   var style = document.createElement('style');
   style.setAttribute('data-site-jazz', '');
@@ -155,6 +163,93 @@
   }, { threshold: 0.4 });
   counters.forEach(function (span) { countIO.observe(span); });
   window.SiteJazz.counters = counters.length;
+
+
+  /* ---------- 8) liquid stars on reviews (mouse only) ---------- */
+  var liquidRows = 0;
+  if (finePointer.matches) {
+    var svgNS = 'http://www.w3.org/2000/svg';
+    var liquidSeq = 0;
+    function setupStars(row) {
+      if (row.__jazzLiquid) return;
+      var icons = row.querySelectorAll('svg.icon');
+      if (!icons.length) return;
+      row.__jazzLiquid = true;
+      row.classList.add('jazz-stars');
+      var clips = [];
+      icons.forEach(function (icon) {
+        var wrap = document.createElement('span');
+        wrap.className = 'jazz-star';
+        wrap.setAttribute('aria-hidden', 'true');
+        icon.parentNode.insertBefore(wrap, icon);
+        wrap.appendChild(icon);
+        var fill = icon.cloneNode(true);
+        fill.classList.add('jazz-star-fill');
+        fill.setAttribute('aria-hidden', 'true');
+        fill.setAttribute('focusable', 'false');
+        var id = 'jazz-liquid-' + (++liquidSeq);
+        var defs = document.createElementNS(svgNS, 'defs');
+        var clip = document.createElementNS(svgNS, 'clipPath');
+        clip.setAttribute('id', id);
+        var wave = document.createElementNS(svgNS, 'path');
+        wave.setAttribute('d', 'M0 26 L24 26 L24 26 L0 26 Z');
+        clip.appendChild(wave);
+        defs.appendChild(clip);
+        fill.appendChild(defs);
+        var shape = fill.querySelector('path');
+        if (shape) shape.setAttribute('clip-path', 'url(#' + id + ')');
+        wrap.appendChild(fill);
+        clips.push(wave);
+      });
+      liquidRows++;
+      var progress = 0, target = 0, raf = null, lastTs = null;
+      function paint(ts) {
+        clips.forEach(function (wave, i) {
+          var local = Math.max(0, Math.min(1, progress * 1.6 - i * 0.15));
+          var eased = 1 - Math.pow(1 - local, 2);
+          var y = 25 - eased * 27; // 25 (empty) -> -2 (full)
+          var amp = Math.sin(local * Math.PI) * 1.7;
+          var phase = Math.sin(ts / 130 + i * 1.3) * amp;
+          wave.setAttribute('d',
+            'M0 ' + (y + phase).toFixed(2) +
+            ' Q6 ' + (y - amp + phase).toFixed(2) + ' 12 ' + (y - phase).toFixed(2) +
+            ' T24 ' + (y + phase).toFixed(2) + ' L24 26 L0 26 Z');
+        });
+      }
+      function frame(ts) {
+        if (lastTs === null) lastTs = ts;
+        var dt = Math.min(ts - lastTs, 50);
+        lastTs = ts;
+        var step = dt / 1400; // ~1.4s to fill, same to drain back
+        progress += Math.max(-step, Math.min(step, target - progress));
+        paint(ts);
+        if (progress !== target) { raf = requestAnimationFrame(frame); return; }
+        raf = null; lastTs = null;
+        if (target === 0) row.classList.remove('jazz-liquid-on');
+      }
+      function kick() { if (!raf) { lastTs = null; raf = requestAnimationFrame(frame); } }
+      row.addEventListener('mouseenter', function () {
+        target = 1;
+        row.classList.add('jazz-liquid-on');
+        kick();
+      });
+      row.addEventListener('mouseleave', function () {
+        target = 0;
+        kick();
+      });
+    }
+    document.querySelectorAll('.stars').forEach(setupStars);
+    // The fixed review ticker is built by main.js after a fetch; catch its
+    // star row when it appears so it gets the same gentle effect.
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(function () {
+        document.querySelectorAll('.review-ticker .stars').forEach(setupStars);
+      });
+      mo.observe(document.body, { childList: true });
+      window.setTimeout(function () { mo.disconnect(); }, 15000);
+    }
+  }
+  window.SiteJazz.liquidStarRows = function () { return liquidRows; };
 
   /* ---------- 3) card tilt + soft light (mouse only) ---------- */
   if (!finePointer.matches) return;
