@@ -100,7 +100,8 @@
     box.innerHTML =
       '<div class="container privacy-in"><div class="privacy-text">' +
       '<b>אפשר לספור את הביקור שלכם?</b>' +
-      '<p>נשמח לספור ביקורים, כולל עיר משוערת, ולהפעיל את נגני Spotify. שום דבר מזה לא יפעל בלי אישור שלכם.</p>' +
+      '<p>נשמח לספור ביקורים, כולל עיר משוערת, ולהפעיל את נגני Spotify. שום דבר מזה לא יפעל בלי אישור שלכם. ' +
+      '<a href="' + root + 'privacy/#cookies">פרטים</a></p>' +
       '<div class="privacy-choices"' + (withChoices ? '' : ' hidden') + '>' +
       '<label><input type="checkbox" id="pv-count"' + (now.count ? ' checked' : '') + '> ספירת ביקורים</label>' +
       '<label><input type="checkbox" id="pv-spotify"' + (now.spotify ? ' checked' : '') + '> נגני Spotify</label>' +
