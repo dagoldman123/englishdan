@@ -387,34 +387,51 @@ main > .read-more:last-child { padding-bottom: 40px; }
 @media (min-width: 1100px) { .site-header .tabs a { padding-inline: 8px; font-size: 14px; } .site-header .brand-name { font-size: 15px; max-width: 130px; } .site-header .brand { margin-inline-end: 10px; } }
 @media (min-width: 1100px) and (max-width: 1239px) { .site-header .tabs a { padding-inline: 6px; font-size: 13.5px; } }
 
-/* Signed: Psyduck (Muse, Dan's agent) 2026-12-27. What: stronger blurry
-   ambient glow behind the homepage hero (Dan asked for it stronger after
-   seeing the soft preview). Why: Dan asked for a natural-looking glow
-   behind the hero. How: layered radial gradients only (no images, no blur
-   filter, no JS) in the site's own colours — warm amber like the portrait
-   backdrop behind the photo, muted teal offset to the headline edge, a
-   cream wash at the top — fading fully to transparent, with the strongest
-   cores kept away from small text so contrast stays readable.
-   Decorative pseudo-element: pointer-events none, behind content, slow
-   breathing disabled for reduced motion. */
-.home { position: relative; isolation: isolate; overflow: clip; }
+/* Signed: Psyduck (Muse, Dan's agent) 2026-12-27, v2. What: ONE
+   seamless ambient glow flowing across the whole homepage hero, photo
+   and text together. Why: Dan said the v1 preview looked unnatural,
+   like the page was divided in two and the glow got cut off — v1 used
+   two separate halos (one clipped to .home, one boxed around
+   .home-text), so their edges showed. How: a single decorative layer
+   spanning the full hero width and extending past its bottom, with
+   very large, heavily overlapping radial gradients in the site's own
+   colours (warm amber behind the photo, muted teal around the
+   headline, a cream/teal bridge through the middle so the two sides
+   melt into each other, faint amber low by the buttons). Every
+   gradient fades through several stops to fully transparent, and a
+   vertical mask fades the layer itself in below the header and out
+   at the bottom, so there is no edge, division or cutoff anywhere.
+   Cores stay moderate and offset from small gold text, with a soft
+   navy shade pooled behind the text block, so contrast stays readable. Pure CSS, no images/JS, pointer-events none,
+   behind content, breathing disabled for reduced motion. */
+.home { position: relative; isolation: isolate; }
 .home::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
-  inset: -8% -5% auto; height: min(980px, 122%);
+  inset: 0 0 -380px;
   background:
-    radial-gradient(ellipse 40% 50% at 20% 31%, rgba(245,154,60,.74), rgba(245,154,60,.38) 42%, rgba(245,154,60,0) 74%),
-    radial-gradient(ellipse 42% 50% at 90% 14%, rgba(43,158,158,.64), rgba(43,158,158,.30) 45%, rgba(43,158,158,0) 76%),
-    radial-gradient(ellipse 66% 42% at 50% 3%, rgba(255,243,214,.28), rgba(255,243,214,0) 72%);
+    radial-gradient(ellipse 840px 660px at 73% 560px, rgba(8,24,64,.40) 0%, rgba(8,24,64,.26) 45%, rgba(8,24,64,0) 85%),
+    radial-gradient(ellipse 860px 600px at 20% 430px, rgba(242,140,44,.62) 0%, rgba(242,140,44,.38) 34%, rgba(242,140,44,.16) 58%, rgba(242,140,44,.04) 80%, rgba(242,140,44,0) 100%),
+    radial-gradient(ellipse 940px 660px at 80% 380px, rgba(22,148,152,.58) 0%, rgba(22,148,152,.34) 34%, rgba(22,148,152,.15) 58%, rgba(22,148,152,.03) 80%, rgba(22,148,152,0) 100%),
+    radial-gradient(ellipse 900px 560px at 68% 820px, rgba(242,140,44,.28) 0%, rgba(242,140,44,.13) 45%, rgba(242,140,44,0) 82%),
+    radial-gradient(ellipse 1250px 820px at 50% 520px, rgba(255,243,214,.10) 0%, rgba(120,190,175,.08) 42%, rgba(120,190,175,.03) 68%, rgba(120,190,175,0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 190px, #000 calc(100% - 460px), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 190px, #000 calc(100% - 460px), transparent 100%);
   animation: hero-glow-breathe 9s ease-in-out infinite alternate;
 }
-@keyframes hero-glow-breathe { from { opacity: .9; } to { opacity: 1; } }
+@keyframes hero-glow-breathe { from { opacity: .92; } to { opacity: 1; } }
+.home h1 { text-shadow: 0 0 26px rgba(43,158,158,.30), 0 2px 18px rgba(0,0,0,.38); }
+.home-lead { text-shadow: 0 0 16px rgba(245,154,60,.18), 0 1px 12px rgba(0,0,0,.35); }
 @media (max-width: 860px) {
   .home::before {
-    height: min(820px, 108%);
+    inset: 0 0 -320px;
     background:
-      radial-gradient(ellipse 88% 36% at 50% 14%, rgba(245,154,60,.80), rgba(245,154,60,.42) 45%, rgba(245,154,60,0) 78%),
-      radial-gradient(ellipse 88% 36% at 96% 42%, rgba(43,158,158,.66), rgba(43,158,158,.30) 48%, rgba(43,158,158,0) 80%),
-      radial-gradient(ellipse 110% 32% at 50% 1%, rgba(255,243,214,.30), rgba(255,243,214,0) 74%);
+      radial-gradient(ellipse 560px 620px at 50% 680px, rgba(8,24,64,.36) 0%, rgba(8,24,64,.22) 48%, rgba(8,24,64,0) 86%),
+      radial-gradient(ellipse 540px 440px at 50% 300px, rgba(242,140,44,.60) 0%, rgba(242,140,44,.36) 36%, rgba(242,140,44,.15) 62%, rgba(242,140,44,0) 92%),
+      radial-gradient(ellipse 580px 500px at 50% 610px, rgba(22,148,152,.56) 0%, rgba(22,148,152,.33) 36%, rgba(22,148,152,.14) 62%, rgba(22,148,152,0) 92%),
+      radial-gradient(ellipse 560px 440px at 50% 900px, rgba(242,140,44,.26) 0%, rgba(242,140,44,.11) 48%, rgba(242,140,44,0) 88%),
+      radial-gradient(ellipse 680px 760px at 50% 470px, rgba(255,243,214,.09) 0%, rgba(120,190,175,.07) 45%, rgba(120,190,175,0) 88%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 150px, #000 calc(100% - 400px), transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 150px, #000 calc(100% - 400px), transparent 100%);
   }
 }
 @media (prefers-reduced-motion: reduce) { .home::before { animation: none; } }
