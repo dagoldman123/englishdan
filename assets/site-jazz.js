@@ -15,6 +15,10 @@
  *        mobile 1) buttons squash and spring when tapped,
  *        mobile 3) review cards swipe sideways with dots (mobile only),
  *        mobile 8) a soft ripple spreads from the finger on tap,
+ *        smoothness fix (Dan, 27 Dec 2026: "It isn't smooth enough" +
+ *        dead white space in short review cards): no layout-property
+ *        transitions, no backdrop blur on mobile, rAF-throttled scroll
+ *        work with cached geometry, review cards fit their content.
  *        mobile 9) the header shrinks to logo + student button with a
  *           one-row scrolling nav on scroll (Dan: "Do 1, 3, 8 and 9",
  *           27 Dec 2026). No sticky bottom bar: Dan already has the
@@ -37,12 +41,12 @@
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   var hasIO = 'IntersectionObserver' in window;
 
-  window.SiteJazz = { version: '2026122705' };
+  window.SiteJazz = { version: '2026122706' };
   if (reducedMotion.matches || !hasIO) return; // content stays fully visible
 
   /* ---------- styles ---------- */
   var css = [
-    '.jazz-reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;will-change:opacity,transform}',
+    '.jazz-reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease-out,transform .5s ease-out}',
     '.jazz-reveal.jazz-in{opacity:1;transform:none}',
     '.jazz-tilt{position:relative;transform-style:preserve-3d}',
     '.jazz-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s ease;background:radial-gradient(420px circle at var(--jazz-x,50%) var(--jazz-y,50%),rgba(255,255,255,.22),rgba(255,255,255,0) 60%)}',
@@ -55,20 +59,26 @@
     /* mobile 1+8: tap squash/spring + ripple */
     '.jazz-squash{transform:scale(.955)!important;transition:transform .1s ease-out!important}',
     '.jazz-spring{transition:transform .3s cubic-bezier(.34,1.8,.64,1)!important}',
-    '.jazz-ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(255,180,84,.55) 0%,rgba(232,127,37,.32) 55%,rgba(232,127,37,0) 72%);transform:translate(-50%,-50%) scale(0);opacity:1;animation:jazz-ripple .55s ease-out forwards}',
+    '.jazz-ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(255,180,84,.55) 0%,rgba(232,127,37,.32) 55%,rgba(232,127,37,0) 72%);transform:translate(-50%,-50%) scale(0);opacity:1;animation:jazz-ripple .5s ease-out forwards;will-change:transform,opacity}',
     '@keyframes jazz-ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}',
     '.jazz-ripple-clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:2}',
+    /* review cards fit their content: no dead white space under short reviews */
+    '.testimonials .reviews{align-items:flex-start}',
     /* mobile 3: swipeable review cards + dots (mobile only) */
     '.jazz-dots{display:none}',
     '@media (max-width:767px){',
-    '#reviews.jazz-swipe{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 2px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}',
+    '#reviews.jazz-swipe{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;overflow-x:auto;scroll-snap-type:x proximity;gap:14px;padding:6px 2px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}',
     '#reviews.jazz-swipe::-webkit-scrollbar{display:none}',
-    '#reviews.jazz-swipe .review{flex:0 0 86%;width:auto;scroll-snap-align:start;scroll-snap-stop:always}',
+    '#reviews.jazz-swipe .review{flex:0 0 86%;width:auto;scroll-snap-align:start}',
     '.jazz-dots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:2px}',
     '.jazz-dots button{width:9px;height:9px;min-width:9px;padding:0;border:0;border-radius:999px;background:rgba(11,31,77,.22);cursor:pointer;transition:width .25s ease,background .25s ease}',
     '.jazz-dots button.jazz-dot-on{width:26px;background:#e87f25}',
     /* mobile 9: shrinking header, nav stays as one scrolling row */
+    '.site-header{background:rgba(249,250,252,.97);-webkit-backdrop-filter:none;backdrop-filter:none}',
+    '.review-ticker{-webkit-backdrop-filter:none;backdrop-filter:none}',
     'html.jazz-mini .site-header{top:0;box-shadow:0 10px 24px -16px rgba(0,0,0,.55)}',
+    'html.jazz-mini .site-header .header-top,html.jazz-mini .site-header .tabs{animation:jazz-mini-in .28s ease-out}',
+    '@keyframes jazz-mini-in{from{opacity:.35;transform:translateY(-6px)}to{opacity:1;transform:none}}',
     'html.jazz-mini .site-header .header-top{height:48px;padding-block:4px}',
     'html.jazz-mini .brand{gap:8px}',
     'html.jazz-mini .brand img{width:38px;height:38px}',
@@ -77,7 +87,6 @@
     'html.jazz-mini .site-header .tabs .container{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-block:5px;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
     'html.jazz-mini .site-header .tabs .container::-webkit-scrollbar{display:none}',
     'html.jazz-mini .tabs a{flex:0 0 auto;padding:5px 10px;font-size:13px}',
-    '.site-header .header-top,.brand img,.site-header .tabs .container{transition:height .25s ease,padding .25s ease,width .25s ease}',
     '}'
   ].join('\n');
   var style = document.createElement('style');
@@ -132,10 +141,18 @@
   revealEls.forEach(function (el) { revealIO.observe(el); });
 
   // Safety net: anything in view that somehow was not revealed gets shown.
+  var safetyRaf = null;
   function safetyReveal() {
-    revealEls.forEach(function (el) { if (inView(el, 1)) reveal(el, 0); });
+    safetyRaf = null;
+    for (var i = revealEls.length - 1; i >= 0; i--) {
+      var el = revealEls[i];
+      if (!el.classList.contains('jazz-reveal')) { revealEls.splice(i, 1); continue; }
+      if (inView(el, 1)) reveal(el, 0);
+    }
   }
-  window.addEventListener('scroll', safetyReveal, { passive: true });
+  window.addEventListener('scroll', function () {
+    if (!safetyRaf && revealEls.length) safetyRaf = requestAnimationFrame(safetyReveal);
+  }, { passive: true });
   window.setInterval(safetyReveal, 4000);
 
   /* ---------- 4) count-up (real numbers already on the page) ---------- */
@@ -314,7 +331,7 @@
     var host = tapHost(e.target);
     if (!host) return;
     endTap(true);
-    if (window.getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    if (!host.__jazzPos) { host.__jazzPos = 1; if (window.getComputedStyle(host).position === 'static') host.style.position = 'relative'; }
     var r = host.getBoundingClientRect();
     var clip = document.createElement('span');
     clip.className = 'jazz-ripple-clip';
@@ -383,28 +400,20 @@
     dots.className = 'jazz-dots';
     dots.setAttribute('aria-hidden', 'false');
     reviewsEl.parentNode.insertBefore(dots, reviewsEl.nextSibling);
-    function visibleCards() {
-      return Array.prototype.filter.call(
+    var cachedCards = [], cachedStep = 0;
+    function refreshCards() {
+      cachedCards = Array.prototype.filter.call(
         reviewsEl.querySelectorAll('.review'),
         function (c) { return window.getComputedStyle(c).display !== 'none'; }
       );
-    }
-    function activeIndex(cards) {
-      var box = reviewsEl.getBoundingClientRect();
-      var centre = box.left + box.width / 2;
-      var best = 0, bestDist = Infinity;
-      cards.forEach(function (card, i) {
-        var r = card.getBoundingClientRect();
-        var d = Math.abs(r.left + r.width / 2 - centre);
-        if (d < bestDist) { bestDist = d; best = i; }
-      });
-      return best;
-    }
-    function paintDots() {
-      var cards = visibleCards();
-      if (dots.children.length !== cards.length) {
+      if (cachedCards.length > 1) {
+        cachedStep = Math.abs(cachedCards[1].offsetLeft - cachedCards[0].offsetLeft) || 0;
+      } else if (cachedCards.length === 1) {
+        cachedStep = cachedCards[0].offsetWidth + 14;
+      }
+      if (dots.children.length !== cachedCards.length) {
         dots.innerHTML = '';
-        cards.forEach(function (card, i) {
+        cachedCards.forEach(function (card, i) {
           var b = document.createElement('button');
           b.type = 'button';
           b.setAttribute('aria-label', 'ביקורת ' + (i + 1));
@@ -414,30 +423,38 @@
           dots.appendChild(b);
         });
       }
-      var idx = activeIndex(cards);
+    }
+    var lastDotIdx = -1;
+    function paintDots() {
+      if (!cachedCards.length) refreshCards();
+      var idx = cachedStep
+        ? Math.max(0, Math.min(cachedCards.length - 1, Math.round(Math.abs(reviewsEl.scrollLeft) / cachedStep)))
+        : 0;
+      if (idx === lastDotIdx && dots.children.length === cachedCards.length) return;
+      lastDotIdx = idx;
       Array.prototype.forEach.call(dots.children, function (b, i) {
         b.classList.toggle('jazz-dot-on', i === idx);
         if (i === idx) b.setAttribute('aria-current', 'true');
         else b.removeAttribute('aria-current');
       });
       window.SiteJazz.reviewIndex = idx;
-      window.SiteJazz.reviewCount = cards.length;
+      window.SiteJazz.reviewCount = cachedCards.length;
     }
     var dotsRaf = null;
     reviewsEl.addEventListener('scroll', function () {
       if (!dotsRaf) dotsRaf = requestAnimationFrame(function () { dotsRaf = null; paintDots(); });
     }, { passive: true });
-    window.addEventListener('resize', paintDots);
+    window.addEventListener('resize', function () { refreshCards(); lastDotIdx = -1; paintDots(); });
     // Show-all toggle adds/removes the extra cards: rebuild the dots, and
     // when collapsing, return to the first card so nobody is left mid-row.
     if ('MutationObserver' in window) {
       new MutationObserver(function () {
         if (!reviewsEl.classList.contains('show-all')) reviewsEl.scrollLeft = 0;
-        window.setTimeout(paintDots, 60);
+        window.setTimeout(function () { refreshCards(); lastDotIdx = -1; paintDots(); }, 60);
       }).observe(reviewsEl, { attributes: true, attributeFilter: ['class'] });
     }
-    paintDots();
-    window.setTimeout(paintDots, 400);
+    refreshCards(); paintDots();
+    window.setTimeout(function () { refreshCards(); lastDotIdx = -1; paintDots(); }, 400);
   }
 
   /* ---------- 3) card tilt + soft light (mouse only) ---------- */
