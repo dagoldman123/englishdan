@@ -28,8 +28,8 @@
   --accent-soft: rgba(31, 109, 216, 0.08);
   --border: #e2e5e9;
   --highlight: #e87f25;
-  --whatsapp: #1c985a;
-  --student: #e4572e;
+  --whatsapp: #157a47; /* Claude 27 Dec 2026: was #1c985a; darker so white text is readable (5.4:1) */
+  --student: #c9431f; /* Claude 27 Dec 2026: was #e4572e; darker so white text is readable (4.9:1) */
   --navy-deep: #131b26;
   --gradient-hero: linear-gradient(180deg, #f9fafc 0%, #edf0f6 100%);
   --gradient-accent: linear-gradient(135deg, #2a76e2, #2954bc);
@@ -111,8 +111,10 @@ button { font: inherit; cursor: pointer; }
 }
 .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
 .btn:focus-visible, a:focus-visible, button:focus-visible {
-  outline: 3px solid rgba(31, 109, 216, .45);
+  /* Claude 27 Dec 2026: was a faint blue ring. White + blue shows on dark and light backgrounds. */
+  outline: 3px solid #1f6dd8;
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
 }
 
 .btn-blue { background: var(--accent); color: #fff; padding: 10px 20px; font-size: 14px; }
@@ -777,13 +779,13 @@ html.js .reviews.show-all .review.extra { display: flex; }
   display: flex; align-items: center; gap: 8px;
   background: #eef4fd; border: 1px solid #c9dbf6;
   border-radius: 12px; padding: 8px 12px;
-  font-size: 15px; font-weight: 700; color: var(--accent);
+  font-size: 15px; font-weight: 700; color: #1a5fc0;
 }
 .plan .lessons .icon { width: 18px; height: 18px; }
 
 /* ---------- Group lessons package ---------- */
 .plan-group { margin: 0 0 48px; padding: 32px 24px 24px; border: 2px solid var(--highlight); }
-.plan-group .ribbon { background: var(--highlight); box-shadow: 0 6px 14px -8px rgba(232, 127, 37, .7); }
+.plan-group .ribbon { background: #b35a12; box-shadow: 0 6px 14px -8px rgba(232, 127, 37, .7); }
 .group-grid { display: grid; gap: 28px; }
 .group-main, .group-side { display: flex; flex-direction: column; }
 .group-note {

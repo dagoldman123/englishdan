@@ -1,8 +1,14 @@
 /* Visit counter for Dan's desktop gauge.
+   Runs only after the visitor says yes (see assets/consent.js).
    No cookies and no IP address stored: a random ID is kept in this browser only.
    Open the site once with ?notrack on your own devices so your visits aren't counted
    (?track turns counting back on). */
 (function () {
+  // Signed: Claude, for Dan Goldman, 27 Dec 2026. What: does nothing without a yes. Why: legal audit.
+  // How: asks assets/consent.js before starting and before every send.
+  function allowed() { return !!(window.gesMayCount && window.gesMayCount()); }
+  if (!allowed()) return;
+
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwCEIB7F7blOFLTXKqyWgMutnRAA8y-faqbWfGWGANuJrubrT0cFtlN6fgSWne0TlBIyA/exec';
 
   try {
@@ -62,6 +68,7 @@
   }
 
   function send(o) {
+    if (!allowed()) return;
     var body = JSON.stringify(o);
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' }))) return;

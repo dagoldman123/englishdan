@@ -1,0 +1,41 @@
+/* Signed: Claude, for Dan Goldman, 27 Dec 2026.
+   What: looks for the privacy question, its footer link and the Spotify box.
+   Why:  legal audit of 27 Dec 2026.
+   How:  new file only; uses the site's own colours. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Privacy question ---------- */
+.privacy-box { position: fixed; inset-inline: 0; bottom: 0; z-index: 60; background: #fff; color: #192029; border-top: 4px solid #e0b96a; box-shadow: 0 -14px 34px -18px rgba(0, 0, 0, .6); }
+.privacy-in { display: flex; align-items: center; justify-content: space-between; gap: 14px 28px; flex-wrap: wrap; padding-block: 14px; }
+.privacy-text { flex: 1 1 380px; }
+.privacy-text b { font-size: 17px; font-weight: 800; }
+.privacy-text p { margin-top: 2px; font-size: 15px; line-height: 1.5; color: #3d4654; }
+.privacy-text a { color: #1657b0; font-weight: 700; text-decoration: underline; }
+.privacy-actions { display: flex; align-items: center; gap: 10px; }
+.privacy-btn { min-height: 44px; padding: 8px 20px; border: 2px solid #1657b0; border-radius: 999px; background: #1657b0; color: #fff; font-size: 16px; font-weight: 700; white-space: nowrap; }
+.privacy-link { min-height: 44px; padding: 8px 6px; border: 0; background: none; color: #1657b0; font-size: 15px; font-weight: 700; text-decoration: underline; }
+.privacy-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 10px; }
+.privacy-choices[hidden] { display: none; }
+.privacy-choices label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600; }
+.privacy-choices input { width: 22px; height: 22px; accent-color: #1657b0; }
+html.privacy-open .review-ticker { display: none; }
+html.privacy-open .wa-float, html.privacy-open.has-ticker .wa-float { bottom: calc(var(--privacy-h, 120px) + 14px); }
+@media (max-width: 640px) { html.privacy-open .wa-float { display: none; } } /* keeps the headline clear until they choose */
+html.privacy-open body { padding-bottom: var(--privacy-h, 120px); }
+@media (max-width: 640px) {
+  .privacy-in { gap: 10px; padding-block: 12px; }
+  .privacy-text { flex-basis: 100%; }
+  .privacy-actions { width: 100%; }
+  .privacy-actions .privacy-btn { flex: 1; }
+}
+
+/* ---------- Footer ---------- */
+.legal-row { flex: 1 0 100%; display: grid; gap: 8px; justify-items: center; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .14); text-align: center; }
+.legal-row nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; }
+.legal-row nav a, .legal-row nav button { display: inline-flex; align-items: center; min-height: 36px; padding: 0; border: 0; background: none; color: #fff; font: inherit; font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.legal-row p { font-size: 14px; line-height: 1.7; }
+
+/* ---------- Spotify, before a yes ---------- */
+.spotify-ask { display: grid; gap: 12px; justify-items: center; padding: 26px 18px; border-radius: 14px; background: #eef4fd; text-align: center; }
+.spotify-ask[hidden], iframe[data-spotify][hidden] { display: none; }
+.spotify-ask p { max-width: 460px; font-size: 16px; line-height: 1.6; color: #2b3442 !important; }
