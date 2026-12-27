@@ -386,3 +386,35 @@ main > .read-more:last-child { padding-bottom: 40px; }
 /* Nine tabs (with "שאלות נפוצות") on one row */
 @media (min-width: 1100px) { .site-header .tabs a { padding-inline: 8px; font-size: 14px; } .site-header .brand-name { font-size: 15px; max-width: 130px; } .site-header .brand { margin-inline-end: 10px; } }
 @media (min-width: 1100px) and (max-width: 1239px) { .site-header .tabs a { padding-inline: 6px; font-size: 13.5px; } }
+
+/* Signed: Psyduck (Muse, Dan's agent) 2026-12-27. What: stronger blurry
+   ambient glow behind the homepage hero (Dan asked for it stronger after
+   seeing the soft preview). Why: Dan asked for a natural-looking glow
+   behind the hero. How: layered radial gradients only (no images, no blur
+   filter, no JS) in the site's own colours — warm amber like the portrait
+   backdrop behind the photo, muted teal offset to the headline edge, a
+   cream wash at the top — fading fully to transparent, with the strongest
+   cores kept away from small text so contrast stays readable.
+   Decorative pseudo-element: pointer-events none, behind content, slow
+   breathing disabled for reduced motion. */
+.home { position: relative; isolation: isolate; overflow: clip; }
+.home::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -8% -5% auto; height: min(980px, 122%);
+  background:
+    radial-gradient(ellipse 40% 50% at 20% 31%, rgba(245,154,60,.74), rgba(245,154,60,.38) 42%, rgba(245,154,60,0) 74%),
+    radial-gradient(ellipse 42% 50% at 90% 14%, rgba(43,158,158,.64), rgba(43,158,158,.30) 45%, rgba(43,158,158,0) 76%),
+    radial-gradient(ellipse 66% 42% at 50% 3%, rgba(255,243,214,.28), rgba(255,243,214,0) 72%);
+  animation: hero-glow-breathe 9s ease-in-out infinite alternate;
+}
+@keyframes hero-glow-breathe { from { opacity: .9; } to { opacity: 1; } }
+@media (max-width: 860px) {
+  .home::before {
+    height: min(820px, 108%);
+    background:
+      radial-gradient(ellipse 88% 36% at 50% 14%, rgba(245,154,60,.80), rgba(245,154,60,.42) 45%, rgba(245,154,60,0) 78%),
+      radial-gradient(ellipse 88% 36% at 96% 42%, rgba(43,158,158,.66), rgba(43,158,158,.30) 48%, rgba(43,158,158,0) 80%),
+      radial-gradient(ellipse 110% 32% at 50% 1%, rgba(255,243,214,.30), rgba(255,243,214,0) 74%);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .home::before { animation: none; } }
