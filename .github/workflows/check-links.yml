@@ -1,0 +1,13 @@
+# Signed: Claude, for Dan Goldman, 28 Dec 2026. What: check links after every publish. GitHub emails Dan if it fails.
+name: Check links
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check-links.py
