@@ -13,6 +13,7 @@
   if (!track) return;
   var cards = Array.prototype.slice.call(track.children);
   if (cards.length < 2) return;
+  if (document.documentElement.classList.contains('static-view')) return; /* Signed: Claude, for Dan Goldman, 28 Dec 2026. Still view: show the cards as a plain grid. */
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var style = document.createElement('style');
@@ -83,7 +84,7 @@
   }, true);
   track.addEventListener('focusin', function (e) {
     var i = cards.indexOf(e.target.closest('.plan'));
-    if (i > -1 && e.target.matches(':focus-visible')) go(i, true);
+    if (i > -1 && e.target.matches(':focus-visible')) setTimeout(function () { go(i, false); }, 60); /* Claude 28 Dec 2026: keyboard focus jumps straight to the card, so phones can't miss one */
   });
   track.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
