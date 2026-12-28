@@ -92,8 +92,8 @@ html.jazz-mini .site-header { box-shadow: 0 10px 24px -16px rgba(5, 16, 44, .8) 
 
 /* ---------- Scroll story ---------- */
 .sy-bar { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 70; background: var(--highlight); transform: scaleX(0); transform-origin: 100% 50%; pointer-events: none; }
-.sy-word { display: inline-block; opacity: .12; transform: translateY(.45em); transition: opacity .45s ease, transform .45s cubic-bezier(.2,.7,.2,1); }
-.sy-said .sy-word { opacity: 1; transform: none; }
+.sy-head { opacity: .12; transform: translateY(18px); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+.sy-head.sy-said { opacity: 1; transform: none; }
 .sy-item { opacity: .4; translate: 0 28px; scale: .97; transition: opacity .45s ease, translate .45s ease, scale .45s ease; }
 .sy-item.sy-on { opacity: 1; translate: 0 0; scale: 1; }
 .sy-item.sy-now { box-shadow: 0 0 0 3px var(--highlight), var(--shadow-lift); }
@@ -115,3 +115,5 @@ li.sy-item.sy-now { border-radius: 10px; box-shadow: 0 0 0 6px rgba(232, 127, 37
 @font-face { font-family: 'GES Mono'; font-weight: 400; font-display: swap; src: url(fonts/inconsolata-latin-400-normal.woff2) format('woff2'); }
 @font-face { font-family: 'GES Mono'; font-weight: 700; font-display: swap; src: url(fonts/inconsolata-latin-700-normal.woff2) format('woff2'); }
 .code, .coupon .code-dark, .code-dark, .plan-secret .code-dark, .dash-label, code, pre:not(.art-pre pre), kbd { font-family: 'GES Mono', ui-monospace, Consolas, monospace !important; }
+
+.wa-float.wa-tucked { visibility: hidden; opacity: 0; }

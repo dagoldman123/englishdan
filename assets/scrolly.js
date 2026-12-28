@@ -1,6 +1,6 @@
 /*
  * Signed: Claude, for Dan Goldman, 28 Dec 2026.
- * What: scroll storytelling (progress bar, headings that build word by word,
+ * What: scroll storytelling (progress bar, headings that slide in,
  *       points that light up one by one, pinned "one step at a time" sections,
  *       stacking cards on phones).
  * Why:  Dan asked for "as much scrollytelling as possible".
@@ -10,6 +10,21 @@
  */
 (function () {
   'use strict';
+
+  /* one WhatsApp button at a time: tuck the floating one away while a big one is on screen */
+  var float = document.querySelector('.wa-float'), big = document.querySelectorAll('main a.btn-whatsapp');
+  if (float && big.length && 'IntersectionObserver' in window) {
+    var seen = [];
+    var waIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var i = seen.indexOf(e.target);
+        if (e.isIntersecting && i < 0) seen.push(e.target);
+        if (!e.isIntersecting && i >= 0) seen.splice(i, 1);
+      });
+      float.classList.toggle('wa-tucked', seen.length > 0);
+    });
+    Array.prototype.forEach.call(big, function (b) { waIO.observe(b); });
+  }
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var doc = document.documentElement;
   function all(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
@@ -20,24 +35,10 @@
   bar.className = 'sy-bar'; bar.setAttribute('aria-hidden', 'true');
   document.body.appendChild(bar);
 
-  /* headings build word by word (screen readers still get the whole line) */
+  /* headings slide in whole. Never split them into words: in a Hebrew line that
+     swaps the order of English words ("Let's Learn" became "Learn Let's"). */
   var heads = all('main h1, main h2').filter(function (h) { return !h.closest('.privacy-box'); });
-  heads.forEach(function (h) {
-    var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [], n = 0;
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(function (t) {
-      var frag = document.createDocumentFragment();
-      t.nodeValue.split(/(\s+)/).forEach(function (w) {
-        if (!w) return;
-        if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
-        var s = document.createElement('sy-w'); /* not a span: page styles for spans in headings must not hit single words */
-        s.className = 'sy-word'; s.textContent = w;
-        s.style.transitionDelay = Math.min(n++ * 55, 700) + 'ms';
-        frag.appendChild(s);
-      });
-      t.parentNode.replaceChild(frag, t);
-    });
-  });
+  heads.forEach(function (h) { h.classList.add('sy-head'); });
   var headIO = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('sy-said'); headIO.unobserve(e.target); } });
   });
