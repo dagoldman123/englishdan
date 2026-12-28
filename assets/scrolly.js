@@ -30,7 +30,7 @@
       t.nodeValue.split(/(\s+)/).forEach(function (w) {
         if (!w) return;
         if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
-        var s = document.createElement('span');
+        var s = document.createElement('sy-w'); /* not a span: page styles for spans in headings must not hit single words */
         s.className = 'sy-word'; s.textContent = w;
         s.style.transitionDelay = Math.min(n++ * 55, 700) + 'ms';
         frag.appendChild(s);
