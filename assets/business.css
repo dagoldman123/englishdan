@@ -27,17 +27,17 @@
 .biz-col-out { background: #f6f7f9; }
 .biz-col-out h3 { color: #666c75; }
 .biz-col-out .biz-dot { background: #fde6e1; color: #c8452b; }
-.biz-col-in { border: 2px solid var(--accent); box-shadow: 0 14px 30px -18px rgba(31, 109, 216, .55); }
+.biz-col-in { border: 1px solid var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 14px 30px -18px rgba(31, 103, 216, .55); }
 .biz-col-in h3 { color: var(--accent); }
 .biz-col-in .biz-dot { background: #dcf3e6; color: var(--whatsapp); }
 .biz-promise {
-  text-align: center; font-weight: 700; color: #192029 !important;
-  background: #fff6ec; border: 1px dashed rgba(232, 127, 37, .6); border-radius: 14px; padding: 14px 18px;
+  text-align: center; font-weight: 700; color: #191f29 !important;
+  background: #fff5ec; border: 1px dashed rgba(232, 128, 37, .6); border-radius: 14px; padding: 14px 18px;
 }
 
 /* ---------- What the company gets ---------- */
 .biz-page .why { padding-top: 56px; }
-.biz-page .section-head p { color: #d6deef; }
+.biz-page .section-head p { color: #d6e0ef; }
 .biz-grid .why-card { display: flex; flex-direction: column; }
 .biz-grid .why-card .icon-box { background: #e3ecfa; color: var(--accent); }
 

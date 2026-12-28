@@ -1,10 +1,10 @@
 /* ===== Navy flyer theme (buttons unchanged) ===== */
 html {
-  background: #0b1f4d radial-gradient(ellipse at 50% 30%, #2a4f9a 0%, #163577 40%, #0b1f4d 85%) fixed !important;
+  background: #0b204d radial-gradient(ellipse at 50% 30%, #2a4d9a 0%, #163577 40%, #0b204d 85%) fixed !important;
 }
-body { background: transparent !important; color: #eef2fa; }
+body { background: transparent !important; color: #eef3fa; }
 /* Signed: Psyduck 2026-12-20: solid header bg, sticky mobile header was see-through and page text showed through tabs. */
-.site-header { background: #0b1f4d !important; }
+.site-header { background: #0b204d !important; }
 .hero, .voice, .custom-app, .pricing { background: transparent !important; }
 
 /* Floating Union Jack and Israeli flags */
@@ -31,9 +31,9 @@ body::after {
 @media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
 
 /* Light text where it sits straight on the blue */
-.main-nav a, .hero-links a, a.trust { color: #eef2fa !important; }
+.main-nav a, .hero-links a, a.trust { color: #eef3fa !important; }
 .hero-lead, .lead, .section-head p, .about-text p, .voice .container > p,
-.site-footer, .site-footer p, .site-footer span { color: #d6deef !important; }
+.site-footer, .site-footer p, .site-footer span { color: #d6e0ef !important; }
 
 /* Gold accents, like the flyer */
 .eyebrow, .hero .accent { color: #e0b96a !important; }
@@ -41,6 +41,6 @@ body::after {
 /* White boxes keep dark text */
 .pill, .free-call-teaser, .free-call-card, .free-call-item, .card, .chip, .code,
 .google-score, .avatar, .app-mock, .coupon, .included-item, .review-ticker,
-.footer-social, .hero-photo, .lessons, .group-note, .tag, .track, .ready { color: #192029; }
+.footer-social, .hero-photo, .lessons, .group-note, .tag, .track, .ready { color: #191f29; }
 .card .lead, .free-call-card .lead, .card p, .free-call-card p { color: #3d4654 !important; }
-.card .eyebrow, .free-call-card .eyebrow { color: #1f6dd8 !important; }
+.card .eyebrow, .free-call-card .eyebrow { color: #1f67d8 !important; }

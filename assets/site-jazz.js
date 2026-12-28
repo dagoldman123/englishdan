@@ -54,12 +54,12 @@
     '.jazz-count{font-variant-numeric:tabular-nums}',
     '.jazz-star{position:relative;display:inline-flex;line-height:0}',
     '.jazz-star>svg{display:block;transition:color .35s ease}',
-    '.jazz-stars.jazz-liquid-on .jazz-star>svg:first-child{color:rgba(232,127,37,.16)}',
+    '.jazz-stars.jazz-liquid-on .jazz-star>svg:first-child{color:rgba(232, 128, 37,.16)}',
     '.jazz-star-fill{position:absolute;inset:0;color:#ffb400;pointer-events:none;filter:drop-shadow(0 0 3px rgba(245,166,35,.55))}',
     /* mobile 1+8: tap squash/spring + ripple */
     '.jazz-squash{transform:scale(.955)!important;transition:transform .1s ease-out!important}',
     '.jazz-spring{transition:transform .3s cubic-bezier(.34,1.8,.64,1)!important}',
-    '.jazz-ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(255,180,84,.55) 0%,rgba(232,127,37,.32) 55%,rgba(232,127,37,0) 72%);transform:translate(-50%,-50%) scale(0);opacity:1;animation:jazz-ripple .5s ease-out forwards;will-change:transform,opacity}',
+    '.jazz-ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(255,180,84,.55) 0%,rgba(232, 128, 37,.32) 55%,rgba(232, 128, 37,0) 72%);transform:translate(-50%,-50%) scale(0);opacity:1;animation:jazz-ripple .5s ease-out forwards;will-change:transform,opacity}',
     '@keyframes jazz-ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}',
     '.jazz-ripple-clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:2}',
     /* review cards fit their content: no dead white space under short reviews */
@@ -71,8 +71,8 @@
     '#reviews.jazz-swipe::-webkit-scrollbar{display:none}',
     '#reviews.jazz-swipe .review{flex:0 0 86%;width:auto;scroll-snap-align:start}',
     '.jazz-dots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:2px}',
-    '.jazz-dots button{width:9px;height:9px;min-width:9px;padding:0;border:0;border-radius:999px;background:rgba(11,31,77,.22);cursor:pointer;transition:width .25s ease,background .25s ease}',
-    '.jazz-dots button.jazz-dot-on{width:26px;background:#e87f25}',
+    '.jazz-dots button{width:9px;height:9px;min-width:9px;margin:0 4px;padding:0;border:0;border-radius:999px;background:rgba(11,31,77,.22);cursor:pointer;transition:transform .25s ease}',
+    '.jazz-dots button.jazz-dot-on{transform:scaleX(1.9);background:#e88025}',
     /* mobile 9: shrinking header, nav stays as one scrolling row */
     '.site-header{background:rgba(249,250,252,.97);-webkit-backdrop-filter:none;backdrop-filter:none}',
     '.review-ticker{-webkit-backdrop-filter:none;backdrop-filter:none}',
@@ -114,6 +114,7 @@
   document.querySelectorAll(revealSel).forEach(function (el) {
     if (el.closest('.site-header,.site-footer')) return;
     if (el.classList.contains('extra')) return; // hidden until expanded
+    if (el.closest('[data-scrolly]') || el.querySelector('[data-scrolly]')) return; // scrolly.js moves these
     if (!visible(el)) return;
     if (inView(el, 0.98)) return; // hero / above the fold: never hide
     el.classList.add('jazz-reveal');
@@ -463,6 +464,7 @@
   var MAX = 5; // degrees, less on very wide cards
   document.querySelectorAll(tiltSel).forEach(function (el) {
     if (el.closest('.site-header,.site-footer')) return;
+    if (el.closest('[data-scrolly]')) return;
     if (el.classList.contains('extra')) return;
     if (!visible(el)) return;
     if (window.getComputedStyle(el).position === 'static') el.style.position = 'relative';

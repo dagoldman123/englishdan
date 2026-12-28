@@ -1,0 +1,117 @@
+/* Signed: Claude, for Dan Goldman, 28 Dec 2026.
+   What: design polish (17-point list) and the look of the scroll story.
+   Why:  Dan asked for a polish pass with a before/after preview.
+   How:  loads last, uses the site's own colour tokens. */
+
+/* ---------- 10. status colours, all from existing tokens ---------- */
+:root {
+  --success: var(--whatsapp);
+  --danger: #b3261e;            /* the red the contact form already used */
+  --col-wide: 976px;
+  --col-read: 820px;
+}
+.cf-status { color: var(--primary); }
+.card.art-card .art-fix .no { color: var(--danger) !important; }
+.card.art-card .art-fix .yes { color: var(--success) !important; }
+
+/* ---------- 1. two column widths only, both centred ---------- */
+.art { max-width: calc(var(--col-read) + 48px); }
+.legal .card { max-width: var(--col-read); }
+.contact-narrow { max-width: calc(var(--col-read) + 48px); }
+.free-call-card { max-width: var(--col-wide); margin-inline: auto; }
+@media (min-width: 768px) { .home-photo { justify-self: end; margin-inline: 0; } }
+
+/* ---------- 3. pulsing rings: only transform and opacity move ---------- */
+.hero-cta .btn-whatsapp, .free-call .btn-whatsapp, .login-btn, .fb-dot { animation: none !important; position: relative; }
+.free-call .btn-whatsapp::after, .login-btn::after, .fb-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 3px currentColor; opacity: 0;
+  animation: ring-out 2.6s ease-out infinite;
+}
+.free-call .btn-whatsapp::after { color: var(--whatsapp); }
+.login-btn::after { color: var(--student); }
+.fb-dot::after { color: #1877f2; }
+@keyframes ring-out { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(1.12, 1.35); opacity: 0; } }
+.btn { transition: transform .2s ease; }
+.login-btn { transition: transform .2s ease; }
+.home-cards .card, .footer-social { transition: transform .2s ease; }
+
+/* ---------- 5. button labels stay on one line ---------- */
+.btn, .tabs a, .privacy-btn, .privacy-link, .login-btn, .choose { white-space: nowrap; }
+.home-preview .btn { white-space: nowrap !important; }
+@media (max-width: 360px) {
+  .btn:not([type="submit"]) { font-size: 15px !important; padding-inline: 14px !important; gap: 6px; }
+  .header-top .btn-student { font-size: 14px !important; }
+}
+@media (max-width: 340px) { .btn:not([type="submit"]) { font-size: 13.5px !important; padding-inline: 10px !important; } }
+
+/* ---------- 6. eased fades (many small steps instead of one straight line) ---------- */
+html {
+  background: #0b1f4d radial-gradient(ellipse at 50% 30%, #2a519a 0%, #25488e 12%, #1f3e82 24%, #183577 40%, #132c69 55%, #0f265b 68%, #0c2151 78%, #0b1f4d 88%) fixed !important;
+}
+.home-photo img { background: linear-gradient(180deg, #3a68b8 0%, #3762b1 19%, #3159a7 34%, #2b509d 50%, #264a97 66%, #214694 81%, #1f4492 100%); }
+.free-call-card { background: linear-gradient(135deg, #fff 0%, #fdfeff 20%, #f9fbff 40%, #f4f8ff 55%, #f7f8fb 68%, #fbf7f3 82%, #fff6ec 100%); }
+.hero, .students-page, .voice { background-image: linear-gradient(180deg, #f9fafc 0%, #f8f9fb 19%, #f6f7fa 34%, #f3f5f9 50%, #f0f3f8 66%, #eef1f7 81%, #edf0f6 100%); }
+@media (min-width: 861px) {
+  .home::before {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.08) 40px, rgba(0,0,0,.35) 80px, rgba(0,0,0,.65) 115px, rgba(0,0,0,.92) 155px, #000 190px, #000 calc(100% - 460px), rgba(0,0,0,.82) calc(100% - 340px), rgba(0,0,0,.5) calc(100% - 230px), rgba(0,0,0,.18) calc(100% - 110px), transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.08) 40px, rgba(0,0,0,.35) 80px, rgba(0,0,0,.65) 115px, rgba(0,0,0,.92) 155px, #000 190px, #000 calc(100% - 460px), rgba(0,0,0,.82) calc(100% - 340px), rgba(0,0,0,.5) calc(100% - 230px), rgba(0,0,0,.18) calc(100% - 110px), transparent 100%);
+  }
+}
+
+/* ---------- 7. zero and O look different in code text ---------- */
+.code, .code-dark, .coupon .code-dark, .dash-label, code, pre, kbd { font-variant-numeric: slashed-zero; font-feature-settings: "zero" 1; }
+
+/* ---------- 9. current tab: marked with a bar too, text does not move ---------- */
+.tabs a { position: relative; }
+.tabs a[aria-current="page"]::after { content: ""; position: absolute; inset-inline: 14px; bottom: 3px; height: 2px; border-radius: 2px; background: #fff; }
+
+/* ---------- 11. keyboard focus ring everywhere ---------- */
+summary:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible, .btn:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent) !important; outline-offset: 3px; box-shadow: 0 0 0 3px #fff !important;
+}
+
+/* ---------- 12 + 15. no sideways scroll; steady full-height pages ---------- */
+html, body { overflow-x: clip; }
+body { min-height: 100vh; min-height: 100svh; }
+.students-page { min-height: 100vh; min-height: 100svh; }
+
+/* ---------- 16. shadows tinted with the navy they sit on ---------- */
+:root {
+  --shadow-soft: 0 1px 2px rgba(5, 16, 44, .18), 0 10px 26px -12px rgba(5, 16, 44, .45);
+  --shadow-lift: 0 1px 2px rgba(5, 16, 44, .18), 0 20px 44px -18px rgba(5, 16, 44, .6);
+}
+.home-photo img { box-shadow: 0 30px 60px -30px rgba(5, 16, 44, .85); }
+.privacy-box { box-shadow: 0 -14px 34px -18px rgba(5, 16, 44, .7); }
+.dash-badge-new { box-shadow: 0 2px 8px rgba(122, 38, 16, .45); }
+html.jazz-mini .site-header { box-shadow: 0 10px 24px -16px rgba(5, 16, 44, .8) !important; }
+
+/* ---------- 17. opening quote mark hangs outside the text ---------- */
+.about .quote { position: relative; text-align: start; padding-inline: 44px; }
+.q-hang { display: inline-block; text-align: left; width: .6em; margin-inline-start: -.6em; }
+
+/* ---------- Scroll story ---------- */
+.sy-bar { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 70; background: var(--highlight); transform: scaleX(0); transform-origin: 100% 50%; pointer-events: none; }
+.sy-word { display: inline-block; opacity: .12; transform: translateY(.45em); transition: opacity .45s ease, transform .45s cubic-bezier(.2,.7,.2,1); }
+.sy-said .sy-word { opacity: 1; transform: none; }
+.sy-item { opacity: .4; translate: 0 28px; scale: .97; transition: opacity .45s ease, translate .45s ease, scale .45s ease; }
+.sy-item.sy-on { opacity: 1; translate: 0 0; scale: 1; }
+.sy-item.sy-now { box-shadow: 0 0 0 3px var(--highlight), var(--shadow-lift); }
+li.sy-item.sy-now { border-radius: 10px; box-shadow: 0 0 0 6px rgba(232, 127, 37, .18); background: rgba(232, 127, 37, .18); }
+.sy-pin { position: relative; }
+.sy-stick { position: sticky; top: var(--sy-top, 100px); }
+.sy-pin .sy-item { translate: 0 40px; }
+.sy-pin .sy-item.sy-on { translate: 0 0; }
+/* small screens: cards stack on top of each other. They stay solid, so nothing shows through. */
+.sy-stack { position: sticky; top: calc(var(--sy-top, 100px) + var(--sy-i, 0) * 14px); }
+.sy-hint { display: block; width: 180px; height: 4px; margin: 14px auto 0; border-radius: 4px; background: rgba(255,255,255,.18); overflow: hidden; }
+.sy-hint i { display: block; height: 100%; background: var(--highlight); transform: scaleX(0); transform-origin: 100% 50%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-dot::after, .login-btn::after, .free-call .btn-whatsapp::after { animation: none; }
+}
+
+/* 7. a code font whose zero is slashed on every device (Inconsolata, free licence) */
+@font-face { font-family: 'GES Mono'; font-weight: 400; font-display: swap; src: url(fonts/inconsolata-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'GES Mono'; font-weight: 700; font-display: swap; src: url(fonts/inconsolata-latin-700-normal.woff2) format('woff2'); }
+.code, .coupon .code-dark, .code-dark, .plan-secret .code-dark, .dash-label, code, pre:not(.art-pre pre), kbd { font-family: 'GES Mono', ui-monospace, Consolas, monospace !important; }
