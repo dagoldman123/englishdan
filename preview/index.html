@@ -13313,5 +13313,63 @@ var ob=new MutationObserver(function(list){
 if(!done)ob.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["class"],attributeOldValue:true});
 })();
 </script>
+<style id="mw-magnet-css">
+.mwadd,button[data-star]{transition-property:background-color,color,border-color,box-shadow,opacity!important}
+.mw-spark{position:fixed;pointer-events:none;z-index:99999;font-size:18px}
+</style>
+<script id="mw-magnet-js">
+/* Playful magnetic "Add to My Words" buttons (28 Dec 2026). Movement only: saving is untouched. */
+(function(){
+  var SEL='.mwadd,button[data-star]',RANGE=170,live=new Map(),m=null,raf=0;
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  function state(b){var o=live.get(b);if(!o){o={x:0,y:0,vx:0,vy:0,pop:0,pv:0,p:Math.random()*7};live.set(b,o);b.style.transition='background-color .2s,color .2s,border-color .2s';}return o;}
+  function all(){var a=[].slice.call(document.querySelectorAll(SEL));document.querySelectorAll('.slehost').forEach(function(h){if(h.shadowRoot)a=a.concat([].slice.call(h.shadowRoot.querySelectorAll(SEL)));});return a;}
+  function hit(e){var t=e.composedPath?e.composedPath()[0]:e.target;return t&&t.closest&&t.closest(SEL);}
+  function wake(){if(!raf&&!(calm&&calm.matches))raf=requestAnimationFrame(tick);}
+  function tick(t){
+    raf=0;var near=null,best=1e9,aim=new Map();
+    if(m)all().forEach(function(b){
+      var r=b.getBoundingClientRect();if(!r.width||r.bottom<-RANGE||r.top>innerHeight+RANGE)return;
+      var o=live.get(b),dx=m.x-(r.left+r.width/2-(o?o.x:0)),dy=m.y-(r.top+r.height/2-(o?o.y:0)),d=Math.hypot(dx,dy);
+      if(d>=RANGE)return;state(b);aim.set(b,{dx:dx,dy:dy,d:d});if(d<best){best=d;near=b;}
+    });
+    live.forEach(function(o,b){
+      var a=aim.get(b),tx=0,ty=0,wig=0,grow=1;
+      if(a){var k=1-a.d/RANGE,reach=Math.min(a.d,b===near?48*Math.min(1,k*2.2):30*k);
+        tx=a.dx/(a.d||1)*reach+Math.sin(t/210+o.p)*5*k;ty=a.dy/(a.d||1)*reach+Math.cos(t/170+o.p)*5*k;
+        wig=Math.sin(t/110+o.p)*9*k;grow=1+(b===near?.14:.06)*k;}
+      o.vx=(o.vx+(tx-o.x)*.12)*.83;o.vy=(o.vy+(ty-o.y)*.12)*.83;o.x+=o.vx;o.y+=o.vy;
+      o.pv=(o.pv-o.pop*.2)*.82;o.pop+=o.pv;
+      var still=!a&&Math.abs(o.x)+Math.abs(o.y)+Math.abs(o.vx)+Math.abs(o.vy)<.3&&Math.abs(o.pop)+Math.abs(o.pv)<.005;
+      if(still||!b.isConnected){b.style.translate=b.style.rotate=b.style.scale=b.style.zIndex=b.style.transition='';live.delete(b);return;}
+      b.style.translate=o.x.toFixed(2)+'px '+o.y.toFixed(2)+'px';
+      b.style.rotate=(wig+o.vx*2).toFixed(2)+'deg';
+      b.style.scale=(grow+o.pop).toFixed(3)+' '+(grow-o.pop*.6).toFixed(3);
+      b.style.zIndex=b===near?'3':'';
+    });
+    if(live.size)raf=requestAnimationFrame(tick);
+  }
+  function move(e){m={x:e.clientX,y:e.clientY};wake();}
+  function gone(){m=null;wake();}
+  addEventListener('pointermove',move,{passive:true,capture:true});
+  addEventListener('pointerdown',move,{passive:true,capture:true});
+  addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')gone();});
+  addEventListener('pointercancel',gone);
+  addEventListener('scroll',wake,{passive:true,capture:true});
+  document.documentElement.addEventListener('pointerleave',gone);
+  addEventListener('click',function(e){
+    var b=hit(e);
+    if(!b||b.classList.contains('on')||(calm&&calm.matches))return;
+    state(b).pv=.14;wake();
+    var r=b.getBoundingClientRect(),cx=r.left+r.width/2-9,cy=r.top;
+    ['\u2B50','\u2728','\uD83C\uDF89','\u2B50','\u2728','\uD83D\uDC9B'].forEach(function(ch,i){
+      var s=document.createElement('span');s.className='mw-spark';s.textContent=ch;s.style.left=cx+'px';s.style.top=cy+'px';
+      document.body.appendChild(s);var a=i/6*Math.PI*2;
+      if(!s.animate){s.remove();return;}
+      s.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.cos(a)*60+'px,'+Math.sin(a)*60+'px) rotate(180deg)',opacity:0}],{duration:700,easing:'ease-out'}).onfinish=function(){s.remove();};
+    });
+  },true);
+})();
+</script>
 </body>
 </html>
