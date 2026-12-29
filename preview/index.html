@@ -2023,9 +2023,10 @@ function rProblem(L){$("#pane").innerHTML=problemHtml("rp"+RK,R16[RK].P,roleW(RK
 
 function timg(d,c){if(!IMGS[d.id]&&TPH[d.id])IMGS[d.id]=TPH[d.id];return IMGS[d.id]?`<img ${c?`class="${c}"`:""} src="${IMGS[d.id]}" alt="" loading="lazy">`:`<div class="tph ${c}" aria-hidden="true"><span>${d.ic||"💬"}</span></div>`;}
 /* Topic order on the In Class Work and English+ lists: easiest first (27 Dec 2026).
-   The lists hold topic ids (topic number minus 1). Topic numbers stay as they are, because homework notes use them.
-   A topic that is not listed here shows at the end, under New Topics. */
+   The lists hold topic ids. A topic that is not listed here shows at the end, under New Topics.
+   Topic numbers now follow this order, from 1 up (Claude, for Dan, 29 Dec 2026): see topicNo. The ids never change, so saved progress is safe. */
 const LEVELS=[["Easier Topics","#3DD68C",[89,82,90,84,87,88,85,83,44,86,64,49,34,37,77,76,59,75,51,46,78,79,48,69,39,61,70,30,35,67]],["Medium Topics","#F5C451",[65,29,36,25,26,24,52,41,81,38,32,33,42,45,47,43,58,80,20,21,40,23,71,72,55,60,62,16,28,27,54,57,22]],["Harder Topics","#FF6B61",[31,50,8,0,53,10,4,68,73,17,6,13,63,74,1,2,5,3,19,11,9,7,56,18,12,15,66,14]]];
+function topicNo(id){id=+id;const a=LEVELS.flatMap(l=>l[2]).filter(i=>DATA[i]),n=a.indexOf(id);return n>-1?n+1:a.length+1+DATA.filter(d=>a.indexOf(d.id)<0).findIndex(d=>d.id===id);}
 function byLevel(cls,card){const seen=new Set(LEVELS.flatMap(l=>l[2])),rest=DATA.filter(d=>!seen.has(d.id)).map(d=>d.id);
   return LEVELS.concat(rest.length?[["New Topics","#66C7FF",rest]]:[]).map(([n,c,ids])=>{const h=ids.map(i=>DATA[i]?card(DATA[i]):"").join("");return h?`<h3 class="lvh" style="--lc:${c}">${n}</h3><div class="${cls}">${h}</div>`:"";}).join("");}
 /* ===== HOME ===== */
@@ -2034,14 +2035,14 @@ function home(){
   <p>Choose a topic. Take a side. Give your reasons. The only thing you can't say is “it depends”.</p>
   <div class="row"><button class="btn" onclick="go('topic',Math.floor(Math.random()*DATA.length))">🎲 Random Topic</button><button class="btn g" onclick="go('gf')">📘 Grammar</button></div></div>
   <section class="card"><h2>In Class Work</h2><p class="sub">New topics are added all the time. Every topic has the same seven steps.</p>
-  ${byLevel("grid",d=>`<button class="tc" onclick="go('topic',${d.id})">${timg(d,"")}<span class="tb"><span class="num">TOPIC ${d.id+1}</span><b>${esc(d.title)}</b><small>“${esc(d.st)}”</small></span></button>`)}</section>`;
+  ${byLevel("grid",d=>`<button class="tc" onclick="go('topic',${d.id})">${timg(d,"")}<span class="tb"><span class="num">TOPIC ${topicNo(d.id)}</span><b>${esc(d.title)}</b><small>“${esc(d.st)}”</small></span></button>`)}</section>`;
 }
 
 /* ===== TOPIC ===== */
 function topic(){
   const d=CUR;
   $("#app").innerHTML=`<button class="btn g sm" onclick="go('home')">← In Class Work</button>
-  <div class="card"><div class="top">${timg(d,"thumb")}<div><div class="kick">Topic ${d.id+1}</div><h1>${esc(d.title)}</h1></div></div>
+  <div class="card"><div class="top">${timg(d,"thumb")}<div><div class="kick">Topic ${topicNo(d.id)}</div><h1>${esc(d.title)}</h1></div></div>
   <div class="steps">${STEPS.map((s,i)=>`<button class="${i===STEP?"on":""} ${i<STEP?"done":""}" onclick="setStep(${i})">${i+1} · ${s[0]}<small>${s[1]}</small></button>`).join("")}</div></div>
   <div id="pane"></div>
   <div class="pager">${STEP>0?`<button class="btn g" onclick="setStep(${STEP-1})">← ${STEPS[STEP-1][0]}</button>`:"<span></span>"}${STEP<STEPS.length-1?`<button class="btn" onclick="setStep(${STEP+1})">Next: ${STEPS[STEP+1][0]} →</button>`:`<button class="btn" onclick="go('home')">Finish and Choose Another Topic</button>`}</div>`;
@@ -10344,14 +10345,14 @@ function plusHome(){
   S.active=true;S.view="home";
   $("#app").innerHTML=`<div class="plhero"><div class="kick">${u("kick")}</div><h1>English+</h1><p>${u("hint")}</p></div>
    <section class="card">${byLevel("plgrid",d=>{const p=PD[d.id];if(!p)return "";const n=nDone(d.id);
-     return `<button class="pltc" onclick="go('plustopic',${d.id})"><span class="plpic" style="--h:${(d.id*47)%360}">${p.e}</span><span class="tb"><span class="num">${ut("topic")} ${d.id+1}</span><b>${E(d.title)}</b><small>“${E(d.st)}”</small><span class="plbar"><i style="width:${100*n/tabsFor(d.id).length}%"></i></span></span></button>`;})}</section>`;
+     return `<button class="pltc" onclick="go('plustopic',${d.id})"><span class="plpic" style="--h:${(d.id*47)%360}">${p.e}</span><span class="tb"><span class="num">${ut("topic")} ${topicNo(d.id)}</span><b>${E(d.title)}</b><small>“${E(d.st)}”</small><span class="plbar"><i style="width:${100*n/tabsFor(d.id).length}%"></i></span></span></button>`;})}</section>`;
 }
 /* ===== TOPIC ===== */
 function plusTopic(id,tab){
   S.active=true;S.view="topic";S.id=id;S.tab=tab||0;
   const d=DATA[id],p=PD[id];if(!p){plusHome();return;}
   $("#app").innerHTML=`<button class="btn g sm" onclick="go('plus')">${u("all")}</button>
-  <div class="card"><div class="pltop"><span class="plpic" style="--h:${(id*47)%360}">${p.e}</span><div><div class="kick" style="color:var(--gold)">English+ · ${ut("topic")} ${id+1}</div><h1 style="margin:2px 0">${E(d.title)}</h1><div class="hint" style="margin:0">“${E(d.st)}”</div></div><span class="plstars" id="plstars" title="${E(ut("tabsdone"))}">★ ${nDone(id)} / ${tabsFor(id).length}</span></div>
+  <div class="card"><div class="pltop"><span class="plpic" style="--h:${(id*47)%360}">${p.e}</span><div><div class="kick" style="color:var(--gold)">English+ · ${ut("topic")} ${topicNo(id)}</div><h1 style="margin:2px 0">${E(d.title)}</h1><div class="hint" style="margin:0">“${E(d.st)}”</div></div><span class="plstars" id="plstars" title="${E(ut("tabsdone"))}">★ ${nDone(id)} / ${tabsFor(id).length}</span></div>
    <div class="plnote">${u("cont")}</div>
    <div class="pltabs">${tabsFor(id).map((t,i)=>`<button id="pltab_${t}" class="${i===S.tab?"on":""} ${DONE[id+":"+t]?"dn":""}" onclick="PL.tab(${i})">${i+1} · ${ut(t)}</button>`).join("")}</div></div>
   <div id="plpane"></div>
