@@ -218,6 +218,7 @@ var CSS = [
 ".lm-ttag{display:inline-block;margin-inline-start:8px;border-radius:999px;padding:2px 9px;font-weight:800;font-size:11px;color:#fff;vertical-align:middle;white-space:nowrap}.lm-trow[data-st]{border-inline-start:6px solid var(--st,#9e9e9e)}",
 ".lm-tbadge.low{background:#dc2626;color:#fff;border-color:#fca5a5}.lm-trow.overdue{background:rgba(220,38,38,.28)!important;border:2px solid #ef4444!important;color:#fff!important}.lm-trow.overdue .lm-sub{color:#fecaca!important}.lm-tbadge.overdue{background:#dc2626;color:#fff;border-color:#fca5a5}.lm-search{width:100%;padding:14px;border-radius:16px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:17px;margin-top:12px}",
 ".lm-titem{display:flex;flex-wrap:wrap;align-items:stretch;gap:0 8px}.lm-titem .lm-trow{flex:1 1 300px;width:auto}.lm-tctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px}.lm-tjoin{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:14px;background:#e8a33a;color:#0b2347;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}",
+".lm-tlearn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;background:#1A73E8;color:#fff;font-weight:800;font-size:14px;text-decoration:none}.lm-twords{font-size:13px;font-weight:700;color:#cfe0ff}"+
 ".lm-tsw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer;flex:1 1 172px;text-align:start}.lm-tsw span{font-size:13px;line-height:1.25}.lm-tsw i{position:relative;flex:none;width:42px;height:24px;border-radius:99px;background:#64748b;transition:background .15s}.lm-tsw i:after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}.lm-tsw[aria-checked=true] i{background:#22a06b}.lm-tsw[aria-checked=true] i:after{inset-inline-start:21px}.lm-tsw[aria-busy]{opacity:.65}.lm-tjoin:focus-visible,.lm-tsw:focus-visible{outline:3px solid #fff;outline-offset:2px}.lm-terr{color:#fecaca;font-weight:700;font-size:13px}",
 ".lm-search::placeholder{color:#bcd2f2}.lm-panel .lm-trow{background:#fff;color:var(--ink);border-color:#e3d9bd}.lm-panel .lm-sub{color:#4c5f7a}",
 /* Fuel gauge v2 (Dan 22 Dec 2026: eye-catching, funny but urgent; refuel at a quarter tank) */
@@ -1169,7 +1170,15 @@ function tMeetCtl(r){var mu=meetUrl(r.meet),on=!!r.joinOn,he=lang==="he";
       (joinBusy[r.id]?' aria-busy="true"':"")+' aria-label="'+esc((he?"כפתור השיעור אצל ":"Join Button for ")+nm)+'"><i></i><span>'+
       esc(on?(he?"התלמיד רואה כפתור":"Student Sees Button"):(he?"מוסתר מהתלמיד":"Hidden from Student"))+"</span></button>":"")+
     (joinErr[r.id]?'<span class="lm-terr" role="alert">'+esc(he?"לא נשמר. נסו שוב.":"Not saved. Try again.")+"</span>":"")+"</div>";}
-function tItem(r,row){var c=tMeetCtl(r);return c?'<div class="lm-titem">'+row+c+"</div>":row;}
+/* Dan 29 Dec: open a student's own Let's Learn from the list, with their saved words count.
+   The link does not count as the student's visit. */
+function tLearnCtl(r){if(!r.learnLink)return "";var he=lang==="he",nm=r.name||r.id,n=num(r.wordsTotal);
+  return '<a class="lm-tlearn" href="'+esc(r.learnLink)+'" target="_blank" rel="noopener"><bdi>'+
+    esc(he?"Let's Learn של "+nm:nm+"'s Let's Learn")+"</bdi></a>"+
+    '<span class="lm-twords">'+esc(he?"מילים שמורות: "+n:n+(n===1?" Saved Word":" Saved Words"))+"</span>";}
+function tItem(r,row){var c=tMeetCtl(r),l=tLearnCtl(r);
+  if(l)c=c?c.replace('</a>','</a>'+l):'<div class="lm-tctl">'+l+"</div>";
+  return c?'<div class="lm-titem">'+row+c+"</div>":row;}
 function drawList(){var l=root&&root.querySelector("[data-lm-tlist]");if(l){l.innerHTML=tListHtml();bindStudents();}}
 function flipJoin(id){var find=function(){return roster().filter(function(x){return String(x.id)===String(id);})[0];},
     r=find();if(!r||joinBusy[id])return;
