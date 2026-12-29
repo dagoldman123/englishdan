@@ -218,6 +218,7 @@ var CSS = [
 ".lm-ttag{display:inline-block;margin-inline-start:8px;border-radius:999px;padding:2px 9px;font-weight:800;font-size:11px;color:#fff;vertical-align:middle;white-space:nowrap}.lm-trow[data-st]{border-inline-start:6px solid var(--st,#9e9e9e)}",
 ".lm-tbadge.low{background:#dc2626;color:#fff;border-color:#fca5a5}.lm-trow.overdue{background:rgba(220,38,38,.28)!important;border:2px solid #ef4444!important;color:#fff!important}.lm-trow.overdue .lm-sub{color:#fecaca!important}.lm-tbadge.overdue{background:#dc2626;color:#fff;border-color:#fca5a5}.lm-search{width:100%;padding:14px;border-radius:16px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:17px;margin-top:12px}",
 ".lm-titem{display:flex;flex-wrap:wrap;align-items:stretch;gap:0 8px}.lm-titem .lm-trow{flex:1 1 300px;width:auto}.lm-tctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px}.lm-tjoin{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:14px;background:#e8a33a;color:#0b2347;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}",
+".lm-tlog{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:0;border-radius:14px;background:#fff;color:#0b1f3a;font:inherit;font-weight:800;font-size:14px;cursor:pointer}"+
 ".lm-tlearn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;background:#1A73E8;color:#fff;font-weight:800;font-size:14px;text-decoration:none}.lm-twords{font-size:13px;font-weight:700;color:#cfe0ff}"+
 ".lm-tsw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer;flex:1 1 172px;text-align:start}.lm-tsw span{font-size:13px;line-height:1.25}.lm-tsw i{position:relative;flex:none;width:42px;height:24px;border-radius:99px;background:#64748b;transition:background .15s}.lm-tsw i:after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}.lm-tsw[aria-checked=true] i{background:#22a06b}.lm-tsw[aria-checked=true] i:after{inset-inline-start:21px}.lm-tsw[aria-busy]{opacity:.65}.lm-tjoin:focus-visible,.lm-tsw:focus-visible{outline:3px solid #fff;outline-offset:2px}.lm-terr{color:#fecaca;font-weight:700;font-size:13px}",
 ".lm-search::placeholder{color:#bcd2f2}.lm-panel .lm-trow{background:#fff;color:var(--ink);border-color:#e3d9bd}.lm-panel .lm-sub{color:#4c5f7a}",
@@ -1176,7 +1177,10 @@ function tLearnCtl(r){if(!r.learnLink)return "";var he=lang==="he",nm=r.name||r.
   return '<a class="lm-tlearn" href="'+esc(r.learnLink)+'" target="_blank" rel="noopener"><bdi>'+
     esc(he?"Let's Learn של "+nm:nm+"'s Let's Learn")+"</bdi></a>"+
     '<span class="lm-twords">'+esc(he?"מילים שמורות: "+n:n+(n===1?" Saved Word":" Saved Words"))+"</span>";}
-function tItem(r,row){var c=tMeetCtl(r),l=tLearnCtl(r);
+/* Dan 29 Dec 2026: Log A Lesson from the list, active students only */
+function tLogCtl(r){if(!isActiveSt(r))return "";
+  return '<button type="button" class="lm-tlog" data-lm-tlog="'+esc(r.id)+'">'+(lang==="he"?"רישום שיעור":"Log A Lesson")+"</button>";}
+function tItem(r,row){var c=tMeetCtl(r),l=tLearnCtl(r)+tLogCtl(r);
   if(l)c=c?c.replace('</a>','</a>'+l):'<div class="lm-tctl">'+l+"</div>";
   return c?'<div class="lm-titem">'+row+c+"</div>":row;}
 function drawList(){var l=root&&root.querySelector("[data-lm-tlist]");if(l){l.innerHTML=tListHtml();bindStudents();}}
@@ -1503,7 +1507,23 @@ function render(nextView){if(!root)return;if(arr.drag){arr.late=true;return;}vie
   if(view==="arrange")root.firstChild.className+=" lm-mv"+(arr.phone?" phone":"");
   bind();
   if(typing){var fx=root.querySelector("#"+tid);if(fx){fx.focus({preventScroll:true});try{fx.setSelectionRange(at,at);}catch(e){}}}}
-function bindStudents(){root.querySelectorAll("[data-lm-student]").forEach(function(b){
+function openPage(id,mode){
+      /* v7 Dan 2026-12-20 Open student page did nothing: panel sheet
+         is position:fixed z-80, host student page opened UNDER it.
+         Close sheet first, then host call (id string, as desk.js). */
+      var fail=function(){tMeetMsg=t().tOpenErr;render("tstudent");};
+      try{
+        if(bridge.openStudent){data={_studentView:true,teacherHome:false,
+            name:"",lessonsLeft:0,_loadingStudent:true};joinMsg=false;render(null);
+          Promise.resolve(bridge.openStudent(id,mode)).catch(fail);}
+        else if(bridge.openRoster){render(null);
+          Promise.resolve(bridge.openRoster()).catch(fail);}
+        else fail();
+      }catch(e){fail();}}
+function bindStudents(){
+  root.querySelectorAll("[data-lm-tlog]").forEach(function(b){
+    b.onclick=function(){openPage(b.getAttribute("data-lm-tlog"),"log");};});
+  root.querySelectorAll("[data-lm-student]").forEach(function(b){
   b.onclick=function(){tSel=b.getAttribute("data-lm-student");tMeetMsg="";render("tstudent");};});
   root.querySelectorAll("[data-lm-joinsw]").forEach(function(b){
     b.onclick=function(){flipJoin(b.getAttribute("data-lm-joinsw"));};});}
@@ -1572,19 +1592,7 @@ function bind(){if(isTeacher())ideasLoad();
     if(list){list.innerHTML=tListHtml();bindStudents();}};
   bindStudents();
   root.querySelectorAll("[data-lm-openstudent]").forEach(function(b){
-    b.onclick=function(){var id=b.getAttribute("data-lm-openstudent");
-      /* v7 Dan 2026-12-20 Open student page did nothing: panel sheet
-         is position:fixed z-80, host student page opened UNDER it.
-         Close sheet first, then host call (id string, as desk.js). */
-      var fail=function(){tMeetMsg=t().tOpenErr;render("tstudent");};
-      try{
-        if(bridge.openStudent){data={_studentView:true,teacherHome:false,
-            name:"",lessonsLeft:0,_loadingStudent:true};joinMsg=false;render(null);
-          Promise.resolve(bridge.openStudent(id,"view")).catch(fail);}
-        else if(bridge.openRoster){render(null);
-          Promise.resolve(bridge.openRoster()).catch(fail);}
-        else fail();
-      }catch(e){fail();}};});
+    b.onclick=function(){openPage(b.getAttribute("data-lm-openstudent"),"view");};});
   root.querySelectorAll("[data-lm-tjoinnone]").forEach(function(b){
     b.onclick=function(){tHomeMsg=t().tJoinNone;render(null);};});
   root.querySelectorAll("[data-lm-savemeet]").forEach(function(b){
