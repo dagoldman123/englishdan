@@ -1,5 +1,5 @@
 /* Signed: Claude, for Dan Goldman, 29 Dec 2026. What: on computers the home page photo forms from 3D dots, settles into the real photo,
-   follows the cursor as dots, and bursts into a dither explosion on scroll. Phones keep the normal photo.
+   and bursts into a dither explosion on scroll. Mouse hover does nothing (Dan asked, 29 Dec 2026). Phones keep the normal photo.
    Why: Dan asked for a particle portrait of his picture. How: WebGL canvas over the existing <img>; if anything is missing, or the
    visitor asked for less motion, the normal photo stays. */
 (function () {
@@ -101,22 +101,6 @@
     if (window.ResizeObserver) new ResizeObserver(fit).observe(img); else window.addEventListener('resize', fit);
 
     var target = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, mouse = { x: 9, y: 9 }, near = 0, wantNear = 0, began = 0, seen = true, raf = 0, idle, show = 1, burst = 0;
-    function point(e) {
-      var r = img.getBoundingClientRect();
-      if (!r.width) return;
-      mouse.x = (e.clientX - r.left) / r.width * 2 - 1;
-      mouse.y = 1 - (e.clientY - r.top) / r.height * 2;
-      target.x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (window.innerWidth / 2)));
-      target.y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (window.innerHeight / 2)));
-      wantNear = Math.abs(mouse.x) < 1.2 && Math.abs(mouse.y) < 1.2 ? 1 : 0;
-      clearTimeout(idle);
-      idle = setTimeout(rest, 1800); /* mouse stops: settle back into the real photo */
-    }
-    function rest() { wantNear = 0; target.x = target.y = 0; }
-    window.addEventListener('pointermove', point, { passive: true });
-    window.addEventListener('pointerdown', point, { passive: true });
-    document.documentElement.addEventListener('pointerleave', rest);
-
     function draw(now) {
       raf = 0;
       if (!began) began = now;
