@@ -104,9 +104,11 @@
       if (r.top < H * 0.82 || atEnd) el.classList.add('sy-on');
       var d = Math.abs(r.top + r.height / 2 - H * 0.55);
       if (d < best && r.bottom > 0 && r.top < H) { best = d; current = el; }
-      el.classList.remove('sy-now');
     });
-    if (current && current.matches('.biz-step, .why-card, .free-call-item, .home-why li, .checks li')) current.classList.add('sy-now');
+    /* 29 Dec 2026 (Claude, for Dan): change the gold ring only when it moves,
+       not off-and-on every frame, so it cannot flicker. */
+    if (current && !current.matches('.biz-step, .why-card, .free-call-item, .home-why li, .checks li')) current = null;
+    items.forEach(function (el) { el.classList.toggle('sy-now', el === current); });
     pins.forEach(function (p) {
       var r = p.wrap.getBoundingClientRect();
       var span = p.wrap.offsetHeight - p.sec.offsetHeight;

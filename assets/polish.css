@@ -117,3 +117,11 @@ li.sy-item.sy-now { border-radius: 10px; box-shadow: 0 0 0 6px rgba(232, 127, 37
 .code, .coupon .code-dark, .code-dark, .plan-secret .code-dark, .dash-label, code, pre:not(.art-pre pre), kbd { font-family: 'GES Mono', ui-monospace, Consolas, monospace !important; }
 
 .wa-float.wa-tucked { visibility: hidden; opacity: 0; }
+
+/* Signed: Claude, for Dan Goldman, 29 Dec 2026.
+   What: on phones and touch screens the scroll cards are always solid.
+   Why:  white cards on the blue background flashed while swiping.
+   How:  no see-through start; they still rise gently, and the gold ring fades in. */
+@media (hover: none), (max-width: 767px) {
+  .sy-item { opacity: 1; transition: opacity .45s ease, translate .45s ease, scale .45s ease, box-shadow .3s ease, background-color .3s ease; }
+}

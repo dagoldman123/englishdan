@@ -48,6 +48,9 @@
   var css = [
     '.jazz-reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease-out,transform .5s ease-out}',
     '.jazz-reveal.jazz-in{opacity:1;transform:none}',
+    /* Signed: Claude, for Dan Goldman, 29 Dec 2026. What: no fade on phones.
+       Why: white cards flashed while swiping. How: stay solid, keep the small rise. */
+    '@media (hover:none),(max-width:767px){.jazz-reveal{opacity:1}}',
     '.jazz-tilt{position:relative;transform-style:preserve-3d}',
     '.jazz-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s ease;background:radial-gradient(420px circle at var(--jazz-x,50%) var(--jazz-y,50%),rgba(255,255,255,.22),rgba(255,255,255,0) 60%)}',
     '.jazz-tilt.jazz-lit::after{opacity:1}',
@@ -332,6 +335,14 @@
     var host = tapHost(e.target);
     if (!host) return;
     endTap(true);
+    /* Signed: Claude, for Dan Goldman, 29 Dec 2026. What: on touch screens the
+       tap effect waits for a finished tap. Why: starting a swipe on a card made
+       it shrink and flash. How: remember the finger, play on lift if it stayed put. */
+    if (e.pointerType === 'touch') { waiting = { host: host, id: e.pointerId, x: e.clientX, y: e.clientY }; return; }
+    press(host, e);
+  }, { passive: true });
+  var waiting = null;
+  function press(host, e) {
     if (!host.__jazzPos) { host.__jazzPos = 1; if (window.getComputedStyle(host).position === 'static') host.style.position = 'relative'; }
     var r = host.getBoundingClientRect();
     var clip = document.createElement('span');
@@ -349,16 +360,23 @@
     host.classList.remove('jazz-spring');
     host.classList.add('jazz-squash');
     activeTap = { host: host, clip: clip, id: e.pointerId, x: e.clientX, y: e.clientY };
-  }, { passive: true });
+  }
   document.addEventListener('pointermove', function (e) {
+    if (waiting && e.pointerId === waiting.id && Math.hypot(e.clientX - waiting.x, e.clientY - waiting.y) > 10) waiting = null;
     if (!activeTap || e.pointerId !== activeTap.id) return;
     if (Math.hypot(e.clientX - activeTap.x, e.clientY - activeTap.y) > 10) endTap(true);
   }, { passive: true });
   document.addEventListener('pointerup', function (e) {
+    if (waiting && e.pointerId === waiting.id) {
+      var host = waiting.host; waiting = null;
+      press(host, e);
+      window.setTimeout(function () { endTap(false); }, 110);
+      return;
+    }
     if (activeTap && e.pointerId === activeTap.id) endTap(false);
   }, { passive: true });
-  document.addEventListener('pointercancel', function () { endTap(true); }, { passive: true });
-  window.addEventListener('scroll', function () { if (activeTap) endTap(true); }, { passive: true });
+  document.addEventListener('pointercancel', function () { waiting = null; endTap(true); }, { passive: true });
+  window.addEventListener('scroll', function () { waiting = null; if (activeTap) endTap(true); }, { passive: true });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     var host = tapHost(e.target);
