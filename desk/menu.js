@@ -196,6 +196,8 @@ var CSS = [
 ".lm-nb h3{padding-top:30px!important;font:inherit;font-size:29px;color:#12306f}.lm-nb h3.b{color:#c02a1c}.lm-nb h3 span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}",
 ".lm-nb-w{color:#5c6675;font-size:18px;padding-top:30px!important}.lm-nb-t.b{color:#1f2430}.lm-nb-t.none{color:#5c6675}",
 ".lm-nb mark{color:inherit;background:linear-gradient(transparent 12%,#ffe45c 12%,#ffe45c 88%,transparent 88%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 5px;margin:0 -5px;border-radius:4px}",
+".lm-hwbtn{display:block;margin:4px 0 10px;padding:8px 12px;border-radius:14px;background:#ffc22e;color:#241300!important;text-decoration:none;line-height:1.25;box-shadow:0 3px 0 #c98a00;overflow-wrap:anywhere}",
+".lm-hwbtn small{display:block;font-size:12px;font-weight:700;opacity:.75}.lm-hwbtn b{display:block;font-size:16px}.lm-hwtx{display:block;margin:0 0 8px}",
 ".lm-nb:not(.open) .old{display:none}.lm-nb-g>.lm-nb-more{grid-column:1/-1;justify-self:center;position:relative;z-index:2;margin-top:30px;min-height:44px;padding:0 20px!important;border:0;border-radius:999px;background:#12386e;color:#fff;font:800 15px/20px 'Segoe UI',Roboto,Arial,sans-serif;box-shadow:0 4px 10px rgba(0,0,0,.3)}",
 "@media(max-width:600px){.lm-nb{margin-inline:-8px;padding:7px 6px 11px}.lm-nb-pg.l{background:repeating-linear-gradient(transparent 0 29px,#b9d3ee 29px 30px) 0 9px,#fffdf4}.lm-nb-pg.r:after{display:none}.lm-nb-g{font-size:19px}.lm-nb h3{font-size:23px}.lm-nb-w{font-size:16px}.lm-nb-g>.a,[dir=rtl] .lm-nb-g>.b{padding:0 27px 0 11px}.lm-nb-g>.b,[dir=rtl] .lm-nb-g>.a{padding:0 11px 0 27px}}",
 ".lm-stk{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:7px 20px 7px 12px;border:0;border-radius:99px;background:linear-gradient(160deg,#9b6bff,#5b2fc0);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 0 0 3px #ffd75a}[dir=rtl] .lm-stk{padding:7px 12px 7px 20px}.lm-stk svg{width:44px;height:44px;transform:rotate(-8deg)}.lm-stk b{font-size:38px;line-height:1;font-weight:900;color:#ffe27a}.lm-stk span{text-align:start}.lm-stk strong{display:block;font-size:18px;line-height:1.15}.lm-stk small{display:block;font-size:14px;font-weight:700;color:#f0e6ff}",
@@ -717,16 +719,25 @@ function cap(v){return String(v||"").trim().replace(/^([^A-Za-z\u0590-\u05ff]*)(
 /* The open notebook, newest lesson first. data.homework[i] belongs to data.topics[i]; each
    lesson is one row across both pages, so its homework always sits opposite it. */
 var nbOpen=false;
+/* Homework buttons (Dan 29 Dec 2026). data.homeworkLinks[i] = [{t:text,g:Let's Learn spot}]. A part with a spot
+   becomes a button that opens that exact lesson; anything else stays as written. */
+function hwHtml(parts){if(!data.learnUrl||!parts||!parts.some(function(p){return p&&p.g;}))return "";
+  return parts.map(function(p){
+    if(!p.g)return '<span class="lm-hwtx">'+esc(cap(p.t))+"</span>";
+    var bits=String(p.t).split(" \u00b7 "),name=bits.pop(),where=bits.join(" \u00b7 "),
+      url=data.learnUrl+(data.learnUrl.indexOf("?")>-1?"&":"?")+"g="+encodeURIComponent(p.g);
+    return '<a class="lm-hwbtn" target="_blank" rel="noopener" dir="ltr" href="'+esc(url)+'">'+
+      (where?"<small>"+esc(where)+"</small>":"")+"<b>"+esc(name)+" \u203a</b></a>";}).join("");}
 function notebookHtml(){if(locked("notebook"))return "";
   var L=t(),hw=data.homework||[],rows=(data.topics||[]).map(function(tp,i){
-    return [cap(tp),cap(hw[i])];}).filter(function(r){return r[0]||r[1];}).slice(0,5),
+    return [cap(tp),cap(hw[i]),(data.homeworkLinks||[])[i]];}).filter(function(r){return r[0]||r[1];}).slice(0,5),
   cell=function(c,x){return '<div class="lm-nb-t '+c+'" dir="auto">'+x+"</div>";},
   h='<section class="lm-nb'+(nbOpen?" open":"")+'"><div class="lm-nb-in"><i class="lm-nb-pg l"></i><i class="lm-nb-pg r"></i><i class="lm-nb-rings"></i>'+
     '<div class="lm-nb-g"><h3 class="a"><span>'+esc(L.cls)+'</span></h3><h3 class="b"><span>'+esc(L.hwT)+"</span></h3>";
   if(!rows.length)h+='<div class="lm-nb-t a none">'+esc(L.clsNone)+'</div><div class="b"></div>';
   rows.forEach(function(r,i){var o=i?" old":"",w='">'+esc(i?L.nbWas:L.clsLast)+"</div>";
     h+='<div class="lm-nb-w a'+o+w+'<div class="lm-nb-w b'+o+w+cell("a"+o,esc(r[0]||"–"))+
-      (r[1]?cell("b"+o,i?esc(r[1]):"<mark>"+esc(r[1])+"</mark>"):'<div class="lm-nb-t none b'+o+'">'+esc(L.hwNone)+"</div>");});
+      (r[1]?cell("b"+o,hwHtml(r[2])||(i?esc(r[1]):"<mark>"+esc(r[1])+"</mark>")):'<div class="lm-nb-t none b'+o+'">'+esc(L.hwNone)+"</div>");});
   if(rows.length>1)h+='<button class="lm-nb-more" data-lm-nb aria-expanded="'+nbOpen+'">'+esc(nbOpen?L.nbLess:L.nbMore)+"</button>";
   return h+"</div></div></section>";}
 
