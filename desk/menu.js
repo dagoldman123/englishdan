@@ -151,7 +151,7 @@ var CSS = [
 ".lm-panel button.act,.lm-tour-card button.act,.lm-rq button.act{border:0;border-radius:14px;padding:13px 16px;font-weight:800;background:#155bb5;color:#fff;margin:6px 6px 0 0}",
 ".lm-panel button.act[data-lm-check][disabled]{background:#cbd5e1;color:#475569;cursor:not-allowed}",
 ".lm-panel button.act.alt,.lm-tour-card button.act.alt{background:#e8eef7;color:var(--ink)}",
-".lm-daygrid{display:grid;gap:14px;margin-top:14px;align-items:start}.lm-daygrid>.lm-card{margin-top:0}.lm-chalhome{display:contents}.lm-phonecell{display:flex;justify-content:center;min-width:0;scroll-margin-top:10px}",
+".lm-daygrid{display:grid;gap:14px;margin-top:14px;align-items:start}.lm-daygrid>.lm-card{margin-top:0}.lm-chalhome{display:contents}.lm-reply2 .built,.lm-reply2 .bank{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;padding:6px 0}.lm-reply2 .built{border-bottom:2px dashed #94a3b8}.lm-reply2 button{font:inherit;font-weight:700;padding:8px 14px;border-radius:12px;border:2px solid #155bb5;background:#fff;color:#0b3a7a;cursor:pointer}.lm-reply2 .built button{background:#d9fdd3;border-color:#25a244}.lm-how{margin:0 0 8px;padding:10px 14px;border-radius:14px;background:#fff;color:#111b21}.lm-how .tip{margin:8px 0 0;padding-top:8px;border-top:1px solid #d9e2ec}.lm-how ol{margin:4px 0;padding-right:20px}.lm-light{width:100%;max-width:372px;text-align:right}.lm-light p{margin:0 0 6px}.lm-pole{background:#111827;border-radius:28px;padding:10px;display:grid;gap:8px}.lm-pole button{display:flex;align-items:center;gap:12px;border:2px solid transparent;border-radius:40px;background:transparent;color:#fff;font:inherit;text-align:right;padding:4px;cursor:pointer}.lm-pole button.on{border-color:#fff;background:rgba(255,255,255,.12)}.lm-pole button:disabled{cursor:default}.lm-pole i{flex:0 0 40px;height:40px;border-radius:50%;opacity:.35}.lm-pole .on i{opacity:1;box-shadow:0 0 18px 4px currentColor}.lm-pole .l3 i{background:#ef4444;color:#ef4444}.lm-pole .l2 i{background:#f97316;color:#f97316}.lm-pole .l1 i{background:#22c55e;color:#22c55e}.lm-pole small{display:block;opacity:.8}.lm-phonecell{display:flex;flex-direction:column;align-items:center;gap:12px;justify-content:center;min-width:0;scroll-margin-top:10px}",
 "@media(min-width:900px){.lm-daygrid{grid-template-columns:minmax(0,1fr) 372px;grid-template-rows:auto 1fr;gap:14px 24px}.lm-phonecell{grid-column:2;grid-row:1/span 2}.lm-daygrid>.lm-card,.lm-chalside{grid-column:1}}",
 ".lm-panel.lm-chalside{max-width:none;width:100%;margin:0;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.32)}.lm-today .lm-chalside h2{margin:0 0 4px;font-size:23px;letter-spacing:0;text-transform:none;color:var(--ink)}.lm-chalside .lm-bar{background:#e3e8f0;margin:6px 0}.lm-skip summary{cursor:pointer;font-weight:800;padding:8px 0}",
 ".lm-phone{width:100%;max-width:372px;margin:0 auto;padding:10px;border-radius:50px;background:linear-gradient(145deg,#3b4048,#0b0d10 30%,#0b0d10 70%,#3b4048);box-shadow:0 26px 60px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.14)}",
@@ -159,7 +159,7 @@ var CSS = [
 ".lm-stat{flex:none;display:flex;align-items:center;justify-content:space-between;background:#075e54;color:#fff;font-size:12.5px;padding:9px 24px 3px}.lm-stat b{flex:1}.lm-stat b:last-child{text-align:right;font-size:11px}.lm-stat i{width:84px;height:22px;border-radius:99px;background:#0b0d10}",
 ".lm-chat-h{flex:none;display:flex;align-items:center;gap:9px;background:#075e54;color:#fff;padding:7px 14px 10px 10px}.lm-arr{font-size:32px;line-height:.8;margin-top:-5px}.lm-gt{flex:1;min-width:0}.lm-gt b{display:block;font-size:16.5px;line-height:1.25}.lm-gt small{font-size:12.5px;opacity:.85}.lm-hi{display:flex;gap:14px}.lm-hi svg{width:21px;height:21px}",
 ".lm-av{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}.lm-gav{flex-basis:38px;width:38px;height:38px;background:#d7ece6;font-size:19px}",
-".lm-foot2{position:sticky;bottom:0;z-index:2;background:#efeae2;border-radius:0 0 40px 40px}.lm-chat{flex:1;padding:10px 10px 14px;display:flex;flex-direction:column;gap:8px;background:#efeae2 radial-gradient(circle at 8px 8px,rgba(120,100,70,.10) 1.5px,transparent 2px) 0 0/26px 26px}",
+".lm-foot2{background:#efeae2;border-radius:0 0 40px 40px}.lm-chat{flex:1;padding:10px 10px 14px;display:flex;flex-direction:column;gap:8px;background:#efeae2 radial-gradient(circle at 8px 8px,rgba(120,100,70,.10) 1.5px,transparent 2px) 0 0/26px 26px}",
 ".lm-day{align-self:center;background:#fff;color:#54656f;font-size:12px;font-weight:600;padding:4px 12px;border-radius:8px;box-shadow:0 1px 1px rgba(0,0,0,.12)}",
 ".lm-msg{display:flex;gap:9px;align-items:flex-start;max-width:93%}.lm-msg.me{align-self:flex-end;max-width:86%}",
 ".lm-bub{position:relative;min-width:0;background:#fff;border-radius:0 9px 9px 9px;padding:5px 9px 6px;box-shadow:0 1px 1px rgba(0,0,0,.16);font-size:16px;line-height:1.55}.lm-bub.me{background:#d9fdd3;border-radius:9px 0 9px 9px}",
@@ -848,6 +848,16 @@ function fixBox(){var L=t(),has=chal.fixes[chal.sel]!=null,o=((data.daily||{}).p
     '<div class="lm-compose"><input class="lm-inp" id="lm-fix" maxlength="80" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="'+esc(L.fixPh)+'" placeholder="'+
     esc(L.fixPh)+'" value="'+esc(chal.draft!=null?chal.draft:has?chal.fixes[chal.sel]:"")+'">'+
     '<button class="lm-send" data-lm-savefix aria-label="'+esc(L.saveFix)+'">➤</button></div>';}
+/* Dan 29 Dec 2026: Build a Reply - tap the given words into order. No typing. */
+function replyBuilt(){var w=((data.daily||{}).reply||{}).words||[];return (chal.reply||[]).map(function(i){return w[i];}).join(" ");}
+function replyHtml(d){var r=d.reply;if(!r||!r.words)return "";var picked=chal.reply||[];
+  var tile=function(i){return '<button type="button" data-lm-word="'+i+'"'+(chal.busy?" disabled":"")+">"+esc(r.words[i])+"</button>";};
+  return '<div class="lm-reply2"><h3 dir="rtl">בנו תשובה</h3><p class="lm-sub" dir="rtl">לוחצים על המילים לפי הסדר. לא חייבים להשתמש בכולן. לחיצה על מילה שבחרתם מחזירה אותה.</p>'+
+    '<div dir="ltr"><p class="q"><b>'+esc(r.from)+":</b> "+esc(r.msg)+'</p><div class="built">'+picked.map(tile).join("")+'</div><div class="bank">'+
+    r.words.map(function(w,i){return picked.indexOf(i)>-1?"":tile(i);}).join("")+"</div></div></div>";}
+function replyResult(r){var q=r.reply;if(!q)return "";var he=lang==="he",k=q.ok?"fixed":"missed",c=RV_COL[k];
+  return "<p dir='ltr'><b>"+esc(q.from)+":</b> "+esc(q.msg)+"<br><span style='background:"+c[0]+";color:"+c[1]+";border-radius:6px;padding:1px 8px;font-weight:700'>"+(q.ok?"✓":"✗")+"</span> "+
+    esc(q.yours||"-")+(q.ok?"":"<br><b>"+esc(q.right)+"</b>")+"</p>";}
 function vocabHtml(d,L){var v=d.vocab||[];if(!v.length)return "";
   return '<details class="lm-voc"><summary>📖 Tricky Words (Optional) · מילים קשות</summary>'+
     v.map(function(x,i){return '<div class="r" dir="ltr"><span><b>'+esc(x.w)+"</b> — <span dir='rtl'>"+esc(x.he)+"</span></span>"+
@@ -966,11 +976,12 @@ function reviewLegend(){var he=lang==="he",x=function(k,l){return '<span style="
 function reviewBody(r,d){var he=lang==="he",body="";
   if(r.review&&r.review.length)body+=reviewLegend();
   body+="<h3>"+esc(t().score(r.fixed,r.total))+"</h3>";
+  body+=replyResult(r);
   (r.items||[]).forEach(function(it){var c=RV_COL[it.status]||RV_COL.missed,
     lab=it.status==="fixed"?(he?"תוקן":"Fixed"):it.status==="wrongfix"?(he?"מצאת, אבל לא מדויק":"Found It, Not Quite"):(he?"פספוס":"Missed");
     body+="<p><span style='background:"+c[0]+";color:"+c[1]+";border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700'>"+lab+"</span> "+
       esc(it.shown)+" → <b>"+esc(it.right)+"</b>"+(it.status==="wrongfix"&&it.yours?" <span class='lm-sub'>("+(he?"כתבת: ":"You wrote: ")+esc(it.yours)+")</span>":"")+
-      (it.why?"<br><span class='lm-sub'>"+esc(it.why)+"</span>":"")+"</p>";});
+      (it.why?"<br><span class='lm-sub' dir='auto' style='display:block'>"+esc(it.why)+"</span>":"")+"</p>";});
   (r.extra||[]).forEach(function(x){body+="<p class='lm-sub'>"+esc(t().notMistake)+esc(x.shown)+"</p>";});
   return body;}
 function challengePanel(){return sheet(t().chal,chalPhone()+chalBody());}
@@ -983,9 +994,26 @@ function chalPhone(){var d=data.daily||{},tch=isTeacher();
   if(!tch&&d.done&&d.result)return d.result.review&&d.result.review.length?reviewChatHtml(d.result.review):"";
   if(!tch&&skipNow(d))return "";
   return d.pieces&&d.pieces.length?chatHtml(d.pieces,!tch):"";}
+/* Dan 29 Dec 2026: traffic light level picker above the daily challenge (Hebrew). Hidden until the script sends d.level. */
+var LEVELS=[[3,"אדום","קשה מאוד","Perfect Progressive"],[2,"כתום","קצת יותר מאתגר","Past Simple / Present Perfect"],[1,"ירוק","קל מאוד","Present Simple / Present Progressive"]];
+var LEVEL_TIPS={1:"<b>ירוק:</b> Present Simple לשגרה ולעובדות. Present Progressive למה שקורה עכשיו.",
+  2:"<b>כתום:</b> Past Simple לזמן שהסתיים (yesterday, ago). Present Perfect כשזה קשור להווה (just, already, yet, ever).",
+  3:"<b>אדום:</b> Perfect Progressive לפעולה שנמשכת (for, since, all day). Perfect Simple לתוצאה או כמות (three books)."};
+function lightHtml(){var d=data.daily||{};if(!d.level||isTeacher()||skipNow(d))return "";
+  var off=chal.busy||chal.levelBusy,ticks=d.doneLevels||[];
+  return '<div class="lm-light" dir="rtl" role="group" aria-label="בחירת רמה"><p><b>בחרו את רמת האתגר</b><br>מספיק לעשות אתגר <b>אחד</b> מתוך השלושה ביום כדי שייחשב. אפשר לעשות עוד, אם רוצים.</p>'+
+    '<div class="lm-how"><b>איך משחקים?</b><ol><li>בוחרים צבע.</li><li>לוחצים על טעות בצ&#39;אט ומקלידים את התיקון.</li><li>בונים תשובה מהמילים (מתחת לצ&#39;אט או לידו).</li><li>לוחצים על Check My Answers. יש ניסיון אחד לכל צבע.</li></ol>מילים קשות מופיעות תחת Tricky Words.<p class="tip">'+LEVEL_TIPS[d.level]+'</p></div><div class="lm-pole">'+
+    LEVELS.map(function(l){var on=d.level===l[0];
+      return '<button data-lm-level="'+l[0]+'" class="l'+l[0]+(on?" on":"")+'" aria-pressed="'+on+'"'+(off?" disabled":"")+'><i aria-hidden="true"></i><span><b>'+l[1]+": "+l[2]+(ticks.indexOf(l[0])>-1?" ✓":"")+'</b><small dir="ltr">'+l[3]+"</small></span></button>";}).join("")+"</div>"+
+    (chal.levelBusy?"<p>טוען את האתגר…</p>":chal.levelErr?'<p role="alert">לא הצלחנו להחליף רמה. נסו שוב.</p>':d.counted?"<p><b>✓ האתגר של היום נחשב.</b> כל אתגר נוסף הוא בונוס.</p>":"")+"</div>";}
+function setLevel(n){var d=data.daily||{};if(chal.busy||chal.levelBusy||d.level===n)return;
+  chal.levelBusy=true;chal.levelErr=false;chalPaint();
+  api("setChallengeLevel",email(),n).then(function(r){if(!r||!r.daily)throw 0;
+    chal={sel:-1,fixes:{},confirm:false,busy:false};data=mergeData(data,{daily:r.daily});window.__STUDENT_DATA__=data;})
+  .catch(function(){chal.levelBusy=false;chal.levelErr=true;}).then(function(){chalPaint();});}
 function chalHomeIn(){var d=data.daily||{},L=t(),tch=isTeacher(),ph=chalPhone(),
     ready=(d.pieces&&d.pieces.length)||d.result||d.skip;
-  return (ph?'<div class="lm-phonecell">'+ph+"</div>":"")+'<div class="lm-panel lm-chalside"><h2>'+esc(L.chal)+"</h2>"+
+  return (ph?'<div class="lm-phonecell">'+lightHtml()+ph+"</div>":"")+'<div class="lm-panel lm-chalside"><h2>'+esc(L.chal)+"</h2>"+
     (!tch&&d.toNext!=null&&d.perSticker?'<div class="lm-bar"><i style="width:'+
       Math.max(4,Math.min(100,Math.round((1-d.toNext/d.perSticker)*100)))+'%"></i></div>':"")+
     (!tch&&d.done?"<p class='lm-sub'>"+esc(L.chalDone)+"</p>":"")+
@@ -1015,6 +1043,7 @@ function chalBody(){var d=data.daily||{},L=t(),body="";
   if(d.skip){if(skipNow(d)||skipDay(d)>String(d.day))body+="<p>"+esc(L.skipping(d.skip.label||skipDay(d)))+"</p>";
     if(skipNow(d))return body;}
   body+=vocabHtml(d,L);
+  body+=replyHtml(d);
   var he=lang==="he",ks=Object.keys(chal.fixes).sort(function(a,b){return a-b;}),pcs=d.pieces||[];
   body+='<h3>'+(he?"התיקונים שלך":"Your Corrections")+" ("+ks.length+")</h3>";
   body+=ks.length?ks.map(function(k){return "<p dir='ltr'><s>"+esc((pcs[k]||{}).t||"")+"</s> → <b>"+esc(chal.fixes[k])+"</b></p>";}).join(""):
@@ -1025,7 +1054,7 @@ function chalBody(){var d=data.daily||{},L=t(),body="";
     (he?"בטוחים שרוצים לשלוח? אי אפשר לשנות אחרי השליחה.":"Are you sure you want to submit? You can't change your answers afterwards.")+
     '</b><div><button class="act" data-lm-check>'+(he?"כן, שולחים":"Yes, Submit")+'</button><button class="act alt" data-lm-cancelconfirm>'+
     (he?"חזרה לתיקון":"Go Back")+"</button></div></div>";}
-  else body+=(chal.err?'<p role="alert" style="color:#b91c1c;font-weight:700">'+(he?"השליחה לא הצליחה. התיקונים שלך עדיין כאן, נסו שוב.":"That didn't send. Your corrections are still here, please try again.")+"</p>":"")+'<div><button class="act" data-lm-check'+(ks.length?"":" disabled")+'>'+esc(L.check)+"</button></div>";
+  else body+=(chal.err?'<p role="alert" style="color:#b91c1c;font-weight:700">'+(he?"השליחה לא הצליחה. התיקונים שלך עדיין כאן, נסו שוב.":"That didn't send. Your corrections are still here, please try again.")+"</p>":"")+'<div><button class="act" data-lm-check'+(ks.length||(chal.reply||[]).length?"":" disabled")+'>'+esc(L.check)+"</button></div>";
   if(!d.skip&&d.skipOptions&&d.skipOptions.length){body+='<details class="lm-skip"><summary>'+esc(L.skip)+"</summary>";
     d.skipOptions.forEach(function(o){body+='<button class="act alt" data-lm-skip="'+
       esc(o.day)+'">'+esc(o.label||o.day)+"</button>";});body+="</details>";}
@@ -1033,7 +1062,7 @@ function chalBody(){var d=data.daily||{},L=t(),body="";
 function submitChallenge(){var d=data.daily||{},answers=[];
   if(chal.busy)return;chal.busy=true;chal.err=false;chalPaint();
   Object.keys(chal.fixes).forEach(function(i){answers.push({i:+i,fix:chal.fixes[i]});});
-  api("submitChallengeFast",email(),d.day,answers).then(function(r){
+  api("submitChallengeFast",email(),d.day,answers,d.level||1,replyBuilt()).then(function(r){
     chal={sel:-1,fixes:{},confirm:false,busy:false};
     if(r&&r.fast&&r.daily){ /* fast path: merge just the daily state, log activity in the background */
       var up={daily:r.daily,stickers:r.stickers};if(r.stickerDates)up.stickerDates=r.stickerDates;data=mergeData(data,up);window.__STUDENT_DATA__=data;
@@ -1601,6 +1630,9 @@ function bind(){if(isTeacher())ideasLoad();
   root.querySelectorAll("[data-lm-removemeet]").forEach(function(b){
     b.onclick=function(){saveMeet(b.getAttribute("data-lm-removemeet"),"");};});}
 function bindChal(el){
+  el.querySelectorAll("[data-lm-word]").forEach(function(b){b.onclick=function(){if(chal.busy)return;var i=+b.getAttribute("data-lm-word"),a=(chal.reply||[]).slice(),at=a.indexOf(i);
+    if(at>-1)a.splice(at,1);else a.push(i);chal.reply=a;chal.confirm=false;chalPaint();};});
+  el.querySelectorAll("[data-lm-level]").forEach(function(b){b.onclick=function(){setLevel(+b.getAttribute("data-lm-level"));};});
   el.querySelectorAll("[data-lm-vocab]").forEach(function(b){
     b.onclick=function(){addVocab(b,b.getAttribute("data-lm-vocab"));};});
   el.querySelectorAll("[data-lm-piece]").forEach(function(b){
