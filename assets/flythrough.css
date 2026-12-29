@@ -25,3 +25,5 @@ html.fly{scroll-snap-type:y proximity}
 .fly #dots{display:flex;flex-direction:column;position:fixed;z-index:5;right:2px;left:auto;width:20px;margin:0;padding:0;top:55%;transform:translateY(-50%)}
 .fly #dots button{border:0;background:none;width:20px;height:24px;padding:0;cursor:pointer}.fly #dots button:after{content:"";display:block;width:7px;height:7px;margin:auto;border-radius:9px;background:#fff5}.fly #dots button.on:after{background:#d9a63f;transform:scale(1.6)}
 .fly-more{position:relative;z-index:2}
+/* On a looping page the links and footer are on the flat view. */
+html.fly.loop .fly-more,html.fly.loop .site-footer{display:none}
