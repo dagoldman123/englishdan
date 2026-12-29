@@ -1,0 +1,27 @@
+/* Signed: Claude, for Dan Goldman, 29 Dec 2026. What: 3D fly-through of the packages, with a flat "show all" view.
+   Why: Dan asked, saw the test page and said to make it live. How: without JavaScript the packages show as a plain list. */
+body::before,body::after{display:none}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#fly{position:relative;padding:44px 0 10px}
+#fly .st{position:relative;margin:0 auto 20px;width:min(88vw,430px);box-sizing:border-box;padding:22px 22px 20px;border-radius:22px;background:#10275c;border:1px solid #d9a63f;box-shadow:0 30px 70px #0008;text-align:center;line-height:1.5;font-size:15px;color:#eef3fa;scroll-margin-top:90px}
+#fly .st.fintro{background:transparent;border:0;box-shadow:none}
+#fly .fintro img{border-radius:50%;width:170px;height:170px}
+#fly h1{font-size:30px;line-height:1.2;margin:14px 0}#fly h2{font-size:23px;margin:8px 0;line-height:1.25}#fly p{margin:8px 0}#fly h1,#fly h2,#fly p,#fly li{color:inherit}
+#fly .strap{font-size:19px;font-weight:700;color:#e0b96a}
+#fly .rib{display:inline-block;background:#d9a63f;color:#191f29;font-weight:800;border-radius:99px;padding:2px 14px;font-size:13px}
+#fly .fprice b{font-size:52px;color:#e0b96a}#fly .fprice i{font-style:normal;font-size:22px;margin-inline-start:4px}#fly .fprice s{opacity:.65;margin:0 14px}#fly .fprice em{display:block;font-style:normal;font-size:13px}
+#fly ul{text-align:right;padding:0;margin:10px 0;list-style:none}#fly li{padding:3px 18px 3px 0;position:relative}#fly li:before{content:"✓";position:absolute;right:0;color:#e0b96a}
+#fly small{display:block;opacity:.8;font-size:12px;margin-top:6px}#fly .fnote{font-size:13px;background:#ffffff14;border-radius:10px;padding:8px}#fly .fcode strong{border:1px dashed #d9a63f;padding:2px 10px;letter-spacing:2px}
+#fly .fbtn{display:block;margin-top:12px;padding:12px;border-radius:12px;background:#d9a63f;color:#191f29;font-weight:800;text-decoration:none}#fly .fbtn.ghost{background:none;color:#eef3fa;border:1px solid #d9a63f}
+#fly .opts{display:flex;gap:8px;flex-wrap:wrap}#fly .opts button{font:inherit;cursor:pointer;color:inherit;background:none;border:1px solid #d9a63f;border-radius:10px;padding:10px;flex:1 1 90px}#fly .opts button:disabled{opacity:.4;text-decoration:line-through}
+#fly .hint,#snaps,#dots{display:none}
+#all{position:fixed;z-index:60;top:90px;width:max-content;max-width:90vw;height:auto;min-height:0;margin:0;left:50%;transform:translateX(-50%);font-family:inherit;font-size:13px;font-weight:800;line-height:1.4;cursor:pointer;background:#eef3fa;color:#0b204d;border:0;border-radius:99px;padding:6px 18px;box-shadow:0 6px 24px #0008;white-space:nowrap}
+html.fly{scroll-snap-type:y proximity}
+.fly #fly{position:fixed;left:0;right:0;bottom:0;top:0;overflow:hidden;perspective:900px;padding:0;z-index:1;pointer-events:none}
+.fly #fly .st{position:absolute;left:50%;top:calc(50% - 6px);margin:0}
+.fly #fly #self-study p{display:none}.flat-gap{height:40px}
+.fly #fly .hint{display:block}
+.fly #snaps{display:block}.fly #snaps div{height:100vh;scroll-snap-align:start}
+.fly #dots{display:flex;flex-direction:column;position:fixed;z-index:5;right:2px;left:auto;width:20px;margin:0;padding:0;top:55%;transform:translateY(-50%)}
+.fly #dots button{border:0;background:none;width:20px;height:24px;padding:0;cursor:pointer}.fly #dots button:after{content:"";display:block;width:7px;height:7px;margin:auto;border-radius:9px;background:#fff5}.fly #dots button.on:after{background:#d9a63f;transform:scale(1.6)}
+.fly-more{position:relative;z-index:2}
