@@ -52,64 +52,14 @@
 <!-- Signed: Claude, for Dan Goldman, 27 Dec 2026. What: the sign-in note says a code is sent by email. Why: students now sign in with an emailed code; Dan approved it 27 Dec 2026. How: wording only. -->
 <p class="login-note">מקלידים את כתובת המייל או את מספר הטלפון שמסרתם לדניאל. נשלח לכם קוד למייל, ואיתו נכנסים.</p>
 </div></div></section>
-<!-- Signed: Psyduck 2026-12-20. What: desk section swapped to light menu (Dan approved). Why: 3D desk gone, students get menu; page still advertised desk + demo. How: menu preview mock with real logo (sample data, no student name), Hebrew text from menu features, button to same sign-in. Sign-in/route/homework/preview/shawn untouched. -->
-<section class="menu-intro" aria-labelledby="menu-title"><div class="container">
-<style>
-.menu-intro{padding:8px 0 48px}
-.menu-intro .menu-card{background:#fff;border-radius:24px;box-shadow:0 18px 44px -22px rgba(15,35,70,.35);overflow:hidden;display:grid;gap:0;max-width:980px;margin:0 auto}
-@media(min-width:860px){.menu-intro .menu-card{grid-template-columns:1fr 1.15fr}}
-.menu-intro .menu-shot{display:block;background:#071830}
-.menu-intro .menu-shot{padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:16px;justify-content:center}
-.menu-intro .menu-logo{width:190px;height:190px;border-radius:50%;object-fit:cover}
-.menu-intro .menu-toggle{display:flex;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px}
-.menu-intro .menu-toggle b{color:#fff;padding:8px 18px;border-radius:999px;font-size:1rem}
-.menu-intro .menu-toggle b.on{background:#123a63;box-shadow:inset 0 0 0 2px #f59e0b}
-.menu-intro .menu-gauge{width:100%;max-width:340px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:14px 18px;color:#fff;text-align:center}
-.menu-intro .menu-gauge small{color:#fbbf24;font-weight:700}
-.menu-intro .menu-next{width:100%;max-width:340px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:14px 18px;color:#fff;text-align:center}
-.menu-intro .menu-next small{color:#fbbf24;font-weight:700;display:block}
-.menu-intro .menu-join{width:100%;max-width:340px;background:#c9431f;color:#fff;font-weight:800;text-align:center;border-radius:16px;padding:15px;font-size:1.1rem}
-.menu-intro .menu-text{padding:26px 26px 28px;color:#1f2937;display:flex;flex-direction:column;justify-content:center}
-.menu-intro .menu-text h2{color:#0f2a4a}
-.menu-intro .menu-text p,.menu-intro .menu-text li{color:#1f2937}
-.menu-intro .menu-text .menu-note{color:#475569}
-.menu-intro h2{margin:0 0 8px}
-.menu-intro ul{margin:14px 0 18px;padding:0;list-style:none;display:grid;gap:8px}
-.menu-intro li{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
-.menu-intro li span{flex:none;width:28px;text-align:center}
-.menu-intro .menu-try{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none}
-.menu-intro .menu-try:hover{filter:brightness(1.08)}
-.menu-intro .menu-note{margin:10px 0 0;font-size:.9rem}
-.menu-intro .menu-text .eyebrow{color:#8a6200!important}
-</style>
-<div class="menu-card">
-<div class="menu-shot" role="img" aria-label="התפריט האישי באזור התלמידים: הלוגו של Goldman's English School, מעבר בין עברית ל־English, מד שיעורים מ־1 עד 10, השיעור הבא וכפתור כניסה לשיעור">
-<img class="menu-logo" src="../images/logo-round.png" alt="" width="190" height="190" loading="lazy">
-<div class="menu-toggle"><b class="on">עברית 🇮🇱</b><b dir="ltr">English 🇬🇧</b></div>
-<div class="menu-gauge"><small>שיעורים נותרו</small>
-<svg viewBox="0 0 220 130" width="100%" aria-hidden="true"><path d="M20 115 A90 90 0 0 1 65 37" fill="none" stroke="#ef4444" stroke-width="13" stroke-linecap="round"/><path d="M72 33 A90 90 0 0 1 140 28" fill="none" stroke="#f59e0b" stroke-width="13" stroke-linecap="round"/><path d="M148 30 A90 90 0 0 1 200 115" fill="none" stroke="#22c55e" stroke-width="13" stroke-linecap="round"/><line x1="110" y1="115" x2="126" y2="50" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="115" r="9" fill="none" stroke="#f59e0b" stroke-width="4"/><g fill="#fff" font-size="13" font-weight="700" text-anchor="middle"><text x="18" y="105">1</text><text x="38" y="68">3</text><text x="72" y="42">5</text><text x="112" y="34">6</text><text x="152" y="44">8</text><text x="196" y="105">10</text></g><text x="110" y="128" fill="#cbd5e1" font-size="11" letter-spacing="3" text-anchor="middle">LESSONS</text></svg>
+<!-- Signed: Claude, for Dan Goldman, 30 Dec 2026. What: removed the sample-data menu preview; added an email button for trying Let's Learn. Why: Dan asked. How: mailto link to info@englishdan.com. -->
+<section aria-labelledby="try-title" style="padding:28px 20px 56px;text-align:center">
+<div class="container" style="max-width:720px;margin:0 auto">
+<h2 id="try-title" style="color:#fff;font-size:28px;font-weight:800;margin:0 0 18px">רוצים לנסות את <bdi>Let's Learn</bdi>?</h2>
+<a href="mailto:info@englishdan.com?subject=%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A0%D7%A1%D7%95%D7%AA%20%D7%90%D7%AA%20Let%27s%20Learn&amp;body=%D7%94%D7%99%D7%99%20%D7%93%D7%A0%D7%99%D7%90%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A0%D7%A1%D7%95%D7%AA%20%D7%90%D7%AA%20Let%27s%20Learn.%0A%0A%D7%94%D7%A9%D7%9D%20%D7%A9%D7%9C%D7%99%3A%20" style="display:block;background:#c9431f;color:#fff;font-weight:800;font-size:1.5rem;line-height:1.4;padding:26px 24px;border-radius:24px;text-decoration:none;box-shadow:0 18px 44px -18px rgba(0,0,0,.55)">✉️ שלחו לי מייל</a>
+<p style="color:#fff;margin:14px 0 0"><bdi dir="ltr">info@englishdan.com</bdi></p>
 </div>
-<div class="menu-next"><small>השיעור הבא</small><b>יום שני, 21 בדצמבר · בעוד 2 ימים</b></div>
-<div class="menu-join">כניסה לשיעור</div>
-</div>
-<div class="menu-text">
-<span class="eyebrow">חדש</span>
-<h2 id="menu-title">התפריט האישי שלכם</h2>
-<p>אחרי הכניסה מחכה לכם תפריט פשוט ומהיר, עם כל מה שצריך לשיעורים. לוחצים על כפתור, והוא נפתח.</p>
-<ul>
-<li><span>⛽</span><div>מד שיעורים כמו מד דלק, מ־1 עד 10: כמה שיעורים נשארו לכם בחבילה</div></li>
-<li><span>📅</span><div>מתי השיעור הבא, וכפתור כניסה לשיעור</div></li>
-<li><span>📚</span><div><span dir="ltr">Let's Learn</span> לתרגול, וכפתורים לוואטסאפ ולמייל של דניאל</div></li>
-<li><span>📓</span><div>נושא השיעור האחרון ושיעורי הבית</div></li>
-<li><span>🔥</span><div>מילת היום ואתגר יומי, חדשים כל יום ב־11:30</div></li>
-<li><span>⭐</span><div>אלבום מדבקות: כל 5 מדבקות = שיעור חינם</div></li>
-<li><span>🌐</span><div>אפשר לעבור בין <span dir="ltr">English</span> לעברית בכל רגע</div></li>
-</ul>
-<a class="menu-try" href="https://script.google.com/macros/s/AKfycbxZ_8vPmqTWPdURMtI7xnmQn9YB6EbLy5k8v9yoIWrj3kw8DuE7jWI9j6uW7Ch6gurFfA/exec" rel="noopener" target="_blank">כניסה לאזור האישי</a>
-<p class="menu-note">בתמונה מוצגים נתונים לדוגמה. בפעם הראשונה תקבלו גם סיור קצר שמסביר הכול.</p>
-</div>
-</div>
-</div></section>
+</section>
 </main>
 
 <footer class="site-footer">
@@ -133,7 +83,6 @@
 <script src="../assets/main.js?v=2026112904" data-root="../" defer></script>
 <!-- Signed: Psyduck 2026-12-20. What: added Metricool 1x1 tracker (same hash as other pages). Why: students landing was the only public page without it, visits not counted. How: invisible 1x1 img before <script src="../assets/scrolly.js?v=2026122901" data-root="../" defer></script>
 <!-- Signed: Claude, for Dan Goldman, 28 Dec 2026. What: back-to-top button and small link fixes. --><link rel="stylesheet" href="../assets/nav-extras.css?v=1"><script src="../assets/nav-extras.js?v=1" defer></script>
-</body>. -->
 <script src="../assets/logo-dots.js?v=3" defer></script>
 </body>
 </html>
