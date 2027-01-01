@@ -100,6 +100,20 @@ main{background:radial-gradient(120% 90% at 18% 0%,#ffffff 0%,var(--login-surfac
 .students-card.is-acting .login-btn,.students-card.is-acting .contact-btn{pointer-events:none;opacity:.75}
 .action-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.students-card.is-acting .login-disc svg,.students-card.is-acting .arc{animation:none!important}}
+/* Signed: Psyduck (Muse) 2027-01-01. What: alive-motion, tasteful living login card. Why: Dan said feel as alive as possible. How: breathing logo disc, shifting specular light, idle arc shimmer, spring toggle thumb, hover lift/press sink, gentle pointer tilt/parallax; reduced-motion disables all; click arc before action kept. */
+.students-card{transition:transform .35s ease-out;will-change:transform;transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+.login-disc{animation:disc-breathe 4.5s ease-in-out infinite}
+.login-disc::after{animation:disc-light 5.5s ease-in-out infinite}
+.login-disc .arc{stroke-dasharray:70 282;stroke-dashoffset:0;opacity:.55;animation:arc-shimmer 3.6s linear infinite}
+.students-card.is-acting .arc{stroke-dasharray:352;opacity:1;animation:logo-arc-fill .9s ease-out forwards}
+@keyframes disc-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes disc-light{0%,100%{opacity:.55;transform:translateX(-4px)}50%{opacity:.95;transform:translateX(4px)}}
+@keyframes arc-shimmer{from{stroke-dashoffset:352}to{stroke-dashoffset:0}}
+.mode-thumb{transition:transform .45s cubic-bezier(.2,1.4,.3,1)}
+.login-btn,.contact-btn{transition:transform .22s ease-out,box-shadow .22s ease-out,opacity .22s ease-out}
+.login-btn:hover,.contact-btn:hover{transform:translateY(-2px) scale(1.01)}
+.login-btn:active,.contact-btn:active{transform:translateY(2px) scale(.985)}
+@media(prefers-reduced-motion:reduce){.login-disc,.login-disc::after,.login-disc .arc{animation:none!important}.students-card{transform:none!important;transition:none!important}.mode-thumb{transition:none!important}}
 </style></head>
 <body class="login-only">
 
@@ -152,6 +166,10 @@ main{background:radial-gradient(120% 90% at 18% 0%,#ffffff 0%,var(--login-surfac
 <script>
 /* Signed: Psyduck (Muse) 2027-01-01. What: run blue logo arc before action. Why: Dan directed. How: intercept action links only, 900ms, then navigate/open; reduced-motion/modifier clicks instant; aria-live; double-click guard. */
 (function(){var card=document.querySelector('.students-card'),status=card&&card.querySelector('.action-status'),busy=false;if(!card)return;card.querySelectorAll('.login-btn,.contact-btn').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;if(busy){e.preventDefault();return}if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();busy=true;card.classList.remove('is-acting');void card.offsetWidth;card.classList.add('is-acting');a.setAttribute('aria-disabled','true');if(status)status.textContent='רגע אחד…';setTimeout(function(){var href=a.href;if(a.target==='_blank'){window.open(href,'_blank','noopener')}else{window.location.href=href}setTimeout(function(){busy=false;card.classList.remove('is-acting');a.removeAttribute('aria-disabled');if(status)status.textContent=''},400)},900)})})})();
+</script>
+<script>
+/* Signed: Psyduck (Muse) 2027-01-01. What: gentle pointer tilt/parallax. Why: Dan alive motion. How: max 2deg, pointer-fine only, reduced-motion off, resets on leave. */
+(function(){var card=document.querySelector('.students-card');if(!card||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!window.matchMedia('(pointer:fine)').matches)return;card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty('--tilt-y',(x*4)+'deg');card.style.setProperty('--tilt-x',(-y*4)+'deg')});card.addEventListener('pointerleave',function(){card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg')})})();
 </script>
 </body>
 </html>
