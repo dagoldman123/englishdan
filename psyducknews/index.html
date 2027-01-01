@@ -625,7 +625,7 @@ function openUrl(u){if(window.Android&&Android.openUrl)Android.openUrl(u);else w
 /* v1.9: any real <a> to web opens system browser, never navigates WebView away */
 document.addEventListener("click",function(e){let a=e.target.closest?e.target.closest("a[href]"):null;if(!a)return;let h=a.getAttribute("href")||"";if(/^https?:\/\//i.test(h)){e.preventDefault();e.stopPropagation();openUrl(h);}},true);
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x==b));window.scrollTo(0,0);render();if(view=="home")load();}); /* v2.0 Home IS latest: tapping Home fetches new headlines */
-$("refresh").onclick=load; $("q").oninput=render;
+$("refresh").onclick=load; if($("q"))$("q").oninput=render; /* v2.5 search removed in v2.4, guard null */
 $("lang").onclick=()=>{english=!english;$("lang").textContent=english?"EN ⇄ HE":"HE ⇄ EN";$("lang").title=english?"Show original Hebrew":"Show English translation";render();checkBreaking();};
 /* v1.5: full uncropped Psyduck anchor image is pinned in the sticky header, never shrinks */
 /* pull to refresh */
