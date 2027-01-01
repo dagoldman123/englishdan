@@ -90,6 +90,16 @@ main{background:radial-gradient(120% 90% at 18% 0%,#ffffff 0%,var(--login-surfac
 .mode-btn{border:2px solid transparent;box-sizing:border-box}
 .mode-btn[aria-selected="false"]{border-color:rgba(75,85,99,.45)}
 .login-btn:active,.contact-btn:active{border-color:var(--login-accent)}
+/* Signed: Psyduck (Muse) 2027-01-01. What: blue circle/arc moves around Dan logo before action buttons initiate. Why: Dan directed animation before button action. How: 900ms arc sweep on כניסה/email/WhatsApp only; toggle slide stays immediate; reduced-motion instant; double-click prevented. */
+.login-disc .arc{stroke-dashoffset:352}
+.students-card:hover .arc{stroke-dashoffset:352}
+.students-card.is-acting .login-disc svg{animation:logo-arc-spin .9s linear forwards}
+.students-card.is-acting .arc{animation:logo-arc-fill .9s ease-out forwards}
+@keyframes logo-arc-spin{from{transform:rotate(-90deg)}to{transform:rotate(270deg)}}
+@keyframes logo-arc-fill{from{stroke-dashoffset:352}to{stroke-dashoffset:0}}
+.students-card.is-acting .login-btn,.students-card.is-acting .contact-btn{pointer-events:none;opacity:.75}
+.action-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.students-card.is-acting .login-disc svg,.students-card.is-acting .arc{animation:none!important}}
 </style></head>
 <body class="login-only">
 
@@ -102,7 +112,7 @@ main{background:radial-gradient(120% 90% at 18% 0%,#ffffff 0%,var(--login-surfac
 </header>
 
 <main>
-<div class="page-head container"><h1>אזור התלמידים</h1></div><section class="students-login"><div class="container"><div class="students-card" data-mode="login">
+<div class="page-head container"><h1>אזור התלמידים</h1></div><section class="students-login"><div class="container"><div class="students-card" data-mode="login"><p class="action-status" role="status" aria-live="polite"></p>
 <div class="mode-toggle" role="tablist" aria-label="כניסה או הרשמה"><span class="mode-thumb" aria-hidden="true"></span><button class="mode-btn" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login" type="button">כניסה</button><button class="mode-btn" id="tab-signup" role="tab" aria-selected="false" aria-controls="panel-signup" tabindex="-1" type="button">הרשמה</button></div><div class="login-disc" aria-hidden="true"><svg viewBox="0 0 128 128"><circle class="arc-bg" cx="64" cy="64" r="56"/><circle class="arc" cx="64" cy="64" r="56"/></svg><img src="../images/logo-round.png" alt=""></div><div class="mode-panel" id="panel-login" role="tabpanel" aria-labelledby="tab-login"><h2>כניסה לאזור האישי</h2>
 <p class="lead">יתרת השיעורים, מועד השיעור הבא, סיכום השיעור הקודם ואוסף המדבקות שלכם.</p>
 <a class="login-btn" href="https://script.google.com/macros/s/AKfycbxZ_8vPmqTWPdURMtI7xnmQn9YB6EbLy5k8v9yoIWrj3kw8DuE7jWI9j6uW7Ch6gurFfA/exec" rel="noopener" target="_blank"><svg aria-hidden="true" class="icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg> כניסה</a>
@@ -139,5 +149,9 @@ main{background:radial-gradient(120% 90% at 18% 0%,#ffffff 0%,var(--login-surfac
 </script>
 <!-- Psyduck 2027-01-01: removed eyebrow text per Dan; Dan approved live 2027-01-01, Dan approved live -->
 <!-- Signed: Psyduck (Muse) 2027-01-01. What: deployed approved neumorphic students/login page live. Why: Dan said "Make it live". How: only students/index.html changed; sliding כניסה/הרשמה toggle, bordered 3D plastic buttons, email info@englishdan.com, WhatsApp signup, auth link unchanged, eyebrow text removed; dashboard/Let's Learn/other pages untouched. Rollback: revert this commit. -->
+<script>
+/* Signed: Psyduck (Muse) 2027-01-01. What: run blue logo arc before action. Why: Dan directed. How: intercept action links only, 900ms, then navigate/open; reduced-motion/modifier clicks instant; aria-live; double-click guard. */
+(function(){var card=document.querySelector('.students-card'),status=card&&card.querySelector('.action-status'),busy=false;if(!card)return;card.querySelectorAll('.login-btn,.contact-btn').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;if(busy){e.preventDefault();return}if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();busy=true;card.classList.remove('is-acting');void card.offsetWidth;card.classList.add('is-acting');a.setAttribute('aria-disabled','true');if(status)status.textContent='רגע אחד…';setTimeout(function(){var href=a.href;if(a.target==='_blank'){window.open(href,'_blank','noopener')}else{window.location.href=href}setTimeout(function(){busy=false;card.classList.remove('is-acting');a.removeAttribute('aria-disabled');if(status)status.textContent=''},400)},900)})})})();
+</script>
 </body>
 </html>
