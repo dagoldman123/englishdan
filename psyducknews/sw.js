@@ -1,5 +1,5 @@
-/* Psyduck 2027-01-02 v3: image-fix cache bust, network-first HTML so fixes land immediately, cache fallback offline. Signed Psyduck for Dan. */
-const C='psyducknews-v3';
+/* Psyduck 2027-01-02 v4: v2.4 security-only streamlined + search removed; earlier image-fix cache bust, network-first HTML so fixes land immediately, cache fallback offline. Signed Psyduck for Dan. */
+const C='psyducknews-v4';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
