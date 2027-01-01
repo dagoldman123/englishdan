@@ -1,0 +1,1 @@
+{"name":"Psyduck's Israeli News","short_name":"Psyduck News","start_url":"./","scope":"./","display":"standalone","background_color":"#0a0a0a","theme_color":"#b80000","share_target":{"action":"./","method":"GET","params":{"title":"title","text":"text","url":"url"}}}
