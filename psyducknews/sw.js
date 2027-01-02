@@ -1,5 +1,5 @@
-/* Psyduck SW v5 v2.7 freshness 2027-01-02: one precache, prefix-only cleanup, doc race vs cache, network-first update. Signed Psyduck for Dan. */
-const C='psyducknews-v5',PREFIX='psyducknews-';
+/* Psyduck SW v6 v2.8 top headlines 2027-01-02: one precache, prefix-only cleanup, doc race vs cache, network-first update. Signed Psyduck for Dan. */
+const C='psyducknews-v6',PREFIX='psyducknews-';
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
   try{const r=await fetch('./',{cache:'reload'});
     if(r.ok){const c=await caches.open(C);
