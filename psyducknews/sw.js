@@ -1,5 +1,5 @@
-/* Psyduck SW v10 v3.2 latest-first Warnings section top headlines 2027-01-02: one precache, prefix-only cleanup, doc race vs cache, network-first update. Signed Psyduck for Dan. */
-const C='psyducknews-v10',PREFIX='psyducknews-';
+/* Psyduck SW v11 v3.3 performance latest-first Warnings section top headlines 2027-01-02: one precache, prefix-only cleanup, doc race vs cache, network-first update. Signed Psyduck for Dan. */
+const C='psyducknews-v11',PREFIX='psyducknews-';
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
   try{const r=await fetch('./',{cache:'reload'});
     if(r.ok){const c=await caches.open(C);
